@@ -278,7 +278,6 @@ class Phase3ProgramTests(unittest.TestCase):
                 "axi4_to_wishbone.sv",
             ):
                 (internal / filename).write_text("", encoding="utf-8")
-
             resolved = cocotb_makefile_creator.resolve_internal_rtl_directory(str(wrapper_set))
 
             self.assertEqual(resolved, internal)
@@ -351,10 +350,15 @@ class Phase3ProgramTests(unittest.TestCase):
                 "axi4_to_wishbone.sv",
             ):
                 (internal / filename).write_text("", encoding="utf-8")
+            (internal / "memory.hex").write_text("00000013\n", encoding="utf-8")
+            tool_memory = root / "tools" / "wrappers" / "internal" / "memory.hex"
+            tool_memory.parent.mkdir(parents=True)
+            tool_memory.write_text("00500593\n", encoding="utf-8")
             makefile_path = root / "core.mk"
             makefile_path.write_text("", encoding="utf-8")
 
-            with mock.patch.object(cocotb_makefile_creator, "load_config", return_value=config):
+            with mock.patch.object(cocotb_makefile_creator, "load_config", return_value=config), \
+                 mock.patch.object(cocotb_makefile_creator, "BASE_DIR", root / "tools"):
                 cocotb_makefile_creator.processor_top_makefile(
                     "core",
                     "SystemVerilog",
@@ -374,6 +378,7 @@ class Phase3ProgramTests(unittest.TestCase):
             self.assertNotIn("--trace-structs", makefile_text)
             self.assertNotIn("--trace-underscore", makefile_text)
             self.assertIn("BUILD_ARGS += VPATH=", makefile_text)
+            self.assertIn(f"COCOTB_PLUSARGS += +MEMORY_HEX={tool_memory}", makefile_text)
 
 class Phase4SamplingTests(unittest.TestCase):
     def test_samples_array_candidate_by_register_index(self):

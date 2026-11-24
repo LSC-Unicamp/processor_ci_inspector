@@ -226,6 +226,17 @@ def processor_top_makefile(processor_name: str, language: str, config_folder: st
     if config.get('inspector_simulator') and not native_vhdl:
         raise ValueError('inspector_simulator requires a native VHDL wrapper')
     internal_rtl = None if native_vhdl else resolve_internal_rtl_directory(top_folder)
+    verification_memory = None
+    if not native_vhdl:
+        # The shared bridges can live in RV-Bench's overlay, while the
+        # signature program belongs to the pinned wrapper simulator.
+        candidates = (
+            BASE_DIR / 'wrappers' / 'internal' / 'memory.hex',
+            internal_rtl / 'memory.hex',
+        )
+        verification_memory = next((path.resolve() for path in candidates if path.is_file()), None)
+        if verification_memory is None:
+            raise FileNotFoundError('Inspector verification memory not found in wrapper simulator or shared RTL')
 
     # Write the Makefile content
     with open(makefile_path, 'a', encoding='utf-8') as makefile:
@@ -245,6 +256,8 @@ def processor_top_makefile(processor_name: str, language: str, config_folder: st
         makefile.write(f'TOPLEVEL_LANG ?= {"vhdl" if native_vhdl else "verilog"}\n')
         makefile.write(f'export TWO_MEMORIES = {two_memories}\n')
         makefile.write(f'export OLLAMA = {ollama_flag}\n')
+        if verification_memory is not None:
+            makefile.write(f'COCOTB_PLUSARGS += {shlex.quote(f"+MEMORY_HEX={verification_memory}")}\n')
         if native_vhdl:
             version = str(config.get('language_version') or '08')
             if version in {'2008', 'vhdl2008'}:
