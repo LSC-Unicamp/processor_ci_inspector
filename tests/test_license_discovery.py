@@ -176,3 +176,69 @@ def test_saved_license_matches_reviewed_csv(tmp_path, monkeypatch):
     reference = tmp_path / "expected.csv"
     reference.write_text("config,license\nsample,MIT\n")
     assert evaluate(reference, tmp_path / "reports")["summary"]["field_outcomes"] == {"match": 1}
+
+
+def test_readme_licensing_section_is_bounded_fallback_evidence(tmp_path):
+    root, inputs, hdl = _fixture(tmp_path)
+    (root / "README.md").write_text(
+        "# Sample\nAn example mentions Apache-2.0.\n"
+        "## License\n```text\nLicense: BSD-3-Clause\n```\n"
+        "This project is licensed under MIT.\n"
+        "## Usage\nSPDX-License-Identifier appears in an example.\n",
+        encoding="utf-8",
+    )
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] == "MIT"
+    assert result["license_evidence"]["method"] == "readme_license_notice"
+    assert result["license_evidence"]["paths"] == ["README.md"]
+    assert result["license_evidence"]["readme_sections"]["entries"] == [
+        {"path": "README.md", "scope": "repository", "method": "explicit_notice",
+         "section": "license", "status": "recognized", "expression": "MIT"},
+    ]
+
+
+def test_incidental_readme_mention_and_unrelated_component_do_not_set_main(tmp_path):
+    root, inputs, hdl = _fixture(tmp_path)
+    (root / "README.md").write_text(
+        "# Sample\nThis software supports projects using MIT.\n"
+        "See SPDX-License-Identifier: Apache-2.0 in the examples.\n", encoding="utf-8",
+    )
+    (root / "vendor").mkdir()
+    (root / "vendor" / "README.md").write_text(
+        "## License\nThis project is licensed under BSD-3-Clause.\n", encoding="utf-8",
+    )
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] is None
+    assert result["other_licenses"] == []
+    assert result["license_evidence"]["readme_sections"]["entries"] == []
+
+    (root / "README.md").write_text("## License\nConsult the authors.\n", encoding="utf-8")
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] is None
+    assert result["license_evidence"]["readme_sections"]["entries"] == [
+        {"path": "README.md", "scope": "repository", "method": "licensing_section",
+         "section": "license", "status": "unresolved"},
+    ]
+
+
+def test_readme_ancestor_scope_and_document_precedence(tmp_path, monkeypatch):
+    root, inputs, hdl = _fixture(tmp_path)
+    (root / "README.md").write_text("## License\nMIT License\n", encoding="utf-8")
+    (root / "rtl" / "README.md").write_text(
+        "## License\nLicense: Apache-2.0\n", encoding="utf-8",
+    )
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] == "Apache-2.0"
+    assert result["license_evidence"]["scope"] == "processor"
+    assert result["other_licenses"] == ["MIT"]
+    (root / "rtl" / "README.txt").write_text("License: BSD-3-Clause\n", encoding="utf-8")
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] is None
+    assert result["license_status"] == "ambiguous"
+    assert result["other_licenses"] == ["Apache-2.0", "BSD-3-Clause", "MIT"]
+    (root / "LICENSE").write_text("license text", encoding="utf-8")
+    monkeypatch.setattr(license_discovery, "_document_ids", lambda _: ["BSD-3-Clause"])
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] == "BSD-3-Clause"
+    assert result["license_evidence"]["method"] == "root_license_document"
+    assert result["other_licenses"] == ["Apache-2.0", "MIT"]

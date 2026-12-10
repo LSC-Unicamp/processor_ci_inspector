@@ -86,8 +86,35 @@ matches, zero discrepancies, twelve unavailable dynamic fields and
 twenty-eight unreviewed fields across four of the 202 reference rows.
 The comparison did not change the reference or run processor simulations.
 
-README declarations and unconfigured header-only sources remain open
-within LICENSE 2A. The configuration-aware applicability and conflict
+## LICENSE 2A README evidence
+
+Inspector now checks only conventional README filenames at the repository
+root and on the uniquely declared processor top's ancestor chain. It reads at
+most 16 candidate paths, 64 KiB and 400 lines per file, without walking other
+repository directories. It recognizes standalone SPDX or `License:` notices,
+explicit `this project/software/code is licensed under ...` notices, and a
+small set of standalone license names within Markdown or reStructuredText
+licensing sections. SPDX expressions are validated against the installed
+offline SPDX list. Incidental mentions and other component READMEs are not
+processor evidence.
+
+`license_evidence.readme_sections` records each recognized expression with
+its path, notice method, section and scope hint. Relevant sections without a
+recognized notice and invalid explicit notices have `unresolved` status.
+Unreadable or truncated files and path limits are reported. A single
+expression in the closest scoped README can be inferred as the main license
+only when neither a top-source declaration nor a recognized scoped license
+document supplies one. Same-scope README conflicts remain ambiguous. README
+expressions from other scanned scopes remain in `other_licenses`; this is
+evidence collection, not a configuration applicability ruling.
+
+The three focused synthetic fixtures cover a relevant licensing section,
+incidental and unrelated README mentions, unresolved sections, ancestor
+scope, same-scope conflict, and document precedence. The existing license
+discovery tests also pass. No pinned checkout was available for a new report;
+the four previously pinned main-license selections retain their stronger
+header or document evidence, so this slice does not call for a broad CSV
+comparison. The configuration-aware applicability and conflict
 policies in 2B and 2C, modified-license and hardware-license corpus checks,
 legacy `license_types` integration, and 3B collection evaluation are
 separate gates.

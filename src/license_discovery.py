@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from licenseclassifier import identify_license
+from license_expression import ExpressionError, get_spdx_licensing
 
 if __package__:
     from .license_headers import SourceHeader, read_source_header
@@ -25,6 +26,118 @@ _MAX_BYTES = 1024 * 1024
 _MAX_SOURCE_PATHS = 512
 _MAX_EVIDENCE_PATHS = 16
 _MAX_EVIDENCE_EXPRESSIONS = 64
+_README_NAMES = ("README.md", "README.markdown", "README.rst", "README.txt", "README")
+_MAX_README_BYTES = 64 * 1024
+_MAX_README_LINES = 400
+_MAX_README_PATHS = 16
+_README_HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(licen[cs]e|copyright|legal)(?:\s|$)", re.I)
+_README_RST_HEADING = re.compile(r"^\s*(licen[cs]e|copyright|legal)\s*$", re.I)
+_README_NOTICE = re.compile(
+    r"^\s*(?:SPDX-License-Identifier\s*:|Licen[cs]e\s*:|"
+    r"(?:this (?:project|repository|software|code)|the (?:project|repository|software|code))\s+"
+    r"(?:is\s+)?licen[cs]ed under\s+(?:the\s+)?)\s*(.+?)\s*$", re.I,
+)
+_README_NAMES_TO_IDS = {
+    "mit license": "MIT", "apache license 2.0": "Apache-2.0",
+    "apache 2.0 license": "Apache-2.0", "bsd 3-clause license": "BSD-3-Clause",
+    "bsd 2-clause license": "BSD-2-Clause", "mozilla public license 2.0": "MPL-2.0",
+}
+
+
+def _readme_expression(value: str) -> str | None:
+    value = value.strip().rstrip(". ")
+    value = _README_NAMES_TO_IDS.get(value.lower(), value)
+    try:
+        return str(get_spdx_licensing().parse(value, validate=True, strict=True))
+    except (ExpressionError, RecursionError):
+        return None
+
+
+def _readme_evidence(root: Path, top_path: str | None) -> tuple[dict[str, Any], dict[str, set[str]]]:
+    """Read a fixed set of README names on the processor's ancestor chain."""
+    parents = [Path(".")]
+    if top_path and not Path(top_path).is_absolute() and ".." not in Path(top_path).parts:
+        parent = Path(top_path).parent
+        parents.extend(reversed([p for p in (parent, *parent.parents) if p != Path(".")]))
+    paths = [(parent / name) for parent in reversed(list(dict.fromkeys(parents)))
+             for name in _README_NAMES]
+    entries: list[dict[str, str]] = []
+    expressions: dict[str, set[str]] = {}
+    unreadable: list[str] = []
+    scanned = 0
+    for relative in paths[:_MAX_README_PATHS]:
+        path = root / relative
+        if not path.exists() and not path.is_symlink():
+            continue
+        name = relative.as_posix()
+        if (path.is_symlink() or any((root / parent).is_symlink() for parent in relative.parents
+                                     if parent != Path("."))
+                or not path.is_file() or not path.resolve().is_relative_to(root)):
+            unreadable.append(name)
+            continue
+        try:
+            with path.open("rb") as stream:
+                data = stream.read(_MAX_README_BYTES + 1)
+            truncated = len(data) > _MAX_README_BYTES
+            lines = data[:_MAX_README_BYTES].decode("utf-8").splitlines()
+        except (OSError, UnicodeError):
+            unreadable.append(name)
+            continue
+        scanned += 1
+        if truncated or len(lines) > _MAX_README_LINES:
+            unreadable.append(name)
+        scope = "repository" if relative.parent == Path(".") else "processor_ancestor"
+        in_section = False
+        section = ""
+        sections: set[str] = set()
+        fence: str | None = None
+        for index, line in enumerate(lines[:_MAX_README_LINES]):
+            fence_match = re.match(r"^\s{0,3}(`{3,}|~{3,})", line)
+            if fence_match:
+                marker = fence_match.group(1)[0]
+                fence = None if fence == marker else (marker if fence is None else fence)
+                continue
+            if fence is not None:
+                continue
+            heading = _README_HEADING.match(line)
+            if heading:
+                in_section, section = True, heading.group(1).lower()
+                sections.add(section)
+                continue
+            if re.match(r"^\s{0,3}#{1,6}\s+", line):
+                in_section = False
+                continue
+            if (_README_RST_HEADING.match(line) and index + 1 < len(lines)
+                    and re.match(r"^\s*[=~-]{3,}\s*$", lines[index + 1])):
+                in_section, section = True, line.strip().lower()
+                sections.add(section)
+                continue
+            if in_section and re.match(r"^\s*[A-Za-z][^\n]{0,80}$", line) and index + 1 < len(lines) and re.match(r"^\s*[=~-]{3,}\s*$", lines[index + 1]):
+                in_section = False
+                continue
+            notice = _README_NOTICE.match(line)
+            if notice:
+                candidate = notice.group(1)
+                method = "explicit_notice"
+            elif in_section and line.strip().lower() in _README_NAMES_TO_IDS:
+                candidate = line.strip()
+                method = "licensing_section"
+            else:
+                continue
+            expression = _readme_expression(candidate)
+            entry = {"path": name, "scope": scope, "method": method,
+                     "section": section if in_section else "", "status": "recognized" if expression else "unresolved"}
+            if expression:
+                entry["expression"] = expression
+                expressions.setdefault(name, set()).add(expression)
+            entries.append(entry)
+        for unresolved_section in sorted(sections - {entry["section"] for entry in entries
+                                                    if entry["path"] == name}):
+            entries.append({"path": name, "scope": scope, "method": "licensing_section",
+                            "section": unresolved_section, "status": "unresolved"})
+    return {"scanned_count": scanned, "entries": entries,
+            "unreadable_paths": sorted(set(unreadable)),
+            "skipped_path_count": max(0, len(paths) - _MAX_README_PATHS)}, expressions
 
 
 def _documents(root: Path) -> tuple[list[Path], bool]:
@@ -153,6 +266,7 @@ def discover_licenses(
             complete = False
         elif ids:
             by_path[relative] = ids
+    readme, readme_by_path = _readme_evidence(root, top_path)
 
     # A component document on the top-source ancestor chain takes precedence
     # over a repository-wide document. Same-tier conflict remains ambiguous.
@@ -178,9 +292,25 @@ def discover_licenses(
         method = "component_license_document" if scoped_paths[0].count("/") else "root_license_document"
     elif not main and len(scoped) > 1:
         status, method = "ambiguous", "conflicting_scoped_documents"
+    elif not main and readme_by_path:
+        # Use the closest README on the top-source chain. A README elsewhere
+        # in the repository is never a processor-license candidate.
+        depth = max(path.count("/") for path in readme_by_path)
+        closest_paths = sorted(path for path in readme_by_path if path.count("/") == depth)
+        candidates = sorted({id for path in closest_paths for id in readme_by_path[path]})
+        unresolved = any(entry["path"] in closest_paths and entry["status"] == "unresolved"
+                         for entry in readme["entries"])
+        if len(candidates) == 1 and not unresolved and not any(
+                path in readme["unreadable_paths"] for path in closest_paths):
+            main, status, method = candidates[0], "inferred", "readme_license_notice"
+            scoped_paths = closest_paths
+        else:
+            status, method = "ambiguous", "conflicting_or_incomplete_readme"
+            scoped_paths = closest_paths
     elif not main and docs:
         status = "unrecognized"
-    other = sorted(({id for ids in by_path.values() for id in ids} | header_expressions)
+    other = sorted(({id for ids in by_path.values() for id in ids} | header_expressions
+                    | {id for ids in readme_by_path.values() for id in ids})
                    - ({main} if main else set()))
     evidence_paths = [top_path] if top_expression or top_ambiguous else scoped_paths
     processor_scope = top_expression or top_ambiguous or any(
@@ -190,9 +320,12 @@ def discover_licenses(
                 "paths": evidence_paths,
                 "scope": "processor" if processor_scope else "repository",
                 "scan_complete": complete and not (header_evidence["read_error_count"]
-                                                    or header_evidence["skipped_path_count"]),
+                                                    or header_evidence["skipped_path_count"]
+                                                    or readme["unreadable_paths"]
+                                                    or readme["skipped_path_count"]),
                 "unreadable_paths": unreadable,
-                "source_headers": header_evidence}
+                "source_headers": header_evidence,
+                "readme_sections": readme}
     if top_ambiguous:
         evidence["main_candidates"] = sorted(top_header.expressions)
     if revision is not None:
