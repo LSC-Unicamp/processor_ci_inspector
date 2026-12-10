@@ -1,6 +1,6 @@
 # LICENSE-3B pinned license-only comparison checkpoint
 
-Date: 2026-12-10. **Status: Open.** This is the original §6 LICENSE-3B
+Date: 2026-12-10. **Status: Accepted under the original §6 gate.** This is the original §6 LICENSE-3B
 representative-then-accessible collection comparison. It is a static,
 read-only evaluation; no HDL build, simulator, source preparation or repository
 code execution was used. It does not establish legal attribution.
@@ -265,13 +265,13 @@ document changes a warranty/liability subject. See
 `docs/license3b_direct_scope_checkpoint.md` for source/README pins and scan
 limits. The original 202-config collection was not rerun.
 
-Current merged dispositions have **107/173** supported-reference main
+At that checkpoint, merged dispositions had **107/173** supported-reference main
 agreements and **66** differences: 15 strict-text misses, nine GPL
 reference-election ambiguities, 19 README-only notices, five other/ambiguous
 raw nominations, four with no raw nomination, four without applicable
 processor evidence, four FemtoRV component-document ambiguities, four Sodor
 modified-term ambiguities, one same-tier ambiguity and one explicit-expression
-reference disagreement. LICENSE-3B remains **Open**.
+reference disagreement. LICENSE-3B was **Open** pending the final gate review.
 
 ## Risco family multi-role boundary
 
@@ -285,3 +285,23 @@ a role-aware main selection. A changed README role remains indistinguishable
 to the current scope model. These six rows stay unresolved, and the
 **107/173** agreement count is unchanged. No production edit, six-key rerun
 or full collection rerun was made.
+
+## Original gate acceptance
+
+`docs/license3b_acceptance_review.md` audits the frozen §6 acceptance wording
+against all 66 remaining supported-row differences. All 66 have explicit
+row-level text, scope or reference dispositions in the three pinned class
+reports. The only selected main that differs from the independent audit is
+`airisc_core_complex`, where the top source explicitly declares
+`Apache-2.0 WITH SHL-2.1` and the audit lists bare `SHL-2.1`. The other 65
+supported differences are unresolved mains with explained strict coverage,
+scope or reference limits; they are not silently promoted to a standard ID.
+Seven manually reviewed resolvable representatives remain correct, while
+Rocket Chip stays excluded. A fresh bounded repeat on the current code
+produced identical semantic results for the same eight representatives.
+The one-time 202-config collection remains the only full pass.
+
+LICENSE-3B is **Accepted** for its reproducible comparison, documented
+unresolved cases, explained confirmed-baseline differences and stable bounded
+repeat. The 107/173 figure remains audit-reference agreement, not a legal
+accuracy rate or a target for this gate.

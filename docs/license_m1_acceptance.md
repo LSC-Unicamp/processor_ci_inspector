@@ -64,6 +64,11 @@ LICENSE-0/1B/2C modules listed in `docs/license0_acceptance.md`: **229/229
 passed, no skips**. The five direct pinned static main selections (Ibex,
 VexRiscv, CV32E40X, NEORV32 and Croc) remain as previously reviewed. No
 saved pinned `main_license` changed in this bounded review, so the 202-row
-comparison was not repeated. LICENSE-3B remains pending: it requires a
-one-time representative and accessible pinned license-only comparison with
-reviewed reference denominators, errors, runtime and stable repeatability.
+comparison was not repeated in this earlier M1 review. LICENSE-3B was pending
+here: it required a one-time representative and accessible pinned license-only
+comparison with reviewed reference denominators, errors, runtime and stable
+repeatability.
+
+The later original-gate review in `docs/license3b_acceptance_review.md`
+accepts LICENSE-3B with 66 documented unresolved or reference-disputed rows
+and no second full collection pass.
