@@ -135,10 +135,11 @@ missing results and disagreements separately. See
 adding an expected value for a new module. Simulator-based inspection uses
 Cocotb 2.1.0 from `requirements.txt`.
 
-The first neutral direct-RTL HDL detector can save a static-only report for
-that comparison without starting a simulator. See
-[the HDL checkpoint](docs/hdl_discovery_checkpoint.md) for its command and
-current limits.
+The first neutral static detector can save direct-RTL HDL and scoped License
+results for that comparison without starting a simulator. See the
+[HDL checkpoint](docs/hdl_discovery_checkpoint.md) and
+[License checkpoint](docs/license_discovery_checkpoint.md) for its command,
+evidence and current limits.
 
 Keep generated files out of commits when possible, especially `__pycache__/`,
 virtual environments, simulation output, and temporary inspection artifacts.

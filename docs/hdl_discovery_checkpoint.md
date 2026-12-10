@@ -8,11 +8,11 @@ result for absent or duplicate top declarations. Authored generator sources
 remain unresolved until framework evidence is implemented; the language of
 generated simulation RTL is not claimed as the original HDL.
 
-The temporary static-only command saves a compact report without invoking a
-simulator or overwriting an existing report:
+The static-only command saves a compact HDL and License report without invoking
+a simulator or overwriting an existing report:
 
 ```sh
-python scripts/inspect_static_hdl.py \
+python scripts/inspect_static.py \
   --config /path/to/neutral-core.json \
   --source-root /path/to/prepared-checkout \
   --source-revision REVISION \

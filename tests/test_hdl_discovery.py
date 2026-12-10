@@ -5,7 +5,7 @@ import json
 import pytest
 
 from scripts.compare_reference_csv import evaluate
-from scripts.inspect_static_hdl import main as inspect_static_hdl
+from scripts.inspect_static import main as inspect_static
 from src.hdl_discovery import discover_direct_hdl
 from src.neutral_input import load_inspector_inputs
 
@@ -92,8 +92,8 @@ def test_static_report_cli_saves_without_overwriting_prior_evidence(tmp_path):
     argv = ["--config", str(tmp_path / "sample.json"), "--source-root", str(root),
             "--source-revision", "abc123", "--frontend", "verilator",
             "--frontend-version", "5.054", "--reports-dir", str(tmp_path / "reports")]
-    assert inspect_static_hdl(argv) == 0
+    assert inspect_static(argv) == 0
     saved = tmp_path / "reports" / "sample" / "sample_labels.json"
     assert json.loads(saved.read_text(encoding="utf-8"))["sample"]["main_hdl"] == "SystemVerilog"
     with pytest.raises(FileExistsError):
-        inspect_static_hdl(argv)
+        inspect_static(argv)

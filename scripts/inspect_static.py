@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Save one direct-RTL HDL characterization for CSV comparison."""
+"""Save one neutral-core static characterization for CSV comparison."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.hdl_discovery import discover_direct_hdl  # noqa: E402
+from src.license_discovery import discover_licenses  # noqa: E402
 from src.neutral_input import load_inspector_inputs  # noqa: E402
 
 
@@ -31,6 +32,7 @@ def main(argv: list[str] | None = None) -> int:
         frontend_version=args.frontend_version, defaults={},
     )
     result = discover_direct_hdl(inputs, args.source_root)
+    result.update(discover_licenses(args.source_root, inputs, result))
     result["hdl_evidence"]["effective_job_digest"] = inputs.job.digest
     config_key = inputs.raw["config_key"]
     target_dir = args.reports_dir / config_key
@@ -39,7 +41,8 @@ def main(argv: list[str] | None = None) -> int:
     with target.open("x", encoding="utf-8") as handle:
         json.dump({config_key: result}, handle, indent=2, sort_keys=True)
         handle.write("\n")
-    print(f"{config_key}: {result['hdl_status']} ({result['main_hdl']}); {target}")
+    print(f"{config_key}: HDL {result['hdl_status']} ({result['main_hdl']}), "
+          f"license {result['license_status']} ({result['main_license']}); {target}")
     return 0
 
 
