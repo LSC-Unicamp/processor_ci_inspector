@@ -626,7 +626,7 @@ def generate_labels_file(
         existing_data = {}
 
     existing_data[processor_name] = {
-        'license_types': list(set(license_types)),  # Deduplicate license types
+        'license_types': list(dict.fromkeys(license_types)),  # Deduplicate, first-seen order
         'bits': cpu_bits,
         'cache': cache,
         'cache_dimensions': 'Undetected',  # Placeholder for cache dimensions
