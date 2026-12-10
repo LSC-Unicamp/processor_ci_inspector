@@ -1,5 +1,7 @@
 """Pinned offline license-text safety corpus for the installed matcher."""
 
+import pytest
+
 from licenseclassifier import identify_license
 
 from src.license_discovery import _document_ids
@@ -306,3 +308,33 @@ def test_copyright_backfill_cannot_hide_restriction(tmp_path):
         assert [match.id for match in matches] == ["MIT"]
         assert matches[0].start == 0
         assert _ids(tmp_path, modified) == []
+
+
+def test_benign_copyright_owner_variation(tmp_path):
+    modified = MIT_TEXT.replace(
+        "Copyright (c) 2016 Spinal HDL contributors",
+        "Copyright (c) 2026 Example contributors",
+    )
+    assert _ids(tmp_path, modified) == ["MIT"]
+
+
+@pytest.mark.parametrize("old,new", [
+    ("Copyright (c) 2016 Spinal HDL contributors",
+     "Copyright (c) 2016 Spinal HDL contributors; military use is prohibited"),
+    ("Copyright (c) 2016 Spinal HDL contributors",
+     "Copyright (c) 2016 Spinal HDL contributors\n"
+     "Copyright 2026 Example. No commercial use."),
+])
+@pytest.mark.xfail(
+    strict=True,
+    reason="LICENSE-0/1B: classifier span includes substantive copyright-line restrictions",
+)
+def test_copyright_line_restrictions_must_be_unresolved(tmp_path, old, new):
+    modified = MIT_TEXT.replace(old, new)
+    assert [match.id for match in identify_license(modified)] == ["MIT"]
+    assert _ids(tmp_path, modified) == []
+
+
+def test_operative_mit_clause_change_is_unresolved(tmp_path):
+    modified = MIT_TEXT.replace("without restriction", "subject to no military use")
+    assert _ids(tmp_path, modified) == []
