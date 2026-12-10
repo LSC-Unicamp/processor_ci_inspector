@@ -477,6 +477,13 @@ def _neutral_stage_standard(frontend: str, flags: list[str]) -> str | None:
                 raise ValueError(f'unsupported neutral verilator simulation flag: {flag!r}')
             value = next(tokens, '')
             valid_standard = re.fullmatch(_VERILATOR_STANDARD, value)
+        elif frontend == 'nvc':
+            if flag == '--relaxed':
+                continue
+            if not flag.startswith('--std='):
+                raise ValueError(f'unsupported neutral nvc simulation flag: {flag!r}')
+            value = flag.removeprefix('--std=')
+            valid_standard = re.fullmatch(r'1993|2000|2002|2008|2019', value)
         else:
             if flag in _GHDL_STAGE_FLAGS or re.fullmatch(r'-W(?:no-)?[a-z][a-z0-9-]*', flag):
                 continue
@@ -605,12 +612,12 @@ def create_neutral_cocotb_makefile(
     frontend = job['frontend']
     if job['stage'] != 'simulation' or job['consumer'] != 'inspector':
         raise ValueError('neutral Makefile requires an Inspector simulation job')
-    if frontend not in {'verilator', 'ghdl'}:
+    if frontend not in {'verilator', 'ghdl', 'nvc'}:
         raise ValueError(f'unsupported neutral Inspector frontend: {frontend}')
     if any(job['design'][field] for field in ('verilog_params', 'generator_inputs')):
         raise ValueError('neutral Inspector wrappers do not support Verilog parameters or generator inputs')
-    if frontend != 'ghdl' and job['design']['vhdl_generics']:
-        raise ValueError('neutral Inspector VHDL generics require ghdl')
+    if frontend == 'verilator' and job['design']['vhdl_generics']:
+        raise ValueError('neutral Inspector VHDL generics require a VHDL frontend')
     if job.get('integration_bindings'):
         raise ValueError('neutral Inspector wrappers do not support integration bindings')
     key, top = job['config_key'], job['top']
@@ -626,7 +633,7 @@ def create_neutral_cocotb_makefile(
 
     wrapper = _neutral_wrapper(Path(top_folder).resolve(), key, top, frontend)
     generic_args = (_neutral_ghdl_generic_args(wrapper, top, job['design']['vhdl_generics'])
-                    if frontend == 'ghdl' else [])
+                    if frontend in {'ghdl', 'nvc'} else [])
     source_root = Path(core_directory).resolve()
     language_overrides = inputs.language_overrides
     sources = [(source_root / path, language_overrides.get(path, _HDL_EXTENSIONS.get(Path(path).suffix.lower())))
@@ -659,7 +666,7 @@ def create_neutral_cocotb_makefile(
                                ' '.join(_neutral_make_source(path) for path, _ in sources))]
     else:
         if defines or job['include_dirs']:
-            raise ValueError('neutral ghdl does not support simulation defines or include directories')
+            raise ValueError(f'neutral {frontend} does not support simulation defines or include directories')
         # Cocotb groups VHDL_SOURCES_<library> ahead of work, losing the
         # selected order when libraries interleave. Analyse each selected
         # source in a prerequisite, then let Cocotb compile the wrapper last.
@@ -670,10 +677,16 @@ def create_neutral_cocotb_makefile(
             _neutral_make_source(source)
             library = libraries.get(path, 'work')
             if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', library):
-                raise ValueError(f'unsupported neutral ghdl VHDL library name: {library!r}')
+                raise ValueError(f'unsupported neutral {frontend} VHDL library name: {library!r}')
             ordered_sources.append((source, 'work' if library.lower() == 'work' else library))
-        args = flags if standard else ['--std=08', *flags]
-        args_variable, cocotb_language = 'GHDL_ARGS', 'vhdl'
+        if frontend == 'nvc':
+            args = [flag for flag in flags if flag == '--relaxed']
+            extra_args = [f'--std={standard or "2008"}']
+            args_variable = 'COMPILE_ARGS'
+        else:
+            args = flags if standard else ['--std=08', *flags]
+            args_variable = 'GHDL_ARGS'
+        cocotb_language = 'vhdl'
         source_assignments = [('VHDL_SOURCES', _neutral_make_source(wrapper))]
 
     output = Path(output_dir).resolve() / key
@@ -691,6 +704,8 @@ def create_neutral_cocotb_makefile(
         for variable, words in source_assignments:
             makefile.write(f'override {variable} := {words}\n')
         makefile.write(f'{args_variable} := {_neutral_make_args(args)}\n')
+        if frontend == 'nvc':
+            makefile.write(f'EXTRA_ARGS := {_neutral_make_args(extra_args)}\n')
         makefile.write(f'export OUTPUT_DIR := {_neutral_make_value(str(output))}\n')
         makefile.write(f'export OLLAMA := {bool(ollama_flag)}\n')
         makefile.write('override SIM_BUILD := sim_build\n')
@@ -703,18 +718,25 @@ def create_neutral_cocotb_makefile(
                 makefile.write(f'override SIM_ARGS += {_neutral_make_args(generic_args)}\n')
             makefile.write('CUSTOM_COMPILE_DEPS += inspector_ordered_vhdl\n')
         makefile.write('include $(shell cocotb-config --makefiles)/Makefile.sim\n')
-        if frontend == 'ghdl':
-            # Makefile.ghdl assigns CMD during its include; restore the selected
-            # executable for both these analyses and Cocotb's compile/run rules.
+        if frontend in {'ghdl', 'nvc'}:
+            # Cocotb's simulator Makefile assigns CMD during its include; restore
+            # the selected executable for analyses and Cocotb's compile/run rules.
             makefile.write(f'override CMD := {_neutral_make_args([str(executable)])}\n')
             prerequisites = ' '.join(_neutral_make_source(path) for path, _ in ordered_sources)
             makefile.write(f'inspector_ordered_vhdl: {prerequisites} | $(SIM_BUILD)\n')
             for path, library in ordered_sources:
-                makefile.write(
-                    '\t$(CMD) -a $(GHDL_ARGS) $(COMPILE_ARGS) '
-                    f'--workdir=$(SIM_BUILD) -P$(SIM_BUILD) --work={library} '
-                    f'{_neutral_make_args([str(path)])}\n'
-                )
+                if frontend == 'nvc':
+                    makefile.write(
+                        '\t$(CMD) $(EXTRA_ARGS) '
+                        f'--work={library}:$(SIM_BUILD)/{library} -L $(SIM_BUILD) '
+                        f'-a {_neutral_make_args([str(path)])} $(PRESERVE_CASE) $(COMPILE_ARGS)\n'
+                    )
+                else:
+                    makefile.write(
+                        '\t$(CMD) -a $(GHDL_ARGS) $(COMPILE_ARGS) '
+                        f'--workdir=$(SIM_BUILD) -P$(SIM_BUILD) --work={library} '
+                        f'{_neutral_make_args([str(path)])}\n'
+                    )
     return str(destination)
 
 

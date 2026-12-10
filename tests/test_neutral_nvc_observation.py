@@ -1,8 +1,4 @@
-"""Opt-in native NVC/VHPI observation of the accepted synthetic VHDL fixture.
-
-Run with INSPECTOR_RUN_NVC_FIXTURE=1 and the Cocotb 2.1 environment on PATH.
-The temporary Makefile is a feasibility projection, not neutral NVC routing.
-"""
+"""Opt-in production NVC/VHPI observation of the accepted synthetic VHDL fixture."""
 
 import json
 import os
@@ -61,9 +57,44 @@ def _load(tmp_path):
     )
 
 
-def _require_native_wrapper(wrapper):
-    if not wrapper.is_file():
-        raise FileNotFoundError(f'native NVC projection requires a processorci_top wrapper: {wrapper}')
+@pytest.mark.parametrize('flags', [
+    ['--std=08'], ['--std=2008', '--std=2019'], ['-fexplicit'],
+    ['--std=2008', '--work=aux'], ['--std=2008', '-gRESET_START=9'],
+])
+def test_nvc_unsupported_flags_fail_before_output(tmp_path, flags):
+    wrapper = _fixture(tmp_path)
+    document = json.loads((tmp_path / 'hdl3a.json').read_text(encoding='utf-8'))
+    document['tool_options']['simulation']['flags']['nvc'] = flags
+    (tmp_path / 'hdl3a.json').write_text(json.dumps(document), encoding='utf-8')
+    with pytest.raises(ValueError, match='neutral nvc'):
+        create_neutral_cocotb_makefile(
+            _load(tmp_path), str(wrapper.parent), str(tmp_path / 'output'), str(tmp_path),
+            False, frontend_path=sys.executable,
+        )
+    assert not (tmp_path / 'output').exists()
+
+
+def test_nvc_selected_generic_requires_direct_wrapper_forwarding(tmp_path):
+    wrapper = _fixture(tmp_path)
+    wrapper.write_text(wrapper.read_text(encoding='utf-8').replace(
+        'RESET_START => RESET_START', 'RESET_START => 0'), encoding='utf-8')
+    with pytest.raises(ValueError, match='does not directly forward selected VHDL generic'):
+        create_neutral_cocotb_makefile(
+            _load(tmp_path), str(wrapper.parent), str(tmp_path / 'output'), str(tmp_path),
+            False, frontend_path=sys.executable,
+        )
+    assert not (tmp_path / 'output').exists()
+
+
+def test_nvc_missing_wrapper_fails_before_output(tmp_path):
+    wrapper = _fixture(tmp_path)
+    wrapper.unlink()
+    with pytest.raises(FileNotFoundError, match='requires a processorci_top wrapper'):
+        create_neutral_cocotb_makefile(
+            _load(tmp_path), str(wrapper.parent), str(tmp_path / 'output'), str(tmp_path),
+            False, frontend_path=sys.executable,
+        )
+    assert not (tmp_path / 'output').exists()
 
 
 def test_native_nvc_fixture(tmp_path):
@@ -80,20 +111,15 @@ def test_native_nvc_fixture(tmp_path):
     assert job['tool_options']['flags'] == ['--std=2008', '--relaxed']
     assert job['design']['vhdl_generics'] == {'RESET_START': '3'}
 
-    # Routing fails before creating output, including when the wrapper is missing.
-    with pytest.raises(ValueError, match='unsupported neutral Inspector frontend: nvc'):
+    missing = wrapper.with_name(wrapper.name + '.missing')
+    wrapper.rename(missing)
+    with pytest.raises(FileNotFoundError, match='requires a processorci_top wrapper'):
         create_neutral_cocotb_makefile(
             inputs, str(wrapper.parent), str(tmp_path / 'output'), str(tmp_path), False,
             frontend_path=required['nvc'],
         )
     assert not (tmp_path / 'output').exists()
-    missing = wrapper.with_name(wrapper.name + '.missing')
-    wrapper.rename(missing)
-    with pytest.raises(FileNotFoundError, match='requires a processorci_top wrapper'):
-        _require_native_wrapper(wrapper)
-    assert not (tmp_path / 'Makefile').exists()
     missing.rename(wrapper)
-    _require_native_wrapper(wrapper)
 
     log = tmp_path / 'argv.jsonl'
     selected = required['nvc']
@@ -106,26 +132,14 @@ def test_native_nvc_fixture(tmp_path):
     )
     executable.chmod(0o755)
     sources = [tmp_path / name for name in job['rtl_files']]
-    lines = [
-        'SIM := nvc', f'override CMD := {executable}', 'TOPLEVEL_LANG := vhdl',
-        'COCOTB_TOPLEVEL := processorci_top', 'COCOTB_TEST_MODULES := hdl3a_observation',
-        'TOPLEVEL_LIBRARY := work', f'VHDL_SOURCES := {wrapper}',
-        'EXTRA_ARGS := --std=2008', 'COMPILE_ARGS := --relaxed',
-        'SIM_ARGS := -gRESET_START=3', 'SIM_BUILD := sim_build',
-        'CUSTOM_COMPILE_DEPS += ordered_sources',
-        'include $(shell cocotb-config --makefiles)/Makefile.sim',
-        f'override CMD := {executable}',
-        'ordered_sources: | $(SIM_BUILD)',
-    ]
-    for source, library in zip(sources, SOURCE_LIBRARIES):
-        lines.append(
-            f'\t$(CMD) $(EXTRA_ARGS) --work={library}:$(SIM_BUILD)/{library} '
-            f'-L $(SIM_BUILD) -a {source} --preserve-case $(COMPILE_ARGS)'
-        )
-    (tmp_path / 'Makefile').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    makefile = create_neutral_cocotb_makefile(
+        inputs, str(wrapper.parent), str(tmp_path / 'output'), str(tmp_path), False,
+        frontend_path=executable, cocotb_name='hdl3a_observation',
+        makefile_path=tmp_path / 'Makefile',
+    )
     results = tmp_path / 'cocotb.xml'
     completed = subprocess.run(
-        ['make', '-j1', '-f', 'Makefile', 'regression', f'COCOTB_RESULTS_FILE={results}'],
+        ['make', '-j1', '-f', makefile, 'regression', f'COCOTB_RESULTS_FILE={results}'],
         cwd=tmp_path, env={**os.environ, 'PYTHONPATH': str(tmp_path)},
         text=True, capture_output=True, timeout=120, check=False,
     )
@@ -141,7 +155,9 @@ def test_native_nvc_fixture(tmp_path):
     ]
     assert all(command[0] == '--std=2008' for command in analysed)
     assert all('--relaxed' in command for command in analysed)
+    assert all(command.index('-a') < command.index('--relaxed') for command in analysed)
     invocation = next(command for command in argv if '-e' in command)
+    assert invocation[0] == '--std=2008'
     assert invocation.index('-e') < invocation.index('-gRESET_START=3') < invocation.index('-r')
     assert invocation.index('-r') < invocation.index('--load')
     suite = ElementTree.parse(results).getroot().find('testsuite')
