@@ -219,8 +219,31 @@ the locally reviewed MIT main ID. `docs/license3b_mit_class_checkpoint.md`
 records the source pins, method and scan-coverage limits. There was no
 full collection rerun or generic owner-line wildcard.
 
-The current merged dispositions have **84/173** supported-reference main
+At that checkpoint, merged dispositions had **84/173** supported-reference main
 agreements and **89** differences: 31 raw-expected strict-text misses, nine
+GPL reference-election ambiguities, 26 README-only notices, five
+other/ambiguous raw nominations, four with no raw nomination, four without
+applicable processor evidence, four FemtoRV component-document ambiguities,
+four Sodor modified-terms ambiguities, one same-tier ambiguity and one
+explicit-expression/reference disagreement. LICENSE-3B remains **Open**.
+
+## BSD and Apache complete-text class batch
+
+The next family-level review selected 16 non-MIT complete documents from
+the 52-row class audit: ten BSD-3-Clause, four BSD-2-Clause and two
+Apache-2.0. `d5b0e40` pins exact bytes only where grant, redistribution and
+disclaimer words were confirmed unchanged apart from owner lines, headings,
+numbering markers or the Apache appendix copyright notice. Each pin has a
+substantive-negative control; **130/130** focused tests pass. The
+16-key-only rerun in `docs/license3b_standard_class_targeted.json` agrees
+with the independent audit for every selected main ID. Five remaining
+non-MIT candidates with changed warranty/liability subjects were withheld.
+See `docs/license3b_standard_class_checkpoint.md` for the full selection,
+pin and scan-coverage limits. No generic text normalizer or full collection
+rerun was made.
+
+Current merged dispositions have **100/173** supported-reference main
+agreements and **73** differences: 15 raw-expected strict-text misses, nine
 GPL reference-election ambiguities, 26 README-only notices, five
 other/ambiguous raw nominations, four with no raw nomination, four without
 applicable processor evidence, four FemtoRV component-document ambiguities,

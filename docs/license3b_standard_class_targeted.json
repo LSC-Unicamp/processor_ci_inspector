@@ -1,0 +1,675 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 16,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "d5b0e40173324b879aeb11dae07df43eb35016e1",
+  "new_status_counts": {
+    "inferred": 16
+  },
+  "rows": [
+    {
+      "config": "Minimax",
+      "config_sha256": "428f445a7b4642b81456be6d024eb10dc64d8c97a79f7571f0d4af77b95c0549",
+      "folder": "Minimax",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.060926,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.005415,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "minimax"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "9d443f5fe5c9147bff1a86ee8758fb82cfb2d78c",
+      "tracked_dirty": false
+    },
+    {
+      "config": "NF5",
+      "config_sha256": "303d5bc160a906c9f76b268e355a8f8a6784204d2b125032b9c9bf79caa7f629",
+      "folder": "NF5",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.145086,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.006137,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 29,
+        "rtl_field": "files",
+        "top": "Core"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "d38d19de8cd7c27edff05fd9298e482ddae2366f",
+      "tracked_dirty": false
+    },
+    {
+      "config": "RISCuinho",
+      "config_sha256": "ba07b6317c5f4a4754468b7e5590960bdafeb36f8d199f4d2e2c7d48940672c3",
+      "folder": "RISCuinho",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [
+        "CC0-1.0"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.02739,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "lib/LibFPGA/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004446,
+      "old_types": [
+        "Custom License",
+        "LGPLv2.1"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 10,
+        "rtl_field": "files",
+        "top": "RISCuin"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "02ec99a8aae9d645face41c4d4e27f8529bf6f80",
+      "tracked_dirty": false
+    },
+    {
+      "config": "SiFive_Freedom_E310",
+      "config_sha256": "5568653cdc4dfb94f7778b9ebb88133dd4fc24d699bdd3ab0777459b2b64b78b",
+      "folder": "SiFive_Freedom_E310",
+      "hdl_status": "detected",
+      "new_main": "Apache-2.0",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 1.121162,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "nvidia-dla-blocks/hw/LICENSE",
+        "rocket-chip/LICENSE.Berkeley",
+        "rocket-chip/LICENSE.SiFive",
+        "rocket-chip/LICENSE.jtag",
+        "rocket-chip/chisel3/src/LICENSE.txt",
+        "rocket-chip/firrtl/src/LICENSE.txt",
+        "rocket-chip/hardfloat/LICENSE",
+        "rocket-chip/riscv-tools/riscv-fesvr/COPYING",
+        "rocket-chip/riscv-tools/riscv-fesvr/LICENSE",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/LICENSE",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/COPYING.LIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/COPYING.LIBGLOSS",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/COPYING.NEWLIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/bfd/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/gas/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/gdb/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/gdb/copying.awk",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/gdb/copying.c",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/gdb/copyright.py",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/include/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/libiberty/COPYING.LIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/libiberty/copying-lib.texi",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/readline/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/sim/arm/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/sim/ppc/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/sim/ppc/COPYING.LIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-binutils-gdb/zlib/contrib/dotzlib/LICENSE_1_0.txt",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-dejagnu/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/COPYING.LIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/COPYING.RUNTIME",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/gcc/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/gcc/COPYING.LIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/gcc/go/gofrontend/LICENSE",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/gcc/testsuite/gcc.dg/params/LICENSE",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/include/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/libffi/LICENSE",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/libgo/LICENSE",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/libiberty/COPYING.LIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/libiberty/copying-lib.texi",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/libquadmath/COPYING.LIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/libsanitizer/LICENSE.TXT",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/libstdc++-v3/doc/html/manual/license.html",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-gcc/zlib/contrib/dotzlib/LICENSE_1_0.txt",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-glibc/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-glibc/COPYING.LIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-glibc/posix/rxspencer/COPYRIGHT",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-newlib/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-newlib/COPYING.LIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-newlib/COPYING.LIBGLOSS",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-newlib/COPYING.NEWLIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-newlib/include/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-newlib/newlib/libc/posix/COPYRIGHT",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-newlib/newlib/libc/sys/linux/linuxthreads/LICENSE",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-newlib/winsup/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-newlib/winsup/COPYING.LIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-newlib/winsup/cygwin/include/sys/copying.dj",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-newlib/winsup/cygwin/regex/COPYRIGHT",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-newlib/winsup/utils/COPYING.dumper",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-qemu/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-qemu/COPYING.LIB",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-qemu/LICENSE",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-qemu/disas/libvixl/LICENCE",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-qemu/linux-headers/COPYING",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-qemu/slirp/COPYRIGHT",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-qemu/tcg/LICENSE",
+        "rocket-chip/riscv-tools/riscv-gnu-toolchain/riscv-qemu/tests/qemu-iotests/COPYING",
+        "rocket-chip/riscv-tools/riscv-isa-sim/LICENSE",
+        "rocket-chip/riscv-tools/riscv-opcodes/LICENSE",
+        "rocket-chip/riscv-tools/riscv-openocd/COPYING",
+        "rocket-chip/riscv-tools/riscv-openocd/src/jtag/drivers/libjaylink/COPYING",
+        "rocket-chip/riscv-tools/riscv-openocd/tools/git2cl/COPYING",
+        "rocket-chip/riscv-tools/riscv-pk/LICENSE",
+        "rocket-chip/riscv-tools/riscv-tests/LICENSE",
+        "rocket-chip/riscv-tools/riscv-tests/env/LICENSE",
+        "rocket-chip/scripts/copyright-file",
+        "rocket-chip/torture/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.108101,
+      "old_types": [
+        "Apache 2.0",
+        "Custom License",
+        "BSD 3-Clause",
+        "GPLv2",
+        "MIT",
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 327,
+        "rtl_count": 5,
+        "rtl_field": "files",
+        "top": "RocketTile"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "b348a50d5d10ffa94ab2a07a33622b1c634a01ea",
+      "tracked_dirty": false
+    },
+    {
+      "config": "ataradov_riscv",
+      "config_sha256": "696a266bb58c96526c49b5254bb02d0d9baf48de82fc4a181b70cd8d8c2e850f",
+      "folder": "ataradov_riscv",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.007305,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.00236,
+      "old_types": [
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "riscv_core"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "cadda6a7f0a9c37224e17a698649b6d8b5130b34",
+      "tracked_dirty": false
+    },
+    {
+      "config": "f32c",
+      "config_sha256": "88fed10326d406c782e89bc8a49ff19f66e2fde00f56de1f31a94e99ed651bf6",
+      "folder": "f32c",
+      "hdl_status": "detected",
+      "new_main": "BSD-2-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.112123,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "src/lang/basic/COPYRIGHT",
+        "src/lang/python/LICENSE",
+        "src/lib/src/float/LICENSE.TXT"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.011069,
+      "old_types": [
+        "Custom License",
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 7,
+        "rtl_field": "files",
+        "top": "f32c_core"
+      },
+      "reference": "BSD-2-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "94a268a8fccadb2e5cd131e77b2b8566c10d5a06",
+      "tracked_dirty": false
+    },
+    {
+      "config": "homemade-riscv",
+      "config_sha256": "bc5063a5374e1628d5a8d97e032ced77db3a0827d826232c462ae760241b14ab",
+      "folder": "homemade-riscv",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.033704,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "third-party-license/LICENSE.Berkeley"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.00344,
+      "old_types": [
+        "BSD 3-Clause",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 6,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "PencilRocketII"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "166b3c969b288d7055e899f617a6abfa08297c06",
+      "tracked_dirty": false
+    },
+    {
+      "config": "kleine-riscv",
+      "config_sha256": "b23b8be4bb52023e3514ab47c1c841bb6210e835e50de50139d93601c4f6c389",
+      "folder": "kleine-riscv",
+      "hdl_status": "detected",
+      "new_main": "BSD-2-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.015266,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.002144,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 13,
+        "rtl_field": "files",
+        "top": "core"
+      },
+      "reference": "BSD-2-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "61dc82a00edc9ba622e83ab02a4b9f8444dc1de5",
+      "tracked_dirty": false
+    },
+    {
+      "config": "mmRISC-1",
+      "config_sha256": "f96e7ad3ea3d7fa948aead803ca372dbd657ad753cd562bf437a5f3233eaabef",
+      "folder": "mmRISC-1",
+      "hdl_status": "detected",
+      "new_main": "BSD-2-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.165294,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "simulation/modelsim/riscv-arch-test/riscv-arch-test/COPYING.BSD",
+        "simulation/modelsim/riscv-arch-test/riscv-arch-test/COPYING.CC",
+        "simulation/modelsim/riscv-arch-test/riscv-arch-test/riscv-test-env/LICENSE",
+        "simulation/modelsim/riscv-tests/riscv-tests/LICENSE",
+        "simulation/modelsim/riscv-tests/riscv-tests/env/LICENSE",
+        "verilog/ahb_sdram/LICENSE",
+        "workspace/mmRISC_Coremark/LICENSE.md",
+        "workspace/mmRISC_FreeRTOS/LICENSE.md"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.012505,
+      "old_types": [
+        "Custom License",
+        "MIT",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 15,
+        "rtl_field": "files",
+        "top": "mmRISC"
+      },
+      "reference": "BSD-2-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "faa8340bd7cb61027a7c411c3377e2d3d4c9e2ed",
+      "tracked_dirty": false
+    },
+    {
+      "config": "potato",
+      "config_sha256": "c2764db654fa93472d11582d21edb85f4e68a8b1cc4e1e0af71c38d023a1224b",
+      "folder": "potato",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.033482,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "riscv-tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.001979,
+      "old_types": [
+        "BSD 2-Clause",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 24,
+        "rtl_field": "files",
+        "top": "pp_potato"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "404e6bb26f38931d6c6982ba4631dc7724f15409",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscado-v",
+      "config_sha256": "cee0412ffb994af780487c8a44fa8c29c13e0a01fce1a6f2f89564b9b25d6d77",
+      "folder": "riscado-v",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE.txt"
+      ],
+      "new_seconds": 0.008752,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.001407,
+      "old_types": [
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 6,
+        "rtl_field": "files",
+        "top": "RISCV"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "f107af716a4e3f49b640a63fb56195dce562a9e8",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscv-invicta",
+      "config_sha256": "f711295bafa75a4f4a4705bb901206d267a68de74639c1bedad474f842edc989",
+      "folder": "riscv-invicta",
+      "hdl_status": "detected",
+      "new_main": "BSD-2-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.032044,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.003521,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 10,
+        "rtl_field": "files",
+        "top": "datapath"
+      },
+      "reference": "BSD-2-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "c978f2ec416b7ecce07af461dd7a2cd311aec9f4",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscv-self",
+      "config_sha256": "84ab1ffcb3a661722c0716316c377d1b3457aa461053061b9ade2780843a06fc",
+      "folder": "riscv-self",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.012657,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.001545,
+      "old_types": [
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 16,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "Datapath"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "dc1f2ec735c33b2ad0834cec69513201b2a94c39",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscv-simple",
+      "config_sha256": "43fd69246ec4629132975602dcc843ff2502409da329d63833ad34a1af60c98c",
+      "folder": "riscv-simple",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.060328,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "vendor/LICENSE.Altera",
+        "vendor/LICENSE.RISC-V",
+        "vendor/LICENSE.Spleen",
+        "vendor/LICENSE.rars"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.008665,
+      "old_types": [
+        "BSD 3-Clause",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 17,
+        "rtl_count": 18,
+        "rtl_field": "files",
+        "top": "CPU"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "e02a6efa6c1f1c33d1a57323f858c8544e48bd4b",
+      "tracked_dirty": false
+    },
+    {
+      "config": "saturn",
+      "config_sha256": "8b0ac174ec918611d01deb4f2d026c815e8eff863b92db454ba106967632c0a1",
+      "folder": "Saturn",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.113056,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "benchmarks/env/LICENSE",
+        "benchmarks/vec-pathfinder/LICENSE_0",
+        "benchmarks/vec-pathfinder/LICENSE_1",
+        "riscv-vector-tests/LICENSE",
+        "riscv-vector-tests/env/riscv-test-env/LICENSE",
+        "riscv-vector-tests/macros/general/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.005691,
+      "old_types": [
+        "Custom License",
+        "BSD 3-Clause",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 58,
+        "rtl_count": 394,
+        "rtl_field": "files",
+        "top": "RocketTile"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "8ef05c9c6044f05750c49e166a784ef8fbdcb883",
+      "tracked_dirty": false
+    },
+    {
+      "config": "tinyriscv",
+      "config_sha256": "6bdb86f684c83bd1d436f2cf8d52b433dfdd5433ae5286f39cae0b64a151c097",
+      "folder": "tinyriscv",
+      "hdl_status": "unresolved",
+      "new_main": "Apache-2.0",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.0314,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "tests/riscv-compliance/COPYING.BSD",
+        "tests/riscv-compliance/COPYING.CC",
+        "tests/riscv-compliance/riscv-test-env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004096,
+      "old_types": [
+        "Apache 2.0",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 16,
+        "rtl_field": "files",
+        "top": "tinyriscv"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "7cb8c8aa0676a27bacb574a80ac20a3c4508c939",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 2.388781
+}
