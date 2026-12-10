@@ -52,8 +52,8 @@ reset value 3 to 5.
   NVC modes until separately validated.
 - The fixture uses a synthetic `core-config/v1` 1.1.0 job. No pinned real
   core, broad suite, 202-row CSV, ACT run, or parallel simulator job was run.
-  This evidence does not establish other NVC designs or full HDL-3A
-  acceptance. Supervisor review of the production route remains open.
+  This evidence does not establish other NVC designs or pinned real-core
+  characterization, which remains under HDL-3C.
 
 ## Normal neutral CLI entry checkpoint
 
@@ -86,3 +86,10 @@ The first isolated attempt without `PYTHONPATH` failed at that import before
 creating a report. This checkpoint deliberately stops NVC at analysis; the
 accepted synthetic native run above covers the two-fetch simulation. It does
 not establish a pinned real core, 202-row CSV, full HDL-3C, or M2 closure.
+
+Supervisor review integrated the production Makefile route as `c54f969` and
+the normal CLI entry as `81dc988`. The native production fixture and affected
+Makefile suite passed 18/18; the CLI/failure suite passed 13/13 with the native
+fixture deselected. Together with the accepted GHDL fixture, this meets the
+frozen HDL-3A installed-tool synthetic gate. Pinned processor execution and
+characterization remain HDL-3C, and waveform/live equivalence remains M2-OBS.
