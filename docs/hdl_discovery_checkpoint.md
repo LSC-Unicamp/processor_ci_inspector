@@ -158,3 +158,27 @@ the fixture does not exercise processor clock/reset or memory communication,
 and no pinned real VHDL processor was simulated. No 202-row CSV comparison
 applies to this synthetic fixture; the static HDL matches above remain
 separate from simulation and waveform evidence.
+
+### Native clock/reset and instruction fetch observation
+
+Commit `8a94b21` adds a separate neutral v1.1 VHDL fixture with four selected
+sources in interleaved `support`, `aux`, `support`, `work` libraries and a native
+`processorci_top` wrapper. Under GHDL 6.0.0 and pinned Cocotb 2.1.0, Cocotb
+drove the wrapper clock, held and released reset, and answered two instruction
+fetch requests. It asserted the request, address, PC, returned instruction and
+fetch-completion signals. Captured frontend argv showed the four ordered
+`-a` analyses with selected libraries and flags, then wrapper `-i`, top `-m`
+and simulation `-r`. A missing native wrapper failed before Makefile creation.
+
+The bounded command below passed 4/4 tests in 1.40 seconds in the pinned
+Cocotb environment. It is native simulation evidence for a synthetic fixture.
+No waveform was captured and no reference CSV field applies. A pinned real
+VHDL processor and NVC execution remain unverified.
+
+```sh
+PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
+  /tmp/inspector-hdl3a-cocotb-210/bin/python -m pytest \
+  tests/test_neutral_ghdl_observation.py \
+  tests/test_neutral_makefile.py::test_ghdl_receives_work_sources_in_contract_order \
+  tests/test_neutral_makefile.py::test_named_vhdl_libraries_and_mismatched_wrapper_fail_closed -v
+```

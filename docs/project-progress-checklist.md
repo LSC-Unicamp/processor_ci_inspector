@@ -14,6 +14,7 @@ Status on 2026-12-10. Checkmarks identify accepted bounded checks, not whole-mod
 - [x] HDL 2B original framework recognition: `830c715`; four pinned static reports yielded 8 reviewed HDL/License matches, 0 discrepancies, 12 unavailable dynamic fields and 28 unreviewed fields among the 202 reference rows. No simulation pass was claimed.
 - [x] LICENSE 2A configured source headers: foundation `df59c9b`, integrated as `a6dd1b5`; four pinned static reports yielded 8 matches, 0 discrepancies, 12 unavailable and 28 unreviewed fields. The reports stopped before simulation.
 - [x] HDL 3A ordered GHDL build prerequisite: `c97623a`, `ab8f4b9`, documented in `a2bbc21`. A real GHDL 6.0/Cocotb 2.1.0 fixture preserved interleaved per-file libraries, source order and flags; focused Makefile tests passed 8/8. NVC was unavailable.
+- [x] HDL 3A native clock/reset and instruction fetch fixture: `8a94b21`; GHDL 6.0.0/Cocotb 2.1.0 executed two request/response cycles through a VHDL wrapper with observed reset, PC, address and returned words. Bounded tests passed 4/4. A real pinned processor, NVC and waveform gates remain open.
 - [x] LICENSE 2A bounded README licensing evidence: `4b95768`; 44 focused license tests passed after integration. This did not change the four previously pinned main-license selections.
 - [x] HDL 2C LOC retirement and source-role classification: `417704b`, with generated flat-config legacy simulator routing corrected in `e059c9a`. Focused tests passed 26, with one real simulator smoke deselected. Five pinned static reports yielded 10 matches, 0 discrepancies, 15 unavailable reviewed fields and 35 unreviewed fields among 202 rows. The CSV result is not simulation or waveform evidence.
 - [x] ISA 0A read-only basic test-corpus audit: `65089f6`; 166 legacy source/memory/reference triples yielded only 68 nonempty memory/reference pairs, alongside 599 tracked package sources. RV32I, RV32M and RV64 samples were inspected. The Tests checkout had 31 unrelated dirty entries, while counted basic assets were clean at pinned HEAD `adb5029`; no test execution or ISA support was inferred.
@@ -23,5 +24,5 @@ Status on 2026-12-10. Checkmarks identify accepted bounded checks, not whole-mod
 ## Active and next evidence
 
 - [ ] LICENSE 2A unconfigured repository source-header inventory: isolated Qwen4 worker `task_7857748c758a`, dispatch `ctx_c98d11e642f7`. Its result requires supervisor diff review before acceptance.
-- [ ] HDL 3A native clock/reset and memory communication fixture: isolated Qwen4 worker `task_5e9fa565f0bf`, dispatch `ctx_fb855a9cae02`. A passing Makefile projection alone cannot close this gate.
+- [ ] HDL 3A pinned real VHDL processor and NVC gates. The accepted synthetic fixture establishes native simulation but not real-core characterization.
 - [ ] ISA 0B target metadata and ISA 0C extension catalog remain open. Dynamic ISA evidence waits for GPR and shared observation prerequisites.
