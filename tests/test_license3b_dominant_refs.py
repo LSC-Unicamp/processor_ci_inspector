@@ -20,6 +20,10 @@ _REFERENCES = Path(__file__).resolve().parents[1] / "src/license_text_reference"
      "royalty-free, irrevocable", "noncommercial, irrevocable"),
     ("femtorv-bsd-3-clause.txt", "BSD-3-Clause",
      "with or without\nmodification", "only for noncommercial use"),
+    ("fedar-mit.txt", "MIT", "without restriction", "only for noncommercial use"),
+    ("scarv-mit.txt", "MIT", "without restriction", "only for noncommercial use"),
+    ("pulpino-shl-0.51.txt", "SHL-0.51",
+     "perpetual, worldwide", "noncommercial, worldwide"),
 ])
 def test_complete_pinned_variant_and_substantive_negative(tmp_path, name, identifier, old, new):
     text = (_REFERENCES / name).read_text(encoding="utf-8")

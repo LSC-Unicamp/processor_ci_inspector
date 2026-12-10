@@ -51,7 +51,8 @@ _README_NAMES_TO_IDS = {
 # permissive recognition patterns. The data files and their provenance are
 # pinned in docs/license_strict_verifier_checkpoint.md.
 _TEXT_REFERENCES = {
-    "MIT": ("mit.txt", "mit-benign-owner.txt", "spdx-MIT.txt", "rs5-mit.txt"),
+    "MIT": ("mit.txt", "mit-benign-owner.txt", "spdx-MIT.txt", "rs5-mit.txt",
+            "fedar-mit.txt", "scarv-mit.txt"),
     "Apache-2.0": ("apache-2.0.txt", "spdx-Apache-2.0.txt", "veer-apache-2.0.txt",
                    "flute-apache-2.0.txt"),
     "BSD-2-Clause": ("bsd-2-clause.txt", "spdx-BSD-2-Clause.txt", "spdx-v3.0-BSD-2-Clause.txt"),
@@ -63,7 +64,8 @@ _TEXT_REFERENCES = {
     "CC-BY-4.0": ("spdx-CC-BY-4.0.txt",),
     "CC-BY-SA-4.0": ("spdx-CC-BY-SA-4.0.txt",),
     "SHL-0.5": ("spdx-SHL-0.5.txt",),
-    "SHL-0.51": ("shl-0.51-cv32e40x.txt", "shl-0.51-croc.md", "spdx-SHL-0.51.txt"),
+    "SHL-0.51": ("shl-0.51-cv32e40x.txt", "shl-0.51-croc.md", "spdx-SHL-0.51.txt",
+                 "pulpino-shl-0.51.txt"),
     "CERN-OHL-1.1": ("spdx-CERN-OHL-1.1.txt",),
     "CERN-OHL-1.2": ("spdx-CERN-OHL-1.2.txt",),
     "CERN-OHL-P-2.0": ("spdx-CERN-OHL-P-2.0.txt",),
