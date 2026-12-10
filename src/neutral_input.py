@@ -18,6 +18,7 @@ from processor_ci_configuration_contracts import EffectiveJob, load_core, resolv
 @dataclass(frozen=True)
 class InspectorInputs:
     job: EffectiveJob
+    _language_overrides_json: str = "{}"
 
     @property
     def raw(self) -> dict[str, Any]:
@@ -32,6 +33,10 @@ class InspectorInputs:
     def original_sources(self) -> list[str] | None:
         """None means absent; [] means the author explicitly selected none."""
         return self.raw.get("source_files")
+
+    @property
+    def language_overrides(self) -> dict[str, str]:
+        return json.loads(self._language_overrides_json)
 
 
 def load_inspector_inputs(
@@ -63,4 +68,5 @@ def load_inspector_inputs(
         source_root=Path(source_root), catalog=catalog, defaults=dict(defaults),
         request=request, consumer="inspector",
     )
-    return InspectorInputs(job)
+    overrides = core.raw["source_sets"].get("language_overrides", {})
+    return InspectorInputs(job, json.dumps(overrides, sort_keys=True))
