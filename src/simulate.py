@@ -3,7 +3,6 @@
 import sys
 import json
 import os
-import re
 import subprocess
 from pathlib import Path
 
@@ -14,59 +13,6 @@ CONFIG_DIR = BASE_DIR / 'config'
 INTERNAL_DIR = BASE_DIR / 'internal'
 BUILD_DIR = Path(os.environ.get('RVB_SCRATCH_DIR', BASE_DIR / 'build')) / 'vhdl'
 PROCESSADOR_BASE = Path('/eda/processadores')
-
-
-def _work_library(cpu_name):
-    """Return a legal, deterministic VHDL library identifier."""
-    return re.sub(r'[^A-Za-z0-9_]', '_', cpu_name)
-
-
-def run_ghdl_import(cpu_name, vhdl_files, extra_flags=None):
-    """Importar todos os arquivos VHDL com GHDL -i."""
-    BUILD_DIR.mkdir(parents=True, exist_ok=True)
-    print('[INFO] Importando arquivos VHDL com GHDL (-i)...')
-    cmd = [
-        'ghdl',
-        '-i',
-        '--std=08',
-        f'--work={_work_library(cpu_name)}',
-        f'--workdir={BUILD_DIR}',
-        f'-P{BUILD_DIR}',
-    ] + list(extra_flags or []) + list(map(str, vhdl_files))
-    print(f"[CMD] {' '.join(cmd)}")
-    subprocess.run(cmd, check=True)
-
-
-def run_ghdl_elaborate(cpu_name, top_module, extra_flags=None, generics=None):
-    """Elaborar com GHDL -m."""
-    print('[INFO] Elaborando projeto com GHDL (-m)...')
-    cmd = [
-        'ghdl',
-        '-m',
-        '--std=08',
-        f'--work={_work_library(cpu_name)}',
-        f'--workdir={BUILD_DIR}',
-        f'-P{BUILD_DIR}',
-    ] + list(extra_flags or []) + [f'-g{name}={value}' for name, value in (generics or {}).items()] + [f'{top_module}']
-    print(f"[CMD] {' '.join(cmd)}")
-    subprocess.run(cmd, check=True)
-
-
-def synthesize_to_verilog(cpu_name, output_file, top_module, extra_flags=None, generics=None):
-    """Sintetizar o VHDL com GHDL para Verilog."""
-    print(f'[INFO] Sintetizando {cpu_name} para Verilog...')
-    cmd = [
-        'ghdl',
-        'synth',
-        '--std=08',
-        f'--work={_work_library(cpu_name)}',
-        f'--workdir={BUILD_DIR}',
-        f'-P{BUILD_DIR}',
-        '--out=verilog',
-    ] + list(extra_flags or []) + [f'-g{name}={value}' for name, value in (generics or {}).items()] + [top_module]
-    print(f"[CMD] {' '.join(cmd)} > {output_file}")
-    with open(output_file, 'w') as f:
-        subprocess.run(cmd, stdout=f, check=True)
 
 
 def main():
@@ -94,29 +40,19 @@ def main():
 
     file_list = config.get('files', [])
     include_dirs = config.get('include_dirs', [])
-    top_module = config.get('top_module', cpu_name)
-
-    vhdl_files = []
     other_files = []
 
     for file_rel in file_list:
+        file_rel = file_rel['file'] if isinstance(file_rel, dict) else file_rel
         src_file = PROCESSADOR_BASE / cpu_name / file_rel
+        if src_file.suffix.lower() in ('.vhdl', '.vhd'):
+            raise ValueError(
+                f'{src_file} is VHDL; native VHDL simulation requires a processorci_top wrapper'
+            )
         if not src_file.exists():
             print(f'[AVISO] Arquivo não encontrado: {src_file}')
             continue
-        if src_file.suffix.lower() in ['.vhdl', '.vhd']:
-            vhdl_files.append(src_file)
-        else:
-            other_files.append(str(src_file))
-
-    if vhdl_files:
-        BUILD_DIR.mkdir(exist_ok=True)
-        run_ghdl_import(cpu_name, vhdl_files)
-        run_ghdl_elaborate(cpu_name, top_module)
-
-        verilog_output = BUILD_DIR / f'{cpu_name}.v'
-        synthesize_to_verilog(cpu_name, verilog_output, top_module)
-        other_files.append(str(verilog_output))
+        other_files.append(str(src_file))
 
     other_files.append(str(top_module_file))
     other_files += [

@@ -454,3 +454,48 @@ not validate arbitrary wrapper transformations, NVC (not installed), a pinned
 real processor with selected generics, or a reference CSV field. HDL 3A's
 GHDL generic gap is resolved for supported wrappers; the broader frozen
 criterion remains open for NVC execution.
+
+## HDL 3B conversion removal
+
+From accepted `516f54f`, Inspector's legacy flat-config VHDL route now
+requires a native `processorci_top` VHDL wrapper. The audit found conversion
+calls in `main.py` and the standalone `simulate.py`, generated Verilog source
+references in both legacy Makefile branches, and the conversion-only
+protected-identifier repair helper. Those calls, references, and helpers were
+removed. A missing native wrapper or unsupported simulator fails before
+compilation; the normal legacy path records the failure while retaining
+previously valid static labels. The standalone script also rejects VHDL
+sources before invoking Verilator. Direct and generated Verilog/SystemVerilog
+routes and the legacy Icarus default remain in place.
+
+Native GHDL and NVC source lists, configured libraries and order, and VHDL
+flags are unchanged. A selected legacy `rvbench_vhdl_generics` map now reaches
+native GHDL as `SIM_ARGS` only when the wrapper directly declares and forwards
+each selected generic to the configured core top. An incompatible wrapper
+fails explicitly. NVC with selected legacy generics fails explicitly because
+that binding was previously implemented only by the deleted conversion path;
+NVC execution remains unverified because NVC is unavailable. Neutral GHDL
+generic routing and its captured frontend argv are unchanged.
+
+Validation commands:
+
+```sh
+python -m pytest -q tests/test_native_vhdl_makefile.py \
+  -k 'missing_native_wrapper_and_unsupported_simulator or vhdl_wrapper_uses_ghdl or library_tagged_sources_and_distinct_wrapper_alias or ubuntu_ghdl_is_selected_without_path_guessing or named_nvc_backend_is_fixed_in_makefile' \
+  tests/test_named_parameters.py
+# 5 passed, 11 deselected, 2 subtests passed
+PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH python -m pytest -q \
+  tests/test_native_vhdl_makefile.py::NativeVhdlMakefileTests::test_generated_native_makefile_runs_cocotb
+# 1 passed; bounded real GHDL/Cocotb synthetic smoke
+git diff --check
+# passed
+```
+
+The failure cases made no compiler call or generated Verilog file and kept
+the prior VHDL language and bit-width labels. The targeted Verilog checks
+cover a direct named-parameter Makefile and a generated Verilog Makefile
+using the legacy Icarus default; they do not assert an end-to-end generated
+simulation. No pinned static report changed, so the 202-row evaluator was
+not run. The GHDL smoke is native simulation evidence for a synthetic
+fixture, separate from static classification; no pinned real VHDL processor
+or NVC run was made in HDL 3B.

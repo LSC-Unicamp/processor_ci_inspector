@@ -1,5 +1,6 @@
 """Inspector must use the simulation wrapper when both HDL variants exist."""
 import os
+import json
 import shutil
 import subprocess
 import sys
@@ -15,6 +16,46 @@ from language import identify_language
 
 
 class NativeVhdlMakefileTests(unittest.TestCase):
+    def test_missing_native_wrapper_and_unsupported_simulator_preserve_static_labels(self):
+        for simulator, wrapper, expected in (
+            (None, False, 'native VHDL wrapper is required'),
+            ('unsupported', True, 'unsupported Inspector simulator'),
+        ):
+            with self.subTest(simulator=simulator, wrapper=wrapper), tempfile.TemporaryDirectory() as temp_dir:
+                root = Path(temp_dir)
+                source = root / 'core'
+                source.mkdir()
+                (source / 'core.vhd').write_text('entity core is end; architecture rtl of core is begin end;\n')
+                wrappers = root / 'wrappers'
+                wrappers.mkdir()
+                if wrapper:
+                    (wrappers / 'core.vhd').write_text('entity processorci_top is end;\n')
+                output = root / 'output'
+                label_path = output / 'core' / 'core_labels.json'
+                label_path.parent.mkdir(parents=True)
+                label_path.write_text(json.dumps({'core': {'language': 'VHDL', 'bits': 32}}))
+                config = {
+                    'files': ['core.vhd'], 'include_dirs': [], 'top_module': 'core',
+                    'language_version': '08', 'extra_flags': [],
+                }
+                if simulator:
+                    config['inspector_simulator'] = simulator
+                with mock.patch.object(main, 'find_license_files', return_value=[]), mock.patch.object(
+                    main, 'load_config', return_value=config,
+                ), mock.patch.object(
+                    main.subprocess, 'run', side_effect=AssertionError('compiler was invoked'),
+                ) as run:
+                    self.assertFalse(main._core_labeler_impl(
+                        str(source), str(root / 'config'), str(output), str(wrappers), False,
+                    ))
+                run.assert_not_called()
+                labels = json.loads(label_path.read_text())['core']
+                self.assertEqual(labels['language'], 'VHDL')
+                self.assertEqual(labels['bits'], 32)
+                self.assertEqual(labels['forwarding']['execution']['state'], 'failed')
+                self.assertIn(expected, labels['forwarding']['execution']['reason'])
+                self.assertFalse(list(root.rglob('*.v')))
+
     def test_missing_named_nvc_backend_fails_before_compilation(self):
         with mock.patch.object(main.shutil, "which", return_value=None):
             with self.assertRaisesRegex(FileNotFoundError, "setup.sh nvc"):

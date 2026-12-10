@@ -22,7 +22,6 @@ from language import identify_language
 from license import identify_license_type, find_license_files
 from cocotb_makefile_creator import create_cocotb_makefile
 from config import load_config
-from simulate import BUILD_DIR as VHDL_BUILD_DIR, run_ghdl_import, run_ghdl_elaborate, synthesize_to_verilog
 
 if TYPE_CHECKING:
     from neutral_workflow import NeutralRun
@@ -30,7 +29,6 @@ if TYPE_CHECKING:
 DESTINATION_DIR = './cores'
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 BUILD_DIR = BASE_DIR / 'build'
-PROTECTED_WORDS = {"reg", "wire", "assign", "input", "output"}  # extend as needed
 
 IMPLEMENTATION_REVISION = 11
 PROCESS_TERMINATION_GRACE_SECONDS = 3.0
@@ -71,7 +69,7 @@ def _run_pre_script_if_sources_missing(directory: str, config: dict) -> None:
 
 def _require_simulator(config: dict) -> None:
     simulator = config.get('inspector_simulator')
-    if simulator not in (None, 'nvc', 'ghdl-ubuntu'):
+    if simulator not in (None, 'ghdl', 'nvc', 'ghdl-ubuntu'):
         raise ValueError(f'unsupported Inspector simulator: {simulator}')
     if simulator == 'nvc' and shutil.which('nvc') is None:
         raise FileNotFoundError(
@@ -186,8 +184,6 @@ def _core_labeler_impl(
 
     processor_name = os.path.basename(os.path.normpath(directory))
     config = load_config(config_file, processor_name)
-    _require_simulator(config)
-
     try:
         _run_pre_script_if_sources_missing(directory, config)
     except subprocess.CalledProcessError as error:
@@ -205,42 +201,19 @@ def _core_labeler_impl(
 
     print(language)
 
-    # A native VHDL wrapper is compiled with the core by Cocotb/GHDL. The
-    # Verilog conversion below is only for VHDL cores without that wrapper.
-    native_vhdl_wrapper = any(
-        (Path(top_dir) / f'{stem}{extension}').is_file()
-        for stem in (processor_name, f'{processor_name}_wrapper')
-        for extension in ('.vhd', '.vhdl')
-    )
-    if language.lower() == 'vhdl' and not native_vhdl_wrapper:
-        sim_files = [
-            os.path.join(directory, item['file'] if isinstance(item, dict) else item)
-            for item in config['files']
-        ]
-        top_module = config['top_module']
-
-        extra_flags = [str(flag) for flag in config.get('extra_flags', [])]
-        ghdl_flags = [flag for flag in extra_flags if flag != '--latches']
-        synth_flags = extra_flags if '--latches' in extra_flags else ['--latches', *extra_flags]
-        generics = config.get('rvbench_vhdl_generics') or {}
-        try:
-            VHDL_BUILD_DIR.mkdir(parents=True, exist_ok=True)
-            run_ghdl_import(processor_name, sim_files, ghdl_flags)
-            run_ghdl_elaborate(processor_name, top_module, ghdl_flags, generics)
-            verilog_output = VHDL_BUILD_DIR / f'{processor_name}.v'
-            synthesize_to_verilog(processor_name, verilog_output, top_module, synth_flags, generics)
-            fix_protected_instances(verilog_output)
-        except Exception as e:
-            logging.warning('Error during VHDL processing: %s', e)
-            _mark_analysis_failed(label_path, previous_labels, processor_name, e)
-            return False
-
-    # Create a Makefile for cocotb simulation
-    print(f"Directory being passed to cocotb_makefile_creator: {directory}") # debug
-    makefile = create_cocotb_makefile(
-        processor_name, language, config_file, top_dir, output_dir, directory,
-        ollama_flag, resolved_config=config,
-    )
+    try:
+        # The Makefile creator requires a native wrapper for VHDL and reports
+        # unsupported simulator selections before any compilation starts.
+        print(f"Directory being passed to cocotb_makefile_creator: {directory}") # debug
+        makefile = create_cocotb_makefile(
+            processor_name, language, config_file, top_dir, output_dir, directory,
+            ollama_flag, resolved_config=config,
+        )
+        _require_simulator(config)
+    except (OSError, ValueError) as error:
+        logging.warning('Unable to prepare simulation for %s: %s', processor_name, error)
+        _mark_analysis_failed(label_path, previous_labels, processor_name, error)
+        return False
     path_to_main = str(Path(__file__).resolve().parent)
     try:
         environment = os.environ.copy()
@@ -583,35 +556,6 @@ def _mark_analysis_failed(
         },
     }, indent=4), encoding='utf-8')
     pipeline_temporary.replace(pipeline_path)
-
-
-def fix_protected_instances(verilog_file: Path, backup=True):
-    """
-    Fix Verilog instance names that use protected keywords.
-    Example: 'register_set reg (' -> 'register_set reg_inst ('
-    """
-    text = verilog_file.read_text()
-
-    def replacer(match):
-        module, inst = match.groups()
-        if inst in PROTECTED_WORDS:
-            return f"{module} {inst}_inst ("
-        return match.group(0)
-
-    # Match: <word> <identifier> (
-    pattern = re.compile(r"\b(\w+)\s+(\w+)\s*\(")
-    fixed_text = pattern.sub(replacer, text)
-    # GHDL can emit <unassigned> for an undriven VHDL value. It is a useful
-    # diagnostic marker but invalid Verilog; an unknown value preserves its
-    # meaning and lets Verilator compile the rest of the generated model.
-    fixed_text = fixed_text.replace('<unassigned>', "'x")
-
-    if backup:
-        verilog_file.with_suffix(".v.bak").write_text(text)
-
-    verilog_file.write_text(fixed_text)
-    print(f"[INFO] Fixed protected instances in {verilog_file}")
-
 
 
 def clone_repo(url: str, repo_name: str) -> Optional[str]:

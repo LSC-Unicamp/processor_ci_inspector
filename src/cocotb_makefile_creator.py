@@ -219,12 +219,8 @@ def standard_makefile(processor_name: str, language: str, config_folder: str, ou
             for file in sim_files:
                 path = escape_spaces(f'{core_directory}/{file}')
                 makefile.write(f'VERILOG_SOURCES += {path}\n')
-        elif language == 'VHDL':
-            makefile.write('SIM ?= verilator\n')
-            makefile.write('TOPLEVEL_LANG ?= verilog\n')
-            makefile.write(f'COMPILE_ARGS ?= --language 1800-2012 -Wno-fatal {VERILATOR_VISIBILITY_FLAGS}\n')
-            vhdl_dir = Path(os.environ.get('RVB_SCRATCH_DIR', BASE_DIR / 'build')) / 'vhdl'
-            makefile.write(f'VERILOG_SOURCES += {escape_spaces(str(vhdl_dir / f"{processor_name}.v"))}\n')
+        elif language.lower() == 'vhdl':
+            raise ValueError(f'native VHDL wrapper is required for {processor_name}')
         makefile.write(f'TOPLEVEL = {top_module}\n')
         makefile.write(f'MODULE = {cocotb_name}\n')
         makefile.write(f'OUTPUT_DIR = {output_dir}/{processor_name}\n')
@@ -252,15 +248,24 @@ def processor_top_makefile(processor_name: str, language: str, config_folder: st
          if (Path(top_folder) / f'{stem}{extension}').is_file()),
         None,
     ) if language.lower() == 'vhdl' else None
+    if language.lower() == 'vhdl' and native_vhdl is None:
+        raise ValueError(f'native VHDL wrapper is required for {processor_name}')
     wrapper_path = str(native_vhdl or Path(top_folder) / f'{processor_name}.sv')
     if config.get('inspector_simulator') and not native_vhdl:
         raise ValueError('inspector_simulator requires a native VHDL wrapper')
+    if native_vhdl and config.get('inspector_simulator') not in (None, 'ghdl', 'ghdl-ubuntu', 'nvc'):
+        raise ValueError(f"unsupported Inspector simulator: {config['inspector_simulator']}")
+    simulator = config.get('inspector_simulator', 'ghdl') if native_vhdl else 'verilator'
+    generics = config.get('rvbench_vhdl_generics') or {}
+    if generics and simulator == 'nvc':
+        raise ValueError('selected legacy VHDL generics are unsupported with NVC')
+    generic_args = (_neutral_ghdl_generic_args(native_vhdl, config['top_module'], generics)
+                    if native_vhdl and generics else [])
     internal_rtl = None if native_vhdl else resolve_internal_rtl_directory(top_folder)
     verification_memory = _verification_memory(internal_rtl) if internal_rtl is not None else None
 
     # Write the Makefile content
     with open(makefile_path, 'a', encoding='utf-8') as makefile:
-        simulator = config.get('inspector_simulator', 'ghdl') if native_vhdl else 'verilator'
         if simulator == 'nvc':
             # NVC's VHPI exposes VHDL arrays that GHDL's VPI cannot expose.
             # A named configuration explicitly selects this backend; the
@@ -279,6 +284,8 @@ def processor_top_makefile(processor_name: str, language: str, config_folder: st
         if verification_memory is not None:
             makefile.write(f'COCOTB_PLUSARGS += {shlex.quote(f"+MEMORY_HEX={verification_memory}")}\n')
         if native_vhdl:
+            if generic_args:
+                makefile.write(f'SIM_ARGS += {" ".join(shlex.quote(arg) for arg in generic_args)}\n')
             version = str(config.get('language_version') or '08')
             if version in {'2008', 'vhdl2008'}:
                 version = '08'
@@ -339,11 +346,6 @@ def processor_top_makefile(processor_name: str, language: str, config_folder: st
             for file in sim_files:
                 path = escape_spaces(f'{core_directory}/{file}')
                 makefile.write(f'VERILOG_SOURCES += {path}\n')
-        else:
-            makefile.write(f'COMPILE_ARGS ?= --language 1800-2012 -DSIMULATION -Wno-fatal -Wno-lint {VERILATOR_VISIBILITY_FLAGS}\n')
-            # directory from where the script is being called
-            vhdl_dir = Path(os.environ.get('RVB_SCRATCH_DIR', BASE_DIR / 'build')) / 'vhdl'
-            makefile.write(f'VERILOG_SOURCES += {escape_spaces(str(vhdl_dir / f"{processor_name}.v"))}\n')
         if not native_vhdl:
             for bridge in _processor_ci_bridges(internal_rtl, processor_name):
                 makefile.write(f'VERILOG_SOURCES += {escape_spaces(str(bridge))}\n')
@@ -412,6 +414,13 @@ def create_cocotb_makefile(processor_name: str, language: str, config_folder: st
     else:
         top_path = ""
         top_file = ""
+
+    if language.lower() == 'vhdl' and not any(
+        (Path(top_folder) / f'{stem}{extension}').is_file()
+        for stem in (processor_name, f'{processor_name}_wrapper')
+        for extension in ('.vhd', '.vhdl')
+    ):
+        raise ValueError(f'native VHDL wrapper is required for {processor_name}')
 
     # Check if there is a top file for the processor
     config_argument = {'resolved_config': resolved_config} if resolved_config is not None else {}
