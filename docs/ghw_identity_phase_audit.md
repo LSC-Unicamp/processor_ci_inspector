@@ -157,12 +157,13 @@ option (`-v`, `-l`, `-f`) exposes delta-level or intermediate values.
 
 **Unresolved outcome (stated explicitly):** with GHDL 6.0.0 + this
 `ghwdump`, same-timestamp delta-cycle transitions inside the run are not
-recoverable from the GHW capture; the reader reports only settled values
-per timestamp (plus the t=0 initialization split). A shared observation
-reader therefore cannot derive sampling-phase or delta-ordering evidence
-from GHW alone for mid-run timestamps; any such requirement needs either a
-different capture/reader capability or an explicit unresolved/partial
-result rather than fabricated ordering.
+recoverable from the installed reader output; it reports only settled values
+per timestamp (plus the t=0 initialization split). This audit did not decode
+the raw GHW cycle section independently, so it cannot establish whether the
+format contains those transient values. A shared observation reader cannot
+derive sampling-phase or delta-ordering evidence from this reader output
+alone; that requirement needs a demonstrated alternative capability or an
+explicit unresolved/partial result rather than fabricated ordering.
 
 ## ReadOnly-vs-waveform comparison
 

@@ -371,5 +371,5 @@ def test_ghw_identity_alias_delta_and_readonly_phase(tmp_path):
         capture_output=True, text=True, timeout=30, check=False,
     )
     assert values.returncode == 0, values.stderr
-    # core_acc and its internal driver resolve to the same element ids #5/#43.
+    # core_acc and its internal driver have distinct element IDs #5 and #43.
     assert '#5' in values.stdout and '#43' in values.stdout
