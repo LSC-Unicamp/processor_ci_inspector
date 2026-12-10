@@ -5,7 +5,7 @@ Status on 2026-12-10. Checkmarks identify accepted bounded checks, not whole-mod
 ## Shared foundation
 
 - [x] M0 neutral-input baseline, 202-row read-only evaluator, Cocotb upgrade, and normal neutral CLI route accepted through `830c715` on the foundation branch. The no-flag CLI default is still legacy until callers migrate explicitly.
-- [ ] M1 neutral input and static labels as a whole. LICENSE 2A repository header inventory is active; License 2B–3 and any remaining static integration gates remain open.
+- [ ] M1 neutral input and static labels as a whole. License 2B–3 and any remaining static integration gates remain open.
 - [ ] M2 native simulation and shared observation as a whole. HDL 3A processor communication, NVC, native characterization and waveform/live equivalence remain open.
 - [ ] M3 GPR storage, M4 write interface, M5 Datapath, M6 Forwarding, M7 ISA/timing and M8 cross-module integration.
 
@@ -17,6 +17,7 @@ Status on 2026-12-10. Checkmarks identify accepted bounded checks, not whole-mod
 - [x] HDL 3A native clock/reset and instruction fetch fixture: `8a94b21`; GHDL 6.0.0/Cocotb 2.1.0 executed two request/response cycles through a VHDL wrapper with observed reset, PC, address and returned words. Bounded tests passed 4/4. A real pinned processor, NVC and waveform gates remain open.
 - [x] HDL 3A pinned `riscv-hls` compile/elaboration preflight: `b906350`, disposition corrected in `35fe671`. Three configured VHDL sources and the native wrapper compiled/elaborated under GHDL 6.0.0; a read request at address zero was observed. The wrapper does not consume its ACK mux and both Cocotb probes failed before proving a completed transaction, so real-core simulation acceptance remains open.
 - [x] LICENSE 2A bounded README licensing evidence: `4b95768`; 44 focused license tests passed after integration. This did not change the four previously pinned main-license selections.
+- [x] LICENSE 2A unconfigured repository header inventory: `68b9119`, traversal bound `4ce4802`; unconfigured source expressions enter `other_licenses` only, with deterministic 512-candidate, 4096-entry and per-file limits plus incomplete-scan diagnostics. The full focused License set passed 52 tests after integration. LICENSE 2A evidence collection is accepted; configuration applicability and main/other conflict policy remain License 2B/2C.
 - [x] HDL 2C LOC retirement and source-role classification: `417704b`, with generated flat-config legacy simulator routing corrected in `e059c9a`. Focused tests passed 26, with one real simulator smoke deselected. Five pinned static reports yielded 10 matches, 0 discrepancies, 15 unavailable reviewed fields and 35 unreviewed fields among 202 rows. The CSV result is not simulation or waveform evidence.
 - [x] ISA 0A read-only basic test-corpus audit: `65089f6`; 166 legacy source/memory/reference triples yielded only 68 nonempty memory/reference pairs, alongside 599 tracked package sources. RV32I, RV32M and RV64 samples were inspected. The Tests checkout had 31 unrelated dirty entries, while counted basic assets were clean at pinned HEAD `adb5029`; no test execution or ISA support was inferred.
 - [x] ISA 0B five-artifact readiness audit: `ca70883`; pinned ignored JSON/ELF hashes expose linked target PCs and memory symbols, while target-instance identity, reset, completion and timing contracts are unresolved. This read-only prerequisite is not ISA 0B acceptance.
@@ -24,6 +25,5 @@ Status on 2026-12-10. Checkmarks identify accepted bounded checks, not whole-mod
 
 ## Active and next evidence
 
-- [ ] LICENSE 2A unconfigured repository source-header inventory: isolated Qwen4 worker `task_7857748c758a`, dispatch `ctx_c98d11e642f7`. Its result requires supervisor diff review before acceptance.
 - [ ] HDL 3A pinned real VHDL processor and NVC gates. The accepted synthetic fixture establishes native simulation but not real-core characterization.
 - [ ] ISA 0B target metadata and ISA 0C extension catalog remain open. Dynamic ISA evidence waits for GPR and shared observation prerequisites.
