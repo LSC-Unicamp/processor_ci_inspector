@@ -107,8 +107,8 @@ e203_hbirdv2,e203_hbirdv2,9f3e34f337f5d0a1236a285871ffa2032491617a,Apache-2.0,su
 e603_hbird,e603_hbird,b246aaa5343b195c0e73ab0776871a3a60b29e0d,LicenseRef-Nuclei-Academic,supported,,undetected,Apache 2.0 | MIT | Custom License,no_applicable_processor_evidence,true
 f32c,f32c,94a268a8fccadb2e5cd131e77b2b8566c10d5a06,BSD-2-Clause,supported,,unrecognized,Custom License | MIT,document_raw_expected_unverified,false
 fazyrv,fazyrv,c8d9c7971b91c0c166aef6c236f1134b2c6ac1a1,MIT,supported,MIT,detected,MIT | Custom License,reviewed_reference_agreement,true
-fedar-e1-rv32i,fedar-e1-rv32i,dfc88c5d2bdd646ed9c2afcfc948cb6cd7629eb4,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
-fedar-f1-rv64im,fedar-f1-rv64im,05c9dad274ac499b86c29b8e519eea5a18d31b71,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+fedar-e1-rv32i,fedar-e1-rv32i,dfc88c5d2bdd646ed9c2afcfc948cb6cd7629eb4,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
+fedar-f1-rv64im,fedar-f1-rv64im,05c9dad274ac499b86c29b8e519eea5a18d31b71,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
 femtorv_electron,FemtoRV,5c08c870315c09ccd9ec64ccde20ab3375b3f273,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | Custom License | MIT,component_document_terms_unresolved,false
 femtorv_gracilis,FemtoRV,5c08c870315c09ccd9ec64ccde20ab3375b3f273,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | Custom License | MIT,component_document_terms_unresolved,false
 femtorv_petitbateau,FemtoRV,5c08c870315c09ccd9ec64ccde20ab3375b3f273,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | Custom License | MIT,component_document_terms_unresolved,false
@@ -148,7 +148,7 @@ piccolo_intermediate,Piccolo,8a80b63af7e0036833836c91fc95f18f74c5fafa,Apache-2.0
 piccolo_minimal,Piccolo,8a80b63af7e0036833836c91fc95f18f74c5fafa,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,agreement_reviewed_exact_document,false
 picorv32,picorv32,87c89acc18994c8cf9a2311e871818e87d304568,ISC,supported,ISC,inferred,Custom License,reviewed_reference_agreement,false
 potato,potato,404e6bb26f38931d6c6982ba4631dc7724f15409,BSD-3-Clause,supported,,unrecognized,BSD 2-Clause | Custom License,document_raw_expected_unverified,true
-pulpino,pulpino,6631c49ba38a9258da44d6b120d902f7b81f9233,SHL-0.51,supported,,unrecognized,Solderpad,document_raw_expected_unverified,false
+pulpino,pulpino,6631c49ba38a9258da44d6b120d902f7b81f9233,SHL-0.51,supported,SHL-0.51,inferred,Solderpad,agreement_reviewed_exact_document,false
 riscado-v,riscado-v,f107af716a4e3f49b640a63fb56195dce562a9e8,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause,document_raw_expected_unverified,true
 riscv,riscv,7ae6f803e30f78c6ea3121e73c3adf50ff912730,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause,document_raw_expected_unverified,true
 riscv-atom,riscv-atom,8596cc01c497ae10f303031f5c359c594df80db3,MIT,supported,,unrecognized,MIT | Apache 2.0,readme_notice_unresolved,true
@@ -175,7 +175,7 @@ rsd,rsd,7b65f6ba0bce58d4d859082660123b7100aae975,Apache-2.0,supported,Apache-2.0
 rv3n,rv3n,530ad45d17eeb1c4acbdc95188e35500d131813e,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
 rvx,rvx,38bdee0ef8da0b606b7024f85934898e99963756,MIT,supported,MIT,detected,MIT,reviewed_reference_agreement,true
 saturn,Saturn,8ef05c9c6044f05750c49e166a784ef8fbdcb883,BSD-3-Clause,supported,,unrecognized,Custom License | BSD 3-Clause | Apache 2.0,document_raw_expected_unverified,false
-scarv-cpu,scarv-cpu,123606ff372c39992928222a360aedc06b68b63f,MIT,supported,,unrecognized,MIT | Custom License,document_raw_expected_unverified,false
+scarv-cpu,scarv-cpu,123606ff372c39992928222a360aedc06b68b63f,MIT,supported,MIT,inferred,MIT | Custom License,agreement_reviewed_exact_document,false
 scr1,scr1,ebb5e3551a9d93c0ee95f0b767dd878b8927e702,SHL-2.0,supported,,unrecognized,Apache 2.0 | Custom License,document_no_raw_nomination,false
 serv,serv,64e475c40c473666f53389e308929fb737fc7d84,ISC,supported,ISC,detected,Custom License,reviewed_reference_agreement,true
 shuttle,Shuttle,622f08b9fd3697e3fd75e7799885ecdf9e2f13f2,BSD-3-Clause,provisional,,undetected,Undetected,provisional_reference_excluded,false
@@ -192,7 +192,7 @@ starsea_riscv,starsea_riscv,a44c59d7b92e940ad9a4d4a1cb7bba8c58d87312,Apache-2.0,
 super-riscv,super-riscv,f1f022779ccfe43a6bcff8a34627b622c4507abe,GPL-3.0-or-later,supported,,unrecognized,GPLv3,document_raw_other_or_ambiguous,true
 tinyriscv,tinyriscv,7cb8c8aa0676a27bacb574a80ac20a3c4508c939,Apache-2.0,supported,,unrecognized,Apache 2.0 | Custom License,document_raw_expected_unverified,true
 undefined01_riscv,undefined01_riscv,6576f0bee3d48bbb6135319c7b7137ae746a40f3,N/A,no_license_identified,,undetected,Custom License,no_license_reference_no_evidence,false
-vanilla-riscv,vanilla-riscv,22ffff3eed40f169f2918643ce20830f25dd54c7,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+vanilla-riscv,vanilla-riscv,22ffff3eed40f169f2918643ce20830f25dd54c7,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
 vexriscv_intermediate,VexRiscv,2130484fe93c04edc0f17a4991108fdef9db89b3,MIT,supported,MIT,inferred,MIT,reviewed_reference_agreement,false
 vexriscv_maximum,VexRiscv,2130484fe93c04edc0f17a4991108fdef9db89b3,MIT,supported,MIT,inferred,MIT,reviewed_reference_agreement,false
 vexriscv_minimal,VexRiscv,2130484fe93c04edc0f17a4991108fdef9db89b3,MIT,supported,MIT,inferred,MIT,reviewed_reference_agreement,false
@@ -200,4 +200,4 @@ wb_riscvscale,wb_riscvscale,9d2c945614346bd55befd926037fa28637bfcc25,N/A,no_lice
 yarvi,yarvi,1fa4014267b0628be37e3ec0b71c4627456c9acb,ISC,supported,,unrecognized,MIT,document_raw_expected_unverified,false
 yatcpu,yatcpu,47051d13a7831a910906fa284f3a1d9c20bea667,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,false
 ysyx_riscv64_cpu,ysyx_riscv64_cpu,3d6dd9b3fe9f4952f033599b5c3379dafebfa09b,N/A,no_license_identified,,unrecognized,Custom License | GPLv3 | MIT,no_license_reference_unrecognized_evidence,false
-zero-riscy,zero-riscy,6f5711fa7020e9306c322afb9acec6c12a68fdf6,SHL-0.51,supported,,unrecognized,Solderpad,document_raw_expected_unverified,true
+zero-riscy,zero-riscy,6f5711fa7020e9306c322afb9acec6c12a68fdf6,SHL-0.51,supported,SHL-0.51,inferred,Solderpad,agreement_reviewed_exact_document,true

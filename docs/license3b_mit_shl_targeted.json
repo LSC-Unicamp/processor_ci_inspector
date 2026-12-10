@@ -1,0 +1,224 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 6,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "21ef92bd5a338753550d512006fcc241da7e0d13",
+  "new_status_counts": {
+    "inferred": 6
+  },
+  "rows": [
+    {
+      "config": "fedar-e1-rv32i",
+      "config_sha256": "92ce5c98b55bd65ba32a4be6c357f5982ec7c04dcb515b49f3d759f845b94a9f",
+      "folder": "fedar-e1-rv32i",
+      "hdl_status": "detected",
+      "new_main": "MIT",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.058836,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.004601,
+      "old_types": [
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "CPU"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "dfc88c5d2bdd646ed9c2afcfc948cb6cd7629eb4",
+      "tracked_dirty": false
+    },
+    {
+      "config": "fedar-f1-rv64im",
+      "config_sha256": "29ec4d6a21c4fe3d64d727dfdae50b131859b320f493e10a859a89c92d2006f8",
+      "folder": "fedar-f1-rv64im",
+      "hdl_status": "detected",
+      "new_main": "MIT",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.010016,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.00146,
+      "old_types": [
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 3,
+        "rtl_field": "files",
+        "top": "CPU"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "05c9dad274ac499b86c29b8e519eea5a18d31b71",
+      "tracked_dirty": false
+    },
+    {
+      "config": "scarv-cpu",
+      "config_sha256": "d3755f3d7cf40a3f4a183237d8f5f2a63935d2bece96afca04c0c61d6fb5ac00",
+      "folder": "scarv-cpu",
+      "hdl_status": "detected",
+      "new_main": "MIT",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE.txt"
+      ],
+      "new_seconds": 0.10948,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "external/embench-iot/COPYING",
+        "external/riscv-compliance/COPYING.BSD",
+        "external/riscv-compliance/COPYING.CC",
+        "external/riscv-compliance/riscv-ovpsim/examples/CoreMark/LICENSE.md",
+        "external/riscv-compliance/riscv-target/sifive-formal/formalspec-env/LICENSE",
+        "external/riscv-compliance/riscv-test-env/LICENSE",
+        "external/riscv-formal/COPYING",
+        "external/riscv-opcodes/LICENSE",
+        "external/xcrypto/LICENSE.txt",
+        "external/xcrypto/extern/libscarv/LICENSE.txt",
+        "external/xcrypto/extern/riscv-opcodes/LICENSE",
+        "external/xcrypto/extern/texmf/LICENSE.txt"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.014003,
+      "old_types": [
+        "MIT",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 11,
+        "rtl_field": "sim_files",
+        "top": "frv_core"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "123606ff372c39992928222a360aedc06b68b63f",
+      "tracked_dirty": false
+    },
+    {
+      "config": "vanilla-riscv",
+      "config_sha256": "8157bc550b09bb14ad020e831c661ed9d85dbd88eb609e38edabb37cdc8ca92a",
+      "folder": "vanilla-riscv",
+      "hdl_status": "detected",
+      "new_main": "MIT",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE.txt"
+      ],
+      "new_seconds": 0.007349,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.00197,
+      "old_types": [
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 2,
+        "rtl_field": "sim_files",
+        "top": "frv_core"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "22ffff3eed40f169f2918643ce20830f25dd54c7",
+      "tracked_dirty": false
+    },
+    {
+      "config": "pulpino",
+      "config_sha256": "7b00feb6805a712e2d57ba5afaee8363f4c6c9444161cd884c1e2028ce14c89e",
+      "folder": "pulpino",
+      "hdl_status": "unresolved",
+      "new_main": "SHL-0.51",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.033124,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.004082,
+      "old_types": [
+        "Solderpad"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 34,
+        "rtl_count": 150,
+        "rtl_field": "files",
+        "top": "pulpino_top"
+      },
+      "reference": "SHL-0.51",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "6631c49ba38a9258da44d6b120d902f7b81f9233",
+      "tracked_dirty": false
+    },
+    {
+      "config": "zero-riscy",
+      "config_sha256": "c34e455d045014fd1ad147cea991fa931446d722e5dd9ab16e133c52242ac6b0",
+      "folder": "zero-riscy",
+      "hdl_status": "detected",
+      "new_main": "SHL-0.51",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.044897,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.002367,
+      "old_types": [
+        "Solderpad"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 20,
+        "rtl_field": "files",
+        "top": "zeroriscy_core"
+      },
+      "reference": "SHL-0.51",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "6f5711fa7020e9306c322afb9acec6c12a68fdf6",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.332557
+}

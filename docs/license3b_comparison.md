@@ -170,8 +170,30 @@ root document has a distinct Regents disclaimer. Those eight main selections
 remain unresolved. No full collection rerun or generic text relaxation was
 made.
 
-The current merged dispositions have **57/173** supported-reference main
+At that checkpoint, the merged dispositions had **57/173** supported-reference main
 agreements and **116** differences: 58 raw-expected strict-text misses, nine
+GPL reference-election ambiguities, 26 README-only notices, five
+other/ambiguous raw nominations, four with no raw nomination, four without
+applicable processor evidence, four FemtoRV component-document ambiguities,
+four Sodor modified-terms ambiguities, one same-tier ambiguity and one
+explicit-expression/reference disagreement. LICENSE-3B remains **Open**.
+
+## Repeated MIT and SHL document review
+
+The next bounded review covered six rows in three repeated evidence groups.
+Complete root MIT documents for fedar e1/f1 and scarv/vanilla differ from the
+reviewed SPDX MIT text only at the copyright owner line; the complete
+pulpino/zero-riscy SHL-0.51 document differs from the already reviewed
+CV32E40X operative text only in quotation typography. `21ef92b` pins those
+three exact full documents with substantive-negative controls; **93/93**
+focused tests pass. The six-key-only rerun in
+`docs/license3b_mit_shl_targeted.json` selects all six audited main IDs.
+`docs/license3b_mit_shl_review.md` records the exact source hashes, HEADs,
+audit applicability and incomplete-scan limits. No full collection rerun or
+general text relaxation was made.
+
+Current merged dispositions now have **63/173** supported-reference main
+agreements and **110** differences: 52 raw-expected strict-text misses, nine
 GPL reference-election ambiguities, 26 README-only notices, five
 other/ambiguous raw nominations, four with no raw nomination, four without
 applicable processor evidence, four FemtoRV component-document ambiguities,
