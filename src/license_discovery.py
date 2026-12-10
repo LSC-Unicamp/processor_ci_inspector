@@ -229,31 +229,20 @@ def _document_ids(path: Path) -> list[str] | None:
         return []
     # The library accepts a high-coverage partial match. Keep a document
     # unresolved when prose outside its matched regions could add terms.
-    cursor = 0
+    # A single exact title is allowed before the first region; later gaps
+    # cannot contain titles or purported copyright lines with extra terms.
+    if text[:matches[0].start].strip() not in ("", f"{matches[0].id} License"):
+        return []
+    cursor = matches[0].start
     for match in matches:
         if match.start < cursor or match.end > len(text) or match.end <= match.start:
             return []
-        if not _license_metadata_only(text[cursor:match.start]):
+        if text[cursor:match.start].strip():
             return []
         cursor = match.end
-    if not _license_metadata_only(text[cursor:]):
+    if text[cursor:].strip() not in ("", "END OF TERMS AND CONDITIONS"):
         return []
     return sorted({match.id for match in matches})
-
-
-def _license_metadata_only(fragment: str) -> bool:
-    """Accept only narrow, non-term wrappers around library-matched text."""
-    for raw in fragment.splitlines():
-        line = raw.strip()
-        if not line:
-            continue
-        lower = line.lower()
-        if (line == "END OF TERMS AND CONDITIONS"
-                or (len(line) <= 80 and lower.endswith(" license"))
-                or lower.startswith("copyright ") or lower.startswith("copyright (")):
-            continue
-        return False
-    return True
 
 
 def _source_headers(

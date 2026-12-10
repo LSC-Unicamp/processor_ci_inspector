@@ -285,11 +285,14 @@ BSD-2-Clause texts, two independent matched texts, unrelated prose, and MIT
 with a new prohibition appended or inserted. The raw classifier reports MIT
 for the appended restriction because its near-complete MIT region still exceeds
 the default coverage threshold. The document adapter now checks text outside
-every returned match and accepts only narrow title, copyright, and terminator
-wrappers. That modified document remains unrecognized rather than becoming
-ordinary MIT. The inserted restriction is also unrecognized by the library.
-This bounded guard does not establish semantic equivalence for arbitrary edits
-inside a matched region; those require separate review.
+every returned match and accepts only an exact SPDX-ID license title before
+the first match, whitespace between matches, or an exact end-of-terms marker
+after the last match. Appended restrictions beginning `Copyright restrictions:`
+or ending in `license` are also rejected. The inserted restriction is
+unrecognized by the library. This bounded guard cannot inspect semantics
+inside a matched region: for example, the classifier absorbs a copyright-
+prefixed restriction placed before MIT into its MIT match. Such cases still
+need separate review.
 
 The existing discovery corpus validates and preserves explicit `MIT OR
 Apache-2.0`, `MIT AND Apache-2.0`, and `Apache-2.0 WITH SHL-2.1` declarations
