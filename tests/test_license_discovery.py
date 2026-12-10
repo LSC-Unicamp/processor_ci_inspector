@@ -37,6 +37,7 @@ def test_root_license_and_vendor_license_have_distinct_roles(tmp_path, monkeypat
     assert result["license_status"] == "inferred"
     assert result["other_licenses"] == ["MIT"]
     assert result["license_evidence"]["paths"] == ["LICENSE"]
+    assert result["license_evidence"]["scope"] == "repository"
 
 
 def test_top_spdx_expression_overrides_root_document(tmp_path, monkeypatch):
@@ -51,7 +52,7 @@ def test_top_spdx_expression_overrides_root_document(tmp_path, monkeypatch):
 
 
 def test_framework_evidence_is_not_a_top_declaration_for_license_scoping(tmp_path, monkeypatch):
-    root, inputs, _ = _fixture(tmp_path)
+    root, _, _ = _fixture(tmp_path)
     generator = root / "rtl" / "Generator.scala"
     generator.write_text("// SPDX-License-Identifier: Apache-2.0\nclass Generator")
     (root / "LICENSE").write_text("root text")
@@ -60,9 +61,14 @@ def test_framework_evidence_is_not_a_top_declaration_for_license_scoping(tmp_pat
         "hdl_status": "detected",
         "hdl_evidence": {"method": "original_source_framework", "paths": ["rtl/Generator.scala"]},
     }
-    result = license_discovery.discover_licenses(root, inputs, evidence)
+    result = license_discovery.discover_licenses(
+        root, None, evidence, fallback_sources={"source_files": ["rtl/Generator.scala"]},
+        source_revision="abc123",
+    )
     assert result["main_license"] == "MIT"
+    assert result["other_licenses"] == ["Apache-2.0"]
     assert result["license_evidence"]["scope"] == "repository"
+    assert result["license_evidence"]["source_revision"] == "abc123"
 
 
 def test_conflicting_root_texts_and_invalid_spdx_stay_ambiguous(tmp_path, monkeypatch):
@@ -78,6 +84,85 @@ def test_conflicting_root_texts_and_invalid_spdx_stay_ambiguous(tmp_path, monkey
     (root / "rtl" / "cpu.sv").write_text(
         "// SPDX-License-Identifier: Unknown-License\nmodule cpu; endmodule")
     assert license_discovery.discover_licenses(root, inputs, hdl)["license_status"] == "ambiguous"
+
+
+def test_configured_header_only_dependencies_are_inventoried_without_main_conflict(tmp_path):
+    root, _, _ = _fixture(tmp_path, header="// SPDX-License-Identifier: MIT")
+    (root / "vendor").mkdir()
+    (root / "vendor" / "dependency.sv").write_text(
+        "/* SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1 */\nmodule dependency; endmodule"
+    )
+    (root / "vendor" / "excluded.sv").write_text("// SPDX-License-Identifier: GPL-3.0-only")
+    (root / "rtl" / "build.py").write_text("# SPDX-License-Identifier: BSD-2-Clause\nprint('helper')")
+    (root / "README.md").write_text("An example mentions SPDX-License-Identifier: Zlib")
+    config = tmp_path / "sample.json"
+    document = json.loads(config.read_text())
+    document["source_sets"] = {
+        "files": ["rtl/cpu.sv", "vendor/dependency.sv", "vendor/excluded.sv"],
+        "stages": {"simulation": {"exclude": ["vendor/excluded.sv"]}},
+        "source_files": ["rtl/build.py", "rtl/cpu.sv", "rtl/build.py"],
+    }
+    config.write_text(json.dumps(document))
+    inputs = load_inspector_inputs(config, source_root=root, source_revision="abc123",
+                                   frontend="verilator", frontend_version="5.054", defaults={})
+
+    labels = license_discovery.discover_licenses(root, inputs, discover_direct_hdl(inputs, root))
+    assert labels["main_license"] == "MIT"
+    assert labels["other_licenses"] == ["Apache-2.0 WITH SHL-2.1", "BSD-2-Clause"]
+    evidence = labels["license_evidence"]
+    assert evidence["source_revision"] == "abc123"
+    assert evidence["scan_complete"]
+    headers = evidence["source_headers"]
+    assert headers["scanned_count"] == 3
+    assert headers["expressions"] == [
+        {"expression": "Apache-2.0 WITH SHL-2.1", "paths": ["vendor/dependency.sv"],
+         "path_count": 1, "source_roles": ["simulation"]},
+        {"expression": "BSD-2-Clause", "paths": ["rtl/build.py"],
+         "path_count": 1, "source_roles": ["authored_original"]},
+        {"expression": "MIT", "paths": ["rtl/cpu.sv"], "path_count": 1,
+         "source_roles": ["authored_original", "processor_top", "simulation"]},
+    ]
+
+
+def test_distinct_top_spdx_declarations_remain_separate_candidates(tmp_path):
+    root, inputs, hdl = _fixture(
+        tmp_path, header="// SPDX-License-Identifier: MIT\n// SPDX-License-Identifier: BSD-3-Clause",
+    )
+
+    labels = license_discovery.discover_licenses(root, inputs, hdl)
+    assert labels["main_license"] is None
+    assert labels["license_status"] == "ambiguous"
+    assert labels["other_licenses"] == ["BSD-3-Clause", "MIT"]
+    assert labels["license_evidence"]["main_candidates"] == ["BSD-3-Clause", "MIT"]
+    assert labels["license_evidence"]["paths"] == ["rtl/cpu.sv"]
+
+
+def test_incomplete_top_header_does_not_promote_known_tag_to_main(tmp_path):
+    root, inputs, hdl = _fixture(tmp_path, header="// SPDX-License-Identifier: MIT")
+    (root / "rtl" / "cpu.sv").write_bytes(
+        b"// SPDX-License-Identifier: MIT\n// \xff\nmodule cpu; endmodule\n"
+    )
+
+    labels = license_discovery.discover_licenses(root, inputs, hdl)
+    assert labels["main_license"] is None
+    assert labels["license_status"] == "ambiguous"
+    assert labels["other_licenses"] == ["MIT"]
+    assert labels["license_evidence"]["main_candidates"] == ["MIT"]
+    assert not labels["license_evidence"]["scan_complete"]
+
+
+def test_top_is_scanned_before_dependency_budget(tmp_path, monkeypatch):
+    root, _, hdl = _fixture(tmp_path, header="// SPDX-License-Identifier: MIT")
+    (root / "aaa.sv").write_text("// SPDX-License-Identifier: BSD-2-Clause")
+    monkeypatch.setattr(license_discovery, "_MAX_SOURCE_PATHS", 1)
+
+    labels = license_discovery.discover_licenses(
+        root, None, hdl, fallback_sources={"rtl_files": ["aaa.sv", "rtl/cpu.sv"]},
+    )
+    assert labels["main_license"] == "MIT"
+    assert labels["other_licenses"] == []
+    assert not labels["license_evidence"]["scan_complete"]
+    assert labels["license_evidence"]["source_headers"]["skipped_path_count"] == 1
 
 
 def test_saved_license_matches_reviewed_csv(tmp_path, monkeypatch):

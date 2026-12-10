@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.neutral_input import load_inspector_inputs  # noqa: E402
-from src.neutral_workflow import characterize_static  # noqa: E402
+from src.neutral_workflow import characterize_static, source_revision  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -27,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
 
     inputs = load_inspector_inputs(
         args.config, source_root=args.source_root,
-        source_revision=args.source_revision, frontend=args.frontend,
+        source_revision=source_revision(args.source_root, args.source_revision), frontend=args.frontend,
         frontend_version=args.frontend_version, defaults={},
     )
     result = characterize_static(args.source_root, inputs)

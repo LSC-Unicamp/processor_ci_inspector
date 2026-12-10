@@ -1,4 +1,6 @@
-# First static License checkpoint
+# Static License checkpoints
+
+## Initial scope
 
 `src/license_discovery.py` replaces the prototype's external `find` and
 handwritten text recognition in the neutral static path. It traverses license
@@ -20,10 +22,72 @@ reviewed fields and seven unreviewed new fields**. The other license inventory
 contained three distinct expressions. This is not legal attribution or a
 simulation result.
 
-The first source scope is intentionally narrow: a unique direct RTL top, its
-header, ancestor license documents, repository root documents, and a bounded
-other-license inventory. It does not yet cover README declarations, generated
-source provenance, source headers beyond the selected top, modified license
-text analysis, all hardware-specific license fixture families, or integration
-with the normal Inspector `license_types` compatibility label. Those are
-remaining License subplan gates; this checkpoint does not claim closure.
+## LICENSE 2A configured source headers
+
+Inspector scans the leading comments of configured original sources and
+the selected simulation closure. It deduplicates paths for analysis and
+scans the uniquely declared processor top before other configured paths.
+Supported forms include Verilog/SystemVerilog comments, VHDL line comments,
+Scala and Bluespec comments, and Python `#` comments. Matching stops when
+code begins. A tag in a string or an incidental mention in documentation
+does not contribute a declaration.
+
+The scan covers up to 512 configured paths, with a 16 KiB and 100-line
+limit per file. Reports group expressions with configured roles, a bounded
+sample of paths, and counts of malformed or unreadable headers. Missing
+prepared files and scan limits mark coverage incomplete. Repeated markers
+are deduplicated. Distinct valid markers remain separate expressions, and
+explicit SPDX conjunctions, alternatives and exceptions remain intact.
+An incomplete top header retains known tags in the inventory without
+selecting a main license from that header.
+
+Only the uniquely identified direct processor top supplies source-header
+evidence for the main license in this checkpoint. Other configured sources
+contribute to the inventory, including original generator sources and
+simulation dependencies. Existing component and repository document
+fallbacks remain available. `license_evidence` identifies the selected
+source or document, its scope, and the verified source revision.
+
+The static-only command checks `--source-revision` against HEAD in a Git
+checkout. It uses the caller's supplied revision for a prepared archive or
+a synthetic fixture without Git metadata, and validates any authored pin.
+
+### Pinned comparison
+
+The four inputs used the published Ibex neutral document and temporary
+neutral v1.1 projections of the VexRiscv, CV32E40X and NEORV32 RV-Bench inputs
+at `bc479527debe00bee704f16a86b2ae739114adad`. The projections preserved the
+checkout folders, top names, configured original paths, selected
+simulation paths and include paths. Each projection pinned its checkout HEAD.
+
+| Config | Source pin | Main license and evidence |
+| --- | --- | --- |
+| Ibex | `19592a1fc7ba7e85427906cd4d86b8356b91a45d` | Apache-2.0 from `rtl/ibex_top.sv` |
+| VexRiscv | `2130484fe93c04edc0f17a4991108fdef9db89b3` | MIT inferred from `LICENSE`. Its configured `PmpPluginNapot.scala` header contributes separate authored-source evidence. |
+| CV32E40X | `d952cd63bc1b4eb58cd893c28ef8283c781e345e` | SHL-0.51 inferred from `LICENSE`. Apache-2.0 from `rtl/cv32e40x_csr.sv` enters the inventory. |
+| NEORV32 | `352535060d629fe2d268020e85b7959b83774581` | BSD-3-Clause from the padded SPDX tag in `rtl/core/neorv32_cpu.vhd`. The baseline treated the trailing banner decoration as part of the expression. |
+
+The comparison used the normal neutral CLI with an empty wrapper directory,
+so all four reports were static. Verilator 5.054 provided frontend identity
+and the installed license libraries were `license-expression==30.4.4` and
+`licenseclassifier==2026.10.0`.
+
+```sh
+python src/main.py --input-format neutral --frontend verilator -b \
+  -d /path/to/RV-Bench/cores -c /path/to/neutral-fixtures \
+  -t /path/to/empty-wrapper-directory -o /path/to/reports
+python scripts/compare_reference_csv.py --reports-dir /path/to/reports \
+  --configs ibex VexRiscv cv32e40x neorv32
+```
+
+On `830c715`, the comparator recorded seven matches and thirteen unavailable
+fields. This checkpoint adds the NEORV32 license match. It records eight
+matches, zero discrepancies, twelve unavailable dynamic fields and
+twenty-eight unreviewed fields across four of the 202 reference rows.
+The comparison did not change the reference or run processor simulations.
+
+README declarations and unconfigured header-only sources remain open
+within LICENSE 2A. The configuration-aware applicability and conflict
+policies in 2B and 2C, modified-license and hardware-license corpus checks,
+legacy `license_types` integration, and 3B collection evaluation are
+separate gates.

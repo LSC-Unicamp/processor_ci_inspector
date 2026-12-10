@@ -294,7 +294,7 @@ def _run_neutral_core(directory, output_dir, top_dir, ollama_flag,
         _mark_analysis_failed(label_path, None, processor_name, error, neutral_workdir=workdir)
         return False
 
-    labels.update(characterize_static(source_root, None, core=neutral.core))
+    labels.update(characterize_static(source_root, None, core=neutral.core, prepared_revision=revision))
     simulation["phase"] = "frontend"
     _write_label_data(label_path, data)
 

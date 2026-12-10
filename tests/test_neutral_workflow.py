@@ -123,7 +123,9 @@ def test_missing_generated_rtl_keeps_authored_framework_label(neutral_run):
     document["source_sets"]["source_files"] = ["Original.scala"]
     document["preparation"] = {"generator": {}}
     config.write_text(json.dumps(document))
-    (source / "Original.scala").write_text("import spinal.core._\nclass Original extends Component")
+    (source / "Original.scala").write_text(
+        "// SPDX-License-Identifier: Apache-2.0\nimport spinal.core._\nclass Original extends Component"
+    )
     (source / "selected.sv").unlink()
 
     result = subprocess.run(args, env=env, capture_output=True, text=True, timeout=15)
@@ -133,6 +135,11 @@ def test_missing_generated_rtl_keeps_authored_framework_label(neutral_run):
     assert labels["generated_rtl"] is True
     assert labels["simulation_hdls"] == ["SystemVerilog"]
     assert labels["hdl_evidence"]["paths"] == ["Original.scala"]
+    assert labels["main_license"] is None
+    assert labels["other_licenses"] == ["Apache-2.0"]
+    assert labels["license_evidence"]["source_revision"] == "abc123"
+    assert not labels["license_evidence"]["scan_complete"]
+    assert labels["license_evidence"]["source_headers"]["read_errors"] == {"selected.sv": "missing"}
     assert labels["simulation"]["phase"] == "input_resolution"
     assert "missing_source" in labels["simulation"]["reason"]
 

@@ -72,10 +72,13 @@ def characterize_static(
     *,
     core: CoreDocument | None = None,
     source_revision_verified: bool = True,
+    prepared_revision: str | None = None,
 ) -> dict[str, Any]:
     if inputs is not None:
         result = discover_direct_hdl(inputs, source_root)
         result["hdl_evidence"]["effective_job_digest"] = inputs.job.digest
+        if source_revision_verified:
+            result.update(discover_licenses(source_root, inputs, result))
     else:
         if core is None:
             raise ValueError("static characterization requires configured source evidence")
@@ -96,9 +99,13 @@ def characterize_static(
             original_sources=sources.get("source_files"),
             generated=raw.get("preparation", {}).get("generator") is not None,
         )
-    if source_revision_verified:
-        result.update(discover_licenses(source_root, inputs, result))
-    else:
+        if source_revision_verified:
+            result.update(discover_licenses(
+                source_root, None, result, fallback_sources=sources,
+                fallback_overrides=raw.get("source_sets", {}).get("language_overrides", {}),
+                source_revision=prepared_revision,
+            ))
+    if not source_revision_verified:
         result["hdl_evidence"]["reason"] = "prepared_source_revision_unverified"
         result.update({
             "main_license": None, "other_licenses": [], "license_status": "unresolved",

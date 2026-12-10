@@ -1,6 +1,7 @@
 """Direct RTL language evidence and CSV comparison without a simulator."""
 
 import json
+import subprocess
 
 import pytest
 
@@ -163,3 +164,20 @@ def test_static_report_cli_saves_without_overwriting_prior_evidence(tmp_path):
     assert json.loads(saved.read_text(encoding="utf-8"))["sample"]["main_hdl"] == "SystemVerilog"
     with pytest.raises(FileExistsError):
         inspect_static(argv)
+
+
+def test_static_report_cli_rejects_mismatched_git_checkout_revision(tmp_path):
+    _, root = _inputs(tmp_path, {"cpu.sv": "module cpu; endmodule"})
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    subprocess.run(
+        ["git", "-C", str(root), "-c", "user.name=Inspector", "-c", "user.email=test@example.invalid",
+         "commit", "-qm", "fixture", "--allow-empty"],
+        check=True,
+    )
+    reports = tmp_path / "reports"
+    argv = ["--config", str(tmp_path / "sample.json"), "--source-root", str(root),
+            "--source-revision", "abc123", "--frontend", "verilator",
+            "--frontend-version", "5.054", "--reports-dir", str(reports)]
+    with pytest.raises(ValueError, match="expected abc123"):
+        inspect_static(argv)
+    assert not reports.exists()
