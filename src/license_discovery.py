@@ -89,8 +89,9 @@ def discover_licenses(
     root = Path(source_root).resolve(strict=True)
     top_path = None
     if hdl_result and hdl_result.get("hdl_status") == "detected":
-        paths = hdl_result.get("hdl_evidence", {}).get("paths", [])
-        if len(paths) == 1:
+        hdl_evidence = hdl_result.get("hdl_evidence", {})
+        paths = hdl_evidence.get("paths", [])
+        if hdl_evidence.get("method") == "top_declaration" and len(paths) == 1:
             top_path = paths[0]
     top_expression, top_ambiguous = _top_expression(root, top_path)
     docs, complete = _documents(root)

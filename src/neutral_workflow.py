@@ -93,8 +93,8 @@ def characterize_static(
         result = discover_source_hdl(
             source_root, top=top, sources=sources.get("rtl_files", []),
             overrides=raw.get("source_sets", {}).get("language_overrides", {}),
-            generated=(raw.get("preparation", {}).get("generator") is not None
-                       or bool(sources.get("source_files"))),
+            original_sources=sources.get("source_files"),
+            generated=raw.get("preparation", {}).get("generator") is not None,
         )
     if source_revision_verified:
         result.update(discover_licenses(source_root, inputs, result))

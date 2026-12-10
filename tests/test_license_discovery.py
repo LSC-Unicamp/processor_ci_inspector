@@ -50,6 +50,21 @@ def test_top_spdx_expression_overrides_root_document(tmp_path, monkeypatch):
     assert result["license_evidence"]["paths"] == ["rtl/cpu.sv"]
 
 
+def test_framework_evidence_is_not_a_top_declaration_for_license_scoping(tmp_path, monkeypatch):
+    root, inputs, _ = _fixture(tmp_path)
+    generator = root / "rtl" / "Generator.scala"
+    generator.write_text("// SPDX-License-Identifier: Apache-2.0\nclass Generator")
+    (root / "LICENSE").write_text("root text")
+    monkeypatch.setattr(license_discovery, "_document_ids", lambda _: ["MIT"])
+    evidence = {
+        "hdl_status": "detected",
+        "hdl_evidence": {"method": "original_source_framework", "paths": ["rtl/Generator.scala"]},
+    }
+    result = license_discovery.discover_licenses(root, inputs, evidence)
+    assert result["main_license"] == "MIT"
+    assert result["license_evidence"]["scope"] == "repository"
+
+
 def test_conflicting_root_texts_and_invalid_spdx_stay_ambiguous(tmp_path, monkeypatch):
     root, inputs, hdl = _fixture(tmp_path)
     (root / "LICENSE").write_text("one")

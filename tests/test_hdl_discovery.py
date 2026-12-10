@@ -10,14 +10,14 @@ from src.hdl_discovery import discover_direct_hdl
 from src.neutral_input import load_inspector_inputs
 
 
-def _inputs(tmp_path, files, *, top="cpu", original=None, overrides=None):
+def _inputs(tmp_path, files, *, top="cpu", original=None, overrides=None, generator=False):
     root = tmp_path / "checkout"
     root.mkdir(parents=True)
     for path, contents in files.items():
         target = root / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(contents, encoding="utf-8")
-    sources = {"files": list(files)}
+    sources = {"files": [path for path in files if path not in (original or [])]}
     if original is not None:
         sources["source_files"] = original
     if overrides:
@@ -26,6 +26,8 @@ def _inputs(tmp_path, files, *, top="cpu", original=None, overrides=None):
            "config_key": "sample", "name": "Sample", "folder": "sample",
            "repository": "https://example.invalid/sample", "source_revision": "abc123",
            "source_sets": sources, "elaboration": {"top": top}}
+    if generator:
+        doc["preparation"] = {"generator": {}}
     config = tmp_path / "sample.json"
     config.write_text(json.dumps(doc), encoding="utf-8")
     inputs = load_inspector_inputs(
@@ -66,12 +68,76 @@ def test_ambiguous_or_missing_top_remains_unresolved(tmp_path):
     assert discover_direct_hdl(inputs2, root2)["hdl_evidence"]["reason"] == "top_absent"
 
 
-def test_authored_generator_sources_do_not_become_generated_rtl_language(tmp_path):
+def test_missing_authored_sources_do_not_become_generated_rtl_language(tmp_path):
     inputs, root = _inputs(tmp_path, {"cpu.sv": "module cpu; endmodule"},
-                           original=["build.scala"])
+                           original=["build.scala"], generator=True)
     result = discover_direct_hdl(inputs, root)
     assert result["main_hdl"] is None
-    assert result["hdl_evidence"]["reason"] == "authored_source_framework_analysis_pending"
+    assert result["generated_rtl"] is True
+    assert result["simulation_hdls"] == ["SystemVerilog"]
+    assert result["hdl_evidence"]["original_source_errors"] == {"build.scala": "source_missing"}
+
+
+def test_original_framework_does_not_require_generated_top_name_or_order(tmp_path):
+    files = {
+        "Original.scala": "import chisel3._\nclass Original extends Module",
+        "Helper.scala": "package helper\nclass Helper",
+        "generated.v": "module cpu; endmodule",
+    }
+    inputs, root = _inputs(tmp_path, files, original=["Helper.scala", "Original.scala", "Original.scala"])
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] == "Scala (Chisel)"
+    assert result["generated_rtl"] is True
+    assert result["simulation_hdls"] == ["Verilog"]
+    assert result["other_hdls"] == []
+    assert result["hdl_evidence"]["paths"] == ["Original.scala"]
+    assert result["hdl_evidence"]["source_role"] == "authored_original"
+
+    reordered, other_root = _inputs(tmp_path / "other", files, original=["Original.scala", "Helper.scala"])
+    assert discover_direct_hdl(reordered, other_root) == result
+
+
+def test_competing_frameworks_remain_ambiguous(tmp_path):
+    inputs, root = _inputs(tmp_path, {
+        "one.scala": "import chisel3._\nclass One extends Module",
+        "two.scala": "import spinal.core._\nclass Two extends Component",
+        "cpu.sv": "module cpu; endmodule",
+    }, original=["one.scala", "two.scala"])
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] is None
+    assert result["hdl_status"] == "ambiguous"
+    assert result["hdl_evidence"]["framework_candidates"] == {
+        "Scala (Chisel)": ["one.scala"], "SpinalHDL": ["two.scala"],
+    }
+    assert result["simulation_hdls"] == ["SystemVerilog"]
+
+
+@pytest.mark.parametrize(("original", "reason"), [
+    (None, "original_sources_absent"), ([], "original_sources_empty"),
+    (["notes.scala"], "original_framework_unrecognized"),
+])
+def test_explicit_generator_without_framework_keeps_simulation_language(tmp_path, original, reason):
+    files = {"cpu.sv": "module cpu; endmodule"}
+    if original:
+        files[original[0]] = "package ordinary\nclass Module"
+    inputs, root = _inputs(tmp_path, files, original=original, generator=True)
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] is None
+    assert result["generated_rtl"] is True
+    assert result["simulation_hdls"] == ["SystemVerilog"]
+    assert result["hdl_evidence"]["reason"] == reason
+
+
+def test_authored_rtl_top_is_direct_evidence_with_separate_simulation_sources(tmp_path):
+    inputs, root = _inputs(tmp_path, {
+        "original.v": "module cpu; endmodule",
+        "driver.sv": "module driver; endmodule",
+    }, original=["original.v"])
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] == "Verilog"
+    assert result["generated_rtl"] is False
+    assert result["simulation_hdls"] == ["SystemVerilog"]
+    assert result["hdl_evidence"]["source_role"] == "authored_original"
 
 
 def test_saved_direct_result_can_be_checked_by_reference_csv(tmp_path):

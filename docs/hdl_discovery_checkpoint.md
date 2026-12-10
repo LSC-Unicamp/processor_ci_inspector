@@ -1,12 +1,15 @@
-# First static HDL checkpoint
+# Static HDL checkpoints
+
+## Direct RTL and normal workflow
 
 `src/hdl_discovery.py` identifies the original HDL for a resolved direct-RTL
 job only when exactly one selected source declares the configured top. It
 recognizes Verilog/SystemVerilog modules and VHDL entities, honors neutral
 language overrides, masks comments and strings, and retains an unresolved
-result for absent or duplicate top declarations. Authored generator sources
-remain unresolved until framework evidence is implemented; the language of
-generated simulation RTL is not claimed as the original HDL.
+result for absent or duplicate top declarations. The normal neutral workflow
+preserves static evidence through preparation and simulation failures. See
+the [neutral input checkpoint](neutral_input_checkpoint.md) for the normal
+Ibex run.
 
 The static-only command saves a compact HDL and License report without invoking
 a simulator or overwriting an existing report:
@@ -27,12 +30,71 @@ On the pinned published ibex v1.0 document and source revision
 `ibex_top` in `rtl/ibex_top.sv` and reported `SystemVerilog`. The 202-row CSV
 evaluator reported **one HDL match, zero discrepancies, four unavailable
 reviewed fields and seven unreviewed new fields** for this single static-only
-report. It makes no license, XLEN, datapath, superscalar, simulation or
-behavioral claim.
+report. The later combined static and normal workflow reports are recorded
+in the [License checkpoint](license_discovery_checkpoint.md) and the
+[neutral input checkpoint](neutral_input_checkpoint.md).
 
-This is a bounded initial HDL result, not completion of the HDL subplan. It
-does not yet classify Chisel/Scala, SpinalHDL, Bluespec or Python generators,
-does not handle escaped Verilog identifiers or arbitrary parser constructs,
-and is not wired into the normal Inspector run. The next integration step
-must keep static characterization separate from simulator routing, then use
-the same CSV comparison against saved normal-run labels.
+## HDL 2B original framework recognition
+
+Inspector now inspects only the configured authored files for original
+framework evidence. It recognizes Chisel and SpinalHDL from Scala imports or
+qualified symbols used in hardware definitions. It parses Python ASTs for
+supported imports and hardware constructs, and recognizes Bluespec dialects
+through source syntax. Ordinary Scala and Python, intermediate files and
+unavailable evidence leave the original HDL unresolved. Multiple supported
+frameworks remain ambiguous. Analysis deduplicates authored paths and
+emits evidence paths in lexical order because source ordering does not affect
+framework identity. The original and simulation lists in the effective job
+retain their configured order.
+
+`generated_rtl` describes the implementation route supported by the config
+or the authored framework evidence. `simulation_hdls` describes the expected
+languages of the selected simulation paths, including unavailable paths.
+The normal report's `simulation` state and reason record whether those paths
+were available and simulation could run.
+
+The test corpus covers Chisel, SpinalHDL, both Bluespec dialects, Amaranth,
+nMigen, Migen, MyHDL, PyRTL and PyMTL3. The recognizers are bounded lexical
+and AST checks. Framework analysis reads at most 512 candidate files,
+4 MiB per file and 64 MiB in total. Full language and scope resolution,
+arbitrary framework constructs and externally supplied generation-entry disambiguation remain
+outside this gate. License evidence from original generator sources remains
+an open License gate. Escaped direct-RTL identifiers, preprocessing-aware
+top selection and broader HDL aggregation are separate work.
+
+### Pinned comparison
+
+Four temporary neutral v1.1 documents projected the checkout folder,
+repository, configured top, ordered files, authored sources and include
+directories from RV-Bench revision
+`bc479527debe00bee704f16a86b2ae739114adad`. Each document used the corresponding
+checkout HEAD as its source pin. All the configured authored files were
+tracked at those pins. The prepared VexRiscv Verilog already existed locally
+with SHA-256 `465818cbe2ff15dce9fc73f1508b9513eb5eefdaa8700ed75757ca7001167b8f`.
+
+| Config | Checkout revision | Main HDL | Simulation HDLs | Present simulation sources |
+| --- | --- | --- | --- | --- |
+| VexRiscv | `2130484fe93c04edc0f17a4991108fdef9db89b3` | SpinalHDL | Verilog | 1/1 |
+| flute_minimal | `9b2b056527429e509c719c417a588b3ea594949b` | Bluespec | Verilog | 17/29 |
+| minerva | `6109879ea78c7f026ef42dc8ad7ae7780ab95ca1` | Python (Amaranth) | Verilog | 0/1 |
+| sodor_1stage | `e5638c39e5750ea98527547fbc3f9d269c451f3a` | Scala (Chisel) | Verilog, SystemVerilog | 1/2 |
+
+```sh
+python src/main.py --input-format neutral --frontend verilator -b \
+  -d /path/to/RV-Bench/cores -c /path/to/neutral-fixtures \
+  -t /path/to/empty-wrapper-directory -o /path/to/reports
+python scripts/compare_reference_csv.py --reports-dir /path/to/reports \
+  --configs VexRiscv flute_minimal minerva sodor_1stage
+```
+
+The normal CLI used Verilator 5.054 for frontend identification. VexRiscv
+stopped at wrapper selection in this static gate and the other three runs
+stopped at missing simulation files. The static-only command also completed
+for VexRiscv. The first unavailable simulation files were
+`src_Core/CPU/mkCPU.v` for Flute, `minerva_cpu.v` for Minerva, and `Top.v`
+for Sodor. These reports contain static classification evidence.
+
+The baseline at `316bb5d` had four license matches and four unavailable HDL
+fields. This checkpoint reports eight matches (four HDL and four license),
+zero discrepancies, twelve unavailable dynamic fields and twenty-eight
+unreviewed fields. Coverage is four reports in the 202-row reference.

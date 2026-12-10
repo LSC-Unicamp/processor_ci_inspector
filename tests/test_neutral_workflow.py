@@ -117,6 +117,26 @@ def test_missing_prepared_include_keeps_static_findings(neutral_run):
     assert labels["simulation"]["frontend_invocations"] == []
 
 
+def test_missing_generated_rtl_keeps_authored_framework_label(neutral_run):
+    source, config, args, env, report = neutral_run
+    document = json.loads(config.read_text())
+    document["source_sets"]["source_files"] = ["Original.scala"]
+    document["preparation"] = {"generator": {}}
+    config.write_text(json.dumps(document))
+    (source / "Original.scala").write_text("import spinal.core._\nclass Original extends Component")
+    (source / "selected.sv").unlink()
+
+    result = subprocess.run(args, env=env, capture_output=True, text=True, timeout=15)
+    assert result.returncode == 1, result.stdout + result.stderr
+    labels = json.loads(report.read_text())["sample"]
+    assert labels["main_hdl"] == "SpinalHDL"
+    assert labels["generated_rtl"] is True
+    assert labels["simulation_hdls"] == ["SystemVerilog"]
+    assert labels["hdl_evidence"]["paths"] == ["Original.scala"]
+    assert labels["simulation"]["phase"] == "input_resolution"
+    assert "missing_source" in labels["simulation"]["reason"]
+
+
 def test_cli_timeout_keeps_neutral_static_labels_and_killed_frontend_argv(neutral_run):
     _, config, args, env, report = neutral_run
     document = json.loads(config.read_text())

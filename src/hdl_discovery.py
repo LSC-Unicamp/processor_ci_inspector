@@ -1,10 +1,15 @@
-"""Conservative HDL identification for a resolved direct-RTL Inspector job."""
+"""Conservative original and simulation HDL identification."""
 
 from __future__ import annotations
 
 import re
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
+
+if __package__:
+    from .hdl_frameworks import recognize_frameworks
+else:
+    from hdl_frameworks import recognize_frameworks
 
 if TYPE_CHECKING:
     from .neutral_input import InspectorInputs
@@ -17,6 +22,10 @@ _OVERRIDES = {"verilog": "Verilog", "systemverilog": "SystemVerilog",
 _VERILOG_TOP = re.compile(r"\bmodule\s+(?:automatic\s+)?([a-zA-Z_][\w$]*)\b")
 _VHDL_TOP = re.compile(r"\bentity\s+([a-zA-Z][\w]*)\s+is\b", re.IGNORECASE)
 _MAX_SOURCE_BYTES = 4 * 1024 * 1024
+_FRAMEWORK_SUFFIXES = {".scala", ".py", ".bsv", ".bs"}
+_MAX_FRAMEWORK_SOURCES = 512
+_MAX_FRAMEWORK_BYTES = 64 * 1024 * 1024
+_MAX_EVIDENCE_PATHS = 8
 
 
 def _code_only(text: str, *, vhdl: bool) -> str:
@@ -68,54 +77,47 @@ def _language(path: str, overrides: dict[str, str]) -> str | None:
     return _EXTENSIONS.get(Path(path).suffix.lower())
 
 
-def discover_direct_hdl(inputs: InspectorInputs, source_root: str | Path) -> dict[str, Any]:
-    """Return a main HDL only when one selected source declares the top.
+def _read_source(root: Path, path: str, limit: int = _MAX_SOURCE_BYTES) -> tuple[str | None, str | None]:
+    try:
+        source = (root / path).resolve(strict=True)
+        if not source.is_relative_to(root):
+            return None, "source_outside_root"
+        if not source.is_file():
+            return None, "source_not_regular_file"
+        if source.stat().st_size > limit:
+            return None, "source_byte_limit"
+        with source.open("rb") as handle:
+            content = handle.read(limit + 1)
+        if len(content) > limit:
+            return None, "source_byte_limit"
+        return content.decode("utf-8"), None
+    except FileNotFoundError:
+        return None, "source_missing"
+    except (OSError, UnicodeError):
+        return None, "source_unreadable"
 
-    Authored generator sources require a separate framework analysis. Missing,
-    oversized, unreadable or multiply declared tops remain unresolved.
-    """
+
+def discover_direct_hdl(inputs: InspectorInputs, source_root: str | Path) -> dict[str, Any]:
+    """Identify the original HDL and retain separate simulation languages."""
     return discover_source_hdl(
         source_root, top=inputs.raw["top"], sources=inputs.simulation_sources,
         overrides=inputs.language_overrides,
-        generated=inputs.generated or bool(inputs.original_sources),
+        original_sources=inputs.original_sources, generated=inputs.generated,
     )
 
 
-def discover_source_hdl(
-    source_root: str | Path, *, top: str | None, sources: list[str],
-    overrides: dict[str, str], generated: bool,
-) -> dict[str, Any]:
-    source_languages = [(path, _language(path, overrides)) for path in sources]
-    result: dict[str, Any] = {"main_hdl": None, "hdl_status": "unresolved",
-                              "other_hdls": [], "simulation_hdls": list(dict.fromkeys(
-                                  language for _, language in source_languages if language)),
-                              "hdl_evidence": {"top": top, "paths": []}}
-    if generated:
-        result["hdl_evidence"]["reason"] = "authored_source_framework_analysis_pending"
-        return result
+def _find_top(
+    root: Path, top: str | None, source_languages: list[tuple[str, str | None]],
+) -> tuple[list[tuple[str, str]], str | None]:
     if top is None:
-        result["hdl_evidence"]["reason"] = "top_unresolved"
-        return result
+        return [], "top_unresolved"
     declarations: list[tuple[str, str]] = []
-    root = Path(source_root).resolve()
     for path, language in source_languages:
         if language is None:
-            result["hdl_evidence"]["reason"] = "unsupported_simulation_source_language"
-            return result
-        try:
-            source = (root / path).resolve(strict=True)
-            size = source.stat().st_size
-        except OSError:
-            result["hdl_evidence"]["reason"] = "source_unavailable_or_outside_root"
-            return result
-        if not source.is_relative_to(root) or size > _MAX_SOURCE_BYTES:
-            result["hdl_evidence"]["reason"] = "source_unavailable_or_outside_root"
-            return result
-        try:
-            text = source.read_text(encoding="utf-8")
-        except (OSError, UnicodeError):
-            result["hdl_evidence"]["reason"] = "source_unreadable"
-            return result
+            return [], "unsupported_simulation_source_language"
+        text, error = _read_source(root, path)
+        if text is None:
+            return [], error
         code = _code_only(text, vhdl=language == "VHDL")
         parser = _VHDL_TOP if language == "VHDL" else _VERILOG_TOP
         for declaration in parser.finditer(code):
@@ -124,15 +126,82 @@ def discover_source_hdl(
                 top.casefold() if language == "VHDL" else top
             ):
                 declarations.append((path, language))
-    if len(declarations) == 1:
+    if not declarations:
+        return [], "top_absent"
+    return declarations, "top_ambiguous" if len(declarations) > 1 else None
+
+
+def _framework_evidence(
+    root: Path, originals: list[str],
+) -> tuple[dict[str, list[str]], dict[str, str]]:
+    paths = [path for path in originals if Path(path).suffix.lower() in _FRAMEWORK_SUFFIXES]
+    candidates: dict[str, list[str]] = {}
+    errors: dict[str, str] = {}
+    remaining = _MAX_FRAMEWORK_BYTES
+    if len(paths) > _MAX_FRAMEWORK_SOURCES:
+        errors[paths[_MAX_FRAMEWORK_SOURCES]] = "framework_source_limit"
+    for path in paths[:_MAX_FRAMEWORK_SOURCES]:
+        if remaining <= 0:
+            errors[path] = "framework_byte_limit"
+            break
+        text, error = _read_source(root, path, min(remaining, _MAX_SOURCE_BYTES))
+        if error is not None:
+            errors[path] = error
+            continue
+        remaining -= len(text.encode("utf-8"))
+        for framework in sorted(recognize_frameworks(path, text)):
+            candidates.setdefault(framework, []).append(path)
+    return candidates, errors
+
+
+def discover_source_hdl(
+    source_root: str | Path, *, top: str | None, sources: list[str],
+    overrides: dict[str, str], original_sources: list[str] | None, generated: bool,
+) -> dict[str, Any]:
+    simulation = [(path, _language(path, overrides)) for path in sources]
+    evidence: dict[str, Any] = {"top": top, "paths": []}
+    result: dict[str, Any] = {
+        "main_hdl": None, "hdl_status": "unresolved", "other_hdls": [],
+        "simulation_hdls": list(dict.fromkeys(language for _, language in simulation if language)),
+        "generated_rtl": True if generated else None, "hdl_evidence": evidence,
+    }
+    root = Path(source_root).resolve()
+    originals = sorted(set(original_sources or []))
+    conventional = [(path, language) for path in originals
+                    if (language := _language(path, overrides))]
+    frameworks, errors = _framework_evidence(root, originals)
+    direct_sources = conventional if originals else simulation
+    declarations, reason = _find_top(root, top, direct_sources) if not generated else ([], None)
+
+    if errors:
+        evidence["original_source_errors"] = dict(list(errors.items())[:_MAX_EVIDENCE_PATHS])
+        evidence["original_source_error_count"] = len(errors)
+    if frameworks:
+        evidence["framework_candidates"] = {
+            framework: paths[:_MAX_EVIDENCE_PATHS] for framework, paths in sorted(frameworks.items())
+        }
+    if len(frameworks) > 1 or (frameworks and declarations):
+        result["hdl_status"] = "ambiguous"
+        evidence["reason"] = "competing_original_hdl_evidence"
+    elif frameworks and not errors:
+        framework, paths = next(iter(frameworks.items()))
+        result.update(main_hdl=framework, hdl_status="detected", generated_rtl=True)
+        evidence.update(method="original_source_framework", source_role="authored_original",
+                        paths=paths[:_MAX_EVIDENCE_PATHS])
+    elif errors:
+        evidence["reason"] = "original_source_analysis_incomplete"
+    elif len(declarations) == 1:
         path, language = declarations[0]
-        result["main_hdl"] = language
-        result["hdl_status"] = "detected"
-        result["hdl_evidence"].update(paths=[path], method="top_declaration",
-                                      source_role="simulation_direct_rtl")
+        result.update(main_hdl=language, hdl_status="detected", generated_rtl=False)
+        evidence.update(paths=[path], method="top_declaration",
+                        source_role="authored_original" if originals else "simulation_direct_rtl")
+    elif generated or (originals and not conventional):
+        if original_sources is None:
+            evidence["reason"] = "original_sources_absent"
+        elif not original_sources:
+            evidence["reason"] = "original_sources_empty"
+        else:
+            evidence["reason"] = "original_framework_unrecognized"
     else:
-        result["hdl_evidence"].update(
-            paths=[path for path, _ in declarations],
-            reason="top_absent" if not declarations else "top_ambiguous",
-        )
+        evidence.update(paths=[path for path, _ in declarations], reason=reason)
     return result
