@@ -30,6 +30,11 @@ python3 -m venv env
 pip install -r requirements.txt
 ```
 
+The neutral configuration route also uses the shared ProcessorCI contract
+package. In a source workspace with both repositories, install it with
+`pip install -e /path/to/processor_ci_configuration_contracts`. Legacy flat
+input remains on its existing route during the staged migration.
+
 Activate the virtual environment before running the tool in a new shell:
 
 ```bash
