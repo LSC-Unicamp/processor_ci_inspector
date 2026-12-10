@@ -98,3 +98,28 @@ The baseline at `316bb5d` had four license matches and four unavailable HDL
 fields. This checkpoint reports eight matches (four HDL and four license),
 zero discrepancies, twelve unavailable dynamic fields and twenty-eight
 unreviewed fields. Coverage is four reports in the 202-row reference.
+
+## HDL 3A ordered native GHDL prerequisite
+
+On `gabcro/inspector-orca-parallel`, commits `c97623a` and `ab8f4b9`
+carry the neutral GHDL multi-library build increment. The resolved
+`rtl_files` order now drives one actual `ghdl -a` invocation per source,
+with its configured VHDL library, before Cocotb imports the native
+`processorci_top` wrapper, elaborates, and runs. The selected frontend
+executable and `--std`/stage flags reach those commands. This replaces
+Cocotb's per-library variable grouping, which does not preserve order
+when libraries interleave.
+
+The controlled `tests/test_neutral_makefile.py` run passed 8/8 under pinned
+Cocotb 2.1.0 and installed Cocotb 2.0.1 with GHDL 6.0.0. Its fixture has
+`support`, `aux`, `support`, `aux`, then `work` source dependencies; captured
+frontend argv showed that exact analysis sequence, followed by wrapper
+import, elaboration and simulation. The existing work-library smoke and
+invalid-library/mismatched-wrapper checks also passed. `nvc` is unavailable
+on this host, so NVC execution is unverified.
+
+This is a native build and order checkpoint, not the full HDL 3A gate:
+the fixture does not exercise processor clock/reset or memory communication,
+and no pinned real VHDL processor was simulated. No 202-row CSV comparison
+applies to this synthetic fixture; the static HDL matches above remain
+separate from simulation and waveform evidence.
