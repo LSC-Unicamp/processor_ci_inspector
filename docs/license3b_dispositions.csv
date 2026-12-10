@@ -2,11 +2,11 @@ config,folder,source_head,reference,assessment,new_main,new_status,old_types,dis
 AUK-V-Aethia,AUK-V-Aethia,3d54f827367b11d6d53fa45d998af3fdb5a11341,GPL-3.0,supported,,unrecognized,GPLv3,document_raw_expected_unverified,true
 AdamRiscv,AdamRiscv,8bcbb59e043389c3679ed03fade410bc8ef75e3d,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,false
 Anfield,Anfield,81fd184e0c68f2f40647567e6f1b2a8ff2c72a7d,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,false
-Aquila,Aquila,2e3cdbb2f2e9b794d8eebe3278250f52ecc2acb6,BSD-3-Clause,supported,,unrecognized,Custom License | Apache 2.0 | MIT,document_raw_expected_unverified,false
+Aquila,Aquila,2e3cdbb2f2e9b794d8eebe3278250f52ecc2acb6,BSD-3-Clause,supported,BSD-3-Clause,inferred,Custom License | Apache 2.0 | MIT,reviewed_reference_agreement,false
 Baby-Risco-5,Baby-Risco-5,d1528b789bbc314b9b6410f4d142c16c1653387d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT,readme_notice_unresolved,true
-Cores-VeeR-EH1,Cores-VeeR-EH1,d04b1c7ae675a63dc4307cacfd10547ec937b928,Apache-2.0,supported,,unrecognized,Apache 2.0,readme_notice_unresolved,false
-Cores-VeeR-EH2,Cores-VeeR-EH2,5299cd1df0710bd672a17cb9774b375ff81762bc,Apache-2.0,supported,,unrecognized,Apache 2.0,readme_notice_unresolved,false
-Cores-VeeR-EL2,Cores-VeeR-EL2,aefefae20b77fa61ba306bff36a72f42ae4cc028,Apache-2.0,supported,,unrecognized,Apache 2.0,readme_notice_unresolved,false
+Cores-VeeR-EH1,Cores-VeeR-EH1,d04b1c7ae675a63dc4307cacfd10547ec937b928,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,false
+Cores-VeeR-EH2,Cores-VeeR-EH2,5299cd1df0710bd672a17cb9774b375ff81762bc,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,false
+Cores-VeeR-EL2,Cores-VeeR-EL2,aefefae20b77fa61ba306bff36a72f42ae4cc028,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,false
 Croc,Croc,b301ef4439ab9b55322d2ac31d672fdcc67bc0c6,SHL-0.51,supported,SHL-0.51,inferred,Solderpad | Apache 2.0,reviewed_reference_agreement,false
 Evensgn_RISC-V-CPU,Evensgn_RISC-V-CPU,bdd2d7c9e6a8954d6eae98a0b73f4c52ce2d2bbb,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
 F03x,F03x,c8d82f8b97530aabd5bd11cbb5dc4f0a9dee8a81,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
@@ -44,9 +44,9 @@ RISCV_Three_Stage,RISCV_Three_Stage,d230098fd16a090c8454f97d063be2825c52c045,N/A
 RISCV_Verilog,RISCV_Verilog,97ea98c56025b86e36ccf723ca482a275cf58b95,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
 RISCuinho,RISCuinho,02ec99a8aae9d645face41c4d4e27f8529bf6f80,BSD-3-Clause,supported,,unrecognized,Custom License | LGPLv2.1,document_raw_expected_unverified,true
 RPU,RPU,200284e361c667f21fb571809050ba4e0343d7ce,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
-RS5,RS5,b2351f0e8377318f62b6298bfe55740d451cb055,MIT,supported,,unrecognized,MIT | Apache 2.0 | Custom License,document_raw_expected_unverified,false
-RS5_max,RS5,b2351f0e8377318f62b6298bfe55740d451cb055,MIT,supported,,unrecognized,MIT | Apache 2.0 | Custom License,document_raw_expected_unverified,false
-RS5_min,RS5,b2351f0e8377318f62b6298bfe55740d451cb055,MIT,supported,,unrecognized,MIT | Apache 2.0 | Custom License,document_raw_expected_unverified,false
+RS5,RS5,b2351f0e8377318f62b6298bfe55740d451cb055,MIT,supported,MIT,inferred,MIT | Apache 2.0 | Custom License,reviewed_reference_agreement,false
+RS5_max,RS5,b2351f0e8377318f62b6298bfe55740d451cb055,MIT,supported,MIT,inferred,MIT | Apache 2.0 | Custom License,reviewed_reference_agreement,false
+RS5_min,RS5,b2351f0e8377318f62b6298bfe55740d451cb055,MIT,supported,MIT,inferred,MIT | Apache 2.0 | Custom License,reviewed_reference_agreement,false
 RV12,RV12,526bd14da6f6eb0bf04460d5d50519f61bcbc84a,LicenseRef-RoaLogic-NonCommercial,supported,,unrecognized,Custom License,readme_notice_unresolved,false
 RV32IC-CPU,RV32IC-CPU,39e1a0feb10108be15045ac6ecf0bda6b8a0b5b2,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
 RV32i-Verilog,RV32i-Verilog,99ec0f905897598863f064d414363952807314c6,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true

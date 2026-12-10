@@ -20,11 +20,14 @@ published configs mapped to 176 accessible Git checkouts; every row records
 the full checkout HEAD and config SHA-256, and no tracked checkout changes
 were found. The independent `license_audit.csv` SHA-256 was
 `c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6`.
-That audit was prepared in a separate release survey; the saved row pins do
-not by themselves prove byte identity between its survey tree and these
-checkouts. The audit's 173 `supported` values therefore measure **reference
-agreement** here, while exact local representative reviews support a smaller
-accuracy denominator.
+That audit was prepared in a separate release survey. The independent
+read-only verifier at `8d83db6` compared survey and current trees: all
+202 config bytes, all 176 checkout HEADs, and all 191 cited files in the
+173 `supported` audit rows match exactly. See
+`docs/license3b_source_identity.md`. This excludes source drift for cited
+evidence, but does not prove the audit's legal interpretation. Its 173
+`supported` values therefore measure **reference agreement** here; exact
+local representative reviews support the smaller accuracy denominator.
 
 Eight representative configurations were checked first: Ibex, PicoRV32,
 SERV, CV32E40X, NEORV32, Rocket Chip, VexRiscv and Croc. Two same-input runs
@@ -98,17 +101,31 @@ is unresolved; and airisc_core_complex has an explicit top-source
 `Apache-2.0 WITH SHL-2.1` expression while the CSV has bare `SHL-2.1`
 (an exception ID, not a standalone license expression). The 28 `N/A` rows
 split into 23 undetected and five unrecognized evidence rows. None of these
-counts is a legal accuracy percentage. Source-level differences from the
-separate audit snapshot and the 84 strict-text misses still require reviewed
-adjudication before claiming no unexplained confirmed-baseline regression.
+counts is a legal accuracy percentage. Source drift of cited evidence is
+excluded by `8d83db6`; the 84 strict-text misses and other differences still
+require reviewed interpretation before claiming no unexplained
+confirmed-baseline regression.
 
 ## Gate disposition
 
 The one-time collection, runtime, error accounting and bounded repeatability
-pieces are complete. LICENSE-3B remains **Open** because the 45/173 agreement
-result contains 128 unresolved or discrepant reviewed rows, including 84
-strict-text coverage losses and 29 README-only gaps. The comparison records
-their exact classes; it does not label those cases as detector bugs or silently
-turn a fuzzy nomination into a standard license. Further work should use the
-saved artifact for row-specific reference review and targeted corrections,
-without another broad collection run. The fixed M1/M2 denominator stays 21.
+pieces are complete. The initial 45/173 agreement result left 128 differing
+reviewed rows, including 84 strict-text coverage losses and 29 README-only
+gaps. The comparison records their exact classes; it does not label those
+cases as detector bugs or silently turn a fuzzy nomination into a standard
+license. Further work uses the saved artifact for row-specific review and
+targeted corrections, without another broad collection run. The fixed M1/M2
+denominator stays 21.
+
+The first dominant-class review at `14a0795` pinned three complete MIT,
+BSD-3-Clause and Apache-2.0 source documents, each with a semantic-negative
+control, and reran only seven affected keys. All seven now match the reviewed
+ID. The current merged `docs/license3b_dispositions.csv` has **52/173**
+reference agreements and **121** remaining differences: 80 raw-expected
+strict-text misses, 26 README-only notices, five other/ambiguous raw
+nominations, four with no raw nomination, four without applicable processor
+evidence, one same-tier ambiguity, and one explicit-expression/reference
+disagreement. The raw full-pass JSON remains unchanged; the targeted rows
+are in `docs/license3b_dominant_targeted.json`, with interpretation in
+`docs/license3b_dominant_review.md`. LICENSE-3B remains **Open** on those
+reviewed differences.

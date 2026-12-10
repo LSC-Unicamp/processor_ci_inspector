@@ -1,0 +1,287 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 7,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "14a0795e65673b260283936c6cb1d4f98e819edd",
+  "new_status_counts": {
+    "inferred": 7
+  },
+  "rows": [
+    {
+      "config": "RS5",
+      "config_sha256": "a4d5bda026d545931339c4b33fa092c1951558b8c8ddb9835d7f51187bd12efe",
+      "folder": "RS5",
+      "hdl_status": "detected",
+      "new_main": "MIT",
+      "new_method": "root_license_document",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.14661,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "RingBuffer/LICENSE",
+        "app/coremark/LICENSE.md",
+        "app/riscv-tests/LICENSE",
+        "app/riscv-tests/tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.011148,
+      "old_types": [
+        "MIT",
+        "Apache 2.0",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 19,
+        "rtl_field": "files",
+        "top": "RS5"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "b2351f0e8377318f62b6298bfe55740d451cb055",
+      "tracked_dirty": false
+    },
+    {
+      "config": "RS5_max",
+      "config_sha256": "6ab721c86270bba2f9d9bad97731071d356d012e1ad7ebeb3b9961d28e78b7a5",
+      "folder": "RS5",
+      "hdl_status": "detected",
+      "new_main": "MIT",
+      "new_method": "root_license_document",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.088037,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "RingBuffer/LICENSE",
+        "app/coremark/LICENSE.md",
+        "app/riscv-tests/LICENSE",
+        "app/riscv-tests/tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.009551,
+      "old_types": [
+        "MIT",
+        "Apache 2.0",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 31,
+        "rtl_field": "files",
+        "top": "RS5"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "b2351f0e8377318f62b6298bfe55740d451cb055",
+      "tracked_dirty": false
+    },
+    {
+      "config": "RS5_min",
+      "config_sha256": "974af809a9a4083792d93b23942c0a3796110f3069c73b1dad754ba4b63a7d63",
+      "folder": "RS5",
+      "hdl_status": "detected",
+      "new_main": "MIT",
+      "new_method": "root_license_document",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.065854,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "RingBuffer/LICENSE",
+        "app/coremark/LICENSE.md",
+        "app/riscv-tests/LICENSE",
+        "app/riscv-tests/tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.008129,
+      "old_types": [
+        "MIT",
+        "Apache 2.0",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 19,
+        "rtl_field": "files",
+        "top": "RS5"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "b2351f0e8377318f62b6298bfe55740d451cb055",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Aquila",
+      "config_sha256": "5cfef5d34d1811590973eb966f33e1f5f099b7c6578d31c13fa822cc2dae959e",
+      "folder": "Aquila",
+      "hdl_status": "unresolved",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.064948,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "sw/CoreMark/LICENSE.md",
+        "sw/rtos/FreeRTOS/Demo/RISC-V_RV32_SiFive_HiFive1-RevB_FreedomStudio/freedom-metal/LICENSE",
+        "sw/rtos/FreeRTOS/Demo/RISC-V_RV32_SiFive_HiFive1-RevB_FreedomStudio/freedom-metal/LICENSE.MIT",
+        "sw/rtos/FreeRTOS/License/license.txt",
+        "sw/rtos/FreeRTOS/Test/CMock/CMock/LICENSE.txt",
+        "sw/rtos/FreeRTOS/Test/CMock/CMock/vendor/unity/LICENSE.txt",
+        "sw/rtos/FreeRTOS/Test/litani/NOTICE",
+        "tb/riscv-test-env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.009768,
+      "old_types": [
+        "Custom License",
+        "Apache 2.0",
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 27,
+        "rtl_field": "files",
+        "top": "aquila_top"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "2e3cdbb2f2e9b794d8eebe3278250f52ecc2acb6",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Cores-VeeR-EH1",
+      "config_sha256": "be3a35a3bb427fb2b5a21e07a83024da8921548a9f8ba2bb35f1514fe365232a",
+      "folder": "Cores-VeeR-EH1",
+      "hdl_status": "unresolved",
+      "new_main": "Apache-2.0",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.018372,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.002746,
+      "old_types": [
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 44,
+        "rtl_count": 44,
+        "rtl_field": "files",
+        "top": "veer_wrapper"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "d04b1c7ae675a63dc4307cacfd10547ec937b928",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Cores-VeeR-EH2",
+      "config_sha256": "08491e950b250da0b1e5a2a04d5117ebba52d9bf2171c3c1a89c17662ccdd287",
+      "folder": "Cores-VeeR-EH2",
+      "hdl_status": "unresolved",
+      "new_main": "Apache-2.0",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.015922,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.002754,
+      "old_types": [
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 49,
+        "rtl_count": 50,
+        "rtl_field": "files",
+        "top": "eh2_veer_wrapper"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "5299cd1df0710bd672a17cb9774b375ff81762bc",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Cores-VeeR-EL2",
+      "config_sha256": "b3ae6dd5c1ff57efa31d02a8407e03823dff38c478ce1095ecd0e340fafe2018",
+      "folder": "Cores-VeeR-EL2",
+      "hdl_status": "unresolved",
+      "new_main": "Apache-2.0",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.16806,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "third_party/picolibc/COPYING.GPL2",
+        "third_party/picolibc/COPYING.NEWLIB",
+        "third_party/picolibc/COPYING.picolibc"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.007293,
+      "old_types": [
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 58,
+        "rtl_count": 55,
+        "rtl_field": "files",
+        "top": "el2_veer_wrapper"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "aefefae20b77fa61ba306bff36a72f42ae4cc028",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.661576
+}
