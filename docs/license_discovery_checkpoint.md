@@ -289,17 +289,19 @@ every returned match and accepts only an exact SPDX-ID license title before
 the first match, whitespace between matches, or an exact end-of-terms marker
 after the last match. Appended restrictions beginning `Copyright restrictions:`
 or ending in `license` are also rejected. The inserted restriction is
-unrecognized by the library. This bounded guard cannot inspect semantics
-inside a matched region: for example, the classifier absorbs a copyright-
-prefixed restriction placed before MIT into its MIT match. Such cases still
-need separate review.
+unrecognized by the library. The classifier can back-fill a match from a
+preceding `copyright` token, so the adapter also rejects a matched region
+whose first line is non-notice copyright prose, including the exact
+`Copyright restrictions: No commercial use.` counterexample. This narrow
+metadata check does not inspect arbitrary semantic changes within matched
+license wording or a well-formed copyright notice; those still need review.
 
 The existing discovery corpus validates and preserves explicit `MIT OR
 Apache-2.0`, `MIT AND Apache-2.0`, and `Apache-2.0 WITH SHL-2.1` declarations
 as single expressions. Independent matched texts remain separate IDs, with no
 invented operator. Unknown prose yields no ID. The focused command is
 `python -m pytest -q tests/test_license_text_adapter.py
-tests/test_license_discovery.py` (31 passed). On the pinned checkout documents,
+tests/test_license_discovery.py` (33 passed). On the pinned checkout documents,
 VexRiscv still identifies MIT and CV32E40X still identifies SHL-0.51;
 Ibex and NEORV32 retain their top-source SPDX selections. No pinned
 `main_license` changed, so the 202-row CSV comparison was not rerun. These

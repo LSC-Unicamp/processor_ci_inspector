@@ -292,3 +292,17 @@ def test_unmatched_metadata_wording_cannot_hide_restrictions(tmp_path):
         modified = MIT_TEXT + "\n" + extra + "\n"
         assert [match.id for match in identify_license(modified)] == ["MIT"]
         assert _ids(tmp_path, modified) == []
+
+
+def test_copyright_backfill_cannot_hide_restriction(tmp_path):
+    for prefix in (
+        "Copyright restrictions: No commercial use.",
+        "Copyright policy: Military use is forbidden.",
+        "Copyright notice: No commercial use.",
+        "Copyright 2026 Example: No commercial use.",
+    ):
+        modified = prefix + "\n" + MIT_TEXT
+        matches = identify_license(modified)
+        assert [match.id for match in matches] == ["MIT"]
+        assert matches[0].start == 0
+        assert _ids(tmp_path, modified) == []

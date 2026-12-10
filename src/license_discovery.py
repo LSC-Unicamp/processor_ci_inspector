@@ -239,6 +239,16 @@ def _document_ids(path: Path) -> list[str] | None:
             return []
         if text[cursor:match.start].strip():
             return []
+        # licenseclassifier may back-fill a match from a preceding "copyright"
+        # token. Its returned span can therefore contain unrelated terms.
+        # Reject a non-notice copyright heading at the start of that span.
+        first_line = text[match.start:match.end].lstrip().splitlines()[0].strip()
+        if first_line.lower().startswith("copyright") and (
+            ":" in first_line or not re.match(
+                r"(?i)^copyright\s*(?:\(c\)|©|[12][0-9]{3})(?:\s|$)", first_line
+            )
+        ):
+            return []
         cursor = match.end
     if text[cursor:].strip() not in ("", "END OF TERMS AND CONDITIONS"):
         return []
