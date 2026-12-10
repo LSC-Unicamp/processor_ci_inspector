@@ -7,6 +7,14 @@ prepared source revision, probes the selected frontend version, and calls
 job. The flat compatibility path remains available as `--input-format legacy`,
 which is the CLI default for existing callers.
 
+RV-Bench's `adapters/inspector-rvbench/run.py` still stages flat documents and
+launches this CLI without a format flag, including when
+`RVB_INSPECTOR_DIR` points to a different Inspector checkout.
+`scripts/validate_golden_cases.py`, `scripts/run_cores_from_file.py` and
+`scripts/rerun_forwarding_revision8.py` also omit the flag. Move those
+callers to an explicit flat selection and coordinate the RV-Bench Inspector
+pin before changing the CLI default to neutral.
+
 The neutral report preserves static HDL and License evidence through source
 resolution, preflight, compilation, simulation failures and watchdog
 termination. It records the input and effective job digests, frontend

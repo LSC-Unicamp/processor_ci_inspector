@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shlex
 import shutil
 import subprocess
@@ -37,9 +38,13 @@ def source_revision(source_root: Path, requested: str | None) -> str:
     if not source_root.is_dir():
         raise FileNotFoundError(f"prepared source root is missing: {source_root}")
     if (source_root / ".git").exists():
-        actual = subprocess.check_output(
-            ["git", "-C", str(source_root), "rev-parse", "HEAD"], text=True,
-        ).strip()
+        environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        checkout, actual = subprocess.check_output(
+            ["git", "-C", str(source_root), "rev-parse", "--show-toplevel", "HEAD"],
+            env=environment, text=True, timeout=10,
+        ).splitlines()
+        if Path(checkout).resolve() != source_root.resolve():
+            raise ValueError(f"Git checkout root differs from prepared source root: {checkout}")
         if requested is not None and requested != actual:
             raise ValueError(f"prepared checkout is at {actual}, expected {requested}")
         return actual
@@ -54,7 +59,7 @@ def frontend_identity(frontend: str) -> tuple[Path, str]:
         raise FileNotFoundError(f"required Inspector frontend is unavailable: {frontend}")
     path = Path(binary).absolute()
     version = subprocess.run(
-        [str(path), "--version"], check=True, capture_output=True, text=True,
+        [str(path), "--version"], check=True, capture_output=True, text=True, timeout=10,
     ).stdout.strip()
     if not version:
         raise ValueError(f"{frontend} returned no version information")

@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from src.neutral_workflow import source_revision
+
 
 @pytest.fixture
 def neutral_run(tmp_path):
@@ -55,7 +57,9 @@ def neutral_run(tmp_path):
         "case \"$1\" in\n"
         "  --version) echo 'Verilator 5.054 test fixture';;\n"
         "  -getenv) echo /unused;;\n"
-        "  -cc) if [ -n \"$INSPECTOR_TEST_HANG\" ]; then exec sleep 15; fi; exit 7;;\n"
+        "  -cc) if [ -n \"$INSPECTOR_TEST_TRUNCATE\" ]; then\n"
+        "         printf '{' > \"$INSPECTOR_TEST_TRUNCATE\"; exec sleep 15\n"
+        "       fi; exit 7;;\n"
         "esac\n",
         encoding="utf-8",
     )
@@ -121,7 +125,7 @@ def test_cli_timeout_keeps_neutral_static_labels_and_killed_frontend_argv(neutra
         "review_target": "watchdog behavior", "timeout_seconds": 2,
     }}
     config.write_text(json.dumps(document))
-    env["INSPECTOR_TEST_HANG"] = "1"
+    env["INSPECTOR_TEST_TRUNCATE"] = str(report)
 
     result = subprocess.run(args, env=env, capture_output=True, text=True, timeout=15)
     assert result.returncode == 1, result.stdout + result.stderr
@@ -132,3 +136,32 @@ def test_cli_timeout_keeps_neutral_static_labels_and_killed_frontend_argv(neutra
     assert labels["simulation"]["hard_timeout_seconds"] == 2
     assert labels["simulation"]["descendants_reaped"]
     assert any(call["argv"][1] == "-cc" for call in labels["simulation"]["frontend_invocations"])
+
+
+def test_prepared_git_revision_ignores_other_checkout_and_rejects_parent(tmp_path, monkeypatch):
+    def initialize(name):
+        checkout = tmp_path / name
+        checkout.mkdir()
+        subprocess.run(["git", "-C", str(checkout), "init", "-q"], check=True)
+        subprocess.run(
+            ["git", "-C", str(checkout), "-c", "user.email=test@example.invalid",
+             "-c", "user.name=Inspector", "commit", "-qm", name, "--allow-empty"],
+            check=True,
+        )
+        revision = subprocess.check_output(
+            ["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True,
+        ).strip()
+        return checkout, revision
+
+    checkout, revision = initialize("prepared")
+    other_checkout, other_revision = initialize("other")
+    monkeypatch.setenv("GIT_DIR", str(other_checkout / ".git"))
+    monkeypatch.setenv("GIT_WORK_TREE", str(other_checkout))
+    assert source_revision(checkout, None) == revision
+    with pytest.raises(ValueError, match="expected"):
+        source_revision(checkout, other_revision)
+
+    nested_root = checkout / "subdir"
+    nested_root.mkdir()
+    with pytest.raises(ValueError, match="prepared archive requires"):
+        source_revision(nested_root, None)

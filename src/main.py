@@ -42,6 +42,7 @@ NEUTRAL_EXECUTION_DEFAULTS = {
     "idle_timeout_seconds": DEFAULT_CORE_IDLE_TIMEOUT_SECONDS,
 }
 NEUTRAL_EXECUTION_POLICY_VERSION = "1.0.0"
+NEUTRAL_PRE_SIMULATION_LABELS = "labels_before_simulation.json"
 
 
 def _run_pre_script_if_sources_missing(directory: str, config: dict) -> None:
@@ -114,10 +115,10 @@ def _write_core_progress(
     return record
 
 
-def _read_core_progress(path: Path) -> Optional[dict]:
+def _read_json_object(path: Path) -> Optional[dict]:
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeError, json.JSONDecodeError):
         return None
     return value if isinstance(value, dict) else None
 
@@ -285,7 +286,7 @@ def _run_neutral_core(directory, output_dir, top_dir, ollama_flag,
         labels["inspection_input"]["source_revision"] = revision
         if pin is not None and revision != pin:
             raise ValueError(f"prepared checkout is at {revision}, expected configured revision {pin}")
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
         labels.update(characterize_static(source_root, None, core=neutral.core,
                                           source_revision_verified=False))
         _write_label_data(label_path, data)
@@ -336,6 +337,7 @@ def _run_neutral_core(directory, output_dir, top_dir, ollama_flag,
             makefile_path=workdir / "Makefile",
         )
         simulation["phase"] = "simulation"
+        _write_label_data(workdir / NEUTRAL_PRE_SIMULATION_LABELS, data)
         _write_label_data(label_path, data)
         _write_core_progress(output_dir, processor_name, "compilation_start")
         environment = os.environ.copy()
@@ -353,7 +355,7 @@ def _run_neutral_core(directory, output_dir, top_dir, ollama_flag,
             cwd=workdir, env=environment, check=True,
         )
         _check_cocotb_results(results_file)
-    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         logging.warning("Inspector simulation failed for %s: %s", processor_name, error)
         _mark_analysis_failed(label_path, None, processor_name, error, neutral_workdir=workdir)
         return False
@@ -489,12 +491,12 @@ def _mark_analysis_failed(
     neutral_workdir: Optional[Path] = None,
 ) -> None:
     """Preserve unrelated labels but never resurrect stale forwarding output."""
-    current = {}
-    if label_path.exists():
-        try:
-            current = json.loads(label_path.read_text(encoding='utf-8'))
-        except (json.JSONDecodeError, OSError):
-            current = {}
+    current = _read_json_object(label_path) or {}
+    if neutral_workdir is not None:
+        # A killed simulator may have truncated the shared labels file.
+        snapshot = _read_json_object(neutral_workdir / NEUTRAL_PRE_SIMULATION_LABELS) or {}
+        if processor_name in snapshot:
+            current[processor_name] = snapshot[processor_name] | current.get(processor_name, {})
     if previous_labels is not None and neutral_workdir is None:
         try:
             data = json.loads(previous_labels.decode('utf-8'))
@@ -753,14 +755,14 @@ def _core_labeler_with_watchdog(
     started = time.monotonic()
     last_progress_at = started
     last_progress_sequence = None
-    last_progress = _read_core_progress(progress_path) or {}
+    last_progress = _read_json_object(progress_path) or {}
     budgets = workdir / "watchdog.json" if workdir is not None else None
     worker.start()
     try:
         timeout_kind = None
         while worker.is_alive():
             worker.join(timeout=0.1)
-            current_progress = _read_core_progress(progress_path)
+            current_progress = _read_json_object(progress_path)
             if current_progress is not None:
                 sequence = current_progress.get("sequence")
                 if sequence != last_progress_sequence:
