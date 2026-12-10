@@ -48,15 +48,30 @@ must map to one of these fixed IDs and leave this denominator unchanged.
 
 ## Boundaries and validation
 
+Recent evidence against existing fixed IDs (no denominator change):
+
+- `LICENSE-0`/`LICENSE-1B`: `81409f4` adds twelve SPDX v3.27.0
+  commit-pinned complete texts to the strict verifier. Canonical positives and
+  fixed semantic negatives pass; reviewer added a precise Creative Commons
+  tail regression and the final focused License set passed 144 tests. GNU only/or-later semantics,
+  unsupported exact `TAPR-OHL`, legitimate unreviewed variations and the
+  broader consumer map remain open. `LICENSE-2C` retains its accepted 19-row
+  §7.1 matrix evidence and its dependency on full `LICENSE-1B` coverage.
+- `HDL-3C`: `ab1bdd3` compared the generic F03x post-edge ACK driver
+  scheduled before and after reset in one bounded GHDL build. Both modes
+  registered the external `0x2c` JAL at cycle 34; startup order did not
+  reproduce the normal CLI timeout. Normal-route program and supported
+  characterization evidence remain open.
+
 - The no-flag CLI remains legacy until callers explicitly migrate; neutral
-  `core-config/v1` schema 1.1.0 is the target. Source order, per-file VHDL
+  `core-config/v1` 1.1.0 remains supported, and the reviewed wrapper-local
+  generic route uses schema 1.2.0. Source order, per-file VHDL
   libraries, generics, flags and actual frontend argv must survive every
   routing change. Wrapper owns bridge compatibility; Inspector records missing
   wrappers and does not patch prepared cores or silently convert VHDL.
-- `LICENSE-1B` and `LICENSE-2C` stay open on the demonstrated semantic false
-  positives. The coordinator's decision retains current pinned selections
-  without claiming general safety; an independent versioned corpus is a
-  possible later solution, not a new mandatory gate. GHW/FST reader and
+- `LICENSE-1B` and `LICENSE-2C` stay open on corpus and variation coverage.
+  The previously demonstrated MIT false positives now fail closed for their
+  pinned texts, but this does not establish general matcher safety. GHW/FST reader and
   phase uncertainty stays within `M2-OBS`, not an added parser phase.
 - Apply risk-based focused tests to changed behavior, reuse unchanged credible
   evidence, and run the 202-row evaluator only for affected pinned reports.

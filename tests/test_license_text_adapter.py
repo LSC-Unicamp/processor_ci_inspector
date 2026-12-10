@@ -442,6 +442,13 @@ def test_trimmed_creative_commons_tail_is_unresolved(tmp_path, identifier):
     assert _ids(tmp_path, text[:len(text) // 2]) == []
 
 
+@pytest.mark.parametrize("identifier", ("CC-BY-4.0", "CC-BY-SA-4.0"))
+def test_creative_commons_missing_final_tail_is_unresolved(tmp_path, identifier):
+    text = _official_text(identifier)
+    assert len(text) > 946
+    assert _ids(tmp_path, text[:-946]) == []
+
+
 def test_no_tapr_alias_or_gnu_version_guess(tmp_path):
     assert "TAPR-OHL" not in _TEXT_REFERENCES
     assert _readme_expression("TAPR-OHL") is None
