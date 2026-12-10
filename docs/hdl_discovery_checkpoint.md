@@ -182,3 +182,55 @@ PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
   tests/test_neutral_makefile.py::test_ghdl_receives_work_sources_in_contract_order \
   tests/test_neutral_makefile.py::test_named_vhdl_libraries_and_mismatched_wrapper_fail_closed -v
 ```
+
+### HDL 3A real-core GHDL preflight: riscv-hls
+
+At RV-Bench `bc479527debe00bee704f16a86b2ae739114adad`, the legacy
+`config/cores/riscv-hls.json` selects the prepared core checkout
+`c2d40eb8ff6899b70f81cbb67690039c932a2c42` and top `cpu_step`. A temporary
+`core-config/v1` 1.1.0 document projected its three files **in their configured
+order**: `cpu_step_csr.vhd`, `cpu_step.vhd`, then `write_reg.vhd`, all in `work`.
+It projected `--std=08 -fsynopsys -frelaxed` exactly. The existing overlay
+`overlay/riscv-hls/wrappers/riscv-hls.vhd` declares `processorci_top`, instantiates
+`cpu_step`, and exposes `sys_clk`, active-low `rst_n`, and the `core_*` bus.
+No source or wrapper was modified.
+
+One bounded native attempt used `/usr/bin/ghdl` 6.0.0, Cocotb 2.1.0, and:
+
+```sh
+PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
+  /tmp/inspector-hdl3a-cocotb-210/bin/python /tmp/inspector_hls_preflight.py
+# Script's exact simulator command:
+make -f /tmp/inspector-hdl3a-realcore-ip6xn100/Makefile regression \
+  COCOTB_RESULTS_FILE=/tmp/inspector-hdl3a-realcore-ip6xn100/cocotb.xml
+```
+
+The temporary script, projected document, Makefile, Cocotb probe, XML, and full
+log are under `/tmp/inspector-hdl3a-realcore-ip6xn100/`, except the script at
+`/tmp/inspector_hls_preflight.py`. The generated Makefile invoked these analysis
+commands, in order, followed by wrapper import, elaboration, and simulation:
+
+```sh
+/usr/bin/ghdl -a --std=08 -fsynopsys -frelaxed --workdir=sim_build -Psim_build --work=work /home/gabcro/Code/Processor_CI/RV-Bench/cores/riscv-hls/riscv-core/vivado/nexys4-ddr/nexys4-ddr.srcs/sources_1/bd/toplevel/ipshared/f547/hdl/vhdl/cpu_step_csr.vhd
+/usr/bin/ghdl -a --std=08 -fsynopsys -frelaxed --workdir=sim_build -Psim_build --work=work /home/gabcro/Code/Processor_CI/RV-Bench/cores/riscv-hls/riscv-core/vivado/nexys4-ddr/nexys4-ddr.srcs/sources_1/bd/toplevel/ipshared/f547/hdl/vhdl/cpu_step.vhd
+/usr/bin/ghdl -a --std=08 -fsynopsys -frelaxed --workdir=sim_build -Psim_build --work=work /home/gabcro/Code/Processor_CI/RV-Bench/cores/riscv-hls/riscv-core/vivado/nexys4-ddr/nexys4-ddr.srcs/sources_1/bd/toplevel/ipshared/f547/hdl/vhdl/write_reg.vhd
+/usr/bin/ghdl -i --std=08 -fsynopsys -frelaxed --workdir=sim_build --work=work /tmp/inspector-hdl3a-realcore-ip6xn100/wrappers/riscv-hls.vhd
+/usr/bin/ghdl -m --std=08 -fsynopsys -frelaxed --workdir=sim_build -Psim_build --work=work processorci_top
+/usr/bin/ghdl -r --std=08 -fsynopsys -frelaxed --time-resolution=ps --workdir=sim_build -Psim_build --work=work processorci_top --vpi=/tmp/inspector-hdl3a-cocotb-210/lib/python3.13/site-packages/cocotb/libs/libcocotbvpi_ghdl.so
+```
+
+**Disposition: simulator observation failure, not configuration, source-closure,
+wrapper, or adapter failure.** Analysis and elaboration passed; GHDL emitted a
+shared-variable warning and startup metavalue warnings. The probe drove reset
+for four rising edges, released it, observed `core_cyc=1`, `core_stb=1`,
+`core_we=0`, `core_sel=15`, and `core_addr=0`, then drove read data `0x00000013`
+and `core_ack=1`. At 50 ns, its next assertion expected `core_cyc=1`; the actual
+value was `0`, so Cocotb reported `TESTS=1 PASS=0 FAIL=1` and Make exited 2.
+The request observation is real, but a completed bus transaction or instruction
+execution is **not established** by this run. The 120-second bound did not expire.
+No second real-core attempt was made.
+
+`tests/test_neutral_ghdl_realcore.py` checks the pin-derived neutral projection
+and wrapper selection without running another simulator. NVC remains unavailable
+on this host and has no execution result. No 202-row CSV comparison applies:
+no pinned report field changed.
