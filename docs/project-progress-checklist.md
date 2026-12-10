@@ -11,6 +11,7 @@ Status on 2026-12-10. Checkmarks identify accepted bounded checks, not whole-mod
 
 ## Accepted bounded checks
 
+- [x] HDL 2A top declaration fixture gate: `8c184dd`; existing and two added focused tests cover multiline/parameterized modules, VHDL entity case, comments/strings, instantiation decoys, duplicates, missing tops and large dependency/wrapper non-replacement. The unchanged parser passed 18/18 focused tests; no new pinned report or simulation was run.
 - [x] HDL 2B original framework recognition: `830c715`; four pinned static reports yielded 8 reviewed HDL/License matches, 0 discrepancies, 12 unavailable dynamic fields and 28 unreviewed fields among the 202 reference rows. No simulation pass was claimed.
 - [x] LICENSE 2A configured source headers: foundation `df59c9b`, integrated as `a6dd1b5`; four pinned static reports yielded 8 matches, 0 discrepancies, 12 unavailable and 28 unreviewed fields. The reports stopped before simulation.
 - [x] HDL 3A ordered GHDL build prerequisite: `c97623a`, `ab8f4b9`, documented in `a2bbc21`. A real GHDL 6.0/Cocotb 2.1.0 fixture preserved interleaved per-file libraries, source order and flags; focused Makefile tests passed 8/8. NVC was unavailable.
