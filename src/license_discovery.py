@@ -61,12 +61,14 @@ _TEXT_REFERENCES = {
         "mit-harv.txt", "mit-hornet.txt", "mit-learn-rv32i-asap.txt",
         "mit-microrv32.txt", "mit-mystic-riscv64.txt", "mit-nox.txt",
         "mit-riscv-core.txt", "mit-riscv-multi-core-lotr.txt",
-        "mit-riscv-fpga.txt", "mit-riscv-pipeline.txt",
+        "mit-riscv-fpga.txt", "mit-riscv-pipeline.txt", "mit-drim-s.txt",
+        "mit-friscv.txt", "mit-riscv-atom.txt", "mit-riscv32-cpu-chisel.txt",
     ),
     "Apache-2.0": (
         "apache-2.0.txt", "spdx-Apache-2.0.txt", "veer-apache-2.0.txt",
         "flute-apache-2.0.txt", "apache-sifive-freedom-e310.txt",
-        "apache-tinyriscv.txt",
+        "apache-tinyriscv.txt", "apache-riscv-pipeline-core.txt",
+        "apache-taiga.txt",
     ),
     "BSD-2-Clause": (
         "bsd-2-clause.txt", "spdx-BSD-2-Clause.txt", "spdx-v3.0-BSD-2-Clause.txt",
