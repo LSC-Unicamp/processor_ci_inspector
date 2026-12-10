@@ -134,24 +134,30 @@ dependency fixture records that change.
 The walk is deterministic and bounded. It prunes the same directories as
 document discovery (`.git`, `.cache`, `__pycache__`, `build`, `sim_build`,
 `node_modules`), never follows symlinked directories or files, and counts each
-encountered link so coverage reports incomplete. At most 512 unconfigured
-candidates are read in sorted walk order; each read keeps the configured
-16 KiB and 100-line per-file limits, bounding the slice's total bytes at the
-path cap times 16 KiB. Expression evidence stays compact: at most 64
-expressions and 16 sample paths each.
+encountered link so coverage reports incomplete. The traversal itself is
+bounded: at most 4096 directory entries (visited directories plus their files)
+are walked in sorted order, and exceeding that budget stops the walk at the
+fixed sorted point, reporting `traversal_limit_reached` and marking coverage
+incomplete. At most 512 unconfigured candidates are read in sorted walk order;
+each read keeps the configured 16 KiB and 100-line per-file limits, bounding
+the slice's total bytes at the path cap times 16 KiB. Expression evidence stays
+compact: at most 64 expressions and 16 sample paths each.
 
 `license_evidence.repository_headers` records scanned and expression counts,
 per-expression path samples with the single role `repository_unconfigured`,
-invalid-header and read-error counts, symlink and skipped-path counts, and its
-own `scan_complete` diagnostic, which feeds the top-level `scan_complete`.
+invalid-header and read-error counts, symlink and skipped-path counts, the
+traversal-limit flag and visited-entry count, and its own `scan_complete`
+diagnostic, which feeds the top-level `scan_complete`.
 These expressions enter `other_licenses` only. They never select or compete
 for a main license, and the top-source, document and README precedence and all
 configured evidence counts are unchanged.
 
-Two focused fixtures cover an unconfigured header-only license entering the
-inventory without main promotion, and pruned, symlinked and limit-truncated
-paths being handled conservatively; the existing license discovery and header
-tests pass without further changes. The pinned comparison was not rerun: the
+Three focused fixtures cover an unconfigured header-only license entering the
+inventory without main promotion; pruned, symlinked and candidate-limit paths
+being handled conservatively; and the traversal-entry budget stopping the walk
+at a deterministic sorted point with incomplete coverage; the existing license
+discovery and header tests pass without further changes. The pinned comparison
+was not rerun: the
 202-row comparator reads only `main_license`, every pinned main selection
 still comes from its stronger top or document evidence, and this slice adds no
 main candidate. Any rerun would remain static evidence; a repository-wide

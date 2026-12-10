@@ -25,6 +25,7 @@ _MAX_DOCS = 256
 _MAX_BYTES = 1024 * 1024
 _MAX_SOURCE_PATHS = 512
 _MAX_REPO_SOURCE_PATHS = 512
+_MAX_REPO_VISIT_ENTRIES = 4096
 _MAX_EVIDENCE_PATHS = 16
 _MAX_EVIDENCE_EXPRESSIONS = 64
 _REPO_ROLE = "repository_unconfigured"
@@ -229,21 +230,31 @@ def _repository_source_headers(root: Path, configured: set[str]) -> tuple[dict[s
 
     The walk is bounded and deterministic: it prunes the same directories as
     document discovery, never follows symlinks, and counts every encountered
-    link as incomplete coverage. Candidates are supported source kinds absent
-    from the configured source lists; at most _MAX_REPO_SOURCE_PATHS are read,
-    each under the same per-file 16 KiB and 100-line limits as
-    read_source_header, bounding total bytes to the path cap times that limit.
-    Discovered expressions are repository inventory only: they never select or
-    compete for a main license.
+    link as incomplete coverage. The traversal itself is bounded too: at most
+    _MAX_REPO_VISIT_ENTRIES directory entries (visited directories plus their
+    files) are walked in sorted order, so exceeding the budget stops the walk
+    at a fixed point and reports incomplete coverage. Candidates are supported
+    source kinds absent from the configured source lists; at most
+    _MAX_REPO_SOURCE_PATHS are read, each under the same per-file 16 KiB and
+    100-line limits as read_source_header, bounding total bytes to the path cap
+    times that limit. Discovered expressions are repository inventory only:
+    they never select or compete for a main license.
     """
     candidates: list[str] = []
     overflow = 0
     symlinks = 0
+    visited = 0
+    traversal_limited = False
     for directory, folders, files in os.walk(root, followlinks=False):
         base = Path(directory)
         symlinks += sum(1 for name in folders if (base / name).is_symlink())
         folders[:] = sorted(name for name in folders
                             if name not in _PRUNED and not (base / name).is_symlink())
+        if visited + 1 + len(files) > _MAX_REPO_VISIT_ENTRIES:
+            # Sorted directory and file order fixes the truncation point.
+            traversal_limited = True
+            break
+        visited += 1 + len(files)
         for name in sorted(files):
             path = base / name
             if path.suffix.lower() not in _SUFFIXES:
@@ -285,7 +296,9 @@ def _repository_source_headers(root: Path, configured: set[str]) -> tuple[dict[s
         "read_error_count": unreadable,
         "symlink_path_count": symlinks,
         "skipped_path_count": overflow,
-        "scan_complete": not (symlinks or overflow or unreadable),
+        "traversal_limit_reached": traversal_limited,
+        "traversal_visited_entries": visited,
+        "scan_complete": not (symlinks or overflow or unreadable or traversal_limited),
     }
     return evidence, set(examples)
 

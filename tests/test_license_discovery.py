@@ -188,6 +188,39 @@ def test_repository_scan_prunes_symlinks_and_bounds_candidates(tmp_path, monkeyp
     assert not repository["scan_complete"]
 
 
+def test_repository_scan_stops_at_traversal_entry_budget(tmp_path, monkeypatch):
+    root, inputs, hdl = _fixture(tmp_path)
+    # Checkout layout: root has no files, rtl/ holds the configured cpu.sv,
+    # and each added directory contributes two traversal entries.
+    (root / "a_dir").mkdir()
+    (root / "a_dir" / "aaa.sv").write_text("// SPDX-License-Identifier: GPL-2.0-only\n")
+    (root / "z_dir").mkdir()
+    (root / "z_dir" / "zzz.sv").write_text("// SPDX-License-Identifier: GPL-3.0-only\n")
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    repository = result["license_evidence"]["repository_headers"]
+    assert result["other_licenses"] == ["GPL-2.0-only", "GPL-3.0-only"]
+    assert repository["scan_complete"]
+    assert not repository["traversal_limit_reached"]
+
+    # Budget 5 covers root (1 entry), a_dir (+2) and rtl (+2), then stops
+    # before z_dir at the fixed sorted walk point.
+    monkeypatch.setattr(license_discovery, "_MAX_REPO_VISIT_ENTRIES", 5)
+    limited = license_discovery.discover_licenses(root, inputs, hdl)
+    repository = limited["license_evidence"]["repository_headers"]
+    assert repository["traversal_limit_reached"]
+    assert repository["traversal_visited_entries"] == 5
+    assert not repository["scan_complete"]
+    assert not limited["license_evidence"]["scan_complete"]
+    assert limited["other_licenses"] == ["GPL-2.0-only"]
+    assert repository["scanned_count"] == 1
+    assert repository["expressions"] == [
+        {"expression": "GPL-2.0-only", "paths": ["a_dir/aaa.sv"],
+         "path_count": 1, "source_roles": ["repository_unconfigured"]},
+    ]
+    # The truncated walk is deterministic: a repeated scan is identical.
+    assert limited == license_discovery.discover_licenses(root, inputs, hdl)
+
+
 def test_distinct_top_spdx_declarations_remain_separate_candidates(tmp_path):
     root, inputs, hdl = _fixture(
         tmp_path, header="// SPDX-License-Identifier: MIT\n// SPDX-License-Identifier: BSD-3-Clause",
