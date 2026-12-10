@@ -192,8 +192,35 @@ focused tests pass. The six-key-only rerun in
 audit applicability and incomplete-scan limits. No full collection rerun or
 general text relaxation was made.
 
-Current merged dispositions now have **63/173** supported-reference main
+At that checkpoint, merged dispositions had **63/173** supported-reference main
 agreements and **110** differences: 52 raw-expected strict-text misses, nine
+GPL reference-election ambiguities, 26 README-only notices, five
+other/ambiguous raw nominations, four with no raw nomination, four without
+applicable processor evidence, four FemtoRV component-document ambiguities,
+four Sodor modified-terms ambiguities, one same-tier ambiguity and one
+explicit-expression/reference disagreement. LICENSE-3B remains **Open**.
+
+## Three-class read-only adjudication and MIT batch
+
+`docs/license3b_class_review_plan.md` partitions the 110 differences above
+into complete-text (52), README/component scope (34), and reference/nomination
+(24) lanes. The read-only reports `50ae20a`, `8f71f65`, and `45d62f3` cover
+all 110 assigned rows with exact cited-file hashes and checkout HEADs.
+They identify possible exact corrections and retain modified terms, scope
+conflicts and reference-expression uncertainty separately. The class reports
+did not change detector output.
+
+The first class correction `5868f39` adds 21 exact complete MIT documents
+whose operative words match the pinned SPDX MIT text; only owner/year words
+vary, with one omitted title. A substantive grant mutation for **each**
+reference stays unresolved, and **114/114** focused tests pass. Only those
+21 keys were rerun in `docs/license3b_mit_class_targeted.json`; all select
+the locally reviewed MIT main ID. `docs/license3b_mit_class_checkpoint.md`
+records the source pins, method and scan-coverage limits. There was no
+full collection rerun or generic owner-line wildcard.
+
+The current merged dispositions have **84/173** supported-reference main
+agreements and **89** differences: 31 raw-expected strict-text misses, nine
 GPL reference-election ambiguities, 26 README-only notices, five
 other/ambiguous raw nominations, four with no raw nomination, four without
 applicable processor evidence, four FemtoRV component-document ambiguities,
