@@ -53,9 +53,10 @@ _README_NAMES_TO_IDS = {
 _TEXT_REFERENCES = {
     "MIT": ("mit.txt", "mit-benign-owner.txt", "spdx-MIT.txt"),
     "Apache-2.0": ("apache-2.0.txt", "spdx-Apache-2.0.txt"),
-    "BSD-2-Clause": ("bsd-2-clause.txt", "spdx-BSD-2-Clause.txt"),
-    "ISC": ("spdx-ISC.txt",),
-    "Zlib": ("spdx-Zlib.txt",),
+    "BSD-2-Clause": ("bsd-2-clause.txt", "spdx-BSD-2-Clause.txt", "spdx-v3.0-BSD-2-Clause.txt"),
+    "BSD-3-Clause": ("spdx-BSD-3-Clause.txt",),
+    "ISC": ("spdx-ISC.txt", "spdx-v3.0-ISC.txt"),
+    "Zlib": ("spdx-Zlib.txt", "spdx-v3.0-Zlib.txt"),
     "CC0-1.0": ("spdx-CC0-1.0.txt",),
     "CC-BY-4.0": ("spdx-CC-BY-4.0.txt",),
     "CC-BY-SA-4.0": ("spdx-CC-BY-SA-4.0.txt",),
@@ -64,7 +65,7 @@ _TEXT_REFERENCES = {
     "CERN-OHL-1.1": ("spdx-CERN-OHL-1.1.txt",),
     "CERN-OHL-1.2": ("spdx-CERN-OHL-1.2.txt",),
     "CERN-OHL-P-2.0": ("spdx-CERN-OHL-P-2.0.txt",),
-    "CERN-OHL-W-2.0": ("spdx-CERN-OHL-W-2.0.txt",),
+    "CERN-OHL-W-2.0": ("spdx-CERN-OHL-W-2.0.txt", "choosealicense-cern-ohl-w-2.0.txt"),
     "CERN-OHL-S-2.0": ("spdx-CERN-OHL-S-2.0.txt",),
     "TAPR-OHL-1.0": ("spdx-TAPR-OHL-1.0.txt",),
 }

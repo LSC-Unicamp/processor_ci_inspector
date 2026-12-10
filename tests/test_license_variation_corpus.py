@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from src.license_discovery import _document_ids, _readme_expression
+from src.license_discovery import _document_ids, _readme_expression, discover_licenses
 
 REF = Path(__file__).resolve().parents[1] / "src" / "license_text_reference"
 # (SPDX ID, canonical SHA-256, full-text variant normalized SHA-256)
@@ -160,9 +160,6 @@ def test_complete_positive(tmp_path, identifier, canonical_hash, variant_hash, k
         "source_variant": variant,
     }[kind]
     observed = _ids(tmp_path, text)
-    expected_misses = {"BSD-2-Clause", "ISC", "Zlib", "CERN-OHL-W-2.0"}
-    if kind == "source_variant" and identifier in expected_misses and observed == []:
-        pytest.xfail(f"{identifier} pinned complete variant remains unresolved")
     assert observed == [identifier]
 
 
@@ -230,10 +227,11 @@ def _bsd_3_clause():
 
 def test_bsd_3_clause_full_text_gap(tmp_path):
     assert _readme_expression("BSD-3-Clause") == "BSD-3-Clause"
-    observed = _ids(tmp_path, _bsd_3_clause())
-    if observed == []:
-        pytest.xfail("BSD-3-Clause full canonical text has no approved reference")
-    assert observed == ["BSD-3-Clause"]
+    assert _ids(tmp_path, _bsd_3_clause()) == ["BSD-3-Clause"]
+    selected = discover_licenses(tmp_path, None)
+    assert selected["main_license"] == "BSD-3-Clause"
+    assert selected["other_licenses"] == []
+    assert selected["license_status"] == "inferred"
 
 
 def test_bsd_3_clause_operative_restriction_is_unresolved(tmp_path):

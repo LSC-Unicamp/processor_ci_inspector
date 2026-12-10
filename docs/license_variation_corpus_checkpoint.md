@@ -29,3 +29,27 @@ Apache v3.0 has only whitespace/layout differences from v3.27.0; its exact 10,40
 The coordinator requested this eighth control after the initial seven-family matrix. SPDX v3.27.0 peeled commit `d46e94e2c78ceede1cfc63cfa0396472d2798d4c` `text/BSD-3-Clause.txt` is a complete 1,460-byte document with SHA-256 `5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d`. Its exact bytes are compressed in the test and checked after decompression. The canonical `_document_ids` result is `[]`, recorded as the fifth expected failure because `_TEXT_REFERENCES` has no BSD-3-Clause full-document entry. A matched operative-grant mutation replacing `with or without modification, are permitted` with `only for noncommercial use, are permitted` also returns `[]` and passes. `_readme_expression("BSD-3-Clause")` separately validates the explicit SPDX identifier; that does not identify the full text. No owner variant or formatting claim is made for this added gap control.
 
 A narrow future correction can add the exact four pinned variant word streams and the BSD-3-Clause canonical full text as references, after reviewing classifier nominations and the complete source differences. The evidence does not justify owner/year wildcards, clause tolerance, Markdown stripping, or a matcher switch. The original LICENSE-0/1B gates **remain open**: four verified complete variants and the BSD-3-Clause canonical document fail here, and the plan's other hardware, GNU version-election, Creative Commons and broader real-document variation coverage is outside this finite slice. No broad CSV, report comparison, simulation, or production change was made.
+
+## Supervisor production correction
+
+After accepting the audit as `5114699`, the supervisor independently fetched
+the four commit-pinned complete source files named above and the official
+SPDX v3.27.0 BSD-3-Clause text. SHA-256 and the complete normalized word
+streams matched the pinned audit values. Their exact bytes are now bundled
+under `src/license_text_reference/` and selected only by the existing strict
+whole-document verifier: SPDX v3.0 BSD-2-Clause, ISC and Zlib; Choose a
+License CERN-OHL-W-2.0 body; and SPDX v3.27.0 BSD-3-Clause. The installed
+classifier nominated the correct single ID for all five before the reference
+addition. The five former expected failures are now ordinary positive
+assertions, and a root BSD-3-Clause document selects that ID as an inferred
+main license through `discover_licenses`.
+
+The added references are exact, independently pinned complete texts. No
+owner wildcard, fuzzy score, clause substitution, or generic normalization
+was added. The operative-clause and copyright-line restriction negatives
+remain unresolved. The focused variation, text-adapter, discovery, header
+and LICENSE-2C matrix suite passed 182 tests after the correction. This
+addresses the five demonstrated corpus misses only; GNU declaration and
+hardware-ID evidence are reviewed separately before LICENSE-0 status is
+decided. No simulator or broad CSV evaluation was run for this static
+fixture correction.

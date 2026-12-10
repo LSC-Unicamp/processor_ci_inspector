@@ -386,7 +386,7 @@ def test_modified_root_document_does_not_select_main(tmp_path):
 @pytest.mark.parametrize("identifier", NEW_CANONICAL_IDS)
 def test_new_official_full_text_requires_correct_nomination(tmp_path, identifier):
     text = _official_text(identifier)
-    assert _TEXT_REFERENCES[identifier] == (f"spdx-{identifier}.txt",)
+    assert _TEXT_REFERENCES[identifier][0] == f"spdx-{identifier}.txt"
     assert [match.id for match in identify_license(text)] == [identifier]
     assert _ids(tmp_path, text) == [identifier]
 
