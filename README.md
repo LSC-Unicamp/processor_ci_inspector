@@ -15,6 +15,7 @@ src/              Inspector implementation and CLI entrypoint
 tests/            Unit tests for classifiers and register-file discovery
 golden_cases/     Expected label outputs for known processors
 scripts/          Maintenance and validation scripts
+references/       Reviewed configuration expectations for report comparison
 docs/             Layout and maintenance notes
 requirements.txt  Python dependencies
 ```
@@ -114,6 +115,20 @@ Validate golden cases with:
 ```bash
 python scripts/validate_golden_cases.py
 ```
+
+Compare saved reports with the 202 configuration references:
+
+```bash
+python scripts/compare_reference_csv.py \
+  --reports-dir /path/to/inspector-results \
+  --json-report /path/to/comparison.json
+```
+
+The comparison reads reports without rerunning Inspector. It reports matches,
+missing results and disagreements separately. See
+[the reference evaluation guide](docs/reference_csv_evaluation.md) before
+adding an expected value for a new module. Simulator-based inspection uses
+Cocotb 2.1.0 from `requirements.txt`.
 
 Keep generated files out of commits when possible, especially `__pycache__/`,
 virtual environments, simulation output, and temporary inspection artifacts.
