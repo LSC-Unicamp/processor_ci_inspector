@@ -1,5 +1,29 @@
 # Static HDL checkpoints
 
+## HDL 1A source-role acceptance
+
+The frozen HDL 1A source-role criterion is supported by the existing neutral
+input, HDL discovery and normal-workflow fixtures. `tests/test_neutral_input.py`
+checks dictionary-form simulation entries, library metadata, selected order,
+duplicate authored paths, and the distinction between absent and explicitly
+empty original source lists. `tests/test_hdl_discovery.py` checks direct RTL,
+generated RTL with distinct authored and simulation languages, missing
+authored sources, duplicate analysis evidence, and separate original versus
+simulation output roles. `tests/test_neutral_workflow.py` checks that a missing
+prepared generated RTL file retains the authored SpinalHDL evidence and marks
+the simulation input failure explicitly. Source selection and configuration
+contents are unchanged; analysis deduplication does not reorder compilation.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -q \
+  tests/test_neutral_input.py tests/test_hdl_discovery.py tests/test_neutral_workflow.py
+# 26 passed in 3.24s on the integrated branch after HDL 2A/3B review
+```
+
+This accepts the original bounded HDL 1A criterion using existing fixtures;
+no source code or pinned static report changed, so no 202-row CSV comparison
+or simulator run applies to this acceptance record.
+
 ## Direct RTL and normal workflow
 
 `src/hdl_discovery.py` identifies the original HDL for a resolved direct-RTL

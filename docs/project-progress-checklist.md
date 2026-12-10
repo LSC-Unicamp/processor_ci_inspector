@@ -11,6 +11,7 @@ Status on 2026-12-10. Checkmarks identify accepted bounded checks, not whole-mod
 
 ## Accepted bounded checks
 
+- [x] HDL 1A source-role gate: existing neutral-input, HDL discovery and workflow fixtures preserve authored versus ordered simulation sources, dictionary library metadata, absent/empty and duplicate paths, and partial generated evidence. An integrated focused run passed 26/26; this acceptance changed documentation only.
 - [x] HDL 2A top declaration fixture gate: `8c184dd`; existing and two added focused tests cover multiline/parameterized modules, VHDL entity case, comments/strings, instantiation decoys, duplicates, missing tops and large dependency/wrapper non-replacement. The unchanged parser passed 18/18 focused tests; no new pinned report or simulation was run.
 - [x] HDL 2B original framework recognition: `830c715`; four pinned static reports yielded 8 reviewed HDL/License matches, 0 discrepancies, 12 unavailable dynamic fields and 28 unreviewed fields among the 202 reference rows. No simulation pass was claimed.
 - [x] LICENSE 2A configured source headers: foundation `df59c9b`, integrated as `a6dd1b5`; four pinned static reports yielded 8 matches, 0 discrepancies, 12 unavailable and 28 unreviewed fields. The reports stopped before simulation.
