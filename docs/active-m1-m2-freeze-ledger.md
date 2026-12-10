@@ -1,6 +1,7 @@
-# Inspector active M1/M2 gate ledger — proposed freeze
+# Inspector active M1/M2 gate ledger — frozen
 
-Prepared on 2026-12-10 for main-coordinator review. The fixed requirements are
+Prepared and approved on 2026-12-10 by the [main-coordinator freeze decision](/home/gabcro/Code/Processor_CI/coordination/inspector-m1-m2-freeze-approval-2026-12-10.md)
+after review of `aa8bcbc`. The fixed requirements are
 the [master plan](/home/gabcro/Code/Processor_CI/processor_ci_inspector_refactoring_plans/inspector_master_refactoring_plan.md)
 §§4–6 and its linked [License](/home/gabcro/Code/Processor_CI/processor_ci_inspector_refactoring_plans/inspector_license_discovery_refactoring_plan.md)
 and [HDL](/home/gabcro/Code/Processor_CI/processor_ci_inspector_refactoring_plans/inspector_hdl_discovery_refactoring_plan.md)
@@ -18,8 +19,8 @@ respective rows meet their stated acceptance.
 that row are retained. `Pending` means dependent work has not begun. A
 blocked tool or wrapper is recorded in its existing row, not turned into a
 new phase. Gates sharing files integrate serially; independent M1 static and
-M2 infrastructure work may overlap after M0. No new implementation ticket is
-dispatched until the coordinator reviews this freeze ledger.
+M2 infrastructure work may overlap after M0. Implementation assignments
+must map to one of these fixed IDs and leave this denominator unchanged.
 
 | Fixed ID | Original deliverable and finite acceptance | Depends on | Status and accepted evidence / remaining criterion |
 | --- | --- | --- | --- |
