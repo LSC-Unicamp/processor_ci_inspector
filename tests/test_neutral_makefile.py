@@ -11,6 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from cocotb_makefile_creator import create_neutral_cocotb_makefile
+from hdl_discovery import discover_source_hdl
 from neutral_input import load_inspector_inputs
 
 
@@ -133,6 +134,40 @@ def test_verilator_receives_ordered_stage_inputs_and_exact_tokens(tmp_path):
     ordered = [tmp_path / 'pkg.sv', tmp_path / 'core.rtl', wrapper]
     assert [arg for arg in argv if arg in set(map(str, ordered))] == list(map(str, ordered))
     assert not any('excluded.sv' in arg or 'generator.scala' in arg for arg in argv)
+
+
+@pytest.mark.parametrize('original', [
+    pytest.param(['generator.scala'], id='spinalhdl-framework-original'),
+    pytest.param(['missing-generator.scala'], id='unresolved-original'),
+])
+def test_original_hdl_label_does_not_select_neutral_frontend(tmp_path, original):
+    """A generated framework original or an unresolved original never routes
+    the neutral build; the selected compile inputs reach the chosen frontend."""
+    document = _document('verilator')
+    document['source_sets']['source_files'] = original
+    (tmp_path / 'core.sv').write_text('module core; endmodule\n', encoding='utf-8')
+    if original == ['generator.scala']:
+        (tmp_path / 'generator.scala').write_text(
+            'import spinal.core._\nclass Generator extends Component\n', encoding='utf-8')
+    label = discover_source_hdl(
+        tmp_path, top=None, sources=['core.sv'], overrides={},
+        original_sources=original, generated=True,
+    )
+    assert label['simulation_hdls'] == ['SystemVerilog']
+    if original == ['generator.scala']:
+        assert label['main_hdl'] == 'SpinalHDL'
+        assert label['hdl_status'] == 'detected'
+    else:
+        assert label['main_hdl'] is None
+        assert label['hdl_status'] == 'unresolved'
+        assert label['hdl_evidence']['original_source_errors'] == {
+            'missing-generator.scala': 'source_missing'}
+    wrapper = _wrapper(tmp_path, 'verilator')
+    argv = next(command for command in _run(tmp_path, document, 'verilator', wrapper)
+                if command[0] == '-cc')
+    assert argv[argv.index('--top-module') + 1] == 'processorci_top'
+    assert str(tmp_path / 'core.sv') in argv
+    assert not any('generator' in arg for arg in argv)
 
 
 def test_ghdl_receives_work_sources_in_contract_order(tmp_path):

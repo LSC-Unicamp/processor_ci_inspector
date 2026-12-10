@@ -179,6 +179,36 @@ class NativeVhdlMakefileTests(unittest.TestCase):
                 self.assertEqual(identify_language(temp_dir, config), "Unknown")
             self.assertIn("unavailable", messages.output[0])
 
+    def test_generated_framework_original_routes_by_selected_simulation_rtl(self):
+        """Legacy generated routing follows the selected simulation RTL, not
+        the framework-authored original sources, and keeps the no-flag defaults."""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            (root / "generator.scala").write_text(
+                "import spinal.core._\nclass Generator extends Component\n")
+            for selected, language, simulator, version in (
+                ("generated.v", "Verilog", "icarus", "2005"),
+                ("generated.sv", "SystemVerilog", "verilator", "1800-2017"),
+            ):
+                with self.subTest(selected=selected):
+                    (root / selected).write_text("module cpu; endmodule\n")
+                    config = {
+                        "pre_script": "generate-rtl", "top_module": "cpu",
+                        "source_files": ["generator.scala"], "files": [selected],
+                        "include_dirs": [], "language_version": version, "extra_flags": [],
+                    }
+                    self.assertEqual(identify_language(temp_dir, config), language)
+                    with mock.patch.object(cocotb_makefile_creator, "load_config",
+                                           return_value=config):
+                        makefile = cocotb_makefile_creator.create_cocotb_makefile(
+                            "core", language, str(root / "config"), str(root / "wrappers"),
+                            str(root / "output"), str(root), False,
+                        )
+                    content = Path(makefile).read_text(encoding="utf-8")
+                    self.assertIn(f"SIM ?= {simulator}", content)
+                    self.assertIn(f"VERILOG_SOURCES += {root / selected}", content)
+                    self.assertNotIn("generator.scala", content)
+
     def test_library_tagged_sources_and_distinct_wrapper_alias(self):
         config = {
             "files": [

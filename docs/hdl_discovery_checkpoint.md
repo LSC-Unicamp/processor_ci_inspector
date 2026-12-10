@@ -593,3 +593,69 @@ simulation. No pinned static report changed, so the 202-row evaluator was
 not run. The GHDL smoke is native simulation evidence for a synthetic
 fixture, separate from static classification; no pinned real VHDL processor
 or NVC run was made in HDL 3B.
+
+## HDL 1B build routing acceptance
+
+The frozen HDL 1B criterion requires build routing to follow the actual
+selected compile inputs, not the main original HDL, with targeted Verilog,
+SystemVerilog, generated, VHDL and unresolved routes retaining working
+behavior. The audit found no routing bug, so no source changed.
+`create_neutral_cocotb_makefile` branches solely on the resolved job's
+frontend and writes `override SIM`, `override CMD` and the selected sources
+without consulting any original HDL label; legacy `identify_language` routes
+generated flat configs by the selected simulation RTL language and returns
+`Unknown` for unavailable, empty, or incompatibly mixed generated evidence,
+so mixed and unsupported combinations still fail explicitly. Existing
+fixtures already cover targeted Verilog and SystemVerilog neutral argv, GHDL
+work and named-library order, wrapper position, legacy generated Verilog
+Icarus default, and static original-versus-simulation label separation.
+
+Two focused fixtures close the missing route evidence:
+
+- `tests/test_neutral_makefile.py::test_original_hdl_label_does_not_select_neutral_frontend`
+  builds a neutral core whose original sources are either a recognized
+  SpinalHDL generator (static label `main_hdl` `SpinalHDL`, detected) or an
+  unresolved missing generator (static label unresolved with `source_missing`
+  evidence). In both cases the selected `core.sv` compile input drives the
+  Verilator frontend Makefile and the captured actual argv: top module
+  `processorci_top`, the selected source present, and no original generator
+  argument at the frontend.
+- `tests/test_native_vhdl_makefile.py::NativeVhdlMakefileTests::test_generated_framework_original_routes_by_selected_simulation_rtl`
+  builds a legacy generated config whose original source is a SpinalHDL
+  Scala generator. `identify_language` follows the selected simulation RTL
+  and the generated Makefile keeps the legacy no-flag defaults: Icarus for
+  plain Verilog and Verilator for SystemVerilog, with the selected source and
+  no reference to the original generator.
+
+Validation commands:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
+  /tmp/inspector-hdl3a-cocotb-210/bin/python -m pytest -q \
+  tests/test_neutral_makefile.py tests/test_native_vhdl_makefile.py \
+  tests/test_named_parameters.py
+# 27 passed, 4 subtests passed in 45.09s
+PYTHONDONTWRITEBYTECODE=1 PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
+  /tmp/inspector-hdl3a-cocotb-210/bin/python -m pytest -q \
+  "tests/test_neutral_makefile.py::test_original_hdl_label_does_not_select_neutral_frontend" \
+  "tests/test_native_vhdl_makefile.py::NativeVhdlMakefileTests::test_generated_framework_original_routes_by_selected_simulation_rtl"
+# 3 passed, 2 subtests passed in 24.87s
+git diff --check
+# passed
+```
+
+The affected-file run includes the suites' own bounded synthetic simulation
+cases: three bounded Verilator/Cocotb neutral runs (one pre-existing plus the
+two new routing cases) and three bounded GHDL runs (two pre-existing neutral
+work-library runs plus the legacy native smoke). No separate additional
+Verilator run was executed. Limits: the fixtures are synthetic routing and
+argv evidence, not static CSV comparison or pinned real-processor validation;
+the static original label and the simulation language are asserted as
+separate roles only. No pinned static report changed, so the 202-row
+evaluator was not run. The pinned acceptance venv lacks the optional
+`licenseclassifier` dependency, so `tests/test_hdl_discovery.py` cannot be
+collected there; the system interpreter collects all 18 of its cases. That
+pre-existing environment limit is unrelated to routing and outside this
+acceptance's owned scope. The legacy CLI default remains flat pending paired
+caller migration. With these routes proven on selected compile inputs, the
+frozen HDL 1B gate is met.
