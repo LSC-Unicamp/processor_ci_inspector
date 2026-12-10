@@ -169,8 +169,14 @@ def discover_source_hdl(
     originals = sorted(set(original_sources or []))
     conventional = [(path, language) for path in originals
                     if (language := _language(path, overrides))]
-    frameworks, errors = _framework_evidence(root, originals)
     direct_sources = conventional if originals else simulation
+    original_languages = list(dict.fromkeys(
+        language for _, language in (conventional if originals
+                                    else ([] if generated else simulation)) if language
+    ))
+    frameworks, errors = _framework_evidence(root, originals)
+    original_languages.extend(framework for framework in sorted(frameworks)
+                              if framework not in original_languages)
     declarations, reason = _find_top(root, top, direct_sources) if not generated else ([], None)
 
     if errors:
@@ -204,4 +210,6 @@ def discover_source_hdl(
             evidence["reason"] = "original_framework_unrecognized"
     else:
         evidence.update(paths=[path for path, _ in declarations], reason=reason)
+    result["other_hdls"] = [language for language in original_languages
+                             if language != result["main_hdl"]]
     return result

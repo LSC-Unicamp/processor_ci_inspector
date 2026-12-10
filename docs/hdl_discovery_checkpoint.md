@@ -99,6 +99,37 @@ fields. This checkpoint reports eight matches (four HDL and four license),
 zero discrepancies, twelve unavailable dynamic fields and twenty-eight
 unreviewed fields. Coverage is four reports in the 202-row reference.
 
+## HDL 2C LOC retirement and source roles
+
+The neutral classifier uses configured `source_files` for authored original
+HDL and the resolved, ordered simulation files for `simulation_hdls`. A direct
+RTL configuration, including one with an empty `source_files` list, requires
+exactly one declaration of the configured top. A generated RTL configuration
+requires recognized framework evidence in authored sources; generated Verilog
+or SystemVerilog cannot supply that original label. `other_hdls` records the
+other recognized original languages separately from `simulation_hdls`.
+Missing or competing evidence has a deterministic unresolved or ambiguous
+status. Neither file size nor dependency order selects a main HDL.
+
+The legacy flat-config CLI still uses `identify_language`. With a configured
+`top_module`, it applies the same declaration check. For older configs without
+a top, it retains a single-language label only when every configured source
+exists and has that same recognized RTL language; mixed or missing inputs are
+`Unknown`. This compatibility fallback does not use LOC. Source order,
+per-file VHDL libraries, flags, generics and frontend argv remain owned by
+the existing compilation path.
+
+Focused verification: `python -m pytest -q tests/test_hdl_discovery.py
+tests/test_native_vhdl_makefile.py -k 'not generated_native_makefile_runs_cocotb'`
+passed 25 tests with one simulator smoke test deselected. A bounded static
+comparison used pinned VexRiscv, flute_minimal, minerva, sodor_1stage and Ibex
+configurations and source checkouts. VexRiscv and Ibex used `inspect_static.py`;
+the other three used `characterize_static` fallback because selected generated
+simulation files were absent. The 202-row CSV evaluator, limited to these five
+keys, reported five partial configurations, **10 matches, zero discrepancies,
+15 unavailable reviewed fields and 35 unreviewed fields**. Those are static
+classification results, not simulation or waveform success.
+
 ## HDL 3A ordered native GHDL prerequisite
 
 On `gabcro/inspector-orca-parallel`, commits `c97623a` and `ab8f4b9`

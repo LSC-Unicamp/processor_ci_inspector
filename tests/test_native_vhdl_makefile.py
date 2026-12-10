@@ -101,6 +101,25 @@ class NativeVhdlMakefileTests(unittest.TestCase):
                 "VHDL",
             )
 
+    def test_legacy_language_uses_configured_top_not_dependency_size_or_order(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            (root / "cpu.sv").write_text("module cpu; endmodule\n")
+            (root / "dependency.v").write_text("module helper; endmodule\n" * 500)
+            for files in (["dependency.v", "cpu.sv"], ["cpu.sv", "dependency.v"]):
+                self.assertEqual(identify_language(temp_dir, {"files": files,
+                                                             "top_module": "cpu"}),
+                                 "SystemVerilog")
+
+    def test_legacy_without_top_requires_one_available_language(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            (root / "cpu.vhd").write_text("entity cpu is end;\n")
+            (root / "dependency.sv").write_text("module helper; endmodule\n" * 500)
+            self.assertEqual(identify_language(temp_dir, {"files": ["cpu.vhd", "dependency.sv"]}),
+                             "Unknown")
+            self.assertEqual(identify_language(temp_dir, {"files": ["missing.vhd"]}), "Unknown")
+
     def test_library_tagged_sources_and_distinct_wrapper_alias(self):
         config = {
             "files": [

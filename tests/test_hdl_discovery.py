@@ -49,6 +49,22 @@ def test_top_declaration_beats_larger_dependency_and_comment_decoys(tmp_path):
     assert result["hdl_status"] == "detected"
     assert result["simulation_hdls"] == ["Verilog", "SystemVerilog"]
     assert result["hdl_evidence"]["paths"] == ["top.sv"]
+    assert result["other_hdls"] == ["Verilog"]
+
+
+def test_direct_top_is_stable_across_dependency_size_count_and_order(tmp_path):
+    files = {"top.sv": "module cpu; endmodule\n",
+             **{f"deps/{index}.v": "module helper; endmodule\n" * (index + 1)
+                for index in range(5)}}
+    first, root = _inputs(tmp_path, files)
+    baseline = discover_direct_hdl(first, root)
+    assert baseline["main_hdl"] == "SystemVerilog"
+    assert baseline["other_hdls"] == ["Verilog"]
+    for index in range(5):
+        (root / f"deps/{index}.v").write_text("wire x;\n" * 1000, encoding="utf-8")
+    second, other_root = _inputs(tmp_path / "reordered", dict(reversed(list(files.items()))))
+    assert discover_direct_hdl(first, root)["main_hdl"] == baseline["main_hdl"]
+    assert discover_direct_hdl(second, other_root)["main_hdl"] == baseline["main_hdl"]
 
 
 def test_vhdl_entity_case_and_language_override(tmp_path):
@@ -110,6 +126,28 @@ def test_competing_frameworks_remain_ambiguous(tmp_path):
     assert result["hdl_evidence"]["framework_candidates"] == {
         "Scala (Chisel)": ["one.scala"], "SpinalHDL": ["two.scala"],
     }
+    assert result["simulation_hdls"] == ["SystemVerilog"]
+    assert result["other_hdls"] == ["Scala (Chisel)", "SpinalHDL"]
+
+
+def test_mixed_original_rtl_and_framework_is_ambiguous_with_separate_roles(tmp_path):
+    inputs, root = _inputs(tmp_path, {
+        "cpu.v": "module cpu; endmodule",
+        "build.scala": "import chisel3._\nclass CPU extends Module",
+        "sim.sv": "module helper; endmodule",
+    }, original=["cpu.v", "build.scala"])
+    result = discover_direct_hdl(inputs, root)
+    assert result["hdl_status"] == "ambiguous"
+    assert result["hdl_evidence"]["reason"] == "competing_original_hdl_evidence"
+    assert result["other_hdls"] == ["Verilog", "Scala (Chisel)"]
+    assert result["simulation_hdls"] == ["SystemVerilog"]
+
+
+def test_direct_rtl_with_empty_original_sources_uses_exact_top(tmp_path):
+    inputs, root = _inputs(tmp_path, {"cpu.sv": "module cpu; endmodule"}, original=[])
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] == "SystemVerilog"
+    assert result["hdl_evidence"]["method"] == "top_declaration"
     assert result["simulation_hdls"] == ["SystemVerilog"]
 
 
