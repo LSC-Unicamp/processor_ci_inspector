@@ -63,5 +63,5 @@ Status on 2026-12-10. Checkmarks identify accepted bounded checks, not whole-mod
 
 ## Active and next evidence
 
-- [ ] HDL 3C pinned real VHDL processor characterization. Synthetic HDL 3A establishes GHDL and NVC native communication; pinned real-core workload/result and supported characterization remain unaccepted.
+- [ ] HDL 3C pinned real VHDL processor characterization. Normal F03x GHDL simulation reached its fixed Cocotb test, and standalone GHDL/NVC checks passed the independent fetch/store/readback oracle. Per the user's 2026-12-10 scope decision, further F03x behavioral characterization is deferred to a later module refactor; normal-route program/result characterization and other original HDL 3C limitations remain open.
 - [ ] ISA 0B target metadata and ISA 0C extension catalog remain open. Dynamic ISA evidence waits for GPR and shared observation prerequisites.

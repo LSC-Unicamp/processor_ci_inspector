@@ -65,6 +65,13 @@ Recent evidence against existing fixed IDs (no denominator change):
   the zero-candidate result to per-cell shape rejection and absent
   cross-instance grouping; saved GHDL VPI/GPI exposes 32 cell outputs but
   not the declared array handles. Architectural bank coherence is unproven.
+  The user's 2026-12-10 scope decision accepts reaching normal GHDL
+  simulation for this refactoring stage and defers further F03x behavioral
+  characterization to a later module refactor. The original frozen HDL-3C
+  criterion remains open; the accepted standalone GHDL/NVC oracle runs and
+  partial normal report are preserved without claiming architectural
+  retirement, supported GPR/datapath characterization, or authored NVC flag
+  equality.
 
 - The no-flag CLI remains legacy until callers explicitly migrate; neutral
   `core-config/v1` 1.1.0 remains supported, and the reviewed wrapper-local
