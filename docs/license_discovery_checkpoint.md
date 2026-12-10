@@ -275,3 +275,29 @@ and CV32E40X still use the recognized root document, so the 202-row
 comparator was not rerun. This is static evidence classification, not a
 simulation or waveform result. Recognition of substantively modified license
 text remains a separate License 1 corpus/matcher gate.
+
+## LICENSE 1B pinned text and expression corpus
+
+The installed offline libraries are `licenseclassifier==2026.10.0` and
+`license-expression==30.4.4`. A focused corpus in
+`tests/test_license_text_adapter.py` pins canonical MIT, Apache-2.0 and
+BSD-2-Clause texts, two independent matched texts, unrelated prose, and MIT
+with a new prohibition appended or inserted. The raw classifier reports MIT
+for the appended restriction because its near-complete MIT region still exceeds
+the default coverage threshold. The document adapter now checks text outside
+every returned match and accepts only narrow title, copyright, and terminator
+wrappers. That modified document remains unrecognized rather than becoming
+ordinary MIT. The inserted restriction is also unrecognized by the library.
+This bounded guard does not establish semantic equivalence for arbitrary edits
+inside a matched region; those require separate review.
+
+The existing discovery corpus validates and preserves explicit `MIT OR
+Apache-2.0`, `MIT AND Apache-2.0`, and `Apache-2.0 WITH SHL-2.1` declarations
+as single expressions. Independent matched texts remain separate IDs, with no
+invented operator. Unknown prose yields no ID. The focused command is
+`python -m pytest -q tests/test_license_text_adapter.py
+tests/test_license_discovery.py` (31 passed). On the pinned checkout documents,
+VexRiscv still identifies MIT and CV32E40X still identifies SHL-0.51;
+Ibex and NEORV32 retain their top-source SPDX selections. No pinned
+`main_license` changed, so the 202-row CSV comparison was not rerun. These
+are static recognition results, not dynamic characterization or legal review.

@@ -224,7 +224,36 @@ def _document_ids(path: Path) -> list[str] | None:
         text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeError):
         return None
-    return sorted({match.id for match in identify_license(text)})
+    matches = identify_license(text)
+    if not matches:
+        return []
+    # The library accepts a high-coverage partial match. Keep a document
+    # unresolved when prose outside its matched regions could add terms.
+    cursor = 0
+    for match in matches:
+        if match.start < cursor or match.end > len(text) or match.end <= match.start:
+            return []
+        if not _license_metadata_only(text[cursor:match.start]):
+            return []
+        cursor = match.end
+    if not _license_metadata_only(text[cursor:]):
+        return []
+    return sorted({match.id for match in matches})
+
+
+def _license_metadata_only(fragment: str) -> bool:
+    """Accept only narrow, non-term wrappers around library-matched text."""
+    for raw in fragment.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        lower = line.lower()
+        if (line == "END OF TERMS AND CONDITIONS"
+                or (len(line) <= 80 and lower.endswith(" license"))
+                or lower.startswith("copyright ") or lower.startswith("copyright (")):
+            continue
+        return False
+    return True
 
 
 def _source_headers(
