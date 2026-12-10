@@ -4,7 +4,7 @@ import pytest
 
 from licenseclassifier import identify_license
 
-from src.license_discovery import _document_ids
+from src.license_discovery import _document_ids, discover_licenses
 
 MIT_TEXT = """MIT License
 
@@ -325,10 +325,6 @@ def test_benign_copyright_owner_variation(tmp_path):
      "Copyright (c) 2016 Spinal HDL contributors\n"
      "Copyright 2026 Example. No commercial use."),
 ])
-@pytest.mark.xfail(
-    strict=True,
-    reason="LICENSE-0/1B: classifier span includes substantive copyright-line restrictions",
-)
 def test_copyright_line_restrictions_must_be_unresolved(tmp_path, old, new):
     modified = MIT_TEXT.replace(old, new)
     assert [match.id for match in identify_license(modified)] == ["MIT"]
@@ -338,3 +334,36 @@ def test_copyright_line_restrictions_must_be_unresolved(tmp_path, old, new):
 def test_operative_mit_clause_change_is_unresolved(tmp_path):
     modified = MIT_TEXT.replace("without restriction", "subject to no military use")
     assert _ids(tmp_path, modified) == []
+
+
+def test_pinned_hardware_documents_and_semantic_mutations(tmp_path):
+    from pathlib import Path
+
+    references = Path(__file__).resolve().parents[1] / "src" / "license_text_reference"
+    for name, expected in (("mit.txt", "MIT"),
+                           ("shl-0.51-cv32e40x.txt", "SHL-0.51"),
+                           ("shl-0.51-croc.md", "SHL-0.51")):
+        original = (references / name).read_text(encoding="utf-8")
+        assert _ids(tmp_path, original) == [expected]
+        assert _ids(tmp_path, original + "\nUse for military purposes is prohibited.") == []
+    shl = (references / "shl-0.51-cv32e40x.txt").read_text(encoding="utf-8")
+    assert _ids(tmp_path, shl.replace("without limitation", "subject to no military use", 1)) == []
+    assert _ids(tmp_path, MIT_TEXT.replace(
+        'THE SOFTWARE IS PROVIDED "AS IS"',
+        'No commercial use is permitted.\n\nTHE SOFTWARE IS PROVIDED "AS IS"')) == []
+
+
+def test_whitespace_and_unknown_copyright_variant(tmp_path):
+    assert _ids(tmp_path, MIT_TEXT.replace("\n", "\r\n")) == ["MIT"]
+    assert _ids(tmp_path, MIT_TEXT.replace("Spinal HDL contributors", "Unknown contributors")) == []
+
+
+def test_modified_root_document_does_not_select_main(tmp_path):
+    (tmp_path / "LICENSE").write_text(MIT_TEXT.replace(
+        "Spinal HDL contributors",
+        "Spinal HDL contributors; military use is prohibited"), encoding="utf-8")
+    result = discover_licenses(tmp_path, None)
+    assert result["main_license"] is None
+    assert result["other_licenses"] == []
+    assert result["license_status"] == "unrecognized"
+    assert result["license_evidence"]["unrecognized_paths"] == ["LICENSE"]

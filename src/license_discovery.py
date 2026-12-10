@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+from itertools import product
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -45,6 +46,38 @@ _README_NAMES_TO_IDS = {
     "apache 2.0 license": "Apache-2.0", "bsd 3-clause license": "BSD-3-Clause",
     "bsd 2-clause license": "BSD-2-Clause", "mozilla public license 2.0": "MPL-2.0",
 }
+
+# Full documents reviewed for this adapter, independent of the classifier's
+# permissive recognition patterns. The data files and their provenance are
+# pinned in docs/license_strict_verifier_checkpoint.md.
+_TEXT_REFERENCES = {
+    "MIT": ("mit.txt", "mit-benign-owner.txt", "spdx-MIT.txt"),
+    "Apache-2.0": ("apache-2.0.txt", "spdx-Apache-2.0.txt"),
+    "BSD-2-Clause": ("bsd-2-clause.txt", "spdx-BSD-2-Clause.txt"),
+    "SHL-0.51": ("shl-0.51-cv32e40x.txt", "shl-0.51-croc.md", "spdx-SHL-0.51.txt"),
+}
+
+
+def _whole_text_words(text: str) -> str:
+    """Ignore only line endings and whitespace runs; retain every word and mark."""
+    return " ".join(text.split())
+
+
+def _verified_document_ids(text: str, candidates: list[str]) -> list[str]:
+    """Require the entire document to equal approved full texts in match order."""
+    if (not candidates or len(candidates) > 2 or len(set(candidates)) != len(candidates)
+            or any(id not in _TEXT_REFERENCES for id in candidates)):
+        return []
+    root = Path(__file__).with_name("license_text_reference")
+    try:
+        choices = [tuple(_whole_text_words((root / name).read_text(encoding="utf-8"))
+                         for name in _TEXT_REFERENCES[id]) for id in candidates]
+    except (OSError, UnicodeError):
+        return []
+    document = _whole_text_words(text)
+    valid = {tuple(candidates) for parts in product(*choices)
+             if document == " ".join(parts)}
+    return sorted(set(candidates)) if len(valid) == 1 else []
 
 
 def _readme_expression(value: str) -> str | None:
@@ -227,32 +260,7 @@ def _document_ids(path: Path) -> list[str] | None:
     matches = identify_license(text)
     if not matches:
         return []
-    # The library accepts a high-coverage partial match. Keep a document
-    # unresolved when prose outside its matched regions could add terms.
-    # A single exact title is allowed before the first region; later gaps
-    # cannot contain titles or purported copyright lines with extra terms.
-    if text[:matches[0].start].strip() not in ("", f"{matches[0].id} License"):
-        return []
-    cursor = matches[0].start
-    for match in matches:
-        if match.start < cursor or match.end > len(text) or match.end <= match.start:
-            return []
-        if text[cursor:match.start].strip():
-            return []
-        # licenseclassifier may back-fill a match from a preceding "copyright"
-        # token. Its returned span can therefore contain unrelated terms.
-        # Reject a non-notice copyright heading at the start of that span.
-        first_line = text[match.start:match.end].lstrip().splitlines()[0].strip()
-        if first_line.lower().startswith("copyright") and (
-            ":" in first_line or not re.match(
-                r"(?i)^copyright\s*(?:\(c\)|©|[12][0-9]{3})(?:\s|$)", first_line
-            )
-        ):
-            return []
-        cursor = match.end
-    if text[cursor:].strip() not in ("", "END OF TERMS AND CONDITIONS"):
-        return []
-    return sorted({match.id for match in matches})
+    return _verified_document_ids(text, [match.id for match in matches])
 
 
 def _source_headers(
