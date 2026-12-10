@@ -1,0 +1,30 @@
+# F03x stimulus and GHDL handle checkpoint
+
+Date: 2026-12-10. Scope: one opt-in test-only GHDL build, two Cocotb tests with independent resets, the same 12-word `regfile_write_probe_v1`, and a bounded hierarchy scan. **ACK stimulus is not demonstrated as the cause** of the accepted normal-route missing loop. The requested literal VHPI enumeration was unavailable in this GHDL/Cocotb toolchain: Cocotb 2.1.0 loaded `libcocotbvpi_ghdl.so` through `ghdl --vpi`, and the installed Cocotb libraries contain no GHDL VHPI adapter. The handle observations below are GHDL **VPI/GPI** observations, not VHPI claims.
+
+## Pins, command, artifacts
+
+The focused test is [test_f03x_stimulus_vhpi.py](../tests/test_f03x_stimulus_vhpi.py). It asserted source revision `c8d82f8b97530aabd5bd11cbb5dc4f0a9dee8a81`, the original config and patch hashes, all nine source hashes in accepted `docs/f03x-ack-response-2026-12-10.json` order, all patched private hashes, and checked Wrapper SHA-256 `a7c6dec66126748d8a3a04d40edb3768ff78ac998d38037cd25f9f298a71a575`. The private Wrapper came from `/tmp/f03x-checked-binding-job-5fcc456e/output/F03x.vhd`; the original source was untouched. The fixture asserted GHDL 6.0.0 and Cocotb 2.1.0. It selected `PIPELINED_WISHBONE=true` as a wrapper-local generic with `--std=08 -frelaxed -Wno-hide -fsynopsys`. The independent `ab1d826` image SHA-256 `5adad510333a71b8b538f440db4f082579a40e8b06e678910994e4571344d5ec` was checked as a separate **eight-word** control identity; it was never loaded into these tests. Its `0x00`/`0x10`/store oracle is not a claim about this 12-word probe.
+
+```sh
+RUN_F03X_STIMULUS_VHPI=1 PYTHONDONTWRITEBYTECODE=1 \
+  PATH=/tmp/processorci-inspector-cocotb-2.1/bin:$PATH \
+  /tmp/processorci-inspector-cocotb-2.1/bin/python -m pytest -q -s \
+  tests/test_f03x_stimulus_vhpi.py --basetemp=/tmp/f03x-stimulus-vhpi-attempt
+```
+
+Result: `1 passed in 0.95s`; the one Makefile regression returned 0, with Cocotb `TESTS=2 PASS=2 FAIL=0`, no wall timeout, and fixture subprocess elapsed 0.93 seconds. Both modes ended after 42 measured cycles, below the 2000-cycle cap. The complete actual GHDL commands are in `/tmp/f03x-stimulus-vhpi-attempt/test_f03x_stimulus_vhpi0/actual_ghdl_argv.txt` (nine ordered `-a` commands, wrapper `-i`, `-m`, and `-r` with `-gPIPELINED_WISHBONE=true` and `--vpi`). The same directory retains `command.json`, `Makefile`, patched `source/`, checked `F03x.vhd`, `f03x_stimulus_probe.py`, `cocotb.xml`, `attempt.log`, `disposition.json`, `generic.json`, `qualified.json`, and `comparison.json`. The event JSON is bounded to the first 80 cycles, served events and sparse later samples; no broad CSV or normal CLI rerun was produced.
+
+## Stimulus result
+
+The generic mode drives ACK high and address-indexed data just after each rising edge during the measured loop, matching the driver's post-edge behavior. The qualified mode offers one external ACK/data only for an observed `core_cyc=core_stb=1` address request and lets the Wrapper register it at the next edge. Both modes use the same generated 12 words: offsets `0x00` through `0x2c`, with the JAL self-loop word at `0x2c`. The first trace divergence is **cycle 0**: generic external ACK 0, registered valid 0, and no qualified served word; qualified external ACK 1, registered valid 1, and serves `0x07b00013` at relative address 0. This is an initial phase difference, not a failed fetch. The first qualified `0x2c`/`0x0000006f` loop offer occurs at **cycle 33 in both modes**. Their runtime base is 0. The qualified mode offered each sequential word once at cycles 0, 3, 6, ..., 33; generic repeatedly asserted ACK on active cycles. Both traces report a qualified loop fetch, beyond a mere PC value.
+
+The accepted normal run reported `loop PC 0x0000002c not reached within 2000 cycles`, while this isolated test reached it under both modes. This fixture differs in startup sequencing: it keeps external ACK low during reset, then starts the generic post-edge response; the normal finder starts its driver before reset. It also samples/drives at a controlled phase and does not run the full discovery test before the probe. Therefore it neither reproduces the normal failure nor rules out a reset/startup interaction. The cycle-0 difference alone does not demonstrate ACK stimulus as its cause. The accepted Wrapper's separate edge-17 grant, five ACK-low cycles, and registered edge-22 response remain a timing reference, not causal proof for this run.
+
+## Register-bank visibility
+
+The GHDL VPI/GPI traversal visited 1,604 objects without hitting its 3,000-object or depth-12 limit. Exact named handles `regfile`, `regfile_int`, and `regfile_wire` were **absent** in this traversal. It found 32 `tmr_cmp_regfile0` through `tmr_cmp_regfile31` module handles under `processorci_top.u_processor.pipe`. A module handle itself is not value-readable; each has nine children. For example, `tmr_cmp_regfile0.tmr_reg_o_data` and its three internal data children are `GPI_LOGIC_ARRAY`, range `31 downto 0`, and sample-readable as zero at reset release. Thus these individual 32-bit cells are present and readable, while their parent module is present but not scalar readable. Their readability does not establish that they are a coherent architectural 32-word bank.
+
+The accepted generic `regfile_finder` normal result remains `{'visible': 0, 'invisible': 0, 'partial': 0, 'total': 0}` with zero candidates. That is a **classifier/discovery zero-candidate result**, distinct from the absent named array handles and from a present but unreadable parent module. This fixture did not invoke the classifier against each TMR cell or prove dynamic architectural writes, so it cannot identify a precise classifier rejection rule. RTL declarations alone do not establish simulator visibility.
+
+HDL-3C remains open for a normal-route independent served-fetch/store/readback oracle and supported characterization. Literal VHPI handle visibility, normal reset/startup equivalence, general checked Wrapper binding/CFG-02 equality, authored NVC projection equality, and architectural retirement also remain open.
