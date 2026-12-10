@@ -81,8 +81,8 @@ fst2vcd /tmp/opencode/fst_reader_audit_truncated.fst \
 Result: the 300-byte copy (`375baa0d9a00ddc882c9db3d47de2142900e8543bbe96e9d6427799d461d8fd2`)
 was rejected with **exit 255**, stderr
 `could not process hierarchy for '/tmp/opencode/fst_reader_audit_truncated.fst', exiting.`,
-and **0 bytes** of stdout. The installed reader therefore fails closed on
-truncated input: non-zero exit, no partial VCD emitted. The original
+and **0 bytes** of stdout. The installed reader rejected this truncated
+copy without emitting a partial VCD. The original
 `dump.fst` re-hashed to `b67ed933…` after the probe (unchanged). Only this
 single malformed probe was made; FST extension metadata (`fst2vcd -e`) was
 not exercised.
@@ -163,11 +163,13 @@ Unit alignment: the trace declares `$timescale 1ps`, matching
 FST/VCD `$date` matches the XML `timestamp` in UTC. Smallest observed event
 spacing is 5,000 ps; no finer minimum distinguishable interval is measured.
 
-Phase/delta identity is **absent**: VCD/FST change events carry timestamps
-only — no sampling-phase tag and no delta-cycle field. `ReadOnly()` samples
-after settling, so the trace value at each checkpoint timestamp is the
-post-settle value; intra-timestamp delta ordering is not recoverable from
-this trace. The two matches above are therefore agreements of final settled
+Phase/delta identity is **absent from the installed reader output**: the
+converted VCD change events carry timestamps only, with no sampling-phase
+tag or delta-cycle field. This audit did not decode raw FST event ordering
+independently. `ReadOnly()` samples after settling, so the converted trace
+value at each checkpoint timestamp is the post-settle value; intra-timestamp
+delta ordering is not recoverable from this reader output. The two matches
+above are therefore agreements of final settled
 values at aligned timestamps, **not** phase equivalence, and must not be read
 as M2 waveform/live equivalence (which also cannot be inferred from two
 settled values on a synthetic 15 ns fixture).
@@ -179,7 +181,8 @@ settled values on a synthetic 15 ns fixture).
   equivalence claim.
 - Alias identity is not resolvable from trace identifiers; only from wrapper
   source plus hierarchical names. No mis-wire detection was demonstrated.
-- `ReadOnly` phase and delta-cycle identity are not present in the trace.
+- `ReadOnly` phase and delta-cycle identity are not present in the converted
+  trace; raw FST event ordering was not independently decoded.
 - `fst2vcd` exposes no version string; only this installed build was tested,
   and its `-e` extension output was not inspected.
 - The neutral flag allowlist still rejects `--trace-fst` at `d8f8c40`; FST
