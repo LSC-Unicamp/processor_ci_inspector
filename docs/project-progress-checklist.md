@@ -1,0 +1,24 @@
+# Inspector project progress
+
+Status on 2026-12-10. Checkmarks identify accepted bounded checks, not whole-module acceptance. The [master plan](/home/gabcro/Code/Processor_CI/processor_ci_inspector_refactoring_plans/inspector_master_refactoring_plan.md) and detailed module plans define the remaining gates.
+
+## Shared foundation
+
+- [x] M0 neutral-input baseline, 202-row read-only evaluator, Cocotb upgrade, and normal neutral CLI route accepted through `830c715` on the foundation branch. The no-flag CLI default is still legacy until callers migrate explicitly.
+- [ ] M1 neutral input and static labels as a whole. LICENSE 2A repository header inventory is active; License 2B–3 and any remaining static integration gates remain open.
+- [ ] M2 native simulation and shared observation as a whole. HDL 3A processor communication, NVC, native characterization and waveform/live equivalence remain open.
+- [ ] M3 GPR storage, M4 write interface, M5 Datapath, M6 Forwarding, M7 ISA/timing and M8 cross-module integration.
+
+## Accepted bounded checks
+
+- [x] HDL 2B original framework recognition: `830c715`; four pinned static reports yielded 8 reviewed HDL/License matches, 0 discrepancies, 12 unavailable dynamic fields and 28 unreviewed fields among the 202 reference rows. No simulation pass was claimed.
+- [x] LICENSE 2A configured source headers: foundation `df59c9b`, integrated as `a6dd1b5`; four pinned static reports yielded 8 matches, 0 discrepancies, 12 unavailable and 28 unreviewed fields. The reports stopped before simulation.
+- [x] HDL 3A ordered GHDL build prerequisite: `c97623a`, `ab8f4b9`, documented in `a2bbc21`. A real GHDL 6.0/Cocotb 2.1.0 fixture preserved interleaved per-file libraries, source order and flags; focused Makefile tests passed 8/8. NVC was unavailable.
+- [x] LICENSE 2A bounded README licensing evidence: `4b95768`; 44 focused license tests passed after integration. This did not change the four previously pinned main-license selections.
+- [x] HDL 2C LOC retirement and source-role classification: `417704b`, with generated flat-config legacy simulator routing corrected in `e059c9a`. Focused tests passed 26, with one real simulator smoke deselected. Five pinned static reports yielded 10 matches, 0 discrepancies, 15 unavailable reviewed fields and 35 unreviewed fields among 202 rows. The CSV result is not simulation or waveform evidence.
+
+## Active and next evidence
+
+- [ ] LICENSE 2A unconfigured repository source-header inventory: isolated Qwen4 worker `task_7857748c758a`, dispatch `ctx_c98d11e642f7`. Its result requires supervisor diff review before acceptance.
+- [ ] HDL 3A native clock/reset and memory communication fixture: isolated Qwen4 worker `task_5e9fa565f0bf`, dispatch `ctx_fb855a9cae02`. A passing Makefile projection alone cannot close this gate.
+- [ ] ISA 0A basic test-corpus audit may proceed as an independent read-only inventory. Dynamic ISA evidence waits for GPR and shared observation prerequisites.
