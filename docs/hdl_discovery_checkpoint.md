@@ -337,11 +337,16 @@ ports to the core's Wishbone ports. Its default `PIPELINED_WISHBONE=false`
 uses direct ACK and read-data passthrough. No source or wrapper was changed.
 
 ```sh
-PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
+RUN_PINNED_ORCA_GHDL=1 PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
   /tmp/inspector-hdl3a-cocotb-210/bin/python -m pytest -q \
   tests/test_neutral_ghdl_orca.py \
   --basetemp=/tmp/inspector-hdl3a-orca-attempt
 ```
+
+This pinned real-core test skips in default pytest runs. Setting
+`RUN_PINNED_ORCA_GHDL=1` explicitly opts in; the original request assertion
+remains active and the documented run currently fails after 80 clocks without
+a known active instruction request.
 
 The test invoked one `make -f
 /tmp/inspector-hdl3a-orca-attempt/test_pinned_orca_native_prefli0/Makefile

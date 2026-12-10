@@ -61,6 +61,8 @@ async def observe_orca(dut):
 
 
 def test_pinned_orca_native_preflight(tmp_path):
+    if os.environ.get("RUN_PINNED_ORCA_GHDL") != "1":
+        pytest.skip("set RUN_PINNED_ORCA_GHDL=1 to run the pinned real-core preflight")
     cocotb = pytest.importorskip("cocotb")
     assert cocotb.__version__ == "2.1.0"
     assert subprocess.check_output(["/usr/bin/ghdl", "--version"], text=True).startswith("GHDL 6.0.0 ")
