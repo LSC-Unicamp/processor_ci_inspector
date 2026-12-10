@@ -54,7 +54,19 @@ _TEXT_REFERENCES = {
     "MIT": ("mit.txt", "mit-benign-owner.txt", "spdx-MIT.txt"),
     "Apache-2.0": ("apache-2.0.txt", "spdx-Apache-2.0.txt"),
     "BSD-2-Clause": ("bsd-2-clause.txt", "spdx-BSD-2-Clause.txt"),
+    "ISC": ("spdx-ISC.txt",),
+    "Zlib": ("spdx-Zlib.txt",),
+    "CC0-1.0": ("spdx-CC0-1.0.txt",),
+    "CC-BY-4.0": ("spdx-CC-BY-4.0.txt",),
+    "CC-BY-SA-4.0": ("spdx-CC-BY-SA-4.0.txt",),
+    "SHL-0.5": ("spdx-SHL-0.5.txt",),
     "SHL-0.51": ("shl-0.51-cv32e40x.txt", "shl-0.51-croc.md", "spdx-SHL-0.51.txt"),
+    "CERN-OHL-1.1": ("spdx-CERN-OHL-1.1.txt",),
+    "CERN-OHL-1.2": ("spdx-CERN-OHL-1.2.txt",),
+    "CERN-OHL-P-2.0": ("spdx-CERN-OHL-P-2.0.txt",),
+    "CERN-OHL-W-2.0": ("spdx-CERN-OHL-W-2.0.txt",),
+    "CERN-OHL-S-2.0": ("spdx-CERN-OHL-S-2.0.txt",),
+    "TAPR-OHL-1.0": ("spdx-TAPR-OHL-1.0.txt",),
 }
 
 

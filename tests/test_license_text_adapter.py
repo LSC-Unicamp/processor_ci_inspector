@@ -1,10 +1,24 @@
 """Pinned offline license-text safety corpus for the installed matcher."""
 
+from pathlib import Path
+from types import SimpleNamespace
+
 import pytest
 
 from licenseclassifier import identify_license
 
-from src.license_discovery import _document_ids, discover_licenses
+from src.license_discovery import _TEXT_REFERENCES, _document_ids, _readme_expression, discover_licenses
+
+REFERENCE_DIR = Path(__file__).resolve().parents[1] / "src" / "license_text_reference"
+NEW_CANONICAL_IDS = (
+    "ISC", "Zlib", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "SHL-0.5",
+    "CERN-OHL-1.1", "CERN-OHL-1.2", "CERN-OHL-P-2.0", "CERN-OHL-W-2.0",
+    "CERN-OHL-S-2.0", "TAPR-OHL-1.0",
+)
+
+
+def _official_text(identifier):
+    return (REFERENCE_DIR / f"spdx-{identifier}.txt").read_text(encoding="utf-8")
 
 MIT_TEXT = """MIT License
 
@@ -367,3 +381,103 @@ def test_modified_root_document_does_not_select_main(tmp_path):
     assert result["other_licenses"] == []
     assert result["license_status"] == "unrecognized"
     assert result["license_evidence"]["unrecognized_paths"] == ["LICENSE"]
+
+
+@pytest.mark.parametrize("identifier", NEW_CANONICAL_IDS)
+def test_new_official_full_text_requires_correct_nomination(tmp_path, identifier):
+    text = _official_text(identifier)
+    assert _TEXT_REFERENCES[identifier] == (f"spdx-{identifier}.txt",)
+    assert [match.id for match in identify_license(text)] == [identifier]
+    assert _ids(tmp_path, text) == [identifier]
+
+
+@pytest.mark.parametrize("identifier,old,new", [
+    ("ISC", "for any purpose with or without fee is hereby granted",
+     "for any purpose except military use with or without fee is hereby granted"),
+    ("Zlib", "for any purpose, including commercial applications",
+     "for any purpose except military use, including commercial applications"),
+    ("CC0-1.0", "irrevocably and unconditionally waives",
+     "irrevocably and unconditionally waives, except that military use is prohibited"),
+    ("CC-BY-4.0", "royalty-free, non-sublicensable",
+     "royalty-free only for non-military purposes, non-sublicensable"),
+    ("CC-BY-SA-4.0", "royalty-free, non-sublicensable",
+     "royalty-free only for non-military purposes, non-sublicensable"),
+    ("SHL-0.5", "perpetual", "revocable"),
+    ("CERN-OHL-1.1", "without limitation in time", "only for noncommercial use"),
+    ("CERN-OHL-1.2", "without limitation in time", "only for noncommercial use"),
+    ("CERN-OHL-P-2.0", "perpetual", "revocable"),
+    ("CERN-OHL-W-2.0", "perpetual", "revocable"),
+    ("CERN-OHL-S-2.0", "perpetual", "revocable"),
+    ("TAPR-OHL-1.0", "any legal purpose without limitation",
+     "noncommercial purposes only"),
+])
+def test_new_official_substantive_clause_changes_are_unresolved(tmp_path, identifier, old, new):
+    text = _official_text(identifier)
+    assert old in text
+    assert _ids(tmp_path, text.replace(old, new, 1)) == []
+
+
+@pytest.mark.parametrize("identifier", NEW_CANONICAL_IDS)
+def test_new_official_restriction_notice_is_unresolved(tmp_path, identifier):
+    text = _official_text(identifier)
+    assert [match.id for match in identify_license(text + "\nNo commercial use is permitted.")] == [identifier]
+    assert _ids(tmp_path, text + "\nNo commercial use is permitted.") == []
+    assert _ids(tmp_path, "Copyright (c) 2026 Example. No commercial use.\n" + text) == []
+
+
+def test_isc_whitespace_and_owner_boundary(tmp_path):
+    text = _official_text("ISC")
+    assert _ids(tmp_path, text.replace("\n", "\r\n")) == ["ISC"]
+    assert _ids(tmp_path, text.replace("Permission to use", "Permission  to  use")) == ["ISC"]
+    assert _ids(tmp_path, text.replace(
+        "Copyright (c) 2004-2010 by Internet Systems Consortium, Inc. (\"ISC\")",
+        "Copyright (c) 2004-2010 by Internet Systems Consortium, Inc. (\"ISC\"); military use is prohibited",
+    )) == []
+    assert _ids(tmp_path, text.replace("Internet Software Consortium", "Another owner")) == []
+
+
+@pytest.mark.parametrize("identifier", ("CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0"))
+def test_trimmed_creative_commons_tail_is_unresolved(tmp_path, identifier):
+    text = _official_text(identifier)
+    assert _ids(tmp_path, text[:len(text) // 2]) == []
+
+
+def test_no_tapr_alias_or_gnu_version_guess(tmp_path):
+    assert "TAPR-OHL" not in _TEXT_REFERENCES
+    assert _readme_expression("TAPR-OHL") is None
+    assert all(not name.startswith(("GPL-", "LGPL-")) for name in _TEXT_REFERENCES)
+    # The exact SPDX TAPR text is accepted only under its actual versioned ID.
+    assert _ids(tmp_path, _official_text("TAPR-OHL-1.0")) == ["TAPR-OHL-1.0"]
+    for identifier in ("GPL-2.0-only", "GPL-2.0-or-later", "GPL-3.0-only",
+                       "GPL-3.0-or-later", "LGPL-2.1-only", "LGPL-2.1-or-later",
+                       "LGPL-3.0-only", "LGPL-3.0-or-later"):
+        assert identifier not in _TEXT_REFERENCES
+
+
+@pytest.mark.parametrize("raw_ids", [
+    ("GPL-2.0",),
+    ("GPL-3.0", "GPL-3.0-or-later"),
+    ("LGPL-2.1",),
+    ("LGPL-3.0", "GPL-3.0", "GPL-3.0-or-later"),
+    ("TAPR-OHL",),
+])
+def test_ambiguous_gnu_and_unversioned_tapr_nominations_stay_unresolved(
+    tmp_path, monkeypatch, raw_ids,
+):
+    # The GNU nomination shapes were observed for official full texts; the
+    # unsupported TAPR alias is a guard against an invalid raw nomination.
+    monkeypatch.setattr("src.license_discovery.identify_license",
+                        lambda text: [SimpleNamespace(id=identifier) for identifier in raw_ids])
+    assert _ids(tmp_path, "GNU or TAPR complete license terms") == []
+
+
+def test_two_new_verified_texts_still_remain_separate(tmp_path):
+    assert _ids(tmp_path, _official_text("ISC") + "\n" + _official_text("Zlib")) == ["ISC", "Zlib"]
+
+
+@pytest.mark.parametrize("identifier", ("ISC", "CC-BY-4.0", "CERN-OHL-P-2.0", "TAPR-OHL-1.0"))
+def test_new_canonical_root_selection(tmp_path, identifier):
+    (tmp_path / "LICENSE").write_text(_official_text(identifier), encoding="utf-8")
+    result = discover_licenses(tmp_path, None)
+    assert result["main_license"] == identifier
+    assert result["license_status"] == "inferred"
