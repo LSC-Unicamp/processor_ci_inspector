@@ -595,17 +595,33 @@ def create_neutral_cocotb_makefile(
         args = [*language_args, *(flag for flag in defaults if flag not in flags),
                 *wrapper_defines, *('-D' + define for define in defines), *flags,
                 *('-I' + str(source_root / path) for path in job['include_dirs'])]
-        args_variable, source_variable, cocotb_language = 'COMPILE_ARGS', 'VERILOG_SOURCES', 'verilog'
+        args_variable, cocotb_language = 'COMPILE_ARGS', 'verilog'
+        source_assignments = [('VERILOG_SOURCES',
+                               ' '.join(_neutral_make_source(path) for path, _ in sources))]
     else:
         if defines or job['include_dirs']:
             raise ValueError('neutral ghdl does not support simulation defines or include directories')
-        if any(library.lower() != 'work' for library in job['vhdl_libraries'].values()):
-            raise ValueError('neutral ghdl cannot preserve source order across VHDL libraries')
-        sources.append((wrapper, 'vhdl'))
+        # Cocotb's GHDL flow analyses every VHDL_SOURCES_<library> variable
+        # before the work library, so keep the selected order inside each
+        # library and analyse the wrapper last in work. The relative analysis
+        # order of the named libraries follows make's variable iteration and
+        # must not carry dependencies between them.
+        libraries = job['vhdl_libraries']
+        named: dict[str, list[str]] = {}
+        work: list[str] = []
+        for path in job['rtl_files']:
+            word = _neutral_make_source(source_root / path)
+            library = libraries.get(path, 'work')
+            if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', library):
+                raise ValueError(f'unsupported neutral ghdl VHDL library name: {library!r}')
+            (work if library.lower() == 'work' else named.setdefault(library, [])).append(word)
+        work.append(_neutral_make_source(wrapper))
         args = flags if standard else ['--std=08', *flags]
-        args_variable, source_variable, cocotb_language = 'GHDL_ARGS', 'VHDL_SOURCES', 'vhdl'
+        args_variable, cocotb_language = 'GHDL_ARGS', 'vhdl'
+        source_assignments = [(f'VHDL_SOURCES_{library}', ' '.join(words))
+                              for library, words in named.items()]
+        source_assignments.append(('VHDL_SOURCES', ' '.join(work)))
 
-    source_words = ' '.join(_neutral_make_source(path) for path, _ in sources)
     output = Path(output_dir).resolve() / key
     destination = Path(makefile_path).absolute() if makefile_path is not None else output / f'{key}.mk'
     output.mkdir(parents=True, exist_ok=True)
@@ -618,7 +634,8 @@ def create_neutral_cocotb_makefile(
         makefile.write(f'override TOPLEVEL_LANG := {cocotb_language}\n')
         makefile.write('override COCOTB_TOPLEVEL := processorci_top\n')
         makefile.write(f'override COCOTB_TEST_MODULES := {cocotb_name}\n')
-        makefile.write(f'override {source_variable} := {source_words}\n')
+        for variable, words in source_assignments:
+            makefile.write(f'override {variable} := {words}\n')
         makefile.write(f'{args_variable} := {_neutral_make_args(args)}\n')
         makefile.write(f'export OUTPUT_DIR := {_neutral_make_value(str(output))}\n')
         makefile.write(f'export OLLAMA := {bool(ollama_flag)}\n')

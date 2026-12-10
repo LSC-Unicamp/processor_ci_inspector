@@ -150,6 +150,77 @@ def test_ghdl_receives_work_sources_in_contract_order(tmp_path):
     assert argv[-3:] == [str(tmp_path / 'pkg.vhd'), str(tmp_path / 'core.vhd'), str(wrapper)]
 
 
+def _library_wrapper(tmp_path):
+    wrappers = tmp_path / 'wrappers'
+    wrappers.mkdir(exist_ok=True)
+    wrapper = wrappers / 'sample_wrapper.vhdl'
+    wrapper.write_text(
+        'library ieee;\n'
+        'use ieee.std_logic_1164.all;\n'
+        'library support;\n'
+        'use support.support_pkg.all;\n'
+        'library aux;\n'
+        'use work.work_pkg.all;\n'
+        'entity processorci_top is port (sys_clk : in std_logic); end;\n'
+        'architecture rtl of processorci_top is\n'
+        '  component aux_core is port (clk : in std_logic); end component;\n'
+        '  for inst : aux_core use entity aux.aux_core(rtl);\n'
+        '  signal bound : integer range 0 to WIDTH - 1;\n'
+        '  signal tag : integer range 0 to TOP_TAG;\n'
+        'begin\n'
+        '  inst : aux_core port map (clk => sys_clk);\n'
+        'end architecture;\n', encoding='utf-8',
+    )
+    return wrapper
+
+
+def test_ghdl_preserves_named_library_sources_and_wrapper_position(tmp_path):
+    document = _document('ghdl')
+    document['source_sets']['files'] = [
+        {'file': 'support_pkg.vhd', 'library': 'support'},
+        {'file': 'aux_pkg.vhd', 'library': 'aux'},
+        {'file': 'aux_core.vhd', 'library': 'aux'},
+        'work_pkg.vhd',
+    ]
+    document['elaboration']['top'] = 'aux_core'
+    document['tool_options'] = {'simulation': {'flags': {'ghdl': ['--std=08']}}}
+    (tmp_path / 'support_pkg.vhd').write_text(
+        'package support_pkg is constant WIDTH : integer := 8; end package;\n', encoding='utf-8')
+    (tmp_path / 'aux_pkg.vhd').write_text(
+        'package aux_pkg is constant STAGE : integer := 1; end package;\n', encoding='utf-8')
+    (tmp_path / 'aux_core.vhd').write_text(
+        'library ieee;\n'
+        'use ieee.std_logic_1164.all;\n'
+        'library aux;\n'
+        'use aux.aux_pkg.all;\n'
+        'entity aux_core is port (clk : in std_logic); end entity;\n'
+        'architecture rtl of aux_core is\n'
+        '  signal phase : integer range 0 to STAGE;\n'
+        'begin\n'
+        'end architecture;\n', encoding='utf-8')
+    (tmp_path / 'work_pkg.vhd').write_text(
+        'package work_pkg is constant TOP_TAG : integer := 7; end package;\n', encoding='utf-8')
+    wrapper = _library_wrapper(tmp_path)
+    invocations = _run(tmp_path, document, 'ghdl', wrapper)
+    analysed = [command for command in invocations if command[0] == '-i']
+
+    def library_of(command):
+        flag = next(argument for argument in command if argument.startswith('--work='))
+        return flag.split('=', 1)[1]
+
+    by_library = {library_of(command): command for command in analysed}
+    assert set(by_library) == {'support', 'aux', 'work'}
+    assert all('--std=08' in command for command in analysed)
+    assert by_library['support'][-1] == str(tmp_path / 'support_pkg.vhd')
+    assert by_library['aux'][-2:] == [str(tmp_path / 'aux_pkg.vhd'),
+                                      str(tmp_path / 'aux_core.vhd')]
+    assert by_library['work'][-2:] == [str(tmp_path / 'work_pkg.vhd'), str(wrapper)]
+    assert analysed[-1] == by_library['work']
+    elaborated = next(command for command in invocations if command[0] == '-m')
+    assert elaborated[-2:] == ['--work=work', 'processorci_top']
+    assert any(command[0] == '-r' for command in invocations)
+
+
 @pytest.mark.parametrize('flag', ['--top-module', '-GWIDTH=8', '-f', '+define+FEATURE=1'])
 def test_unsupported_options_fail_before_writing_makefile(tmp_path, flag):
     document = _document('verilator')
@@ -166,14 +237,16 @@ def test_unsupported_options_fail_before_writing_makefile(tmp_path, flag):
 
 def test_named_vhdl_libraries_and_mismatched_wrapper_fail_closed(tmp_path):
     document = _document('ghdl')
-    document['source_sets']['files'] = [{'file': 'core.vhd', 'library': 'support'}]
+    document['source_sets']['files'] = [{'file': 'core.vhd', 'library': 'support lib'}]
     (tmp_path / 'core.vhd').touch()
     wrapper = _wrapper(tmp_path, 'ghdl')
-    with pytest.raises(ValueError, match='cannot preserve source order across VHDL libraries'):
+    with pytest.raises(ValueError, match='unsupported neutral ghdl VHDL library name'):
         create_neutral_cocotb_makefile(
             _load(tmp_path, document, 'ghdl'), str(wrapper.parent), str(tmp_path / 'output'),
             str(tmp_path), False, frontend_path=sys.executable,
         )
+    assert not (tmp_path / 'output').exists()
+    document['source_sets']['files'] = [{'file': 'core.vhd', 'library': 'support'}]
     document['elaboration']['top'] = 'different_core'
     with pytest.raises(ValueError, match='must instantiate resolved core top'):
         create_neutral_cocotb_makefile(
