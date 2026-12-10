@@ -55,7 +55,7 @@ _TEXT_REFERENCES = {
     "Apache-2.0": ("apache-2.0.txt", "spdx-Apache-2.0.txt"),
     "BSD-2-Clause": ("bsd-2-clause.txt", "spdx-BSD-2-Clause.txt", "spdx-v3.0-BSD-2-Clause.txt"),
     "BSD-3-Clause": ("spdx-BSD-3-Clause.txt",),
-    "ISC": ("spdx-ISC.txt", "spdx-v3.0-ISC.txt"),
+    "ISC": ("spdx-ISC.txt", "spdx-v3.0-ISC.txt", "picorv32-isc.txt"),
     "Zlib": ("spdx-Zlib.txt", "spdx-v3.0-Zlib.txt"),
     "CC0-1.0": ("spdx-CC0-1.0.txt",),
     "CC-BY-4.0": ("spdx-CC-BY-4.0.txt",),
