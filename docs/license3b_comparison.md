@@ -120,7 +120,7 @@ denominator stays 21.
 The first dominant-class review at `14a0795` pinned three complete MIT,
 BSD-3-Clause and Apache-2.0 source documents, each with a semantic-negative
 control, and reran only seven affected keys. All seven now match the reviewed
-ID. The current merged `docs/license3b_dispositions.csv` has **52/173**
+ID. At that checkpoint, the merged dispositions had **52/173**
 reference agreements and **121** remaining differences: 80 raw-expected
 strict-text misses, 26 README-only notices, five other/ambiguous raw
 nominations, four with no raw nomination, four without applicable processor
@@ -146,12 +146,34 @@ not supply the missing election. At least the AUK-V-Aethia rendering differs
 from the bundled official GPL text at `(C)` versus `©`, which is a separate
 whole-document recognition issue.
 
-The nine rows are now `reference_election_unresolved` in the merged
+The nine rows were classified `reference_election_unresolved` in the merged
 disposition CSV. This changes **no** main selection and no agreement count:
-the current comparison remains **52/173** supported-reference agreements and
-**121** differences. Its difference categories are now 71 raw-expected
+the comparison at that checkpoint remained **52/173** supported-reference
+agreements and **121** differences. Its difference categories were 71 raw-expected
 strict-text misses, nine reference-election unresolved, 26 README-only
 notices, five other/ambiguous raw nominations, four with no raw nomination,
 four without applicable processor evidence, one same-tier ambiguity and one
 explicit-expression/reference disagreement. No GPL text alias or production
 recognizer change follows from a body that cannot establish the expression.
+
+## Flute, Piccolo, FemtoRV and Sodor repeated documents
+
+The next three reference-and-cited-file groups cover 13 rows. The exact
+source review, hashes, applicability decisions and semantic-negative controls
+are in `docs/license3b_repeated_groups_review.md`. `aebe094` adds only the
+complete Flute/Piccolo Apache-2.0 and FemtoRV root BSD-3-Clause references;
+90 focused tests pass. The 13-key targeted artifact
+`docs/license3b_repeated_targeted.json` records five new Apache-2.0 main
+agreements. FemtoRV's nearer component document has changed liability
+language, so the root BSD document remains `other_licenses`; Sodor's cited
+root document has a distinct Regents disclaimer. Those eight main selections
+remain unresolved. No full collection rerun or generic text relaxation was
+made.
+
+The current merged dispositions have **57/173** supported-reference main
+agreements and **116** differences: 58 raw-expected strict-text misses, nine
+GPL reference-election ambiguities, 26 README-only notices, five
+other/ambiguous raw nominations, four with no raw nomination, four without
+applicable processor evidence, four FemtoRV component-document ambiguities,
+four Sodor modified-terms ambiguities, one same-tier ambiguity and one
+explicit-expression/reference disagreement. LICENSE-3B remains **Open**.
