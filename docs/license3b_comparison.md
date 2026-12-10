@@ -1,0 +1,114 @@
+# LICENSE-3B pinned license-only comparison checkpoint
+
+Date: 2026-12-10. **Status: Open.** This is the original §6 LICENSE-3B
+representative-then-accessible collection comparison. It is a static,
+read-only evaluation; no HDL build, simulator, source preparation or repository
+code execution was used. It does not establish legal attribution.
+
+## Inputs and repeatability
+
+`scripts/compare_license_only.py` projects each published flat JSON's
+`sim_files` (else `files`), `source_files`, `top_module` and `pre_script`
+presence into the existing `discover_source_hdl` / `discover_licenses`
+functions. Legacy comparison uses the unchanged `find *LICENSE*` rule and
+`identify_license_type`, recording its **set of types**, not treating it as a
+main-license expression. This projection does not validate a neutral
+`core-config/v1` job or run a generator; that limit is recorded per row.
+
+The source base was `/home/gabcro/Code/Processor_CI/RV-Bench`. All 202
+published configs mapped to 176 accessible Git checkouts; every row records
+the full checkout HEAD and config SHA-256, and no tracked checkout changes
+were found. The independent `license_audit.csv` SHA-256 was
+`c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6`.
+That audit was prepared in a separate release survey; the saved row pins do
+not by themselves prove byte identity between its survey tree and these
+checkouts. The audit's 173 `supported` values therefore measure **reference
+agreement** here, while exact local representative reviews support a smaller
+accuracy denominator.
+
+Eight representative configurations were checked first: Ibex, PicoRV32,
+SERV, CV32E40X, NEORV32, Rocket Chip, VexRiscv and Croc. Two same-input runs
+of these eight had byte-identical semantic rows after excluding measured
+seconds. The pinned PicoRV32 `COPYING` (HEAD `87c89acc1899`, SHA-256
+`041ebc727233e5bf096dd41260cbb81014d3d29ca007a15f3b1807d4e9ff288e`)
+was a complete ISC variant initially missed; exact reference `823c23e`
+recognizes it and rejects a substantive mutation (105 focused tests passed).
+Seven locally reviewed resolvable representatives then selected their
+expected main ID, **7/7**. Legacy types contained the exact expected ID in
+only **3/7**; legacy types do not encode a main selection. Rocket Chip is
+excluded from that accuracy denominator: separate root Berkeley, SiFive and
+JTAG texts do not prove the CSV's `BSD-3-Clause AND Apache-2.0` relationship,
+so the new main remains unresolved pending reference adjudication.
+
+The full pass ran **once** on `823c23e`:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python scripts/compare_license_only.py \
+  --base /home/gabcro/Code/Processor_CI/RV-Bench \
+  --audit /home/gabcro/Code/Processor_CI/license_audit.csv \
+  --output docs/license3b_collection.json
+```
+
+The 202-row artifact has SHA-256
+`11095c981d72f2a5ed0e427560169e67ce0eec52fad85b972e1da28be7c964e3`.
+Its two `TypeError` rows were **comparison projection** mistakes for VHDL
+library dictionaries, not Inspector licensing errors. `e0a7337` corrected
+that projection, and only NOEL-V and ReonV were rerun in
+`docs/license3b_projection_correction.json` (SHA-256
+`772c7fc76f1797c55ec19cf9bf14e3bb13b29a5d1495055c538572e580e74fa8`).
+Both yield `unrecognized`; no full collection rerun occurred. A separate
+Rift2Core finding revealed that a recognized Apache root document was
+selected over a same-tier unrecognized Anti-996 document. `8d75080` now
+keeps that combination ambiguous; 48 focused classification/discovery tests
+pass, and only Rift2Core was rerun in
+`docs/license3b_rift2core_correction.json`. Its main is null, with Apache in
+`other_licenses` and `incomplete_scoped_documents` evidence. The row-by-row
+merged disposition is `docs/license3b_dispositions.csv`.
+
+## Measured outcome after the three targeted row corrections
+
+| Measure | Result |
+| --- | ---: |
+| Configurations / distinct clean tracked checkout HEADs | 202 / 176 |
+| Neutral main selected / any recognized main or other | 46 / 70 |
+| Neutral detected / inferred / ambiguous / unrecognized / undetected | 16 / 30 / 1 / 127 / 28 |
+| Legacy at least one non-`Custom License`/non-`Undetected` type | 156 |
+| Previously audited `supported` rows with matching main | 45 / 173 |
+| Previously audited `no_license_identified` rows with no main | 28 / 28 |
+| Provisional reference rows, excluded from accuracy | 1 |
+| Old / new evaluation errors after targeted projection correction | 0 / 0 |
+| Neutral `scan_complete=true` / incomplete | 96 / 106 |
+
+The legacy 156 and neutral 46 are **different measures**: legacy reports
+any license-looking file anywhere and has no main/other scope, while neutral
+requires applicable evidence for a main selection. The full raw run took
+23.08 s wall time; cumulative old detector time was 1.23 s and new static
+evaluation time 17.72 s before correcting the two projection rows. Median
+per-config old/new time was 0.003/0.047 s, p95 0.015/0.245 s. The bounded
+representative repeat is the stability check; the full collection was not
+repeated.
+
+The 128 supported-reference differences are individually categorized in
+`docs/license3b_dispositions.csv`: 84 complete documents were nominated with
+the expected raw ID but failed the deliberately strict whole-document
+reference check; 29 fell to an unresolved README notice; five had other or
+ambiguous raw nominations; four had no raw nomination; four had no applicable
+processor evidence; Rift2Core is now ambiguous because a same-tier document
+is unresolved; and airisc_core_complex has an explicit top-source
+`Apache-2.0 WITH SHL-2.1` expression while the CSV has bare `SHL-2.1`
+(an exception ID, not a standalone license expression). The 28 `N/A` rows
+split into 23 undetected and five unrecognized evidence rows. None of these
+counts is a legal accuracy percentage. Source-level differences from the
+separate audit snapshot and the 84 strict-text misses still require reviewed
+adjudication before claiming no unexplained confirmed-baseline regression.
+
+## Gate disposition
+
+The one-time collection, runtime, error accounting and bounded repeatability
+pieces are complete. LICENSE-3B remains **Open** because the 45/173 agreement
+result contains 128 unresolved or discrepant reviewed rows, including 84
+strict-text coverage losses and 29 README-only gaps. The comparison records
+their exact classes; it does not label those cases as detector bugs or silently
+turn a fuzzy nomination into a standard license. Further work should use the
+saved artifact for row-specific reference review and targeted corrections,
+without another broad collection run. The fixed M1/M2 denominator stays 21.

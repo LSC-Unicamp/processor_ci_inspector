@@ -1,0 +1,203 @@
+config,folder,source_head,reference,assessment,new_main,new_status,old_types,disposition,scan_complete
+AUK-V-Aethia,AUK-V-Aethia,3d54f827367b11d6d53fa45d998af3fdb5a11341,GPL-3.0,supported,,unrecognized,GPLv3,document_raw_expected_unverified,true
+AdamRiscv,AdamRiscv,8bcbb59e043389c3679ed03fade410bc8ef75e3d,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,false
+Anfield,Anfield,81fd184e0c68f2f40647567e6f1b2a8ff2c72a7d,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,false
+Aquila,Aquila,2e3cdbb2f2e9b794d8eebe3278250f52ecc2acb6,BSD-3-Clause,supported,,unrecognized,Custom License | Apache 2.0 | MIT,document_raw_expected_unverified,false
+Baby-Risco-5,Baby-Risco-5,d1528b789bbc314b9b6410f4d142c16c1653387d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT,readme_notice_unresolved,true
+Cores-VeeR-EH1,Cores-VeeR-EH1,d04b1c7ae675a63dc4307cacfd10547ec937b928,Apache-2.0,supported,,unrecognized,Apache 2.0,readme_notice_unresolved,false
+Cores-VeeR-EH2,Cores-VeeR-EH2,5299cd1df0710bd672a17cb9774b375ff81762bc,Apache-2.0,supported,,unrecognized,Apache 2.0,readme_notice_unresolved,false
+Cores-VeeR-EL2,Cores-VeeR-EL2,aefefae20b77fa61ba306bff36a72f42ae4cc028,Apache-2.0,supported,,unrecognized,Apache 2.0,readme_notice_unresolved,false
+Croc,Croc,b301ef4439ab9b55322d2ac31d672fdcc67bc0c6,SHL-0.51,supported,SHL-0.51,inferred,Solderpad | Apache 2.0,reviewed_reference_agreement,false
+Evensgn_RISC-V-CPU,Evensgn_RISC-V-CPU,bdd2d7c9e6a8954d6eae98a0b73f4c52ce2d2bbb,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+F03x,F03x,c8d82f8b97530aabd5bd11cbb5dc4f0a9dee8a81,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+Fahad-Habib_RISC-V-Single-Cycle-Processor,Fahad-Habib_RISC-V-Single-Cycle-Processor,91cfa5634c079463241401e3be38c703513e9066,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+Fede997_RISCV-PROCESSOR,Fede997_RISCV-PROCESSOR,4a27436dc7b35ceb8c6b7b73bc162a883cafd784,GPL-3.0-or-later,supported,,unrecognized,Custom License,document_raw_expected_unverified,true
+Fuxi,Fuxi,8ef5f637cf2e4e5fc78809188a52884c7471b7ba,GPL-3.0,supported,,unrecognized,GPLv3,readme_notice_unresolved,false
+Grande-Risco-5,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,readme_notice_unresolved,true
+Grande-Risco-5_complete,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,readme_notice_unresolved,true
+Grande-Risco-5_max,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,readme_notice_unresolved,true
+Grande-Risco-5_min,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,readme_notice_unresolved,true
+Hazard3,Hazard3,5b3a34f6955e50e03bdcb964201c91462f7078c3,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License | BSD 3-Clause,reviewed_reference_agreement,false
+Iguana,Iguana,560f00f1c14a7f2f22861df6bb4816eacf7f2e7e,SHL-0.51,supported,SHL-0.51,inferred,Solderpad | Apache 2.0,reviewed_reference_agreement,false
+KianV,KianV,da994e6c25b0667d6579922f4bab8d800d19e944,ISC,supported,,unrecognized,Custom License | MIT,document_raw_expected_unverified,false
+MagiCore,MagiCore,1d519f8ed98c86234b53add4a36bfdad29214977,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,false
+Minimax,Minimax,9d443f5fe5c9147bff1a86ee8758fb82cfb2d78c,BSD-3-Clause,supported,,unrecognized,Custom License,document_raw_expected_unverified,true
+NF5,NF5,d38d19de8cd7c27edff05fd9298e482ddae2366f,BSD-3-Clause,supported,,unrecognized,Custom License,document_raw_expected_unverified,false
+NOEL-V,NOEL-V,46010c63148aa63d45051a8ed76abc0ff2af3e90,GPL-3.0,supported,,unrecognized,GPLv3,document_raw_expected_unverified,false
+NaxRiscv,NaxRiscv,9f452d50560d02fb391bc8039f5453c54e0911af,MIT,supported,,undetected,Custom License | LGPLv3 | MIT,no_applicable_processor_evidence,false
+NutShell,NutShell,aa012afae711e2a496c13a17f49eaba380715a37,MulanPSL-2.0,supported,,unrecognized,Custom License,document_no_raw_nomination,false
+ORCA,ORCA,0117900aefe71c1faf6d55d4d791b49a21aa32db,LicenseRef-VectorBlox-ORCA,supported,,unrecognized,BSD 3-Clause | Custom License,document_no_raw_nomination,false
+OpenPiton_Ariane,OpenPiton_Ariane,1c6bfd2d2ea53ddd7b6f933fa2d439d1a540e207,SHL-0.51,supported,,unrecognized,GPLv2 | Apache 2.0 | Custom License | Solderpad | MIT,readme_notice_unresolved,false
+OpenXuantie_C906,OpenXuantie_C906,b0c06eb1f8b3bae663bd8b87eac89ff48e68a57f,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
+Pequeno-Risco-5,Pequeno-Risco-5,27b7a9561618504e1465d2707973e8efaf507f6e,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+PipyV,PipyV,86310b8edb70fa7bc78afa9a5007b8530a51261b,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+PulseRain_RISCV_MCU,PulseRain_RISCV_MCU,516bfad1f05d9812ee2a1afda787c6e76016efdb,GPL-3.0 OR LicenseRef-PulseRain-Commercial,supported,,unrecognized,GPLv3,document_raw_other_or_ambiguous,true
+RISC-V-Pipelined-Processor,RISC-V-Pipelined-Processor,15e878fc24cbd5c67049bb7b00a2e9c13d82ecb7,MIT,supported,,unrecognized,MIT,readme_notice_unresolved,true
+RISC-V_Angelo,RISC-V_Angelo,b0ab05501abcb2a1bc882702d196dcbd1385be03,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+RISCV-CPU,RISCV-CPU,478dbe4bbb32e967f3d49cedc93573be3aac016e,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+RISCV-RV32IM-AXI4-Lite-SoC,RISCV-RV32IM-AXI4-Lite-SoC,50f0119d43cf6b6f7fc0676746f6be1ffb7c6b44,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+RISCVPipelinedProcessor,RISCVPipelinedProcessor,19f2d165ebc325b386088c20e5f9d248d734633e,N/A,no_license_identified,,unrecognized,Undetected,no_license_reference_unrecognized_evidence,false
+RISCV_Pipeline_Core,RISCV_Pipeline_Core,4c006ac2a4e5326253f668894e9a237327391e49,Apache-2.0,supported,,unrecognized,Apache 2.0,readme_notice_unresolved,true
+RISCV_Single_Cycle,RISCV_Single_Cycle,04006fbd9e7f535f2103ea30b06c72c84c6a31c8,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+RISCV_Single_Cycle_Core,RISCV_Single_Cycle_Core,d7238be3d8d9f840e4a251730e38ab48f16ffcff,Apache-2.0,supported,,unrecognized,Apache 2.0,readme_notice_unresolved,true
+RISCV_Three_Stage,RISCV_Three_Stage,d230098fd16a090c8454f97d063be2825c52c045,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+RISCV_Verilog,RISCV_Verilog,97ea98c56025b86e36ccf723ca482a275cf58b95,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+RISCuinho,RISCuinho,02ec99a8aae9d645face41c4d4e27f8529bf6f80,BSD-3-Clause,supported,,unrecognized,Custom License | LGPLv2.1,document_raw_expected_unverified,true
+RPU,RPU,200284e361c667f21fb571809050ba4e0343d7ce,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
+RS5,RS5,b2351f0e8377318f62b6298bfe55740d451cb055,MIT,supported,,unrecognized,MIT | Apache 2.0 | Custom License,document_raw_expected_unverified,false
+RS5_max,RS5,b2351f0e8377318f62b6298bfe55740d451cb055,MIT,supported,,unrecognized,MIT | Apache 2.0 | Custom License,document_raw_expected_unverified,false
+RS5_min,RS5,b2351f0e8377318f62b6298bfe55740d451cb055,MIT,supported,,unrecognized,MIT | Apache 2.0 | Custom License,document_raw_expected_unverified,false
+RV12,RV12,526bd14da6f6eb0bf04460d5d50519f61bcbc84a,LicenseRef-RoaLogic-NonCommercial,supported,,unrecognized,Custom License,readme_notice_unresolved,false
+RV32IC-CPU,RV32IC-CPU,39e1a0feb10108be15045ac6ecf0bda6b8a0b5b2,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+RV32i-Verilog,RV32i-Verilog,99ec0f905897598863f064d414363952807314c6,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+RVCoreP,RVCoreP,ad909ffde741a2e757f43e0428c26c589569f442,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,true
+ReonV,ReonV,c529828eae1b134a5f8d462a8c73644e5e63eaef,GPL-3.0,supported,,unrecognized,GPLv3,document_raw_expected_unverified,false
+Ridecore,Ridecore,200c6a663e01cb2231004bb2543e7ce8b1c92cca,BSD-3-Clause,supported,,unrecognized,Custom License,document_raw_expected_unverified,true
+Rift2Core,Rift2Core,64b660fb70e0cab491049bdeea87c27936dcbf1e,Apache-2.0 AND LicenseRef-Anti-996-1.0,supported,,ambiguous,Apache 2.0 | Custom License | BSD 3-Clause,same_tier_mixed_scoped_documents,false
+RiftCore,RiftCore,a9b93c5178272982d7f42eea4aefc2f0c2398048,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License,reviewed_reference_agreement,true
+Risco-5,Risco-5,12a570c7124f5f78f2c9513248f8e6bd85137068,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT,readme_notice_unresolved,true
+Rudi-RV32I,Rudi-RV32I,f3d8bedecdb28088d5455285d8c296c55826deed,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+RudolV,RudolV,a0817dc11c2964279b28472a8e4344e6211c569a,ISC,supported,,unrecognized,Custom License,readme_notice_unresolved,false
+Sargantana,Sargantana,403975c8a3c64c8eb369021a1ac2a374e5df441b,SHL-2.1,supported,,unrecognized,Solderpad | Apache 2.0,document_no_raw_nomination,false
+SiFive_Freedom_E310,SiFive_Freedom_E310,b348a50d5d10ffa94ab2a07a33622b1c634a01ea,Apache-2.0,supported,,unrecognized,Apache 2.0 | Custom License | BSD 3-Clause | GPLv2 | MIT | GPLv3,document_raw_expected_unverified,false
+SparrowRV,SparrowRV,2b74868f0e0f5ec80b7b6dbcf1d502c0e8b5dff0,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+SprintRV,SprintRV,518ad91f2fbaf7106b4f46903d58bf87e78bf6c8,GPL-3.0,supported,,unrecognized,GPLv3,document_raw_expected_unverified,true
+Stardusten_riscv,Stardusten_riscv,b2c2582497f6c46e7d2c4b6fb0e3832385c0569d,GPL-3.0,supported,,unrecognized,GPLv3,document_raw_expected_unverified,true
+SuperScalar-RISCV-CPU,SuperScalar-RISCV-CPU,fbfb8bd033a5731f98c0b1d0412bf283f8b124af,Apache-2.0,supported,,undetected,Custom License,no_applicable_processor_evidence,true
+T-Head_E902,T-Head_E902,991836411b405ac6a0a8d7668f2f5de6fa2a5b8c,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
+T-Head_E906,T-Head_E906,c5b878958e73e0b8f324a8132943f184a7831c07,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
+T02x,T02x,9eee6d732b2fd023d5fc3b99d77a9c500b0d2750,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+T03x,T03x,f6b4de64de1e0299f833197690ca3522f5ced6dd,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+T13x,T13x,c2c62163123aba5bcf4b10ce2d863321ef7eb391,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+Taiga,Taiga,f267becc82245b4d100b8ae752def5b5a9bf1dcf,Apache-2.0,supported,,unrecognized,Apache 2.0,readme_notice_unresolved,true
+Tiny-RISCV-CPU,Tiny-RISCV-CPU,270863e4e8376fe8723f5152a9a4b16b8d158067,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+VexRiscv,VexRiscv,2130484fe93c04edc0f17a4991108fdef9db89b3,MIT,supported,MIT,inferred,MIT,reviewed_reference_agreement,false
+VexiiRiscv,VexiiRiscv,1321ad5b4d402b0ece770abbc198d072ce83465e,MIT,supported,,unrecognized,MIT | Custom License | LGPLv3,document_raw_expected_unverified,false
+Vicuna,Vicuna,debfb03a74b13dc0b212084eb13027345cd5b5f3,SHL-2.1,supported,,unrecognized,Solderpad | Apache 2.0,readme_notice_unresolved,false
+Vroom,Vroom,c938b542d300342496ebe47275d4aa10bd90f646,GPL-3.0-or-later,supported,,unrecognized,GPLv3,document_raw_other_or_ambiguous,false
+ZC-RISCV-CORE,ZC-RISCV-CORE,e5ede2196acaa8cf4fb7533dd60d89f720503ef8,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
+Zhulong-RISCV-CPU,Zhulong-RISCV-CPU,7ac032af60ad30fcd3ae60ff503231adc4ec525c,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,false
+airisc_core_complex,airisc_core_complex,af8bc31ba947875f709bd7cfe97b5ae0e68b87fc,SHL-2.1,supported,Apache-2.0 WITH SHL-2.1,detected,Solderpad | Custom License,explicit_expression_disagrees_with_reference,false
+arRISCado,arRISCado,ae4999382f32e10ce5298437f4fd1b9c51facece,GPL-3.0,supported,,unrecognized,GPLv3,document_raw_expected_unverified,true
+ataradov_riscv,ataradov_riscv,cadda6a7f0a9c37224e17a698649b6d8b5130b34,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause,document_raw_expected_unverified,true
+azalea8_riscv_cpu,azalea8_riscv_cpu,22fac596adb11a63789e61632d6d63fbc783d010,N/A,no_license_identified,,unrecognized,Undetected,no_license_reference_unrecognized_evidence,false
+biriscv,biriscv,6af9c4be5a0807d368eaad5e49af52322e31d073,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
+biriscv_max,biriscv,6af9c4be5a0807d368eaad5e49af52322e31d073,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
+biriscv_min,biriscv,6af9c4be5a0807d368eaad5e49af52322e31d073,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
+black-parrot,black-parrot,c1ebfca3aa3c485004f83e2ee038b2bf68a08060,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | Solderpad | Custom License,document_raw_expected_unverified,false
+brockboe_riscv_processor_mp3,brockboe_RISCV-Processor,b8d885e9c16fcbb710e291d42696ee13f8cedebc,N/A,no_license_identified,,unrecognized,Undetected,no_license_reference_unrecognized_evidence,false
+championnan_RISCV,championnan_RISCV,2771588e51ab3b0617b0a31f9d01d7a192da6060,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+cheriot-ibex,cheriot-ibex,531ca2ec439fe3fa89bd6f60ae8f256bc0b9b241,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,false
+chiselv,chiselv,01305a20f80bd09281ffb7053d7c85d0725bdc96,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,false
+clarvi,clarvi,2b4cb959c98d0b039e1a69cac05b50a8ed8eb89d,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+core_uriscv,core_uriscv,a6dc9bee3a99f693ba9f2ec526f41c54b4e191a2,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
+cv32e40p,cv32e40p,e1891cd1f76082420c9035d82be55a7c7d6a80db,SHL-0.51,supported,SHL-0.51,inferred,Solderpad | Apache 2.0,reviewed_reference_agreement,true
+cv32e40s,cv32e40s,9d9cae78b01a11458953133d1173c61933a2ba86,SHL-0.51,supported,SHL-0.51,inferred,Solderpad,reviewed_reference_agreement,true
+cv32e40x,cv32e40x,d952cd63bc1b4eb58cd893c28ef8283c781e345e,SHL-0.51,supported,SHL-0.51,inferred,Solderpad,reviewed_reference_agreement,true
+cv32e41p,cv32e41p,b5d1ba149f06f0d5e02717df849afccb61ef4e15,SHL-0.51,supported,SHL-0.51,inferred,Solderpad,reviewed_reference_agreement,true
+cva5,cva5,2acf79fa87a94869eb8650c9b5805f14a7d3d9f8,Apache-2.0,supported,,unrecognized,Apache 2.0,readme_notice_unresolved,true
+cva6,cva6,c62515de1a624d0c10a8bf4592028464dfe76b83,SHL-0.51,supported,,unrecognized,Solderpad | Custom License | Apache 2.0 | MIT | Public Domain | BSD 3-Clause,document_raw_expected_unverified,false
+cve2,cve2,53076d64c97685b1d2f5d07cd7f5cc439cf1f351,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,false
+darkriscv,darkriscv,c9ae63f758e356457896dc1b7a2eb9d80a2287ed,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | GPLv2 | GPLv3 | Custom License,readme_notice_unresolved,false
+darkriscv_max,darkriscv,c9ae63f758e356457896dc1b7a2eb9d80a2287ed,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | GPLv2 | GPLv3 | Custom License,readme_notice_unresolved,false
+darkriscv_min,darkriscv,c9ae63f758e356457896dc1b7a2eb9d80a2287ed,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | GPLv2 | GPLv3 | Custom License,readme_notice_unresolved,false
+drim-s,drim-s,d9e9352f68a21be1641a05265660d7b019d47ff5,MIT,supported,,unrecognized,MIT,readme_notice_unresolved,true
+dv-cpu-rv,dv-cpu-rv,253d2c1fafab0db07ff577ce7c59f790c7e91ff6,GPL-3.0,supported,,unrecognized,GPLv3,readme_notice_unresolved,true
+e203_hbirdv2,e203_hbirdv2,9f3e34f337f5d0a1236a285871ffa2032491617a,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License,reviewed_reference_agreement,false
+e603_hbird,e603_hbird,b246aaa5343b195c0e73ab0776871a3a60b29e0d,LicenseRef-Nuclei-Academic,supported,,undetected,Apache 2.0 | MIT | Custom License,no_applicable_processor_evidence,true
+f32c,f32c,94a268a8fccadb2e5cd131e77b2b8566c10d5a06,BSD-2-Clause,supported,,unrecognized,Custom License | MIT,document_raw_expected_unverified,false
+fazyrv,fazyrv,c8d9c7971b91c0c166aef6c236f1134b2c6ac1a1,MIT,supported,MIT,detected,MIT | Custom License,reviewed_reference_agreement,true
+fedar-e1-rv32i,fedar-e1-rv32i,dfc88c5d2bdd646ed9c2afcfc948cb6cd7629eb4,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+fedar-f1-rv64im,fedar-f1-rv64im,05c9dad274ac499b86c29b8e519eea5a18d31b71,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+femtorv_electron,FemtoRV,5c08c870315c09ccd9ec64ccde20ab3375b3f273,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | Custom License | MIT,document_raw_expected_unverified,false
+femtorv_gracilis,FemtoRV,5c08c870315c09ccd9ec64ccde20ab3375b3f273,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | Custom License | MIT,document_raw_expected_unverified,false
+femtorv_petitbateau,FemtoRV,5c08c870315c09ccd9ec64ccde20ab3375b3f273,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | Custom License | MIT,document_raw_expected_unverified,false
+femtorv_quark,FemtoRV,5c08c870315c09ccd9ec64ccde20ab3375b3f273,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | Custom License | MIT,document_raw_expected_unverified,false
+flute_intermediate,Flute,9b2b056527429e509c719c417a588b3ea594949b,Apache-2.0,supported,,unrecognized,Apache 2.0 | Custom License,document_raw_expected_unverified,false
+flute_maximum,Flute,9b2b056527429e509c719c417a588b3ea594949b,Apache-2.0,supported,,unrecognized,Apache 2.0 | Custom License,document_raw_expected_unverified,false
+flute_minimal,Flute,9b2b056527429e509c719c417a588b3ea594949b,Apache-2.0,supported,,unrecognized,Apache 2.0 | Custom License,document_raw_expected_unverified,false
+friscv,friscv,5bf6d1d0e63c99278763eb3803e7fc717ea2f1ba,MIT,supported,,unrecognized,MIT | Apache 2.0 | Custom License,readme_notice_unresolved,false
+harv,harv,ed04d617bc6644639b4800527655fad611c38d7a,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+hdu-riscv32,hdu-riscv32,999128bd4b0d63f5a99bb850a0ee442e47d48ba8,N/A,no_license_identified,,unrecognized,Undetected,no_license_reference_unrecognized_evidence,false
+homemade-riscv,homemade-riscv,166b3c969b288d7055e899f617a6abfa08297c06,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | Custom License,document_raw_expected_unverified,false
+hornet,hornet,6c7af88fe2a645ea72e42c709a93c6838f77fea5,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+ibex,ibex,19592a1fc7ba7e85427906cd4d86b8356b91a45d,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0 | Custom License,reviewed_reference_agreement,false
+ibex_lockstep,ibex,19592a1fc7ba7e85427906cd4d86b8356b91a45d,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0 | Custom License,reviewed_reference_agreement,false
+ibex_max,ibex,19592a1fc7ba7e85427906cd4d86b8356b91a45d,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0 | Custom License,reviewed_reference_agreement,false
+ibex_min,ibex,19592a1fc7ba7e85427906cd4d86b8356b91a45d,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0 | Custom License,reviewed_reference_agreement,false
+kleine-riscv,kleine-riscv,61dc82a00edc9ba622e83ab02a4b9f8444dc1de5,BSD-2-Clause,supported,,unrecognized,Custom License,document_raw_expected_unverified,true
+kronos,kronos,13678d47ccae4f889690ec1e0ba648299c7027d8,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,true
+leaf,leaf,6ecd2ee4e26aa7f1dcc3e02b8e260bfb67033da9,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+learn-rv32i-asap,learn-rv32i-asap,ec87c092f65d20b3fb935efa83dbb8b6191e4332,MIT,supported,,unrecognized,MIT | Custom License,document_raw_expected_unverified,false
+microrv32,microrv32,ada1264e80458b07e61eda9253a353ff134eaffa,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,false
+minerva,minerva,6109879ea78c7f026ef42dc8ad7ae7780ab95ca1,BSD-2-Clause,supported,,unrecognized,Custom License,readme_notice_unresolved,false
+mmRISC-1,mmRISC-1,faa8340bd7cb61027a7c411c3377e2d3d4c9e2ed,BSD-2-Clause,supported,,unrecognized,Custom License | MIT | Apache 2.0,document_raw_expected_unverified,false
+mr1,mr1,801f0433fa49274eb94683df0f1a51c0540355c8,Unlicense,supported,,unrecognized,Unlicense,document_raw_expected_unverified,false
+mriscv,mriscv,62c09e4e21058ad5315865df84b57baaabdefb58,MIT,supported,,unrecognized,MIT | Custom License,document_raw_expected_unverified,true
+muntjac,muntjac,9bd00ad4e0a4f9d1f1a83c26d44ea1c4711a029d,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,false
+mystic_riscv64,mystic_riscv64,76dd8cd3f9e7f5b26e0a858a69c7c9b2647f56c9,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+neorv32,neorv32,352535060d629fe2d268020e85b7959b83774581,BSD-3-Clause,supported,BSD-3-Clause,detected,Custom License | Apache 2.0 | BSD 3-Clause,reviewed_reference_agreement,false
+neorv32_max,neorv32,352535060d629fe2d268020e85b7959b83774581,BSD-3-Clause,supported,BSD-3-Clause,detected,Custom License | Apache 2.0 | BSD 3-Clause,reviewed_reference_agreement,false
+neorv32_min,neorv32,352535060d629fe2d268020e85b7959b83774581,BSD-3-Clause,supported,BSD-3-Clause,detected,Custom License | Apache 2.0 | BSD 3-Clause,reviewed_reference_agreement,false
+nerv,nerv,6de2a41977975e0c2f175f5b8df0f3ad14e2dd0d,ISC,supported,,unrecognized,Undetected,document_raw_expected_unverified,true
+nox,nox,bb724edabec71ce1db125da53c98c1deed7e8a08,MIT,supported,,unrecognized,MIT | Apache 2.0 | GPLv3,document_raw_expected_unverified,false
+nucleusrv,nucleusrv,ab5fa804685db76f20a565d15b6974e507060622,GPL-3.0,supported,,unrecognized,GPLv3 | Custom License | BSD 3-Clause,document_raw_expected_unverified,false
+openc910,openc910,b91c90914c19f114d35c8f6b73408eb241ed847c,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
+phoeniX,phoeniX,19bb1697d56cf5631294f248f13f634d40f37f26,GPL-3.0,supported,,unrecognized,GPLv3,document_raw_expected_unverified,true
+piccolo_intermediate,Piccolo,8a80b63af7e0036833836c91fc95f18f74c5fafa,Apache-2.0,supported,,unrecognized,Apache 2.0,document_raw_expected_unverified,false
+piccolo_minimal,Piccolo,8a80b63af7e0036833836c91fc95f18f74c5fafa,Apache-2.0,supported,,unrecognized,Apache 2.0,document_raw_expected_unverified,false
+picorv32,picorv32,87c89acc18994c8cf9a2311e871818e87d304568,ISC,supported,ISC,inferred,Custom License,reviewed_reference_agreement,false
+potato,potato,404e6bb26f38931d6c6982ba4631dc7724f15409,BSD-3-Clause,supported,,unrecognized,BSD 2-Clause | Custom License,document_raw_expected_unverified,true
+pulpino,pulpino,6631c49ba38a9258da44d6b120d902f7b81f9233,SHL-0.51,supported,,unrecognized,Solderpad,document_raw_expected_unverified,false
+riscado-v,riscado-v,f107af716a4e3f49b640a63fb56195dce562a9e8,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause,document_raw_expected_unverified,true
+riscv,riscv,7ae6f803e30f78c6ea3121e73c3adf50ff912730,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause,document_raw_expected_unverified,true
+riscv-atom,riscv-atom,8596cc01c497ae10f303031f5c359c594df80db3,MIT,supported,,unrecognized,MIT | Apache 2.0,readme_notice_unresolved,true
+riscv-boom,riscv-boom,58ef2720eae13be26b3008c02b5a74ce29c61c44,BSD-3-Clause AND Apache-2.0,supported,,unrecognized,Custom License | Apache 2.0,document_raw_other_or_ambiguous,false
+riscv-core,riscv-core,b255c567dd5f242a3edad7746a7c20c5820510c2,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+riscv-hls,riscv-hls,c2d40eb8ff6899b70f81cbb67690039c932a2c42,EPL-2.0,supported,,unrecognized,Eclipse Public License,document_raw_expected_unverified,false
+riscv-invicta,riscv-invicta,c978f2ec416b7ecce07af461dd7a2cd311aec9f4,BSD-2-Clause,supported,,unrecognized,Custom License,document_raw_expected_unverified,true
+riscv-mini,riscv-mini,3eda724c437c73f3192fcbaaf76ae93b5eb870b0,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause,document_raw_expected_unverified,false
+riscv-multi-core-lotr,riscv-multi-core-lotr,3415b85c7c535f422a98e6a6cf0ef0b805459edd,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,false
+riscv-pipeline-cpu,riscv-pipeline-cpu,bbb1d4bd5be18f7fee7d5825bffeddde323846c4,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,false
+riscv-proc,riscv-proc,a6bb3f68cb9072944d748c3113d94028b95ddaef,GPL-3.0,supported,,unrecognized,GPLv3,document_raw_expected_unverified,true
+riscv-processor,mmxsrup_riscv-processor,1bce33736f11a235c5cf2428a9375c833bcb1bc4,GPL-3.0,supported,,unrecognized,GPLv3 | Custom License,document_raw_expected_unverified,true
+riscv-self,riscv-self,dc1f2ec735c33b2ad0834cec69513201b2a94c39,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause,document_raw_expected_unverified,false
+riscv-simple,riscv-simple,e02a6efa6c1f1c33d1a57323f858c8544e48bd4b,BSD-3-Clause,supported,,unrecognized,BSD 3-Clause | Custom License,document_raw_expected_unverified,false
+riscv32-cpu-chisel,riscv32-cpu-chisel,8fbcf8d1433092076998a85637368311793844af,MIT,supported,,unrecognized,MIT | Custom License,readme_notice_unresolved,false
+riscv_cpu,riscv_cpu,7df6bd7acae2475bc3bf458289a0a0e05509a75c,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+riscv_fpga,riscv_fpga,def2d90ed133fc0c052478dcbe6663295cdf8c21,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+riscv_pipeline,riscv_pipeline,f511e8751506fe2766a52e5ae14de06c62906fa5,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+riscv_vhdl,riscv_vhdl,7f3e3a366726443c40ba19f0459451683988d48e,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,false
+riskow,riskow,6f3d9dc02185e17dcb20f515687386c7c724cad8,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,false
+ritter-soc,ritter-soc,4b79541d72cd40c2a57d5a941e4b1016c26bc474,GPL-3.0,supported,,unrecognized,GPLv3,document_raw_expected_unverified,false
+rocket-chip,rocket-chip,ece7b9ad544b07df39cd13b6fd7236562a26355d,BSD-3-Clause AND Apache-2.0,supported,,unrecognized,Custom License | Apache 2.0 | BSD 3-Clause,document_raw_other_or_ambiguous,false
+rsd,rsd,7b65f6ba0bce58d4d859082660123b7100aae975,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,false
+rv3n,rv3n,530ad45d17eeb1c4acbdc95188e35500d131813e,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
+rvx,rvx,38bdee0ef8da0b606b7024f85934898e99963756,MIT,supported,MIT,detected,MIT,reviewed_reference_agreement,true
+saturn,Saturn,8ef05c9c6044f05750c49e166a784ef8fbdcb883,BSD-3-Clause,supported,,unrecognized,Custom License | BSD 3-Clause | Apache 2.0,document_raw_expected_unverified,false
+scarv-cpu,scarv-cpu,123606ff372c39992928222a360aedc06b68b63f,MIT,supported,,unrecognized,MIT | Custom License,document_raw_expected_unverified,false
+scr1,scr1,ebb5e3551a9d93c0ee95f0b767dd878b8927e702,SHL-2.0,supported,,unrecognized,Apache 2.0 | Custom License,document_no_raw_nomination,false
+serv,serv,64e475c40c473666f53389e308929fb737fc7d84,ISC,supported,ISC,detected,Custom License,reviewed_reference_agreement,true
+shuttle,Shuttle,622f08b9fd3697e3fd75e7799885ecdf9e2f13f2,BSD-3-Clause,provisional,,undetected,Undetected,provisional_reference_excluded,false
+simodense,simodense,a4b7ebb910853f077c61ffc2bb17c1fccae439f0,LicenseRef-Simodense-1.0,supported,,unrecognized,Custom License | BSD 3-Clause | Apache 2.0,readme_notice_unresolved,true
+simple_riscv_cpu,simple_riscv_cpu,23ea00be48f2d8848385988c99a310bc27f1f497,LGPL-3.0,supported,,unrecognized,LGPLv3 | Custom License,document_raw_expected_unverified,false
+single_cycle_RISCV_CPU_Design-32bit,single_cycle_RISCV_CPU_Design-32bit,07ae6a707911800b4c8fb9b7f2960c4747b6b6a5,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+sodor_1stage,Sodor,e5638c39e5750ea98527547fbc3f9d269c451f3a,BSD-3-Clause,supported,,unrecognized,Custom License,document_raw_expected_unverified,false
+sodor_2stage,Sodor,e5638c39e5750ea98527547fbc3f9d269c451f3a,BSD-3-Clause,supported,,unrecognized,Custom License,document_raw_expected_unverified,false
+sodor_3stage,Sodor,e5638c39e5750ea98527547fbc3f9d269c451f3a,BSD-3-Clause,supported,,unrecognized,Custom License,document_raw_expected_unverified,false
+sodor_5stage,Sodor,e5638c39e5750ea98527547fbc3f9d269c451f3a,BSD-3-Clause,supported,,unrecognized,Custom License,document_raw_expected_unverified,false
+soft_riscv,soft_riscv,ca78a228650392ba91b5a0cb4150474ea44e9336,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+soric_project,soric_project,a15b32788eab5c1f386d8eb8a76979bba4fdb973,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,false
+starsea_riscv,starsea_riscv,a44c59d7b92e940ad9a4d4a1cb7bba8c58d87312,Apache-2.0,supported,,undetected,Custom License | GPLv2,no_applicable_processor_evidence,false
+super-riscv,super-riscv,f1f022779ccfe43a6bcff8a34627b622c4507abe,GPL-3.0-or-later,supported,,unrecognized,GPLv3,document_raw_other_or_ambiguous,true
+tinyriscv,tinyriscv,7cb8c8aa0676a27bacb574a80ac20a3c4508c939,Apache-2.0,supported,,unrecognized,Apache 2.0 | Custom License,document_raw_expected_unverified,true
+undefined01_riscv,undefined01_riscv,6576f0bee3d48bbb6135319c7b7137ae746a40f3,N/A,no_license_identified,,undetected,Custom License,no_license_reference_no_evidence,false
+vanilla-riscv,vanilla-riscv,22ffff3eed40f169f2918643ce20830f25dd54c7,MIT,supported,,unrecognized,MIT,document_raw_expected_unverified,true
+vexriscv_intermediate,VexRiscv,2130484fe93c04edc0f17a4991108fdef9db89b3,MIT,supported,MIT,inferred,MIT,reviewed_reference_agreement,false
+vexriscv_maximum,VexRiscv,2130484fe93c04edc0f17a4991108fdef9db89b3,MIT,supported,MIT,inferred,MIT,reviewed_reference_agreement,false
+vexriscv_minimal,VexRiscv,2130484fe93c04edc0f17a4991108fdef9db89b3,MIT,supported,MIT,inferred,MIT,reviewed_reference_agreement,false
+wb_riscvscale,wb_riscvscale,9d2c945614346bd55befd926037fa28637bfcc25,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
+yarvi,yarvi,1fa4014267b0628be37e3ec0b71c4627456c9acb,ISC,supported,,unrecognized,MIT,document_raw_expected_unverified,false
+yatcpu,yatcpu,47051d13a7831a910906fa284f3a1d9c20bea667,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,false
+ysyx_riscv64_cpu,ysyx_riscv64_cpu,3d6dd9b3fe9f4952f033599b5c3379dafebfa09b,N/A,no_license_identified,,unrecognized,Custom License | GPLv3 | MIT,no_license_reference_unrecognized_evidence,false
+zero-riscy,zero-riscy,6f5711fa7020e9306c322afb9acec6c12a68fdf6,SHL-0.51,supported,,unrecognized,Solderpad,document_raw_expected_unverified,true

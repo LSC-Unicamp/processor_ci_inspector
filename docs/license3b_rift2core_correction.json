@@ -1,0 +1,67 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 1,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "8d750808761f8d7d46743ed3bd9789406732f364",
+  "new_status_counts": {
+    "ambiguous": 1
+  },
+  "rows": [
+    {
+      "config": "Rift2Core",
+      "config_sha256": "35f6adb2ba4282e0779f852202649b69b0bf6ab243fe0934fb20644d05c95ce4",
+      "folder": "Rift2Core",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "incomplete_scoped_documents",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "LICENSE.Apache",
+        "LICENSE.NPL"
+      ],
+      "new_seconds": 0.236166,
+      "new_status": "ambiguous",
+      "new_unrecognized": [
+        "LICENSE.NPL",
+        "dependencies/blocks/LICENSE",
+        "dependencies/constellation/LICENSE",
+        "dependencies/constellation/src/main/resources/csrc/netrace/LICENSE",
+        "dependencies/inclusivecache/LICENSE",
+        "dependencies/rocket-chip/LICENSE.Berkeley",
+        "dependencies/rocket-chip/LICENSE.SiFive",
+        "dependencies/rocket-chip/LICENSE.jtag",
+        "dependencies/rocket-chip/cde/LICENSE",
+        "dependencies/rocket-chip/hardfloat/LICENSE",
+        "dependencies/rocket-chip/hardfloat/berkeley-softfloat-3/COPYING.txt",
+        "dependencies/rocket-chip/hardfloat/berkeley-testfloat-3/COPYING.txt",
+        "dependencies/rocket-chip/scripts/copyright-file",
+        "dependencies/rocket-chip/torture/env/LICENSE",
+        "tb/compile/coremark/LICENSE",
+        "tb/compile/riscv-tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.014623,
+      "old_types": [
+        "Apache 2.0",
+        "Custom License",
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 4,
+        "rtl_count": 299,
+        "rtl_field": "files",
+        "top": "Rift2Core"
+      },
+      "reference": "Apache-2.0 AND LicenseRef-Anti-996-1.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "64b660fb70e0cab491049bdeea87c27936dcbf1e",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.280794
+}
