@@ -507,6 +507,52 @@ def _neutral_wrapper(folder: Path, key: str, top: str, frontend: str) -> Path:
     return wrapper
 
 
+def _neutral_ghdl_generic_args(wrapper: Path, top: str, generics: dict[str, str]) -> list[str]:
+    """Accept only explicit wrapper generics forwarded unchanged to the core."""
+    if not generics:
+        return []
+    source = re.sub(r'--[^\n]*', ' ', wrapper.read_text(encoding='utf-8'))
+    entity = re.search(r'\bentity\s+processorci_top\s+is\b(.*?)\bend\b', source,
+                       re.IGNORECASE | re.DOTALL)
+    declarations = (re.search(r'\bgeneric\s*\(([^()]*)\)\s*;', entity[1],
+                              re.IGNORECASE | re.DOTALL) if entity else None)
+    core_instance = (rf':\s*(?:entity\s+work\s*\.\s*|component\s+)?'
+                     rf'{re.escape(top)}\b')
+    instances = re.findall(core_instance, source, re.IGNORECASE)
+    instance = re.search(
+        core_instance + r'\s+generic\s+map\s*\(([^()]*)\)',
+        source, re.IGNORECASE | re.DOTALL,
+    )
+    declared = set()
+    if declarations:
+        for declaration in declarations[1].split(';'):
+            match = re.fullmatch(r'\s*([A-Za-z_][A-Za-z0-9_]*)\s*:\s*[^;]+\s*', declaration)
+            if match:
+                declared.add(match[1].lower())
+    forwarded = set()
+    if instance:
+        for association in instance[1].split(','):
+            match = re.fullmatch(
+                r'\s*([A-Za-z_][A-Za-z0-9_]*)\s*=>\s*([A-Za-z_][A-Za-z0-9_]*)\s*',
+                association,
+            )
+            if match and match[1].lower() == match[2].lower():
+                forwarded.add(match[1].lower())
+    arguments = []
+    selected = set()
+    for name, value in generics.items():
+        if (not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', name)
+                or name.lower() in selected or len(instances) != 1
+                or name.lower() not in declared or name.lower() not in forwarded):
+            raise ValueError(
+                f'wrapper {wrapper} does not directly forward selected VHDL generic '
+                f'{name!r} to {top!r}'
+            )
+        selected.add(name.lower())
+        arguments.append(f'-g{name}={value}')
+    return arguments
+
+
 def _neutral_verilator_languages(sources: list[tuple[Path, str]], standard: str | None) -> list[str]:
     extension_languages: dict[str, str] = {}
     for path, language in sources:
@@ -552,8 +598,10 @@ def create_neutral_cocotb_makefile(
         raise ValueError('neutral Makefile requires an Inspector simulation job')
     if frontend not in {'verilator', 'ghdl'}:
         raise ValueError(f'unsupported neutral Inspector frontend: {frontend}')
-    if any(job['design'][field] for field in ('verilog_params', 'vhdl_generics', 'generator_inputs')):
-        raise ValueError('neutral Inspector wrappers do not support parameters, generics or generator inputs')
+    if any(job['design'][field] for field in ('verilog_params', 'generator_inputs')):
+        raise ValueError('neutral Inspector wrappers do not support Verilog parameters or generator inputs')
+    if frontend != 'ghdl' and job['design']['vhdl_generics']:
+        raise ValueError('neutral Inspector VHDL generics require ghdl')
     if job.get('integration_bindings'):
         raise ValueError('neutral Inspector wrappers do not support integration bindings')
     key, top = job['config_key'], job['top']
@@ -568,6 +616,8 @@ def create_neutral_cocotb_makefile(
         raise FileNotFoundError(f'neutral {frontend} executable unavailable: {executable}')
 
     wrapper = _neutral_wrapper(Path(top_folder).resolve(), key, top, frontend)
+    generic_args = (_neutral_ghdl_generic_args(wrapper, top, job['design']['vhdl_generics'])
+                    if frontend == 'ghdl' else [])
     source_root = Path(core_directory).resolve()
     language_overrides = inputs.language_overrides
     sources = [(source_root / path, language_overrides.get(path, _HDL_EXTENSIONS.get(Path(path).suffix.lower())))
@@ -640,6 +690,8 @@ def create_neutral_cocotb_makefile(
             _write_isolated_verilator_vpath(makefile, '$(CMD)')
         else:
             makefile.write('override TOPLEVEL_LIBRARY := work\n')
+            if generic_args:
+                makefile.write(f'override SIM_ARGS := {_neutral_make_args(generic_args)}\n')
             makefile.write('CUSTOM_COMPILE_DEPS += inspector_ordered_vhdl\n')
         makefile.write('include $(shell cocotb-config --makefiles)/Makefile.sim\n')
         if frontend == 'ghdl':
