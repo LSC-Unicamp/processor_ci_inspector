@@ -100,5 +100,22 @@ def test_f03x_normal_v12_one_attempt(tmp_path):
     report = output / 'F03x/F03x_labels.json'
     assert report.is_file(), f'no report; artifacts={tmp_path}; stderr={result.stderr[-2000:]}'
     labels = json.loads(report.read_text())['F03x']
-    (tmp_path / 'frontend_invocations.json').write_text(
-        json.dumps(labels['simulation']['frontend_invocations'], indent=2) + '\n')
+    invocations = labels['simulation']['frontend_invocations']
+    (tmp_path / 'frontend_invocations.json').write_text(json.dumps(invocations, indent=2) + '\n')
+
+    # This fixture records the observed normal-route boundary. A passing
+    # Cocotb test alone does not establish register-file characterization or
+    # the independent served-fetch/store oracle.
+    assert result.returncode == 0, result.stderr[-2000:]
+    assert 'TESTS=1 PASS=1 FAIL=0' in result.stdout
+    assert labels['simulation']['state'] == 'completed'
+    assert labels['main_hdl'] == 'VHDL'
+    analyses = [entry['argv'] for entry in invocations if '-a' in entry['argv']]
+    assert [str(Path(argv[-1]).relative_to(source)) for argv in analyses] == authored['files']
+    assert all('--std=08' in argv and '--work=work' in argv for argv in analyses)
+    run = next(entry['argv'] for entry in invocations if '-r' in entry['argv'])
+    assert '-gPIPELINED_WISHBONE=true' in run
+    assert labels['analysis']['state'] == 'partial'
+    assert labels['analysis']['reason'] == 'No visible register-file candidate was found'
+    assert all(labels.get(key) is None for key in
+               ('xlen', 'gpr_layout', 'datapath_organization', 'superscalar'))
