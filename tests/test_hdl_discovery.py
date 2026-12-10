@@ -52,6 +52,19 @@ def test_top_declaration_beats_larger_dependency_and_comment_decoys(tmp_path):
     assert result["other_hdls"] == ["Verilog"]
 
 
+def test_multiline_parameterized_top_with_instantiation_decoys(tmp_path):
+    inputs, root = _inputs(tmp_path, {
+        "wrap.v": "module wrapper;\n  cpu #(.WIDTH(8)) u_cpu (.clk(clk));\nendmodule\n",
+        "top.sv": "module cpu #(\n    parameter WIDTH = 32,\n    parameter DEPTH = 16\n) (\n"
+                  "    input wire clk\n);\n  wire [WIDTH-1:0] reg_file;\nendmodule\n",
+    })
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] == "SystemVerilog"
+    assert result["hdl_status"] == "detected"
+    assert result["generated_rtl"] is False
+    assert result["hdl_evidence"]["paths"] == ["top.sv"]
+
+
 def test_direct_top_is_stable_across_dependency_size_count_and_order(tmp_path):
     files = {"top.sv": "module cpu; endmodule\n",
              **{f"deps/{index}.v": "module helper; endmodule\n" * (index + 1)
@@ -73,6 +86,22 @@ def test_vhdl_entity_case_and_language_override(tmp_path):
     inputs2, root2 = _inputs(tmp_path / "second", {"cpu.v": "module cpu; endmodule"},
                               overrides={"cpu.v": "systemverilog"})
     assert discover_direct_hdl(inputs2, root2)["main_hdl"] == "SystemVerilog"
+
+
+def test_vhdl_wrapper_instantiation_does_not_replace_core_entity(tmp_path):
+    wrapper = ("library ieee;\nuse ieee.std_logic_1164.all;\n\n"
+               "entity processorci_top is\nend entity;\n\n"
+               "architecture rtl of processorci_top is\n"
+               "  component cpu is\n  end component;\n"
+               + "".join(f"  signal pad_{index} : std_logic;\n" for index in range(50))
+               + "begin\n  u_cpu : component cpu;\nend architecture;\n")
+    inputs, root = _inputs(tmp_path, {"wrapper.vhd": wrapper,
+                                      "core.vhd": "entity cpu is\nend entity;\n"})
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] == "VHDL"
+    assert result["hdl_status"] == "detected"
+    assert result["generated_rtl"] is False
+    assert result["hdl_evidence"]["paths"] == ["core.vhd"]
 
 
 def test_ambiguous_or_missing_top_remains_unresolved(tmp_path):

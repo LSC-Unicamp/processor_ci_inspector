@@ -34,6 +34,74 @@ report. The later combined static and normal workflow reports are recorded
 in the [License checkpoint](license_discovery_checkpoint.md) and the
 [neutral input checkpoint](neutral_input_checkpoint.md).
 
+## HDL 2A top declaration acceptance
+
+From accepted `5d91e16` on `gabcro/inspector-hdl2a-fixtures`, the original
+frozen `HDL-2A` gate was completed against the HDL plan §6: synthetic
+declaration fixtures covering multiline/parameterized modules, VHDL entities,
+comments/strings, instantiations, case, duplicate definitions and missing
+tops, with a large dependency or wrapper not replacing the actual processor
+top. The audit found no parser counterexample, so `src/hdl_discovery.py` is
+unchanged; only two focused fixtures were added to the existing declaration
+tests in `tests/test_hdl_discovery.py`.
+
+Audit of the pre-existing fixtures against §6:
+
+| §6 criterion | Existing coverage |
+| --- | --- |
+| Parameterized module declaration | `test_top_declaration_beats_larger_dependency_and_comment_decoys` (`module cpu #(parameter WIDTH=32) ()`) |
+| Comments and strings | same test: a `//` line comment, a `/* */` block comment and a `"module cpu"` string decoy; `test_vhdl_entity_case_and_language_override` adds a `--` VHDL comment decoy |
+| VHDL entity case | `test_vhdl_entity_case_and_language_override`: `entity CPU is` matches configured top `cpu` case-insensitively |
+| Duplicate and missing declarations | `test_ambiguous_or_missing_top_remains_unresolved`: two `module cpu` declarations remain `top_ambiguous`; a missing top remains `top_absent` |
+| Large dependency not replacing the top | `test_top_declaration_beats_larger_dependency_and_comment_decoys` (200-wire dependency) and `test_direct_top_is_stable_across_dependency_size_count_and_order` (dependency size, count and source order changes leave the main HDL unchanged) |
+
+The two added fixtures close the genuinely uncovered items without
+duplicating existing tests:
+
+- `test_multiline_parameterized_top_with_instantiation_decoys`: a declaration
+  whose parameter and port lists span multiple lines is the sole declaration,
+  while an earlier-listed `wrap.v` contains only the parameterized
+  instantiation `cpu #(.WIDTH(8)) u_cpu (.clk(clk));` inside another module.
+  Outcome: `main_hdl` `SystemVerilog`, `hdl_status` `detected`,
+  `generated_rtl` false, evidence path `top.sv`. The instantiation is not
+  treated as a declaration.
+- `test_vhdl_wrapper_instantiation_does_not_replace_core_entity`: a 50-signal
+  `processorci_top` wrapper that declares a `cpu` component and instantiates
+  it precedes the two-line `entity cpu is` core in source order. The wrapper
+  text is GHDL 6.0.0 `--std=08` analysis-syntax clean (a fixture syntax
+  check only; no simulation). Outcome: `main_hdl` `VHDL`, `detected`,
+  `generated_rtl` false, evidence path `core.vhd`. The wrapper entity, the
+  component declaration and the instantiation do not create ambiguity and do
+  not replace the top.
+
+Focused verification:
+
+```sh
+python -m pytest -q tests/test_hdl_discovery.py
+# 18 passed in 0.11s: 16 prior declaration/role/CLI tests plus the two additions
+```
+
+Source behavior is unchanged, so `tests/test_neutral_input.py` was not
+rerun, and no pinned static report changed, so the 202-row evaluator does
+not apply.
+
+Direct parser probes, kept out of the committed fixtures to avoid
+duplication, additionally confirmed: exact-identifier matching rejects the
+`cpu_helper` prefix name; Verilog case sensitivity holds (`module CPU` does
+not match top `cpu`); VHDL package and architecture declarations carrying the
+top name do not match; `module automatic cpu` is recognized; a module name
+split from `module` across lines is recognized; duplicate multiline
+declarations remain `top_ambiguous`; and casefolded VHDL duplicates
+(`entity CPU is` plus `entity cpu is`) remain `top_ambiguous`.
+
+Limits for this path remain as previously recorded: escaped direct-RTL
+identifiers, preprocessing/conditional-compilation aware top selection, VHDL
+extended identifiers, library/mode based disambiguation and broader HDL
+aggregation are separate work. The lightweight inspection masks comments and
+strings, never silently selects the first textual match, and resolves the
+configured upstream top rather than the standardized `processorci_top`
+wrapper unless that is genuinely the configured top.
+
 ## HDL 2B original framework recognition
 
 Inspector now inspects only the configured authored files for original
