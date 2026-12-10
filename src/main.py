@@ -301,7 +301,10 @@ def _run_neutral_core(directory, output_dir, top_dir, ollama_flag,
         budget_temporary = budgets.with_suffix(".tmp")
         budget_temporary.write_text(json.dumps(execution), encoding="utf-8")
         budget_temporary.replace(budgets)
-        unsupported_integration = raw_core.get("integration", {}).keys() - {"bindings"}
+        # core-config/v1 1.2.0 integration.wrapper is schema-validated by load_core
+        # (v1.0/v1.1 reject it); the Makefile consumer validates its typed
+        # wrapper-local generics and still rejects nonempty bindings.
+        unsupported_integration = raw_core.get("integration", {}).keys() - {"bindings", "wrapper"}
         if unsupported_integration:
             raise ValueError(f"unsupported Inspector integration fields: {', '.join(sorted(unsupported_integration))}")
         launcher = capture_frontend(frontend, workdir)
