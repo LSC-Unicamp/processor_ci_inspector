@@ -51,8 +51,18 @@ _README_NAMES_TO_IDS = {
 # permissive recognition patterns. The data files and their provenance are
 # pinned in docs/license_strict_verifier_checkpoint.md.
 _TEXT_REFERENCES = {
-    "MIT": ("mit.txt", "mit-benign-owner.txt", "spdx-MIT.txt", "rs5-mit.txt",
-            "fedar-mit.txt", "scarv-mit.txt"),
+    "MIT": (
+        "mit.txt", "mit-benign-owner.txt", "spdx-MIT.txt", "rs5-mit.txt",
+        "fedar-mit.txt", "scarv-mit.txt",
+        "mit-anfield.txt", "mit-pequeno-risco-5.txt", "mit-risc-v-angelo.txt",
+        "mit-riscv-rv32im-axi4-lite-soc.txt", "mit-riscv-verilog.txt",
+        "mit-rudi-rv32i.txt", "mit-sparrowrv.txt", "mit-tiny-riscv-cpu.txt",
+        "mit-vexiiriscv.txt", "mit-zhulong-riscv-cpu.txt", "mit-chiselv.txt",
+        "mit-harv.txt", "mit-hornet.txt", "mit-learn-rv32i-asap.txt",
+        "mit-microrv32.txt", "mit-mystic-riscv64.txt", "mit-nox.txt",
+        "mit-riscv-core.txt", "mit-riscv-multi-core-lotr.txt",
+        "mit-riscv-fpga.txt", "mit-riscv-pipeline.txt",
+    ),
     "Apache-2.0": ("apache-2.0.txt", "spdx-Apache-2.0.txt", "veer-apache-2.0.txt",
                    "flute-apache-2.0.txt"),
     "BSD-2-Clause": ("bsd-2-clause.txt", "spdx-BSD-2-Clause.txt", "spdx-v3.0-BSD-2-Clause.txt"),
