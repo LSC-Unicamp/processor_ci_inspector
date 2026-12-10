@@ -1,0 +1,33 @@
+# F03x startup-order diagnostic checkpoint
+
+Date: 2026-12-10. This is a bounded, test-only differential for the existing `regfile_write_probe_v1` 12-word program. The accepted normal 1.2 CLI run at `/tmp/f03x-normal-v12-attempt/test_f03x_normal_v12_one_attem0` reported `loop PC 0x0000002c not reached within 2000 cycles` at 20510 ns. This isolated differential **did not reproduce that timeout**. It therefore does not attribute the normal failure to ACK timing or driver scheduling.
+
+## Fixture and pins
+
+[`tests/test_f03x_startup_order.py`](../tests/test_f03x_startup_order.py) runs one GHDL build and two Cocotb tests with separate resets. The only intended mode variable is when the same post-rising-edge instruction driver is scheduled: before the 50 ns reset interval, matching `run_regfile_program_and_trace`, or after reset release, matching the prior isolated test. Both modes use unconditional `core_ack=1` after each rising edge and address-indexed data. Neither uses request-qualified stimulus. The reset code initializes `rst_n=0`, `core_ack=0`, `core_data_in=0x13`, and data-bus inputs to zero; each mode observes five reset rising edges, releases reset at 50 ns, then samples at most 2000 active cycles. The test uses the production `build_regfile_write_program` to obtain the 12 words and checks offsets `0x00` to `0x2c`, with `0x0000006f` at the loop offset. The separate `ab1d826` eight-word image and SHA-256 `5adad510333a71b8b538f440db4f082579a40e8b06e678910994e4571344d5ec` are checked only as control identity; they are not loaded or treated as this probe's oracle.
+
+The handoff JSON itself is pinned to SHA-256 `3d03a28d0a3763df72580cae4ec60275bad7fbc9b18378aa5eef4f184bf636a6`. The fixture checks source revision `c8d82f8b97530aabd5bd11cbb5dc4f0a9dee8a81`, config and patch SHA-256, the nine selected source files and their SHA-256 values in `docs/f03x-ack-response-2026-12-10.json`, all nine private patched SHA-256 values, and checked Wrapper SHA-256 `a7c6dec66126748d8a3a04d40edb3768ff78ac998d38037cd25f9f298a71a575`. The private copy is patched under pytest's temp directory; upstream RV-Bench and Wrapper are untouched. GHDL was 6.0.0 and Cocotb was 2.1.0. The Wrapper-local generic was `-gPIPELINED_WISHBONE=true`; compile flags were `--std=08 -frelaxed -Wno-hide -fsynopsys`.
+
+Run: `RUN_F03X_STARTUP_ORDER=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /tmp/f03x-ghdl-venv/bin/pytest -q tests/test_f03x_startup_order.py --basetemp=/tmp/f03x-startup-order-attempt`. Result: 1 pytest pass in 0.82 s, 2 Cocotb XML testcases, zero failures/errors, subprocess return 0, 0.79 s fixture wall time. The cap is 180 seconds for the subprocess envelope. Artifacts are under `/tmp/f03x-startup-order-attempt/test_f03x_startup_order0/`: `command.json`, `actual_ghdl_argv.txt`, `cocotb.xml`, `attempt.log`, `disposition.json`, `before_reset.json`, `after_reset.json`, and `comparison.json`.
+
+The recorded actual GHDL commands were nine `ghdl -a --std=08 -frelaxed -Wno-hide -fsynopsys --workdir=sim_build -Psim_build --work=work <temp>/source/<selected file>` in handoff order, followed by `/usr/bin/ghdl -i --std=08 -frelaxed -Wno-hide -fsynopsys --workdir=sim_build --work=work <temp>/F03x.vhd`, `/usr/bin/ghdl -m --std=08 -frelaxed -Wno-hide -fsynopsys --workdir=sim_build -Psim_build --work=work processorci_top`, and `/usr/bin/ghdl -r --std=08 -frelaxed -Wno-hide -fsynopsys --time-resolution=ps --workdir=sim_build -Psim_build --work=work processorci_top --vpi=/tmp/f03x-ghdl-venv/lib/python3.13/site-packages/cocotb/libs/libcocotbvpi_ghdl.so -gPIPELINED_WISHBONE=true`. The exact expanded source paths and argv are in `actual_ghdl_argv.txt`. XML has `f03x_startup_probe.before_reset` and `.after_reset`, each passing.
+
+## Cycle evidence
+
+Cycle `-5` is the first reset edge and contains uninitialized handle values in the before-reset case, so comparison begins with the first fully resolved reset edge `-4`. Values below are pre-edge external inputs and post-edge registered Wrapper outputs; `core_cyc=core_stb=1` qualifies a request. Both runtime bases settle to zero after the first active edge.
+
+| Cycle | Before-reset driver | After-reset driver | Meaning |
+| --- | --- | --- | --- |
+| -4 | request 0, ACK 1, data `0x13`; registered valid 0/data 0 | request 0, ACK 0, data `0x13`; registered valid 0/data 0 | First stable mismatch: ACK during reset; no served fetch. |
+| 0 | request 1 at raw `0xffffff80`, ACK 1, data `0x13`; registered valid 1/data `0x13` | same request, ACK 0, data `0x13`; registered valid 0/data `0x13` | First active request differs in offered ACK. Driver sets runtime base 0 after this edge from the post-edge address. |
+| 1 | request 1 at relative `0x00`, ACK 1, data `0x07b00013`; registered valid 1/same data | same | First qualified program-word offer and registered response coincide in both. |
+| 33 | request 1 at `0x28`, ACK 1, data `0x13`; registered valid 1/data `0x13` | same | Driver writes JAL after this edge, making it the next external offer. |
+| 34 | request 1 at `0x2c`, ACK 1, data `0x0000006f`; registered valid 1/same data | same | Qualified JAL offer and JAL visible on the core-side registered response ports. |
+
+Both modes recorded 43 active cycles, first qualified loop offer at cycle 34, and first registered JAL response at cycle 34. The trace continues eight cycles after the first loop offer, matching the runner's quiescence window. The external offer, registered response, and actual architectural instruction consumption are distinct observations: this fixture proves the first two at the Wrapper boundary, not retirement or register writeback.
+
+## Interpretation and open boundary
+
+The test matches the normal trace runner's driver scheduling and 50 ns reset interval, but does not recreate its preceding register-file discovery and state history, candidate scan, already-running clock phase, or the full `cocotb_labeler` execution. It also mirrors the driver's protocol in a local Cocotb coroutine rather than calling the production coroutine inside the simulator; the post-edge policy and base translation are explicit in the fixture. Those remaining differences prevent an equivalence claim with the normal CLI run. The earlier isolated test had a different reset duration and sampled the generic drive at a different phase, so its cycle-33 loop observation should not be numerically equated to cycle 34 here.
+
+HDL-3C remains open for a normal-route, independent served-fetch/store/readback oracle on the pinned eight-word image and supported dynamic characterization. This diagnostic supplies no production fix and no normal CLI rerun.
