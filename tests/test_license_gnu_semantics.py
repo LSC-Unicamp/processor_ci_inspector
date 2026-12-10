@@ -1,11 +1,12 @@
 """Finite GNU declaration checks through static license discovery.
 
-Official body files are an optional, hash-checked local audit cache. No test
-downloads data or treats an unpinned file as an SPDX reference.
+Official body pairs are hash-checked, bundled test fixtures. No test downloads
+data or treats an unpinned file as an SPDX reference.
 """
 
 import hashlib
 import json
+from gzip import decompress
 from pathlib import Path
 
 import pytest
@@ -15,7 +16,7 @@ from src.license_discovery import discover_licenses
 from src.neutral_input import load_inspector_inputs
 
 
-_SPDX_TEXT = Path("/tmp/opencode/lic_corpus_audit/text")
+_SPDX_TEXT = Path(__file__).resolve().parent / "fixtures" / "license_gnu"
 _GNU_PAIRS = {
     "GPL-2.0": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3",
     "GPL-3.0": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
@@ -45,11 +46,9 @@ def _configured_checkout(tmp_path, header=""):
 
 @pytest.mark.parametrize("family,digest", _GNU_PAIRS.items())
 def test_official_body_does_not_elect_project_terms(tmp_path, family, digest):
-    only = _SPDX_TEXT / f"{family}-only.txt"
-    later = _SPDX_TEXT / f"{family}-or-later.txt"
-    if not only.is_file() or not later.is_file():
-        pytest.skip("pinned local SPDX v3.27.0 GNU text pair unavailable")
-    only_bytes, later_bytes = only.read_bytes(), later.read_bytes()
+    only = _SPDX_TEXT / f"{family}-only.txt.gz"
+    later = _SPDX_TEXT / f"{family}-or-later.txt.gz"
+    only_bytes, later_bytes = decompress(only.read_bytes()), decompress(later.read_bytes())
     assert only_bytes == later_bytes
     assert hashlib.sha256(only_bytes).hexdigest() == digest
 

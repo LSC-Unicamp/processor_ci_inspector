@@ -12,12 +12,13 @@ Official texts come from SPDX `license-list-data` tag `v3.27.0`, annotated tag
 `60e0de29cbcf3e83bf9d5e299972a1969516d918`, peeled commit
 `d46e94e2c78ceede1cfc63cfa0396472d2798d4c`, path `text/<ID>.txt`.
 The audit at [standard corpus](license_standard_corpus_audit.md) records the
-source and independent download verification. The local audit cache at
-`/tmp/opencode/lic_corpus_audit/text/` has both `-only` and `-or-later` files
-for each family. Each pair is byte-identical at this commit. The test reads
-these local files only when present, checks pair equality and the pinned
-SHA-256 before discovery, and skips the four body rows if the cache is absent.
-No test downloads data.
+source and independent download verification. Both `-only` and `-or-later`
+files for each family were checked against the pinned SHA-256 and found
+byte-identical at this commit. The test bundles deterministic gzip copies
+under `tests/fixtures/license_gnu/`, decompresses both members, checks pair
+equality and the pinned original-text SHA-256 before discovery. No external
+cache or network is needed, and the four body rows cannot silently skip on a
+clean checkout.
 
 | Official pair | SHA-256 of either body |
 | --- | --- |
@@ -54,6 +55,13 @@ Command: `PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider test
 — **19 passed in 0.23 s**. This is static discovery only; no HDL simulation,
 repository collection, or 202-row CSV comparison was run. No genuine
 production bug was demonstrated by this finite set, so no production change
-is requested here. General GNU document variations and the full plan corpus
-remain open; body-only conservatism alone does not establish full GNU text
-recognition or LICENSE-0/1B/2C acceptance.
+is requested here. The original §4.1 minimum GNU corpus asks for GPL/LGPL
+versions and explicit `only`/`or-later` declarations; the eight top-source
+cases meet the version-election portion. §4.4 prohibits inferring either
+election from a generic copy of the terms. Because each official pair is
+byte-identical, a body-only document can identify neither election, and this
+implementation records its path as unrecognized instead of inventing an SPDX
+expression. That fail-closed result is acceptable for the finite LICENSE-0
+baseline evaluation; it is not a claim of family-level output or complete
+LICENSE-1B/2C GNU document variation support. Other LICENSE-0 standard and
+hardware cases still require their own review before gate acceptance.
