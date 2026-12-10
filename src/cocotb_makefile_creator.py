@@ -601,26 +601,21 @@ def create_neutral_cocotb_makefile(
     else:
         if defines or job['include_dirs']:
             raise ValueError('neutral ghdl does not support simulation defines or include directories')
-        # Cocotb's GHDL flow analyses every VHDL_SOURCES_<library> variable
-        # before the work library, so keep the selected order inside each
-        # library and analyse the wrapper last in work. The relative analysis
-        # order of the named libraries follows make's variable iteration and
-        # must not carry dependencies between them.
+        # Cocotb groups VHDL_SOURCES_<library> ahead of work, losing the
+        # selected order when libraries interleave. Analyse each selected
+        # source in a prerequisite, then let Cocotb compile the wrapper last.
         libraries = job['vhdl_libraries']
-        named: dict[str, list[str]] = {}
-        work: list[str] = []
+        ordered_sources: list[tuple[Path, str]] = []
         for path in job['rtl_files']:
-            word = _neutral_make_source(source_root / path)
+            source = source_root / path
+            _neutral_make_source(source)
             library = libraries.get(path, 'work')
             if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', library):
                 raise ValueError(f'unsupported neutral ghdl VHDL library name: {library!r}')
-            (work if library.lower() == 'work' else named.setdefault(library, [])).append(word)
-        work.append(_neutral_make_source(wrapper))
+            ordered_sources.append((source, 'work' if library.lower() == 'work' else library))
         args = flags if standard else ['--std=08', *flags]
         args_variable, cocotb_language = 'GHDL_ARGS', 'vhdl'
-        source_assignments = [(f'VHDL_SOURCES_{library}', ' '.join(words))
-                              for library, words in named.items()]
-        source_assignments.append(('VHDL_SOURCES', ' '.join(work)))
+        source_assignments = [('VHDL_SOURCES', _neutral_make_source(wrapper))]
 
     output = Path(output_dir).resolve() / key
     destination = Path(makefile_path).absolute() if makefile_path is not None else output / f'{key}.mk'
@@ -645,7 +640,20 @@ def create_neutral_cocotb_makefile(
             _write_isolated_verilator_vpath(makefile, '$(CMD)')
         else:
             makefile.write('override TOPLEVEL_LIBRARY := work\n')
+            makefile.write('CUSTOM_COMPILE_DEPS += inspector_ordered_vhdl\n')
         makefile.write('include $(shell cocotb-config --makefiles)/Makefile.sim\n')
+        if frontend == 'ghdl':
+            # Makefile.ghdl assigns CMD during its include; restore the selected
+            # executable for both these analyses and Cocotb's compile/run rules.
+            makefile.write(f'override CMD := {_neutral_make_args([str(executable)])}\n')
+            prerequisites = ' '.join(_neutral_make_source(path) for path, _ in ordered_sources)
+            makefile.write(f'inspector_ordered_vhdl: {prerequisites} | $(SIM_BUILD)\n')
+            for path, library in ordered_sources:
+                makefile.write(
+                    '\t$(CMD) -a $(GHDL_ARGS) $(COMPILE_ARGS) '
+                    f'--workdir=$(SIM_BUILD) -P$(SIM_BUILD) --work={library} '
+                    f'{_neutral_make_args([str(path)])}\n'
+                )
     return str(destination)
 
 

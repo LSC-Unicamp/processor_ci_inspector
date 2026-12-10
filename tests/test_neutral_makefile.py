@@ -144,10 +144,13 @@ def test_ghdl_receives_work_sources_in_contract_order(tmp_path):
     (tmp_path / 'core.vhd').write_text('entity core is end; architecture rtl of core is begin end;\n',
                                       encoding='utf-8')
     wrapper = _wrapper(tmp_path, 'ghdl')
-    argv = next(command for command in _run(tmp_path, document, 'ghdl', wrapper)
-                if command[0] == '-i')
-    assert argv[1:3] == flags
-    assert argv[-3:] == [str(tmp_path / 'pkg.vhd'), str(tmp_path / 'core.vhd'), str(wrapper)]
+    invocations = _run(tmp_path, document, 'ghdl', wrapper)
+    analysed = [command for command in invocations if command[0] == '-a']
+    assert [command[1:3] for command in analysed] == [flags, flags]
+    assert [command[-1] for command in analysed] == [str(tmp_path / 'pkg.vhd'),
+                                                     str(tmp_path / 'core.vhd')]
+    assert all('--work=work' in command for command in analysed)
+    assert next(command for command in invocations if command[0] == '-i')[-1] == str(wrapper)
 
 
 def _library_wrapper(tmp_path):
@@ -179,15 +182,22 @@ def test_ghdl_preserves_named_library_sources_and_wrapper_position(tmp_path):
     document['source_sets']['files'] = [
         {'file': 'support_pkg.vhd', 'library': 'support'},
         {'file': 'aux_pkg.vhd', 'library': 'aux'},
+        {'file': 'support_extension.vhd', 'library': 'support'},
         {'file': 'aux_core.vhd', 'library': 'aux'},
         'work_pkg.vhd',
     ]
     document['elaboration']['top'] = 'aux_core'
-    document['tool_options'] = {'simulation': {'flags': {'ghdl': ['--std=08']}}}
+    document['tool_options'] = {'simulation': {'flags': {'ghdl': ['--std=08', '-fexplicit']}}}
     (tmp_path / 'support_pkg.vhd').write_text(
         'package support_pkg is constant WIDTH : integer := 8; end package;\n', encoding='utf-8')
     (tmp_path / 'aux_pkg.vhd').write_text(
-        'package aux_pkg is constant STAGE : integer := 1; end package;\n', encoding='utf-8')
+        'library support; use support.support_pkg.all;\n'
+        'package aux_pkg is constant STAGE : integer := WIDTH - 1; end package;\n',
+        encoding='utf-8')
+    (tmp_path / 'support_extension.vhd').write_text(
+        'library aux; use aux.aux_pkg.all;\n'
+        'package support_extension is constant TOP_TAG : integer := STAGE; end package;\n',
+        encoding='utf-8')
     (tmp_path / 'aux_core.vhd').write_text(
         'library ieee;\n'
         'use ieee.std_logic_1164.all;\n'
@@ -199,23 +209,24 @@ def test_ghdl_preserves_named_library_sources_and_wrapper_position(tmp_path):
         'begin\n'
         'end architecture;\n', encoding='utf-8')
     (tmp_path / 'work_pkg.vhd').write_text(
-        'package work_pkg is constant TOP_TAG : integer := 7; end package;\n', encoding='utf-8')
+        'library support; use support.support_extension.all;\n'
+        'package work_pkg is constant TOP_TAG : integer := support.support_extension.TOP_TAG; end package;\n',
+        encoding='utf-8')
     wrapper = _library_wrapper(tmp_path)
     invocations = _run(tmp_path, document, 'ghdl', wrapper)
-    analysed = [command for command in invocations if command[0] == '-i']
+    analysed = [command for command in invocations if command[0] == '-a']
 
     def library_of(command):
         flag = next(argument for argument in command if argument.startswith('--work='))
         return flag.split('=', 1)[1]
 
-    by_library = {library_of(command): command for command in analysed}
-    assert set(by_library) == {'support', 'aux', 'work'}
-    assert all('--std=08' in command for command in analysed)
-    assert by_library['support'][-1] == str(tmp_path / 'support_pkg.vhd')
-    assert by_library['aux'][-2:] == [str(tmp_path / 'aux_pkg.vhd'),
-                                      str(tmp_path / 'aux_core.vhd')]
-    assert by_library['work'][-2:] == [str(tmp_path / 'work_pkg.vhd'), str(wrapper)]
-    assert analysed[-1] == by_library['work']
+    assert [library_of(command) for command in analysed] == ['support', 'aux', 'support', 'aux', 'work']
+    assert [command[-1] for command in analysed] == [str(tmp_path / name) for name in (
+        'support_pkg.vhd', 'aux_pkg.vhd', 'support_extension.vhd', 'aux_core.vhd', 'work_pkg.vhd')]
+    assert all(command[1:3] == ['--std=08', '-fexplicit'] for command in analysed)
+    wrapper_analysis = next(command for command in invocations if command[0] == '-i')
+    assert wrapper_analysis[-1] == str(wrapper)
+    assert invocations.index(wrapper_analysis) > invocations.index(analysed[-1])
     elaborated = next(command for command in invocations if command[0] == '-m')
     assert elaborated[-2:] == ['--work=work', 'processorci_top']
     assert any(command[0] == '-r' for command in invocations)
