@@ -191,9 +191,12 @@ def test_f03x_nvc_diagnostic(tmp_path):
         'SIM_ARGS := -gPIPELINED_WISHBONE=true', 'SIM_BUILD := sim_build',
         'CUSTOM_COMPILE_DEPS += pinned_sources',
         'include $(shell cocotb-config --makefiles)/Makefile.sim',
+        # NVC's default VHDL identifier case folding is needed by the pinned
+        # Program_Counter entity / Program_counter architecture pair.
+        'PRESERVE_CASE :=',
         'pinned_sources: | $(SIM_BUILD)',
     ]
-    rows += ['\t/usr/bin/nvc $(EXTRA_ARGS) --work=work:$(SIM_BUILD)/work -L $(SIM_BUILD) -a ' + str(source / name) + ' --preserve-case $(COMPILE_ARGS)' for name in files]
+    rows += ['\t/usr/bin/nvc $(EXTRA_ARGS) --work=work:$(SIM_BUILD)/work -L $(SIM_BUILD) -a ' + str(source / name) + ' $(COMPILE_ARGS)' for name in files]
     makefile.write_text('\n'.join(rows) + '\n')
     xml = tmp_path / 'cocotb.xml'
     argv = ['make', '-j1', '-f', str(makefile), 'regression', f'COCOTB_RESULTS_FILE={xml}']

@@ -1,6 +1,6 @@
 # F03x pinned NVC real-core diagnostic
 
-Date: 2026-12-10. Disposition: **unsupported frontend invocation at elaboration; HDL-3C open**. One bounded native NVC attempt was made against the same independent oracle as the accepted GHDL diagnostic. It reached analysis of all nine core files and the historical wrapper, then failed during elaboration before Cocotb loaded. There is no NVC workload observation, XML, result, or supported characterization claim.
+Date: 2026-12-10. Disposition: **pinned opt-in NVC diagnostic passed on one case-folding retry; HDL-3C open**. The original native NVC attempt reached analysis of all nine core files and the historical wrapper, then failed during elaboration. One bounded retry against the same independent oracle omitted `--preserve-case` from every analysis invocation. It elaborated, loaded Cocotb through VHPI, and observed the required transactions. This is a test-only observation of a checked-byte-identical historical overlay and reviewed flag projection; it does not establish general neutral checked binding or supported Inspector characterization.
 
 ## Pins and flag audit before build
 
@@ -17,9 +17,9 @@ Authored config selects `inspector_simulator=nvc`, VHDL `08`, flags `-frelaxed -
 | `--latches` | Omitted | Already reviewed as a deliberate omission in the accepted GHDL diagnostic. No NVC counterpart was claimed; latch treatment and authored config equality remain unproven. |
 | `-DPIPELINED_WISHBONE` | `-gPIPELINED_WISHBONE=true` at elaboration | Accepted overlay declares the boolean generic, defaults it to false, and selects registered ACK/data processes when true. The accepted Wrapper handoff records this translation. This is an overlay behavior projection, not literal command-line equality. |
 
-NVC 1.23.1 and Cocotb 2.1.0 were pinned. Cocotb's NVC makefile adds `--preserve-case` to analysis for this NVC version; this additional frontend setting proved material in the attempt below. It was captured in the expanded command log and is not an authored F03x flag.
+NVC 1.23.1 and Cocotb 2.1.0 were pinned. Cocotb's NVC makefile adds `--preserve-case` to analysis for this NVC version; this additional frontend setting caused the first elaboration failure and is not an authored F03x flag. The retry cleared the scratch makefile's `PRESERVE_CASE` variable after including Cocotb's rules, retaining its wrapper analysis, elaboration, and VHPI run commands. The expanded log confirms that both the nine manual source analyses and the Cocotb wrapper analysis omitted the flag. NVC's default VHDL identifier case folding bound the pinned `Program_Counter` entity to its `Program_counter` architecture. Cocotb accessed the overlay's lower-case top-level ports and registered response signals through VHPI during the passing probe.
 
-## Single attempt and result
+## Original attempt and result
 
 Command:
 
@@ -35,4 +35,20 @@ Result: `1 failed in 0.78s`. Artifacts are in `/tmp/f03x-nvc-diagnostic-run/test
 
 NVC's first fatal diagnostic was `no suitable architecture for WORK.PROGRAM_COUNTER` at `STR-Klessydra_top.vhd:178`. In the pinned source, `RTL-Program_Counter_unit_TMR.vhd:18` declares `entity Program_Counter`, while line 60 says `architecture PC of Program_counter`. With `--preserve-case` in the captured analysis argv, the spelling difference is relevant to binding. This establishes a concrete incompatibility of this Cocotb/NVC invocation with the pinned source, not a general claim that NVC could never elaborate it. No source was edited and no second build was attempted.
 
-The historical overlay remains test-only. Even a future successful NVC observation would leave production consumption of the accepted checked-binding manifest and supported Inspector characterization open under HDL-3C.
+## Single bounded case-folding retry
+
+Command:
+
+```sh
+RUN_F03X_NVC_DIAGNOSTIC=1 PYTHONDONTWRITEBYTECODE=1 \
+  PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
+  /tmp/inspector-hdl3a-cocotb-210/bin/python -m pytest -q -s \
+  tests/test_f03x_nvc_diagnostic.py \
+  --basetemp=/tmp/f03x-nvc-casefold-retry
+```
+
+Result: `1 passed in 0.88s`. The effective `make -j1` command, the ordered nine-source list, and pinned flags are in `/tmp/f03x-nvc-casefold-retry/test_f03x_nvc_diagnostic0/argv.json`; expanded analysis, elaboration, and run commands plus the simulation trace are in `attempt.log` beside it. The XML at `cocotb.xml` reports one test, zero failures, zero errors, and a 210 ns simulation. The nine source commands and wrapper command used `/usr/bin/nvc --std=2008 --work=work:sim_build/work -L sim_build -a <source> --relaxed`, with no `--preserve-case`. Elaboration/run used `-e processorci_top --no-save -gPIPELINED_WISHBONE=true -r --load /tmp/inspector-hdl3a-cocotb-210/lib/python3.13/site-packages/cocotb/libs/libcocotbvhpi_nvc.so`. The log confirms `Initialized cocotb v2.1.0` and `Running on nvc version 1.23.1`. The 180-second wall and 300 post-reset-cycle caps remained in force; the verdict was reached at cycle 16.
+
+The trace records served instruction `0x00500593` at address `0x00` (cycle 0) and `0x02b02e23` at `0x10` (cycle 12), each with the matching qualified registered ACK/data response. At cycle 14, the accepted write to `0x3c` had byte select `0xf` and data `5`; the independent backing model applied the enabled lanes and read back `5`, and the data registered ACK was observed. At cycle 16 a distinct later fetch from `0x14` showed forward progress. No internal registered-response pin was unobservable or unknown in this run, and the probe emitted `DIAGNOSTIC_PASS`. NVC emitted one `NUMERIC_STD.TO_INTEGER` metavalue warning at time zero before the checked transactions; the XML and probe still passed.
+
+The historical overlay remains test-only. The successful bounded NVC observation does not close production consumption of the accepted checked-binding manifest or supported Inspector characterization under HDL-3C.
