@@ -54,3 +54,35 @@ reset value 3 to 5.
   core, broad suite, 202-row CSV, ACT run, or parallel simulator job was run.
   This evidence does not establish other NVC designs or full HDL-3A
   acceptance. Supervisor review of the production route remains open.
+
+## Normal neutral CLI entry checkpoint
+
+On branch `gabcro/inspector-hdl3a-nvc-cli` from accepted `cc17a95`, the normal
+`src/main.py` parser accepts `--input-format neutral --frontend nvc`. Its
+default `legacy` input format and the legacy simulator route are unchanged.
+The focused subprocess fixture uses a prepared `core-config/v1` 1.1.0 VHDL
+source, a native `processorci_top` wrapper, and a selected fake `nvc` on PATH.
+The fake reports `NVC 1.23.1 test fixture` for `--version` and exits 7 on
+`-a`. The CLI reaches the generated NVC Makefile: the captured analysis argv
+starts with `--std=2008 --work=work:sim_build/work -L sim_build -a`, names the
+prepared `.vhd` file, and includes `--relaxed`. The result is a failed
+simulation diagnostic with partial analysis, while `main_hdl` and
+`simulation_hdls` remain VHDL and `hdl_evidence.source_role` remains
+`simulation_direct_rtl`.
+
+Focused command from this repository:
+
+```sh
+PYTHONPATH=/home/gabcro/.pyenv/versions/3.13.2/lib/python3.13/site-packages \
+  /tmp/inspector-hdl3a-cocotb-210/bin/python -m pytest -q \
+  tests/test_neutral_nvc_cli.py tests/test_neutral_workflow.py \
+  tests/test_neutral_nvc_observation.py -k 'not native_nvc_fixture'
+# 13 passed, 1 deselected in 3.81s
+```
+
+The pinned Cocotb 2.1.0 environment lacks `licenseclassifier`, so the command
+exposes the host Python site-packages for the normal CLI's license import.
+The first isolated attempt without `PYTHONPATH` failed at that import before
+creating a report. This checkpoint deliberately stops NVC at analysis; the
+accepted synthetic native run above covers the two-fetch simulation. It does
+not establish a pinned real core, 202-row CSV, full HDL-3C, or M2 closure.

@@ -999,7 +999,7 @@ if __name__ == '__main__':
         help='Use the flat compatibility path or prepared neutral core-config input.',
     )
     parser.add_argument(
-        '--frontend', choices=('verilator', 'ghdl'), help='Simulator for a neutral run.',
+        '--frontend', choices=('verilator', 'ghdl', 'nvc'), help='Simulator for a neutral run.',
     )
     parser.add_argument(
         '--source-revision', help='Revision of a prepared archive in neutral single-processor mode.',
