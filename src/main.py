@@ -204,12 +204,12 @@ def _core_labeler_impl(
     try:
         # The Makefile creator requires a native wrapper for VHDL and reports
         # unsupported simulator selections before any compilation starts.
+        _require_simulator(config)
         print(f"Directory being passed to cocotb_makefile_creator: {directory}") # debug
         makefile = create_cocotb_makefile(
             processor_name, language, config_file, top_dir, output_dir, directory,
             ollama_flag, resolved_config=config,
         )
-        _require_simulator(config)
     except (OSError, ValueError) as error:
         logging.warning('Unable to prepare simulation for %s: %s', processor_name, error)
         _mark_analysis_failed(label_path, previous_labels, processor_name, error)

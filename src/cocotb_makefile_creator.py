@@ -285,7 +285,7 @@ def processor_top_makefile(processor_name: str, language: str, config_folder: st
             makefile.write(f'COCOTB_PLUSARGS += {shlex.quote(f"+MEMORY_HEX={verification_memory}")}\n')
         if native_vhdl:
             if generic_args:
-                makefile.write(f'SIM_ARGS += {" ".join(shlex.quote(arg) for arg in generic_args)}\n')
+                makefile.write(f'override SIM_ARGS += {_neutral_make_args(generic_args)}\n')
             version = str(config.get('language_version') or '08')
             if version in {'2008', 'vhdl2008'}:
                 version = '08'

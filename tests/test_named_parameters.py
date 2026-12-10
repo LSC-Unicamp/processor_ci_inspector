@@ -68,7 +68,7 @@ def test_legacy_vhdl_generic_uses_native_ghdl_wrapper(tmp_path):
         )
     makefile = Path(path).read_text()
     assert "SIM ?= ghdl" in makefile
-    assert "SIM_ARGS += -gWIDTH=9" in makefile
+    assert "override SIM_ARGS += -gWIDTH=9" in makefile
     assert f"VHDL_SOURCES += {wrappers / 'core.vhd'}" in makefile
     assert "VERILOG_SOURCES" not in makefile
 

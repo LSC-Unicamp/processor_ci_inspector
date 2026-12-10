@@ -470,8 +470,9 @@ routes and the legacy Icarus default remain in place.
 
 Native GHDL and NVC source lists, configured libraries and order, and VHDL
 flags are unchanged. A selected legacy `rvbench_vhdl_generics` map now reaches
-native GHDL as `SIM_ARGS` only when the wrapper directly declares and forwards
-each selected generic to the configured core top. An incompatible wrapper
+native GHDL through GNU Make's `override SIM_ARGS +=` only when the wrapper
+directly declares and forwards each selected generic to the configured core
+top; caller run options remain present. An incompatible wrapper
 fails explicitly. NVC with selected legacy generics fails explicitly because
 that binding was previously implemented only by the deleted conversion path;
 NVC execution remains unverified because NVC is unavailable. Neutral GHDL
@@ -480,10 +481,11 @@ generic routing and its captured frontend argv are unchanged.
 Validation commands:
 
 ```sh
-python -m pytest -q tests/test_native_vhdl_makefile.py \
-  -k 'missing_native_wrapper_and_unsupported_simulator or vhdl_wrapper_uses_ghdl or library_tagged_sources_and_distinct_wrapper_alias or ubuntu_ghdl_is_selected_without_path_guessing or named_nvc_backend_is_fixed_in_makefile' \
-  tests/test_named_parameters.py
-# 5 passed, 11 deselected, 2 subtests passed
+PYTHONDONTWRITEBYTECODE=1 PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
+  /tmp/inspector-hdl3a-cocotb-210/bin/python -m pytest -q \
+  tests/test_named_parameters.py tests/test_native_vhdl_makefile.py \
+  -k 'missing_native_wrapper_and_unsupported_simulator or vhdl_wrapper_uses_ghdl or library_tagged_sources_and_distinct_wrapper_alias or ubuntu_ghdl_is_selected_without_path_guessing or named_nvc_backend_is_fixed_in_makefile or generated_verilog_uses_legacy_makefile_default or legacy_vhdl_generic_uses_native_ghdl_wrapper or standalone_simulator_rejects_vhdl_without_conversion or verilog_named_top_parameters_select_verilator'
+# 9 passed, 7 deselected, 2 subtests passed after supervisor review
 PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH python -m pytest -q \
   tests/test_native_vhdl_makefile.py::NativeVhdlMakefileTests::test_generated_native_makefile_runs_cocotb
 # 1 passed; bounded real GHDL/Cocotb synthetic smoke
