@@ -1,0 +1,297 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 8,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "f32e0345e33bf04533e085a05f2a409b18f8602f",
+  "new_status_counts": {
+    "inferred": 7,
+    "unrecognized": 1
+  },
+  "rows": [
+    {
+      "config": "RISCV_Pipeline_Core",
+      "config_sha256": "5aee6df13630da56953d4a53252939d2e2ec3a88a54a5e962cbf7dbe4d935299",
+      "folder": "RISCV_Pipeline_Core",
+      "hdl_status": "detected",
+      "new_main": "Apache-2.0",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.058805,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.009511,
+      "old_types": [
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "Pipeline_top"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "4c006ac2a4e5326253f668894e9a237327391e49",
+      "tracked_dirty": false
+    },
+    {
+      "config": "RISCV_Single_Cycle_Core",
+      "config_sha256": "59926675cbe3cdaaeec36fb313762ba973517b4e8dcac06e86c89320dea8a544",
+      "folder": "RISCV_Single_Cycle_Core",
+      "hdl_status": "detected",
+      "new_main": "Apache-2.0",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.0075,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.003255,
+      "old_types": [
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "Single_Cycle_Top"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "d7238be3d8d9f840e4a251730e38ab48f16ffcff",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Taiga",
+      "config_sha256": "11e3fe2f9ead24906516cb90e9cec7c9efa18be6bfc4a921e6141ca6b192a027",
+      "folder": "Taiga",
+      "hdl_status": "detected",
+      "new_main": "Apache-2.0",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.071776,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.006498,
+      "old_types": [
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 66,
+        "rtl_field": "files",
+        "top": "taiga"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "f267becc82245b4d100b8ae752def5b5a9bf1dcf",
+      "tracked_dirty": false
+    },
+    {
+      "config": "RudolV",
+      "config_sha256": "12bb0cadfe1a4c1e5227ecc09af800776241bb10bb7311a94d3cf42206a7b5e9",
+      "folder": "RudolV",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "unrecognized_readme_notice",
+      "new_other": [
+        "ISC"
+      ],
+      "new_paths": [
+        "README.md"
+      ],
+      "new_seconds": 0.042056,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE",
+        "sw/tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.003906,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 4,
+        "rtl_field": "files",
+        "top": "Pipeline"
+      },
+      "reference": "ISC",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "a0817dc11c2964279b28472a8e4344e6211c569a",
+      "tracked_dirty": false
+    },
+    {
+      "config": "drim-s",
+      "config_sha256": "d1059ef679b3bc97d1c2598721841ec67c31b688ff3ba0be9d672d5df755c925",
+      "folder": "drim-s",
+      "hdl_status": "detected",
+      "new_main": "MIT",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.098465,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.001673,
+      "old_types": [
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 49,
+        "rtl_field": "files",
+        "top": "processor_top"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "d9e9352f68a21be1641a05265660d7b019d47ff5",
+      "tracked_dirty": false
+    },
+    {
+      "config": "friscv",
+      "config_sha256": "3e9c3a50a0169a4507a525e4f77df224cba889ac44b1dec1f38061e9941f0688",
+      "folder": "friscv",
+      "hdl_status": "detected",
+      "new_main": "MIT",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.119717,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "dep/axi-crossbar/deps/dcfifo/LICENSE",
+        "dep/hardfloat/COPYING.txt",
+        "test/apps/tests/coremark/LICENSE.md",
+        "test/riscv-tests/tests/LICENSE",
+        "test/riscv-tests/tests/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.006369,
+      "old_types": [
+        "MIT",
+        "Apache 2.0",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 25,
+        "rtl_field": "files",
+        "top": "friscv_rv32i_core"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "5bf6d1d0e63c99278763eb3803e7fc717ea2f1ba",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscv-atom",
+      "config_sha256": "579c18fd8c322cc5fb697324057eb1393ead3ad4662b7c9c0e5b4c81e591d55b",
+      "folder": "riscv-atom",
+      "hdl_status": "detected",
+      "new_main": "MIT",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.028132,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "sw/examples/coremark/LICENSE.md"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004484,
+      "old_types": [
+        "MIT",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 8,
+        "rtl_field": "files",
+        "top": "AtomRV_wb"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "8596cc01c497ae10f303031f5c359c594df80db3",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscv32-cpu-chisel",
+      "config_sha256": "93649158e8a6c8f713a1db09f9581ac26befdab1a271d15cf5873b2d594c4595",
+      "folder": "riscv32-cpu-chisel",
+      "hdl_status": "detected",
+      "new_main": "MIT",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE.txt"
+      ],
+      "new_seconds": 0.035178,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "riscv-tests/LICENSE",
+        "riscv-tests/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.007958,
+      "old_types": [
+        "MIT",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 9,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "Core"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "8fbcf8d1433092076998a85637368311793844af",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.551805
+}

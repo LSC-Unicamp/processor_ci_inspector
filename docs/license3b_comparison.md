@@ -242,10 +242,33 @@ See `docs/license3b_standard_class_checkpoint.md` for the full selection,
 pin and scan-coverage limits. No generic text normalizer or full collection
 rerun was made.
 
-Current merged dispositions have **100/173** supported-reference main
+At that checkpoint, merged dispositions had **100/173** supported-reference main
 agreements and **73** differences: 15 raw-expected strict-text misses, nine
 GPL reference-election ambiguities, 26 README-only notices, five
 other/ambiguous raw nominations, four with no raw nomination, four without
 applicable processor evidence, four FemtoRV component-document ambiguities,
 four Sodor modified-terms ambiguities, one same-tier ambiguity and one
 explicit-expression/reference disagreement. LICENSE-3B remains **Open**.
+
+## Direct processor notice documents
+
+`f32e034` pinned six complete root documents behind the direct project or
+processor README notices reviewed in `docs/license3b_scope_class_review.md`:
+the shared RISCV_Pipeline_Core/RISCV_Single_Cycle_Core Apache terms, Taiga
+Apache terms, and the drim-s, friscv, riscv-atom and riscv32-cpu-chisel MIT
+terms. Each differs from its pinned SPDX family text only in filled
+owner/year or a nonoperative title. Focused tests passed **101/101** and include
+substantive mutations plus nearer-component and explicit-top scope controls.
+The eight-key targeted comparison in `docs/license3b_direct_scope_targeted.json`
+resolved all seven selected main IDs and kept RudolV unresolved: its ISC
+document changes a warranty/liability subject. See
+`docs/license3b_direct_scope_checkpoint.md` for source/README pins and scan
+limits. The original 202-config collection was not rerun.
+
+Current merged dispositions have **107/173** supported-reference main
+agreements and **66** differences: 15 strict-text misses, nine GPL
+reference-election ambiguities, 19 README-only notices, five other/ambiguous
+raw nominations, four with no raw nomination, four without applicable
+processor evidence, four FemtoRV component-document ambiguities, four Sodor
+modified-term ambiguities, one same-tier ambiguity and one explicit-expression
+reference disagreement. LICENSE-3B remains **Open**.
