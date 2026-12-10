@@ -56,13 +56,67 @@ def _readme_expression(value: str) -> str | None:
         return None
 
 
-def _readme_evidence(root: Path, top_path: str | None) -> tuple[dict[str, Any], dict[str, set[str]]]:
-    """Read a fixed set of README names on the processor's ancestor chain."""
-    parents = [Path(".")]
+def _ancestor_chain(directory: Path) -> list[Path]:
+    """Ordered ancestor directories of a non-root directory, root first."""
+    return [p for p in reversed([directory, *directory.parents]) if p != Path(".")]
+
+
+def _relative_source_paths(paths: Any) -> list[str]:
+    """Normalized relative source paths; absolute or parent-escaping paths are skipped."""
+    relative = []
+    for path in paths or []:
+        candidate = Path(path).as_posix()
+        if not Path(candidate).is_absolute() and ".." not in Path(candidate).parts:
+            relative.append(candidate)
+    return relative
+
+
+def _component_directory(paths: list[str]) -> Path:
+    """Deepest directory containing every path; the root when they diverge."""
+    common: tuple[str, ...] | None = None
+    for path in paths:
+        parts = Path(path).parent.parts
+        if common is None:
+            common = parts
+            continue
+        shared = []
+        for part, other in zip(common, parts):
+            if part != other:
+                break
+            shared.append(part)
+        common = tuple(shared)
+    return Path(*common)
+
+
+def _scope_resolution(
+    top_path: str | None, sources: dict[str, Any],
+) -> tuple[str, Path | None, list[Path]]:
+    """Resolve the configuration-aware evidence scope (LICENSE 2B).
+
+    A uniquely declared top anchors the processor scope on its ancestor
+    chain. Without a top, the deepest directory shared by the configured
+    original sources — falling back to the simulation closure — anchors it.
+    Configured dependencies that diverge from the processor widen the shared
+    directory back to the repository root instead of voting for a component,
+    and no source or file count selects a scope. Returns the scope basis,
+    the anchor directory (or None), and the ordered anchor chain, root first.
+    """
     if top_path and not Path(top_path).is_absolute() and ".." not in Path(top_path).parts:
-        parent = Path(top_path).parent
-        parents.extend(reversed([p for p in (parent, *parent.parents) if p != Path(".")]))
-    paths = [(parent / name) for parent in reversed(list(dict.fromkeys(parents)))
+        directory = Path(top_path).parent
+        if str(directory) != ".":
+            return "top_declaration", directory, _ancestor_chain(directory)
+    paths = (_relative_source_paths(sources.get("source_files"))
+             or _relative_source_paths(sources.get("rtl_files")))
+    component = _component_directory(paths) if paths else Path(".")
+    if str(component) != ".":
+        return "configured_sources", component, _ancestor_chain(component)
+    return "repository", None, []
+
+
+def _readme_evidence(root: Path, scope_chain: list[Path]) -> tuple[dict[str, Any], dict[str, set[str]]]:
+    """Read a fixed set of README names on the scoped ancestor chain."""
+    parents = [Path("."), *scope_chain]
+    paths = [(parent / name) for parent in reversed(parents)
              for name in _README_NAMES]
     entries: list[dict[str, str]] = []
     expressions: dict[str, set[str]] = {}
@@ -314,7 +368,10 @@ def discover_licenses(
     """Select a scoped main license; preserve other repository evidence.
 
     Exact source-header SPDX declarations are stronger than directory/root
-    license documents. Other files are an inventory, never a legal attribution.
+    license documents. The evidence scope resolves from the configured top
+    source path, else from the component directory shared by the configured
+    sources; dependencies never vote for a scope by count. Other files are an
+    inventory, never a legal attribution.
     """
     root = Path(source_root).resolve(strict=True)
     sources = inputs.raw if inputs is not None else (fallback_sources or {})
@@ -354,19 +411,18 @@ def discover_licenses(
             complete = False
         elif ids:
             by_path[relative] = ids
-    readme, readme_by_path = _readme_evidence(root, top_path)
+    scope_basis, scope_anchor, scope_chain = _scope_resolution(top_path, sources)
+    readme, readme_by_path = _readme_evidence(root, scope_chain)
 
-    # A component document on the top-source ancestor chain takes precedence
-    # over a repository-wide document. Same-tier conflict remains ambiguous.
+    # The closest license document directory on the scoped ancestor chain
+    # takes precedence over a repository-wide document. Same-tier conflict
+    # remains ambiguous.
     scoped_paths: list[str] = []
-    if top_path:
-        parent = Path(top_path).parent
-        while str(parent) != ".":
-            matches = [name for name in by_path if Path(name).parent == parent]
-            if matches:
-                scoped_paths = matches
-                break
-            parent = parent.parent
+    for parent in reversed(scope_chain):
+        matches = [name for name in by_path if Path(name).parent == parent]
+        if matches:
+            scoped_paths = matches
+            break
     if not scoped_paths:
         scoped_paths = [name for name in by_path if Path(name).parent == Path(".")]
     scoped = sorted({id for path in scoped_paths for id in by_path[path]})
@@ -381,8 +437,8 @@ def discover_licenses(
     elif not main and len(scoped) > 1:
         status, method = "ambiguous", "conflicting_scoped_documents"
     elif not main and readme_by_path:
-        # Use the closest README on the top-source chain. A README elsewhere
-        # in the repository is never a processor-license candidate.
+        # Use the closest README on the scoped ancestor chain. A README
+        # elsewhere in the repository is never a processor-license candidate.
         depth = max(path.count("/") for path in readme_by_path)
         closest_paths = sorted(path for path in readme_by_path if path.count("/") == depth)
         candidates = sorted({id for path in closest_paths for id in readme_by_path[path]})
@@ -414,6 +470,8 @@ def discover_licenses(
     evidence = {"method": method,
                 "paths": evidence_paths,
                 "scope": "processor" if processor_scope else "repository",
+                "scope_basis": scope_basis,
+                "scope_directories": [scope_anchor.as_posix()] if scope_anchor else [],
                 "scan_complete": scan_complete,
                 "unreadable_paths": unreadable,
                 "source_headers": header_evidence,

@@ -275,6 +275,167 @@ def test_saved_license_matches_reviewed_csv(tmp_path, monkeypatch):
     assert evaluate(reference, tmp_path / "reports")["summary"]["field_outcomes"] == {"match": 1}
 
 
+def test_monorepo_configurations_select_their_scoped_evidence(tmp_path, monkeypatch):
+    root = tmp_path / "checkout"
+    (root / "core_a" / "rtl").mkdir(parents=True)
+    (root / "core_b" / "rtl").mkdir(parents=True)
+    (root / "LICENSE").write_text("root license text")
+    (root / "core_a" / "LICENSE").write_text("component A license")
+    (root / "core_b" / "LICENSE").write_text("component B license")
+    (root / "core_a" / "rtl" / "top_a.sv").write_text("module top_a; endmodule")
+    (root / "core_b" / "rtl" / "top_b.sv").write_text("module top_b; endmodule")
+
+    def fake_ids(path):
+        component = path.parent.name
+        return {"core_a": ["Apache-2.0"], "core_b": ["MIT"]}.get(component, ["BSD-3-Clause"])
+
+    monkeypatch.setattr(license_discovery, "_document_ids", fake_ids)
+
+    def config_for(key, files, top):
+        config = tmp_path / f"{key}.json"
+        config.write_text(json.dumps({
+            "kind": "core-config", "schema_version": "1.1.0",
+            "config_key": key, "name": key, "folder": "sample",
+            "repository": "https://example.invalid/monorepo", "source_revision": "abc123",
+            "source_sets": {"files": files}, "elaboration": {"top": top},
+        }), encoding="utf-8")
+        return load_inspector_inputs(config, source_root=root, source_revision="abc123",
+                                     frontend="verilator", frontend_version="5.054", defaults={})
+
+    for key, files, top, expected, candidate in (
+        ("cfg_a", ["core_a/rtl/top_a.sv"], "top_a", "Apache-2.0", "core_a"),
+        ("cfg_b", ["core_b/rtl/top_b.sv"], "top_b", "MIT", "core_b"),
+    ):
+        inputs = config_for(key, files, top)
+        result = license_discovery.discover_licenses(
+            root, inputs, discover_direct_hdl(inputs, root))
+        assert result["main_license"] == expected
+        assert result["license_status"] == "inferred"
+        evidence = result["license_evidence"]
+        assert evidence["scope"] == "processor"
+        assert evidence["scope_basis"] == "top_declaration"
+        assert evidence["scope_directories"] == [f"{candidate}/rtl"]
+        assert evidence["paths"] == [f"{candidate}/LICENSE"]
+        # The other component and the root documents stay inventory only.
+        others = [i for i in result["other_licenses"] if i != expected]
+        assert sorted(others) == sorted(
+            {"BSD-3-Clause", "Apache-2.0", "MIT"} - {expected})
+        # Scope resolution is deterministic for repeated runs.
+        assert result == license_discovery.discover_licenses(
+            root, inputs, discover_direct_hdl(inputs, root))
+
+
+def test_component_scope_without_top_and_dependency_divergence(tmp_path, monkeypatch):
+    root = tmp_path / "checkout"
+    (root / "core_a" / "rtl").mkdir(parents=True)
+    (root / "vendor" / "ip").mkdir(parents=True)
+    (root / "LICENSE").write_text("root license text")
+    (root / "core_a" / "LICENSE").write_text("component A license")
+    (root / "core_a" / "rtl" / "top_a.sv").write_text("module top_a; endmodule")
+    (root / "core_a" / "rtl" / "aux_a.sv").write_text("module aux_a; endmodule")
+
+    def fake_ids(path):
+        return {"core_a": ["Apache-2.0"]}.get(path.parent.name, ["BSD-3-Clause"])
+
+    monkeypatch.setattr(license_discovery, "_document_ids", fake_ids)
+
+    # The declared top module is absent, so no top source anchors the scope.
+    config = tmp_path / "cfg.json"
+    config.write_text(json.dumps({
+        "kind": "core-config", "schema_version": "1.1.0",
+        "config_key": "cfg", "name": "cfg", "folder": "sample",
+        "repository": "https://example.invalid/monorepo", "source_revision": "abc123",
+        "source_sets": {"files": ["core_a/rtl/top_a.sv", "core_a/rtl/aux_a.sv"]},
+        "elaboration": {"top": "absent_top"},
+    }), encoding="utf-8")
+    inputs = load_inspector_inputs(config, source_root=root, source_revision="abc123",
+                                   frontend="verilator", frontend_version="5.054", defaults={})
+    result = license_discovery.discover_licenses(root, inputs, discover_direct_hdl(inputs, root))
+    assert result["main_license"] == "Apache-2.0"
+    assert result["license_status"] == "inferred"
+    evidence = result["license_evidence"]
+    assert evidence["scope_basis"] == "configured_sources"
+    assert evidence["scope_directories"] == ["core_a/rtl"]
+    assert evidence["paths"] == ["core_a/LICENSE"]
+    assert evidence["scope"] == "processor"
+
+    # Configured dependencies that diverge from the component widen the
+    # shared scope back to the repository; their count never votes.
+    for index in range(4):
+        (root / "vendor" / "ip" / f"lib_{index}.sv").write_text("module lib; endmodule")
+    (root / "vendor" / "COPYING").write_text("vendor dependency license")
+    monkeypatch.setattr(license_discovery, "_document_ids",
+                        lambda path: ["GPL-3.0-only"] if path.parent.name == "vendor"
+                        else fake_ids(path))
+    wide = tmp_path / "cfg_wide.json"
+    wide.write_text(json.dumps({
+        "kind": "core-config", "schema_version": "1.1.0",
+        "config_key": "cfg_wide", "name": "cfg_wide", "folder": "sample",
+        "repository": "https://example.invalid/monorepo", "source_revision": "abc123",
+        "source_sets": {"files": ["core_a/rtl/top_a.sv", "core_a/rtl/aux_a.sv",
+                                  "vendor/ip/lib_0.sv", "vendor/ip/lib_1.sv",
+                                  "vendor/ip/lib_2.sv", "vendor/ip/lib_3.sv"]},
+        "elaboration": {"top": "absent_top"},
+    }), encoding="utf-8")
+    wide_inputs = load_inspector_inputs(wide, source_root=root, source_revision="abc123",
+                                        frontend="verilator", frontend_version="5.054", defaults={})
+    result = license_discovery.discover_licenses(
+        root, wide_inputs, discover_direct_hdl(wide_inputs, root))
+    assert result["main_license"] == "BSD-3-Clause"
+    evidence = result["license_evidence"]
+    assert evidence["scope_basis"] == "repository"
+    assert evidence["scope_directories"] == []
+    assert evidence["paths"] == ["LICENSE"]
+    assert evidence["scope"] == "repository"
+    # The component and vendor documents remain inventory, never a main claim.
+    assert result["other_licenses"] == ["Apache-2.0", "GPL-3.0-only"]
+
+
+def test_missing_and_generated_prepared_paths_stay_partial(tmp_path, monkeypatch):
+    root = tmp_path / "checkout"
+    (root / "core_a" / "rtl").mkdir(parents=True)
+    (root / "core_a" / "LICENSE").write_text("component A license")
+    monkeypatch.setattr(license_discovery, "_document_ids", lambda _: ["Apache-2.0"])
+
+    # Missing prepared files: the declared paths still anchor the component
+    # scope, the header scan reports the gaps, and nothing is invented.
+    result = license_discovery.discover_licenses(
+        root, None, None,
+        fallback_sources={"source_files": ["core_a/rtl/ghost.sv"],
+                          "rtl_files": ["core_a/rtl/ghost.sv"]},
+        source_revision="abc123")
+    assert result["main_license"] == "Apache-2.0"  # the real component document
+    evidence = result["license_evidence"]
+    assert evidence["scope_basis"] == "configured_sources"
+    assert evidence["scope_directories"] == ["core_a/rtl"]
+    assert not evidence["scan_complete"]
+    assert evidence["source_headers"]["read_errors"] == {"core_a/rtl/ghost.sv": "missing"}
+
+    # Without any license document or readable header, the same missing
+    # configuration yields no main license rather than an invented one.
+    (root / "core_a" / "LICENSE").unlink()
+    result = license_discovery.discover_licenses(
+        root, None, None,
+        fallback_sources={"rtl_files": ["core_a/rtl/ghost.sv"]},
+        source_revision="abc123")
+    assert result["main_license"] is None
+    assert result["license_status"] == "undetected"
+    assert not result["license_evidence"]["scan_complete"]
+
+    # A generated-style closure without originals keeps scanning bounded and
+    # honest: scope resolves from the configured paths, no crash, no main.
+    (root / "sim").mkdir()
+    (root / "sim" / "gen_top.sv").write_text("module gen_top; endmodule")
+    result = license_discovery.discover_licenses(
+        root, None, None, fallback_sources={"rtl_files": ["sim/gen_top.sv"]},
+        source_revision="abc123")
+    assert result["main_license"] is None
+    evidence = result["license_evidence"]
+    assert evidence["scope_basis"] == "configured_sources"
+    assert evidence["scope_directories"] == ["sim"]
+    assert evidence["scan_complete"]
+
+
 def test_readme_licensing_section_is_bounded_fallback_evidence(tmp_path):
     root, inputs, hdl = _fixture(tmp_path)
     (root / "README.md").write_text(

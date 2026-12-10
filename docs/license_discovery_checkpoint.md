@@ -166,3 +166,62 @@ still evidence collection, not legal attribution, and the 2B/2C applicability
 policies, modified-license and hardware-license corpus checks, legacy
 `license_types` integration, and 3B collection evaluation remain separate
 gates.
+
+## LICENSE 2B configuration-aware evidence scope
+
+The 2A pipeline scoped documents and READMEs only through a uniquely declared
+top source path. When the top was absent or ambiguous, a configuration's
+component-level documents and READMEs were ignored and every configuration of
+a monorepo collapsed onto the repository-root evidence. 2B resolves the
+evidence scope from the configuration itself, so two configurations of one
+synthetic monorepo each select their own scoped evidence sets.
+
+Scope resolution is deterministic and uses one precedence. A uniquely declared
+top source path (relative and not parent-escaping) anchors the scope on its
+ancestor chain, recorded as basis `top_declaration`. Without such a top, the
+deepest directory shared by every configured original source — falling back to
+the selected simulation closure only when no original sources are declared —
+anchors the scope, recorded as basis `configured_sources`. When configured
+sources diverge, for example a component plus vendor dependencies, the shared
+directory widens back to the repository root, basis `repository`, with no
+anchor. No path count or file count ever selects a scope: a vendor-heavy
+dependency set cannot vote for a component, and divergence only widens the
+scope. Absolute and parent-escaping paths are skipped, matching the existing
+header and document guards.
+
+The resolved scope feeds the two scoped readers without changing their
+bounded behavior. Document scoping walks the anchor chain root first and lets
+the closest directory holding a license document take precedence over the
+repository-root document; same-tier conflicts remain ambiguous. The README
+scan reads the same fixed README name set on every ancestor of the anchor
+chain, then the root. The evidence schema keeps its existing keys and adds
+two diagnostics: `scope_basis` (`top_declaration`, `configured_sources` or
+`repository`) and `scope_directories` (the anchor directory, empty for a
+repository scope). `main_license`, `other_licenses`, `scope` and the
+top-source, document and README precedence are unchanged, and repository
+headers remain inventory only.
+
+Missing and generated prepared paths stay honest. When configured paths are
+declared but files are missing — reached through the fallback-source path
+because contract loading rejects missing files — the declared paths still
+anchor the component scope, the header scan reports the missing reads, and
+`scan_complete` stays false. A generated-style closure without originals keeps
+the bounded scan, resolves its scope from the configured paths, and yields no
+main license when no document or readable header exists; nothing is invented.
+
+Three focused fixtures cover two configurations of one monorepo selecting
+distinct scoped evidence sets including deterministic reruns; a configuration
+without a declared top scoping to its component, while adding four vendor
+dependency files with their own document widens the scope to the repository
+with the vendor license only in `other_licenses`; and missing plus generated
+prepared paths producing partial, never invented, evidence. The existing
+license discovery, header and neutral-workflow tests pass unchanged. The four
+pinned configs (ibex, VexRiscv, cv32e40x, neorv32) were regenerated before and
+after the change and their full label JSONs were compared leaf by leaf: the
+only differences are the two new diagnostic fields, every pinned
+`main_license`, `other_licenses`, method, status, path and `scan_complete`
+value is identical, and the 202-row comparator — which reads only
+`main_license` — was therefore not rerun. This remains evidence scoping, not
+legal attribution, and the 2C applicability policies, modified-license and
+hardware-license corpus checks, legacy `license_types` integration, and 3B
+collection evaluation remain separate gates.
