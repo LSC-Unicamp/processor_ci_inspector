@@ -132,8 +132,10 @@ All under `prepared/F03x/klessydra-f0-3th/`:
 **Key structural fact:** the 32 instances are per-word storage cells of ONE
 logical 32x32 bank (`regfile_int(0)(N)` for N=0..31, single shared write
 enable, single write-data bus `regfile_wire`). They are *not* 32 independent
-architectural register files, and no single signal in the design is a
-32-element register array that the finder could classify as one bank.
+architectural register files. The RTL declares 32-element arrays
+(`regfile_int` and `regfile_wire`), but neither was visible in the saved
+GHDL VPI/GPI traversal, so the finder had no visible array to classify as
+one bank.
 
 ## 2. Why zero candidates: code-boundary trace
 
@@ -211,8 +213,9 @@ unproven:
 
 **Bounded discriminating check (no simulator run in this task):** a
 GHDL-only enumeration of `processorci_top.u_processor.pipe` children via
-`ghdl -i/-m` + a minimal VPI `list(obj)`/`value(obj)` dump of *all* children
-with class + type strings (no filtering, no budget), comparing against the
+`ghdl -i/-m` + a minimal VPI `list(obj)`/`value(obj)` dump of immediate
+`pipe` children with class + type strings (no name filtering; at most 256
+children, with truncation reported), comparing against the
 `found` set. If `regfile*` appears with any name/class, H2 is confirmed and
 the fix is a probe-filter widening; if it never appears, H1 is confirmed and
 the finding is a GHDL VPI exposure gap for composite signal types, which

@@ -61,7 +61,10 @@ Recent evidence against existing fixed IDs (no denominator change):
   scheduled before and after reset in one bounded GHDL build. Both modes
   registered the external `0x2c` JAL at cycle 34; startup order did not
   reproduce the normal CLI timeout. Normal-route program and supported
-  characterization evidence remain open.
+  characterization evidence remain open. Read-only audit `564717f` traced
+  the zero-candidate result to per-cell shape rejection and absent
+  cross-instance grouping; saved GHDL VPI/GPI exposes 32 cell outputs but
+  not the declared array handles. Architectural bank coherence is unproven.
 
 - The no-flag CLI remains legacy until callers explicitly migrate; neutral
   `core-config/v1` 1.1.0 remains supported, and the reviewed wrapper-local
