@@ -73,3 +73,8 @@ for adjudication; no broad accuracy or legal claim follows from this small
 targeted improvement. The nine affected static License modules, including
 the pre-existing corpus and both LICENSE-3B regressions, passed **235/235**
 after this change, with no skipped cases.
+
+A later grouped review classified nine shared-body GPL-3.0 rows as
+`reference_election_unresolved`; see `docs/license3b_comparison.md` for the
+current category counts. The 52/173 agreement and 121-difference totals did
+not change.

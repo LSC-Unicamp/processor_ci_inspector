@@ -129,3 +129,29 @@ disagreement. The raw full-pass JSON remains unchanged; the targeted rows
 are in `docs/license3b_dominant_targeted.json`, with interpretation in
 `docs/license3b_dominant_review.md`. LICENSE-3B remains **Open** on those
 reviewed differences.
+
+## Shared GPL-3.0 reference-election boundary
+
+A bounded review of the remaining 80 raw-expected rows grouped them into
+59 distinct tuples of audit reference and cited-file SHA-256. Nine rows
+(`AUK-V-Aethia`, `NOEL-V`, `SprintRV`, `arRISCado`, `nucleusrv`,
+`phoeniX`, `riscv-proc`, `riscv-processor`, `ritter-soc`) cite a byte-identical
+35,149-byte root `LICENSE` with SHA-256
+`3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`.
+It is a GPL version 3 license body, not an explicit election of
+`GPL-3.0-only` versus `GPL-3.0-or-later` for these processors. The independent
+audit uses the deprecated bare `GPL-3.0` reference. The source-identity
+verifier `8d83db6` confirms that the cited body bytes did not drift; it does
+not supply the missing election. At least the AUK-V-Aethia rendering differs
+from the bundled official GPL text at `(C)` versus `©`, which is a separate
+whole-document recognition issue.
+
+The nine rows are now `reference_election_unresolved` in the merged
+disposition CSV. This changes **no** main selection and no agreement count:
+the current comparison remains **52/173** supported-reference agreements and
+**121** differences. Its difference categories are now 71 raw-expected
+strict-text misses, nine reference-election unresolved, 26 README-only
+notices, five other/ambiguous raw nominations, four with no raw nomination,
+four without applicable processor evidence, one same-tier ambiguity and one
+explicit-expression/reference disagreement. No GPL text alias or production
+recognizer change follows from a body that cannot establish the expression.
