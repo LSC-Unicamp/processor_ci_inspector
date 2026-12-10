@@ -399,7 +399,9 @@ On `gabcro/inspector-hdl3a-generics` from freeze `20c99bd`, the neutral GHDL
 Makefile now projects selected `design.vhdl_generics` as `-gNAME=VALUE` run
 arguments. Cocotb 2.1.0's `Makefile.ghdl` puts `GHDL_RUN_ARGS` before the top
 unit and `SIM_ARGS` after the top and VPI option. GHDL 6.0.0 accepts the
-override in that latter position. Inspector requires a wrapper generic and
+override in that latter position. The generated Makefile appends the generic
+arguments to caller `SIM_ARGS`, preserving run options such as `--wave`.
+Inspector requires a wrapper generic and
 an explicit same-name `generic map` association to the resolved core. A
 missing association, duplicate selected name ignoring case, or multiple core
 instances fails before Makefile creation. Verilog parameters, generator inputs,
@@ -414,8 +416,10 @@ The exact commands were:
 
 ```sh
 PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
-  /tmp/inspector-hdl3a-cocotb-210/bin/python -m pytest -q tests/test_neutral_ghdl_generics.py
-# 2 passed in 0.74s, including one bounded native GHDL/Cocotb run
+  /tmp/inspector-hdl3a-cocotb-210/bin/python -m pytest -q \
+  tests/test_neutral_ghdl_generics.py --basetemp=/tmp/inspector-hdl3a-generic-review
+# 2 passed in 0.72s after the SIM_ARGS preservation correction,
+# including one bounded native GHDL/Cocotb run
 PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
   /tmp/inspector-hdl3a-cocotb-210/bin/python -m pytest -q tests/test_neutral_makefile.py
 # 8 passed in 12.23s
@@ -428,21 +432,22 @@ git diff --check
 ```
 
 The native fixture invoked `make -f
-/tmp/pytest-of-gabcro/pytest-485/test_selected_generic_changes_0/Makefile
-regression
-COCOTB_RESULTS_FILE=/tmp/pytest-of-gabcro/pytest-485/test_selected_generic_changes_0/result.xml`
+/tmp/inspector-hdl3a-generic-review/test_selected_generic_changes_0/Makefile
+regression SIM_ARGS=--wave=trace.ghw
+COCOTB_RESULTS_FILE=/tmp/inspector-hdl3a-generic-review/test_selected_generic_changes_0/result.xml`
 with a 60-second bound. The captured selected frontend argv, in order, was:
 
 ```text
 --version
--a --std=08 --workdir=sim_build -Psim_build --work=work /tmp/pytest-of-gabcro/pytest-485/test_selected_generic_changes_0/core.vhd
--i --std=08 --workdir=sim_build --work=work /tmp/pytest-of-gabcro/pytest-485/test_selected_generic_changes_0/wrappers/sample_wrapper.vhdl
+-a --std=08 --workdir=sim_build -Psim_build --work=work /tmp/inspector-hdl3a-generic-review/test_selected_generic_changes_0/core.vhd
+-i --std=08 --workdir=sim_build --work=work /tmp/inspector-hdl3a-generic-review/test_selected_generic_changes_0/wrappers/sample_wrapper.vhdl
 -m --std=08 --workdir=sim_build -Psim_build --work=work processorci_top
--r --std=08 --time-resolution=ps --workdir=sim_build -Psim_build --work=work processorci_top --vpi=/tmp/inspector-hdl3a-cocotb-210/lib/python3.13/site-packages/cocotb/libs/libcocotbvpi_ghdl.so -gWIDTH=9
+-r --std=08 --time-resolution=ps --workdir=sim_build -Psim_build --work=work processorci_top --vpi=/tmp/inspector-hdl3a-cocotb-210/lib/python3.13/site-packages/cocotb/libs/libcocotbvpi_ghdl.so --wave=trace.ghw -gWIDTH=9
 ```
 
 The XML reported one Cocotb test, zero failures, zero errors, zero skips,
-and `sim_time_stop=1.0 ns`. The negative fixture removed the wrapper's
+and `sim_time_stop=1.0 ns`; the caller's `--wave` also produced `trace.ghw`.
+The negative fixture removed the wrapper's
 `generic map`; Inspector raised before writing an output directory. This
 demonstrates GHDL generic routing for a direct forwarding wrapper. It does
 not validate arbitrary wrapper transformations, NVC (not installed), a pinned

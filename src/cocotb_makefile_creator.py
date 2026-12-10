@@ -691,7 +691,7 @@ def create_neutral_cocotb_makefile(
         else:
             makefile.write('override TOPLEVEL_LIBRARY := work\n')
             if generic_args:
-                makefile.write(f'override SIM_ARGS := {_neutral_make_args(generic_args)}\n')
+                makefile.write(f'override SIM_ARGS += {_neutral_make_args(generic_args)}\n')
             makefile.write('CUSTOM_COMPILE_DEPS += inspector_ordered_vhdl\n')
         makefile.write('include $(shell cocotb-config --makefiles)/Makefile.sim\n')
         if frontend == 'ghdl':

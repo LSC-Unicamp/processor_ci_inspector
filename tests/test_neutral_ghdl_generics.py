@@ -101,14 +101,17 @@ def test_selected_generic_changes_native_wrapper_value(tmp_path):
         frontend_path=frontend, cocotb_name='probe', makefile_path=tmp_path / 'Makefile',
     )
     result = subprocess.run(
-        ['make', '-f', makefile, 'regression', f'COCOTB_RESULTS_FILE={tmp_path / "result.xml"}'],
+        ['make', '-f', makefile, 'regression', 'SIM_ARGS=--wave=trace.ghw',
+         f'COCOTB_RESULTS_FILE={tmp_path / "result.xml"}'],
         cwd=tmp_path, env={**os.environ, 'PYTHONPATH': str(tmp_path)},
         text=True, capture_output=True, timeout=60, check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+    assert (tmp_path / 'trace.ghw').is_file()
     argv = [json.loads(line) for line in log.read_text(encoding='utf-8').splitlines()]
     run = next(command for command in argv if command[0] == '-r')
     assert run.index('processorci_top') < run.index('-gWIDTH=9')
     assert any(argument.startswith('--vpi=') for argument in run)
+    assert '--wave=trace.ghw' in run
     assert run.count('-gWIDTH=9') == 1
     assert all('-gWIDTH=9' not in command for command in argv if command[0] != '-r')
