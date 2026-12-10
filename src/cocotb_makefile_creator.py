@@ -1,3 +1,4 @@
+import hashlib
 import os
 import logging
 import argparse
@@ -569,6 +570,46 @@ def _neutral_ghdl_generic_args(wrapper: Path, top: str, generics: dict[str, str]
     return arguments
 
 
+def _neutral_wrapper_local_generic_args(wrapper: Path, generics: dict[str, bool | int]) -> tuple[list[str], str]:
+    """Check typed selections against the selected wrapper entity's bytes."""
+    source_bytes = wrapper.read_bytes()
+    source = re.sub(r'--[^\n]*', ' ', source_bytes.decode('utf-8'))
+    entities = re.findall(r'\bentity\s+processorci_top\s+is\b(.*?)\bend\s*(?:entity\b|processorci_top\b|;)',
+                          source, re.IGNORECASE | re.DOTALL)
+    if len(entities) != 1:
+        raise ValueError(f'wrapper {wrapper} must declare exactly one processorci_top entity')
+    clauses = re.findall(r'\bgeneric\s*\(([^()]*)\)\s*;', entities[0],
+                         re.IGNORECASE | re.DOTALL)
+    if len(clauses) != 1:
+        raise ValueError(f'wrapper {wrapper} must declare one processorci_top generic clause')
+    declared: dict[str, str] = {}
+    duplicates: set[str] = set()
+    for declaration in clauses[0].split(';'):
+        match = re.fullmatch(
+            r'\s*([A-Za-z_][A-Za-z0-9_]*(?:\s*,\s*[A-Za-z_][A-Za-z0-9_]*)*)'
+            r'\s*:\s*(?:in\s+)?([A-Za-z_][A-Za-z0-9_]*)\b[^;]*',
+            declaration, re.IGNORECASE | re.DOTALL,
+        )
+        if match:
+            for name in re.split(r'\s*,\s*', match[1]):
+                key = name.lower()
+                if key in declared:
+                    duplicates.add(key)
+                declared[key] = match[2].lower()
+    arguments = []
+    selected = set()
+    for name, value in generics.items():
+        key = name.lower()
+        expected = 'boolean' if type(value) is bool else 'integer' if type(value) is int else None
+        if (not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', name)
+                or key in selected or key in duplicates or declared.get(key) != expected):
+            raise ValueError(f'wrapper {wrapper} lacks one matching typed declaration for '
+                             f'selected VHDL generic {name!r}')
+        selected.add(key)
+        arguments.append(f'-g{name}={str(value).lower() if type(value) is bool else value}')
+    return arguments, hashlib.sha256(source_bytes).hexdigest()
+
+
 def _neutral_verilator_languages(sources: list[tuple[Path, str]], standard: str | None) -> list[str]:
     extension_languages: dict[str, str] = {}
     for path, language in sources:
@@ -618,6 +659,9 @@ def create_neutral_cocotb_makefile(
         raise ValueError('neutral Inspector wrappers do not support Verilog parameters or generator inputs')
     if frontend == 'verilator' and job['design']['vhdl_generics']:
         raise ValueError('neutral Inspector VHDL generics require a VHDL frontend')
+    wrapper_generics = job.get('integration_wrapper_vhdl_generics') or {}
+    if frontend == 'verilator' and wrapper_generics:
+        raise ValueError('neutral Inspector wrapper VHDL generics require a VHDL frontend')
     if job.get('integration_bindings'):
         raise ValueError('neutral Inspector wrappers do not support integration bindings')
     key, top = job['config_key'], job['top']
@@ -634,6 +678,10 @@ def create_neutral_cocotb_makefile(
     wrapper = _neutral_wrapper(Path(top_folder).resolve(), key, top, frontend)
     generic_args = (_neutral_ghdl_generic_args(wrapper, top, job['design']['vhdl_generics'])
                     if frontend in {'ghdl', 'nvc'} else [])
+    wrapper_sha256 = None
+    if wrapper_generics:
+        wrapper_args, wrapper_sha256 = _neutral_wrapper_local_generic_args(wrapper, wrapper_generics)
+        generic_args.extend(wrapper_args)
     source_root = Path(core_directory).resolve()
     language_overrides = inputs.language_overrides
     sources = [(source_root / path, language_overrides.get(path, _HDL_EXTENSIONS.get(Path(path).suffix.lower())))
@@ -695,6 +743,8 @@ def create_neutral_cocotb_makefile(
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open('w', encoding='utf-8') as makefile:
         makefile.write('# Makefile generated for a resolved neutral Inspector simulation job.\n')
+        if wrapper_sha256 is not None:
+            makefile.write(f'# PROCESSOR_CI_WRAPPER_SHA256 {wrapper_sha256}\n')
         makefile.write('PROCESSOR_CI_HASH := \\#\n')
         makefile.write(f'override SIM := {frontend}\n')
         makefile.write(f'override CMD := {_neutral_make_args([str(executable)])}\n')
