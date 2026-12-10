@@ -264,4 +264,19 @@ def test_f03x_stimulus_vhpi(tmp_path):
     (tmp_path / 'comparison.json').write_text(json.dumps({'first_divergence': first,
         'generic_loop': data['generic']['qualified_loop_cycle'],
         'qualified_loop': data['qualified']['qualified_loop_cycle']}, indent=2) + '\n')
+    assert first is not None and first['cycle'] == 0
+    assert data['generic']['qualified_loop_cycle'] == 33
+    assert data['qualified']['qualified_loop_cycle'] == 33
+    generic_loop = next(row for row in left if row['cycle'] == 33)
+    qualified_loop = next(row for row in right if row['cycle'] == 33)
+    # Both modes offer the JAL at an active request, but only the qualified
+    # pre-edge drive has that word in the registered response on this cycle.
+    assert generic_loop['active'] and qualified_loop['active']
+    assert generic_loop['relative'] == qualified_loop['relative'] == 0x2c
+    assert generic_loop['qualified_served_word'] == qualified_loop['qualified_served_word'] == words[11]
+    assert generic_loop['rdata'] == 0x13
+    assert qualified_loop['rdata'] == words[11]
+    assert all(not data[mode]['visibility']['expected'][name]
+               for mode in ('generic', 'qualified')
+               for name in ('regfile', 'regfile_int', 'regfile_wire'))
     assert time.monotonic() - start <= 180, f'fixture exceeded wall cap; artifacts={tmp_path}'
