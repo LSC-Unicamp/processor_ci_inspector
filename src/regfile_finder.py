@@ -7,8 +7,8 @@ import logging
 import re
 from cocotb import simulator
 try:
-    # cocotb 2.x renamed its raw-handle factory. Inspector supports the 1.9.x
-    # release pinned in requirements.txt as well as newer development setups.
+    # Cocotb 2.x exposes this raw-handle factory. The fallback keeps historical
+    # branch fixtures importable while the active toolchain uses 2.1.x.
     from cocotb.handle import _make_sim_object
 except ImportError:
     from cocotb.handle import SimHandle as _make_sim_object
@@ -1226,7 +1226,7 @@ async def regfile_write_instr_mem_driver(dut, program_metadata):
 
     while True:
         await RisingEdge(dut.sys_clk)
-        await Timer(0.001, units="ns")
+        await Timer(0.001, unit="ns")
 
         try:
             dut.core_ack.value = 1
@@ -1271,7 +1271,7 @@ async def run_regfile_write_program(dut, program_metadata):
         return result
 
     try:
-        cocotb.start_soon(Clock(dut.sys_clk, 10, units="ns").start())
+        cocotb.start_soon(Clock(dut.sys_clk, 10, unit="ns").start())
         cocotb.start_soon(regfile_write_instr_mem_driver(dut, program_metadata))
 
         if hasattr(dut, "rst_n"):
@@ -1280,7 +1280,7 @@ async def run_regfile_write_program(dut, program_metadata):
             dut.reset_core.value = 1
         dut.core_ack.value = 0
         dut.core_data_in.value = NOP_INSTRUCTION
-        await Timer(50, units="ns")
+        await Timer(50, unit="ns")
         if hasattr(dut, "rst_n"):
             dut.rst_n.value = 1
         if hasattr(dut, "reset_core"):
@@ -1293,7 +1293,7 @@ async def run_regfile_write_program(dut, program_metadata):
 
         for cycle in range(max_cycles):
             await RisingEdge(dut.sys_clk)
-            await Timer(0.001, units="ns")
+            await Timer(0.001, unit="ns")
 
             pc = _instruction_address(dut)
             if pc is None:
@@ -1695,7 +1695,7 @@ def classify_regfile_candidates(trace_result, program_metadata):
 async def _start_clock_once(dut):
     if getattr(dut, "_regfile_finder_clock_started", False):
         return
-    cocotb.start_soon(Clock(dut.sys_clk, 10, units="ns").start())
+    cocotb.start_soon(Clock(dut.sys_clk, 10, unit="ns").start())
     try:
         setattr(dut, "_regfile_finder_clock_started", True)
     except Exception:
@@ -1712,7 +1712,7 @@ async def _load_optional_internal_program(dut, program_metadata):
         dut.imem_prog_data.value = int(instruction)
         dut.imem_prog_we.value = 1
         await RisingEdge(dut.sys_clk)
-        await Timer(0.001, units="ns")
+        await Timer(0.001, unit="ns")
     dut.imem_prog_we.value = 0
 
 
@@ -1725,7 +1725,7 @@ async def _reset_for_regfile_program(dut, program_metadata=None):
     dut.core_data_in.value = NOP_INSTRUCTION
     if program_metadata:
         await _load_optional_internal_program(dut, program_metadata)
-    await Timer(50, units="ns")
+    await Timer(50, unit="ns")
     if hasattr(dut, "rst_n"):
         dut.rst_n.value = 1
     if hasattr(dut, "reset_core"):
@@ -1810,7 +1810,7 @@ async def run_regfile_program_and_trace(dut, program_metadata, candidates):
 
         for cycle in range(max_cycles):
             await RisingEdge(dut.sys_clk)
-            await Timer(0.001, units="ns")
+            await Timer(0.001, unit="ns")
 
             pc = _instruction_address(dut)
             if pc is not None:
@@ -2752,7 +2752,7 @@ async def run_regfile_interface_probe_and_trace(dut, selected_regfile, program_m
         trace_result["ran"] = True
         for cycle in range(program_metadata["max_cycles"]):
             await RisingEdge(dut.sys_clk)
-            await Timer(0.001, units="ns")
+            await Timer(0.001, unit="ns")
 
             pc = _instruction_address(dut)
             if pc is not None:

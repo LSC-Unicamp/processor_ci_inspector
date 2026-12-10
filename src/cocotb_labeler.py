@@ -190,7 +190,7 @@ async def processor_test(dut):
         await _discovery._load_optional_internal_program(
             dut, _discovery.program_memory.image,
         )
-        await _discovery.Timer(50, units="ns")
+        await _discovery.Timer(50, unit="ns")
         dut.rst_n.value = 1
 
         datapath = await Datapath.test_datapath_structure(
