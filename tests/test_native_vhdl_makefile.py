@@ -120,6 +120,24 @@ class NativeVhdlMakefileTests(unittest.TestCase):
                              "Unknown")
             self.assertEqual(identify_language(temp_dir, {"files": ["missing.vhd"]}), "Unknown")
 
+    def test_generated_flat_config_uses_selected_simulator_rtl(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            (root / "generated.v").write_text("module cpu; endmodule\n")
+            (root / "helper.sv").write_text("module helper; endmodule\n")
+            config = {"pre_script": "generate-rtl", "top_module": "cpu",
+                      "source_files": ["generator.scala"],
+                      "files": ["generated.v"]}
+            self.assertEqual(identify_language(temp_dir, config), "Verilog")
+            config["files"] = ["helper.sv", "generated.v"]
+            with self.assertLogs(level="WARNING") as messages:
+                self.assertEqual(identify_language(temp_dir, config), "SystemVerilog")
+            self.assertIn("mixes Verilog and SystemVerilog", messages.output[0])
+            config["files"] = ["generated.v", "missing.sv"]
+            with self.assertLogs(level="WARNING") as messages:
+                self.assertEqual(identify_language(temp_dir, config), "Unknown")
+            self.assertIn("unavailable", messages.output[0])
+
     def test_library_tagged_sources_and_distinct_wrapper_alias(self):
         config = {
             "files": [

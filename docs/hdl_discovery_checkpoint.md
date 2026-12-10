@@ -112,16 +112,20 @@ Missing or competing evidence has a deterministic unresolved or ambiguous
 status. Neither file size nor dependency order selects a main HDL.
 
 The legacy flat-config CLI still uses `identify_language`. With a configured
-`top_module`, it applies the same declaration check. For older configs without
-a top, it retains a single-language label only when every configured source
-exists and has that same recognized RTL language; mixed or missing inputs are
-`Unknown`. This compatibility fallback does not use LOC. Source order,
+`top_module`, a direct RTL config applies the same declaration check. A legacy
+generated config uses its configured simulation RTL files to select the
+simulator language: Verilog/SystemVerilog mixes route to SystemVerilog with a
+warning, while missing or incompatible files return `Unknown` with a warning.
+This routing label does not change neutral original HDL classification. For
+older direct configs without a top, the CLI retains a single-language label
+only when every configured source exists and has that same recognized RTL
+language. This compatibility fallback does not use LOC. Source order,
 per-file VHDL libraries, flags, generics and frontend argv remain owned by
 the existing compilation path.
 
 Focused verification: `python -m pytest -q tests/test_hdl_discovery.py
 tests/test_native_vhdl_makefile.py -k 'not generated_native_makefile_runs_cocotb'`
-passed 25 tests with one simulator smoke test deselected. A bounded static
+passed 26 tests with one simulator smoke test deselected. A bounded static
 comparison used pinned VexRiscv, flute_minimal, minerva, sodor_1stage and Ibex
 configurations and source checkouts. VexRiscv and Ibex used `inspect_static.py`;
 the other three used `characterize_static` fallback because selected generated
