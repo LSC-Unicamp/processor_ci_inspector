@@ -1,0 +1,28 @@
+{
+  "kind": "f03x-hdl3c-image-oracle-preparation",
+  "status": "prepared_not_executed",
+  "source_revision": "c8d82f8b97530aabd5bd11cbb5dc4f0a9dee8a81",
+  "image_path": "/home/gabcro/orca/workspaces/processor_ci_wrapper/wrapper-foundation/internal/memory.hex",
+  "image_sha256": "5adad510333a71b8b538f440db4f082579a40e8b06e678910994e4571344d5ec",
+  "boot_pc_raw": "0x00000080",
+  "fetch_address_subtract": "0x00000080",
+  "words": [
+    {"logical_address": "0x00000000", "raw_pc": "0x00000080", "word": "00500593"},
+    {"logical_address": "0x00000004", "raw_pc": "0x00000084", "word": "00000013"},
+    {"logical_address": "0x00000008", "raw_pc": "0x00000088", "word": "00000013"},
+    {"logical_address": "0x0000000c", "raw_pc": "0x0000008c", "word": "00000013"},
+    {"logical_address": "0x00000010", "raw_pc": "0x00000090", "word": "02b02e23"},
+    {"logical_address": "0x00000014", "raw_pc": "0x00000094", "word": "00000013"},
+    {"logical_address": "0x00000018", "raw_pc": "0x00000098", "word": "00000013"},
+    {"logical_address": "0x0000001c", "raw_pc": "0x0000009c", "word": "00000013"}
+  ],
+  "addi": {"opcode": "0x13", "funct3": 0, "rd": 11, "rs1": 0, "signed_imm": 5, "result_a1": 5},
+  "store": {"opcode": "0x23", "funct3": 2, "rs1": 0, "rs2": 11, "signed_imm": 60, "byte_address": "0x0000003c", "aligned_bus_address": "0x0000003c", "byte_enable": "0xf", "write_data": "0x00000005"},
+  "observation": {
+    "instruction_port": ["core_cyc", "core_stb", "core_we", "core_sel", "core_addr", "core_data_in", "core_ack"],
+    "data_port": ["data_mem_cyc", "data_mem_stb", "data_mem_we", "data_mem_sel", "data_mem_addr", "data_mem_data_out", "data_mem_ack"],
+    "required_fetch_pairs": ["0x00000000:00500593", "0x00000010:02b02e23"],
+    "required_result": "qualified_store_response_and_independent_memory_readback_0x3c_equals_5",
+    "timing_profile": "pending_accepted_wrapper_handoff"
+  }
+}
