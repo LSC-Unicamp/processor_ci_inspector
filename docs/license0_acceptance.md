@@ -72,4 +72,5 @@ discrepancies, 12 unavailable dynamic fields and 28 unreviewed fields.
 **Decision:** LICENSE-0 meets its reproducible finite baseline, consumer-map,
 offline dependency and reviewed corpus gate. Broader legitimate variations,
 arbitrary semantic modification safety and family-level GNU body diagnostics
-remain explicit LICENSE-1B/2C limits; their full gates remain open.
+remain explicit coverage limits. The subsequent finite LICENSE-1B/2C review
+is recorded separately in `docs/license_m1_acceptance.md`.
