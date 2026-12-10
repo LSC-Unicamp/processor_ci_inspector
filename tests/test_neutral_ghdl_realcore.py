@@ -1,8 +1,8 @@
 """Pinned riscv-hls neutral projection and wrapper preflight.
 
-The native simulator observation for this pin is documented in
-``docs/hdl_discovery_checkpoint.md``. This test performs no second real-core
-simulation, so its success does not claim a passing bus transaction.
+The native simulator observations for this pin are documented in
+``docs/hdl_discovery_checkpoint.md``. This test does not run a real-core
+simulation, so its success does not claim a completed bus transaction.
 """
 
 import json
@@ -66,3 +66,9 @@ def test_pinned_riscv_hls_projection_and_wrapper(tmp_path):
     selected.mkdir()
     (selected / wrapper.name).symlink_to(wrapper)
     assert _neutral_wrapper(selected, 'riscv-hls', 'cpu_step', 'ghdl').resolve() == wrapper
+    # This pinned overlay assigns the ACK mux but never reads it in bus or
+    # core control logic. A request drop cannot establish an ACK handshake.
+    ack_references = [line.strip() for line in wrapper.read_text(encoding='utf-8').splitlines()
+                      if 'core_ack_mux' in line]
+    assert len(ack_references) == 4
+    assert all('<= ' in line for line in ack_references[1:])

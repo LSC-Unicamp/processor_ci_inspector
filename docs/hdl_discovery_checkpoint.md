@@ -219,16 +219,49 @@ commands, in order, followed by wrapper import, elaboration, and simulation:
 /usr/bin/ghdl -r --std=08 -fsynopsys -frelaxed --time-resolution=ps --workdir=sim_build -Psim_build --work=work processorci_top --vpi=/tmp/inspector-hdl3a-cocotb-210/lib/python3.13/site-packages/cocotb/libs/libcocotbvpi_ghdl.so
 ```
 
-**Disposition: simulator observation failure, not configuration, source-closure,
-wrapper, or adapter failure.** Analysis and elaboration passed; GHDL emitted a
-shared-variable warning and startup metavalue warnings. The probe drove reset
-for four rising edges, released it, observed `core_cyc=1`, `core_stb=1`,
-`core_we=0`, `core_sel=15`, and `core_addr=0`, then drove read data `0x00000013`
-and `core_ack=1`. At 50 ns, its next assertion expected `core_cyc=1`; the actual
-value was `0`, so Cocotb reported `TESTS=1 PASS=0 FAIL=1` and Make exited 2.
-The request observation is real, but a completed bus transaction or instruction
-execution is **not established** by this run. The 120-second bound did not expire.
-No second real-core attempt was made.
+**Disposition: native compile and elaboration succeeded; bus observation is
+partial.** GHDL emitted a shared-variable warning and startup metavalue
+warnings. The first probe held reset for four rising edges, released it,
+observed `core_cyc=1`, `core_stb=1`, `core_we=0`, `core_sel=15`, and
+`core_addr=0`, then drove read data `0x00000013` and `core_ack=1`. At 50 ns,
+`core_cyc` was `0`, contrary to the probe's asserted `1`. That assertion was
+premature: a request may deassert after being serviced. The first XML recorded
+one `AssertionError` failure; Make exited 2. This is a probe expectation
+failure, not evidence of a simulator defect.
+
+Wrapper inspection limits the handshake interpretation: `core_ack_mux` is
+assigned from `core_ack` in its pipelined and passthrough branches, but is
+never read by the core or bus control logic. The wrapper captures
+`core_data_in_mux` whenever a read chip-enable is active. Therefore the
+observed deassertion cannot be attributed to acknowledgment, and the first
+probe did not establish a completed handshake or instruction execution.
+
+A second and final bounded native attempt used the same pinned projection,
+GHDL 6.0.0, Cocotb 2.1.0, and a probe changed to expect `core_cyc=0` and
+`core_stb=0` after the response, lower `core_ack` at the next falling edge,
+and search up to 80 cycles for a fetch at address 4 after NOP `0x00000013`:
+
+```sh
+PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
+  /tmp/inspector-hdl3a-cocotb-210/bin/python /tmp/inspector_hls_preflight_corrected.py
+# Exact simulator command:
+make -f /tmp/inspector-hdl3a-realcore-n3607xxb/Makefile regression \
+  COCOTB_RESULTS_FILE=/tmp/inspector-hdl3a-realcore-n3607xxb/cocotb.xml
+```
+
+Its three ordered `ghdl -a` invocations and wrapper `-i`, `-m`, and `-r`
+completed as before. At 50 ns, the probe failed while formatting its
+post-response diagnostic: `int(dut.core_addr.value)` raised `ValueError:
+Can't convert LogicArray to int: it contains non-0/1 values`. Its XML records
+`tests=1`, `failures=1`, `errors=0`, `sim_time_stop=50.0` ns, with failure type
+`ValueError`; Make exited 2. The diagnostic converted `core_cyc` and
+`core_stb` before the address, but emitted no values, so this run does not
+independently assert their deassertion. It never lowered ACK or reached the
+next-fetch search. The unresolved address after the first request is a
+partial observation, not a diagnosed simulator or core defect. The corrected
+probe, XML, and full log are in `/tmp/inspector-hdl3a-realcore-n3607xxb/`;
+the launcher is `/tmp/inspector_hls_preflight_corrected.py`. The 120-second
+bound did not expire in either attempt. No third real-core run was made.
 
 `tests/test_neutral_ghdl_realcore.py` checks the pin-derived neutral projection
 and wrapper selection without running another simulator. NVC remains unavailable
