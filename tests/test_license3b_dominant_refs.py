@@ -16,6 +16,10 @@ _REFERENCES = Path(__file__).resolve().parents[1] / "src/license_text_reference"
      "with or without\nmodification", "only for noncommercial use"),
     ("veer-apache-2.0.txt", "Apache-2.0",
      "perpetual, worldwide", "noncommercial, worldwide"),
+    ("flute-apache-2.0.txt", "Apache-2.0",
+     "royalty-free, irrevocable", "noncommercial, irrevocable"),
+    ("femtorv-bsd-3-clause.txt", "BSD-3-Clause",
+     "with or without\nmodification", "only for noncommercial use"),
 ])
 def test_complete_pinned_variant_and_substantive_negative(tmp_path, name, identifier, old, new):
     text = (_REFERENCES / name).read_text(encoding="utf-8")
