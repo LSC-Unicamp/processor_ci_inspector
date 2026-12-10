@@ -389,6 +389,24 @@ def test_matrix_unrecognized_relevant_document(tmp_path):
 # ---------------------------------------------------------------------------
 
 
+def test_matrix_recognized_and_unresolved_same_tier_documents_do_not_infer_main(tmp_path):
+    root = _checkout(tmp_path)
+    (root / "LICENSE.Apache").write_text(_reference("spdx-Apache-2.0.txt"),
+                                          encoding="utf-8")
+    (root / "LICENSE.Restricted").write_text(
+        "Additional terms prohibit commercial use.\n", encoding="utf-8")
+    _source(root, "rtl/cpu.sv")
+    inputs = _inputs(tmp_path, root, "cfg", ["rtl/cpu.sv"], "cpu")
+    result = _run(root, inputs, discover_direct_hdl(inputs, root))
+    assert result["main_license"] is None
+    assert result["license_status"] == "ambiguous"
+    assert result["license_evidence"]["method"] == "incomplete_scoped_documents"
+    assert result["license_evidence"]["paths"] == ["LICENSE.Apache", "LICENSE.Restricted"]
+    assert result["license_evidence"]["main_candidates"] == ["Apache-2.0"]
+    assert result["license_evidence"]["unrecognized_paths"] == ["LICENSE.Restricted"]
+    assert result["other_licenses"] == ["Apache-2.0"]
+
+
 def test_matrix_no_evidence_is_undetected(tmp_path):
     root = _checkout(tmp_path)
     _source(root, "rtl/cpu.sv")

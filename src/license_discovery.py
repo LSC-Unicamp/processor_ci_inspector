@@ -484,9 +484,16 @@ def discover_licenses(
     if not main and top_ambiguous:
         status, method = "ambiguous", "invalid_or_conflicting_top_spdx"
         main_candidates = sorted(top_header.expressions)
-    elif not main and len(scoped) == 1:
+    elif not main and len(scoped) == 1 and not any(
+            path in unrecognized for path in scoped_paths):
         main, status = scoped[0], "inferred"
         method = "component_license_document" if scoped_paths[0].count("/") else "root_license_document"
+    elif not main and scoped and any(path in unrecognized for path in scoped_paths):
+        # A same-tier document with known, unrecognized terms may change the
+        # main expression. Keep a readable result when a peer is unreadable,
+        # but do not infer it over a known additional license document.
+        status, method = "ambiguous", "incomplete_scoped_documents"
+        main_candidates = scoped
     elif not main and len(scoped) > 1:
         status, method = "ambiguous", "conflicting_scoped_documents"
         main_candidates = scoped
