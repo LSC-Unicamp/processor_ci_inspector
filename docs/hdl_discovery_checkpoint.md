@@ -267,3 +267,58 @@ bound did not expire in either attempt. No third real-core run was made.
 and wrapper selection without running another simulator. NVC remains unavailable
 on this host and has no execution result. No 202-row CSV comparison applies:
 no pinned report field changed.
+
+### HDL 3A pinned riscv-hls CE-qualified native observation
+
+On `gabcro/inspector-hdl3a-hls-ce` based on `cd9d638`, one further bounded
+native run used RV-Bench `bc479527debe00bee704f16a86b2ae739114adad`,
+prepared riscv-hls `c2d40eb8ff6899b70f81cbb67690039c932a2c42`, the
+unchanged `overlay/riscv-hls/wrappers/riscv-hls.vhd`, GHDL 6.0.0 and Cocotb
+2.1.0. The selected files remained `cpu_step_csr.vhd`, `cpu_step.vhd`,
+`write_reg.vhd` in that order, all in `work`, with
+`--std=08 -fsynopsys -frelaxed`. The repeatable focused probe is
+`tests/test_neutral_ghdl_hls_ce.py`. The run command was:
+
+```sh
+PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
+  /tmp/inspector-hdl3a-cocotb-210/bin/python -m pytest -q \
+  tests/test_neutral_ghdl_hls_ce.py \
+  --basetemp=/tmp/inspector-hdl3a-hls-ce-attempt
+```
+
+The test launched exactly one `make -f
+/tmp/inspector-hdl3a-hls-ce-attempt/test_pinned_hls_ce_native_obse0/Makefile
+regression
+COCOTB_RESULTS_FILE=/tmp/inspector-hdl3a-hls-ce-attempt/test_pinned_hls_ce_native_obse0/cocotb.xml`
+with a 120-second subprocess timeout. Captured frontend argv, in order (the log has the same arguments and an extra
+space after the flags from Make expansion):
+
+```sh
+/usr/bin/ghdl -a --std=08 -fsynopsys -frelaxed --workdir=sim_build -Psim_build --work=work /home/gabcro/Code/Processor_CI/RV-Bench/cores/riscv-hls/riscv-core/vivado/nexys4-ddr/nexys4-ddr.srcs/sources_1/bd/toplevel/ipshared/f547/hdl/vhdl/cpu_step_csr.vhd
+/usr/bin/ghdl -a --std=08 -fsynopsys -frelaxed --workdir=sim_build -Psim_build --work=work /home/gabcro/Code/Processor_CI/RV-Bench/cores/riscv-hls/riscv-core/vivado/nexys4-ddr/nexys4-ddr.srcs/sources_1/bd/toplevel/ipshared/f547/hdl/vhdl/cpu_step.vhd
+/usr/bin/ghdl -a --std=08 -fsynopsys -frelaxed --workdir=sim_build -Psim_build --work=work /home/gabcro/Code/Processor_CI/RV-Bench/cores/riscv-hls/riscv-core/vivado/nexys4-ddr/nexys4-ddr.srcs/sources_1/bd/toplevel/ipshared/f547/hdl/vhdl/write_reg.vhd
+/usr/bin/ghdl -i --std=08 -fsynopsys -frelaxed --workdir=sim_build --work=work /tmp/inspector-hdl3a-hls-ce-attempt/test_pinned_hls_ce_native_obse0/wrappers/riscv-hls.vhd
+/usr/bin/ghdl -m --std=08 -fsynopsys -frelaxed --workdir=sim_build -Psim_build --work=work processorci_top
+/usr/bin/ghdl -r --std=08 -fsynopsys -frelaxed --time-resolution=ps --workdir=sim_build -Psim_build --work=work processorci_top --vpi=/tmp/inspector-hdl3a-cocotb-210/lib/python3.13/site-packages/cocotb/libs/libcocotbvpi_ghdl.so
+```
+
+The probe drove clock and active-low reset for four rising edges, then held
+`core_ack=0` throughout. It sampled `core_addr`, `core_we` and `core_sel` only
+when the wrapper's byte-lane request CE (`core_cyc`, equal to `core_stb`) was
+asserted. It supplied NOP read data `0x00000013` before the next rising edge;
+the wrapper captures enabled reads at that edge and retains the data when CE
+falls. At **40 ns**, the probe recorded `CE_REQUEST cycle=0
+addr=0x00000000 we=0 sel=0xf ack=0`. At **50 ns**, it recorded
+`CE_DEASSERTED cycle=1 ack=0` and ended without sampling inactive address.
+No subsequent request was sought after that bounded deassertion observation.
+
+Pytest passed 1/1 in 0.71 seconds. Cocotb XML at
+`/tmp/inspector-hdl3a-hls-ce-attempt/test_pinned_hls_ce_native_obse0/cocotb.xml`
+reported `tests=1`, `failures=0`, `errors=0`, `skipped=0`, and
+`sim_time_stop=50.0 ns`; the full frontend and probe log is the sibling
+`attempt.log`. This establishes one ACK-independent **CE read request and its
+deassertion** on the custom synchronous HLS byte-lane memory interface. It
+does not establish instruction execution, a completed bus transaction,
+Wishbone response behavior, or an ISA pass. GHDL still emitted startup
+metavalue warnings, and no NVC run or waveform was made. No reference CSV
+applies to this probe-only evidence.
