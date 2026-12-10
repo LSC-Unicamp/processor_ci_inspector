@@ -51,10 +51,10 @@ _README_NAMES_TO_IDS = {
 # permissive recognition patterns. The data files and their provenance are
 # pinned in docs/license_strict_verifier_checkpoint.md.
 _TEXT_REFERENCES = {
-    "MIT": ("mit.txt", "mit-benign-owner.txt", "spdx-MIT.txt"),
-    "Apache-2.0": ("apache-2.0.txt", "spdx-Apache-2.0.txt"),
+    "MIT": ("mit.txt", "mit-benign-owner.txt", "spdx-MIT.txt", "rs5-mit.txt"),
+    "Apache-2.0": ("apache-2.0.txt", "spdx-Apache-2.0.txt", "veer-apache-2.0.txt"),
     "BSD-2-Clause": ("bsd-2-clause.txt", "spdx-BSD-2-Clause.txt", "spdx-v3.0-BSD-2-Clause.txt"),
-    "BSD-3-Clause": ("spdx-BSD-3-Clause.txt",),
+    "BSD-3-Clause": ("spdx-BSD-3-Clause.txt", "aquila-bsd-3-clause.txt"),
     "ISC": ("spdx-ISC.txt", "spdx-v3.0-ISC.txt", "picorv32-isc.txt"),
     "Zlib": ("spdx-Zlib.txt", "spdx-v3.0-Zlib.txt"),
     "CC0-1.0": ("spdx-CC0-1.0.txt",),
