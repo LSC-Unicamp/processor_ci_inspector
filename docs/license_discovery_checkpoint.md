@@ -118,3 +118,45 @@ comparison. The configuration-aware applicability and conflict
 policies in 2B and 2C, modified-license and hardware-license corpus checks,
 legacy `license_types` integration, and 3B collection evaluation are
 separate gates.
+
+## LICENSE 2A repository header inventory
+
+The final 2A slice completes the header-only inventory. After the configured
+scan, Inspector walks the prepared checkout once more and reads the leading
+comments of supported source kinds that the configuration does not claim,
+reusing the same bounded `read_source_header` reader. The configuration claims
+the effective `source_files` and `rtl_files` lists, every `language_overrides`
+key, and the uniquely declared top. A file declared in the document but
+excluded from a stage is absent from those effective lists, so its header is
+now inventoried as unconfigured repository evidence; the focused configured
+dependency fixture records that change.
+
+The walk is deterministic and bounded. It prunes the same directories as
+document discovery (`.git`, `.cache`, `__pycache__`, `build`, `sim_build`,
+`node_modules`), never follows symlinked directories or files, and counts each
+encountered link so coverage reports incomplete. At most 512 unconfigured
+candidates are read in sorted walk order; each read keeps the configured
+16 KiB and 100-line per-file limits, bounding the slice's total bytes at the
+path cap times 16 KiB. Expression evidence stays compact: at most 64
+expressions and 16 sample paths each.
+
+`license_evidence.repository_headers` records scanned and expression counts,
+per-expression path samples with the single role `repository_unconfigured`,
+invalid-header and read-error counts, symlink and skipped-path counts, and its
+own `scan_complete` diagnostic, which feeds the top-level `scan_complete`.
+These expressions enter `other_licenses` only. They never select or compete
+for a main license, and the top-source, document and README precedence and all
+configured evidence counts are unchanged.
+
+Two focused fixtures cover an unconfigured header-only license entering the
+inventory without main promotion, and pruned, symlinked and limit-truncated
+paths being handled conservatively; the existing license discovery and header
+tests pass without further changes. The pinned comparison was not rerun: the
+202-row comparator reads only `main_license`, every pinned main selection
+still comes from its stronger top or document evidence, and this slice adds no
+main candidate. Any rerun would remain static evidence; a repository-wide
+rerun could grow `other_licenses` but would not move a CSV field. This is
+still evidence collection, not legal attribution, and the 2B/2C applicability
+policies, modified-license and hardware-license corpus checks, legacy
+`license_types` integration, and 3B collection evaluation remain separate
+gates.

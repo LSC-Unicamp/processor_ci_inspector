@@ -108,7 +108,9 @@ def test_configured_header_only_dependencies_are_inventoried_without_main_confli
 
     labels = license_discovery.discover_licenses(root, inputs, discover_direct_hdl(inputs, root))
     assert labels["main_license"] == "MIT"
-    assert labels["other_licenses"] == ["Apache-2.0 WITH SHL-2.1", "BSD-2-Clause"]
+    # The stage-excluded file is absent from every configured source list, so
+    # the repository scan inventories its header without a configured role.
+    assert labels["other_licenses"] == ["Apache-2.0 WITH SHL-2.1", "BSD-2-Clause", "GPL-3.0-only"]
     evidence = labels["license_evidence"]
     assert evidence["source_revision"] == "abc123"
     assert evidence["scan_complete"]
@@ -122,6 +124,68 @@ def test_configured_header_only_dependencies_are_inventoried_without_main_confli
         {"expression": "MIT", "paths": ["rtl/cpu.sv"], "path_count": 1,
          "source_roles": ["authored_original", "processor_top", "simulation"]},
     ]
+    repository = evidence["repository_headers"]
+    assert repository["scanned_count"] == 1
+    assert repository["expressions"] == [
+        {"expression": "GPL-3.0-only", "paths": ["vendor/excluded.sv"],
+         "path_count": 1, "source_roles": ["repository_unconfigured"]},
+    ]
+
+
+def test_unconfigured_repository_header_is_inventory_never_main(tmp_path, monkeypatch):
+    root, inputs, hdl = _fixture(tmp_path)
+    (root / "vendor").mkdir()
+    (root / "vendor" / "copier.sv").write_text(
+        "// SPDX-License-Identifier: GPL-2.0-only\nmodule copier; endmodule"
+    )
+    (root / "LICENSE").write_text("root text")
+    monkeypatch.setattr(license_discovery, "_document_ids", lambda _: ["MIT"])
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] == "MIT"
+    assert result["license_status"] == "inferred"
+    assert result["other_licenses"] == ["GPL-2.0-only"]
+    repository = result["license_evidence"]["repository_headers"]
+    assert repository["scan_complete"]
+    assert repository["expressions"] == [
+        {"expression": "GPL-2.0-only", "paths": ["vendor/copier.sv"],
+         "path_count": 1, "source_roles": ["repository_unconfigured"]},
+    ]
+    # Without any document or top declaration, the same header-only tag is
+    # still inventory and never selects a main license.
+    (root / "LICENSE").unlink()
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] is None
+    assert result["other_licenses"] == ["GPL-2.0-only"]
+
+
+def test_repository_scan_prunes_symlinks_and_bounds_candidates(tmp_path, monkeypatch):
+    root, inputs, hdl = _fixture(tmp_path)
+    (root / "build").mkdir()
+    (root / "build" / "generated.sv").write_text("// SPDX-License-Identifier: GPL-3.0-only\n")
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["other_licenses"] == []
+    assert result["license_evidence"]["repository_headers"]["scan_complete"]
+
+    (root / "vendor").mkdir()
+    (root / "vendor" / "real.sv").write_text("// SPDX-License-Identifier: Apache-2.0\n")
+    (root / "vendor" / "alias.sv").symlink_to("real.sv")
+    (root / "vendor" / "linked").symlink_to(root / "rtl", target_is_directory=True)
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["other_licenses"] == ["Apache-2.0"]
+    repository = result["license_evidence"]["repository_headers"]
+    assert repository["scanned_count"] == 1
+    assert repository["symlink_path_count"] == 2
+    assert not repository["scan_complete"]
+    assert not result["license_evidence"]["scan_complete"]
+
+    (root / "aaa.sv").write_text("// SPDX-License-Identifier: BSD-2-Clause\n")
+    monkeypatch.setattr(license_discovery, "_MAX_REPO_SOURCE_PATHS", 1)
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    repository = result["license_evidence"]["repository_headers"]
+    assert result["other_licenses"] == ["BSD-2-Clause"]
+    assert repository["scanned_count"] == 1
+    assert repository["skipped_path_count"] == 1
+    assert not repository["scan_complete"]
 
 
 def test_distinct_top_spdx_declarations_remain_separate_candidates(tmp_path):

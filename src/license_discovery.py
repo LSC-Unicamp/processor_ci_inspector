@@ -11,9 +11,9 @@ from licenseclassifier import identify_license
 from license_expression import ExpressionError, get_spdx_licensing
 
 if __package__:
-    from .license_headers import SourceHeader, read_source_header
+    from .license_headers import SourceHeader, _SUFFIXES, read_source_header
 else:
-    from license_headers import SourceHeader, read_source_header
+    from license_headers import SourceHeader, _SUFFIXES, read_source_header
 
 if TYPE_CHECKING:
     from .neutral_input import InspectorInputs
@@ -24,8 +24,10 @@ _PRUNED = {".git", ".cache", "__pycache__", "build", "sim_build", "node_modules"
 _MAX_DOCS = 256
 _MAX_BYTES = 1024 * 1024
 _MAX_SOURCE_PATHS = 512
+_MAX_REPO_SOURCE_PATHS = 512
 _MAX_EVIDENCE_PATHS = 16
 _MAX_EVIDENCE_EXPRESSIONS = 64
+_REPO_ROLE = "repository_unconfigured"
 _README_NAMES = ("README.md", "README.markdown", "README.rst", "README.txt", "README")
 _MAX_README_BYTES = 64 * 1024
 _MAX_README_LINES = 400
@@ -222,6 +224,72 @@ def _source_headers(
     return top_header, evidence, set(examples)
 
 
+def _repository_source_headers(root: Path, configured: set[str]) -> tuple[dict[str, Any], set[str]]:
+    """Inventory header-only licenses of supported sources the configuration does not claim.
+
+    The walk is bounded and deterministic: it prunes the same directories as
+    document discovery, never follows symlinks, and counts every encountered
+    link as incomplete coverage. Candidates are supported source kinds absent
+    from the configured source lists; at most _MAX_REPO_SOURCE_PATHS are read,
+    each under the same per-file 16 KiB and 100-line limits as
+    read_source_header, bounding total bytes to the path cap times that limit.
+    Discovered expressions are repository inventory only: they never select or
+    compete for a main license.
+    """
+    candidates: list[str] = []
+    overflow = 0
+    symlinks = 0
+    for directory, folders, files in os.walk(root, followlinks=False):
+        base = Path(directory)
+        symlinks += sum(1 for name in folders if (base / name).is_symlink())
+        folders[:] = sorted(name for name in folders
+                            if name not in _PRUNED and not (base / name).is_symlink())
+        for name in sorted(files):
+            path = base / name
+            if path.suffix.lower() not in _SUFFIXES:
+                continue
+            relative = path.relative_to(root).as_posix()
+            if relative in configured:
+                continue
+            if path.is_symlink():
+                symlinks += 1
+                continue
+            if len(candidates) < _MAX_REPO_SOURCE_PATHS:
+                candidates.append(relative)
+            else:
+                overflow += 1
+    scanned = 0
+    unreadable = 0
+    invalid = 0
+    examples: dict[str, list[str]] = {}
+    for relative in candidates:
+        header = read_source_header(root, relative)
+        if header is None:
+            continue
+        scanned += 1
+        if header.read_error:
+            unreadable += 1
+        if header.invalid:
+            invalid += 1
+        for expression in header.expressions:
+            examples.setdefault(expression, []).append(relative)
+    evidence = {
+        "scanned_count": scanned,
+        "expression_count": len(examples),
+        "expressions": [
+            {"expression": expression, "paths": sorted(examples[expression])[:_MAX_EVIDENCE_PATHS],
+             "path_count": len(examples[expression]), "source_roles": [_REPO_ROLE]}
+            for expression in sorted(examples)[:_MAX_EVIDENCE_EXPRESSIONS]
+        ],
+        "invalid_path_count": invalid,
+        "read_error_count": unreadable,
+        "symlink_path_count": symlinks,
+        "skipped_path_count": overflow,
+        "scan_complete": not (symlinks or overflow or unreadable),
+    }
+    return evidence, set(examples)
+
+
 def discover_licenses(
     source_root: str | Path, inputs: InspectorInputs | None,
     hdl_result: dict[str, Any] | None = None,
@@ -246,6 +314,13 @@ def discover_licenses(
         if hdl_evidence.get("method") == "top_declaration" and len(paths) == 1:
             top_path = Path(paths[0]).as_posix()
     top_header, header_evidence, header_expressions = _source_headers(root, sources, top_path, overrides)
+    # The configuration claims these paths; the repository scan covers the rest.
+    configured = {Path(path).as_posix() for field in ("source_files", "rtl_files")
+                  for path in sources.get(field) or []}
+    configured.update(Path(path).as_posix() for path in overrides)
+    if top_path:
+        configured.add(top_path)
+    repo_evidence, repo_expressions = _repository_source_headers(root, configured)
     top_expression = None
     top_ambiguous = False
     if top_header:
@@ -310,21 +385,26 @@ def discover_licenses(
     elif not main and docs:
         status = "unrecognized"
     other = sorted(({id for ids in by_path.values() for id in ids} | header_expressions
+                    | repo_expressions
                     | {id for ids in readme_by_path.values() for id in ids})
                    - ({main} if main else set()))
     evidence_paths = [top_path] if top_expression or top_ambiguous else scoped_paths
     processor_scope = top_expression or top_ambiguous or any(
         Path(path).parent != Path(".") for path in scoped_paths
     )
+    scan_complete = (complete
+                     and not (header_evidence["read_error_count"]
+                              or header_evidence["skipped_path_count"]
+                              or readme["unreadable_paths"]
+                              or readme["skipped_path_count"])
+                     and repo_evidence["scan_complete"])
     evidence = {"method": method,
                 "paths": evidence_paths,
                 "scope": "processor" if processor_scope else "repository",
-                "scan_complete": complete and not (header_evidence["read_error_count"]
-                                                    or header_evidence["skipped_path_count"]
-                                                    or readme["unreadable_paths"]
-                                                    or readme["skipped_path_count"]),
+                "scan_complete": scan_complete,
                 "unreadable_paths": unreadable,
                 "source_headers": header_evidence,
+                "repository_headers": repo_evidence,
                 "readme_sections": readme}
     if top_ambiguous:
         evidence["main_candidates"] = sorted(top_header.expressions)
