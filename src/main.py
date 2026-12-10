@@ -1,4 +1,4 @@
-"""A prototype script to find LICENSE files in a directory and identify their types."""
+"""Run static and simulation-based ProcessorCI Inspector analyses."""
 import subprocess
 import json
 import argparse
@@ -13,7 +13,8 @@ import time
 import uuid
 import shutil
 import xml.etree.ElementTree as ET
-from typing import Optional
+from tempfile import TemporaryDirectory
+from typing import TYPE_CHECKING, Optional
 
 from pathlib import Path
 
@@ -22,6 +23,9 @@ from license import identify_license_type, find_license_files
 from cocotb_makefile_creator import create_cocotb_makefile
 from config import load_config
 from simulate import BUILD_DIR as VHDL_BUILD_DIR, run_ghdl_import, run_ghdl_elaborate, synthesize_to_verilog
+
+if TYPE_CHECKING:
+    from neutral_workflow import NeutralRun
 
 DESTINATION_DIR = './cores'
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -33,6 +37,11 @@ PROCESS_TERMINATION_GRACE_SECONDS = 3.0
 DEFAULT_CORE_TIMEOUT_SECONDS = 900
 DEFAULT_CORE_IDLE_TIMEOUT_SECONDS = 180
 CORE_PROGRESS_FILENAME_SUFFIX = "_analysis_progress.json"
+NEUTRAL_EXECUTION_DEFAULTS = {
+    "timeout_seconds": DEFAULT_CORE_TIMEOUT_SECONDS,
+    "idle_timeout_seconds": DEFAULT_CORE_IDLE_TIMEOUT_SECONDS,
+}
+NEUTRAL_EXECUTION_POLICY_VERSION = "1.0.0"
 
 
 def _run_pre_script_if_sources_missing(directory: str, config: dict) -> None:
@@ -227,7 +236,10 @@ def _core_labeler_impl(
 
     # Create a Makefile for cocotb simulation
     print(f"Directory being passed to cocotb_makefile_creator: {directory}") # debug
-    makefile = create_cocotb_makefile(processor_name, language, config_file, top_dir, output_dir, directory, ollama_flag)
+    makefile = create_cocotb_makefile(
+        processor_name, language, config_file, top_dir, output_dir, directory,
+        ollama_flag, resolved_config=config,
+    )
     path_to_main = str(Path(__file__).resolve().parent)
     try:
         environment = os.environ.copy()
@@ -244,7 +256,117 @@ def _core_labeler_impl(
     return True
 
 
-def _core_worker(result_queue, *args) -> None:
+def _write_label_data(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(data, indent=4) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def _run_neutral_core(directory, output_dir, top_dir, ollama_flag,
+                      *, neutral, workdir: Path) -> bool:
+    from cocotb_makefile_creator import create_neutral_cocotb_makefile
+    from neutral_input import resolve_inspector_inputs
+    from neutral_workflow import (capture_frontend, characterize_static, frontend_identity,
+                                  frontend_invocations, source_revision)
+
+    processor_name = neutral.core.config_key
+    source_root = Path(directory).resolve()
+    label_path = Path(output_dir) / processor_name / f"{processor_name}_labels.json"
+    data = json.loads(label_path.read_text(encoding="utf-8"))
+    labels = data[processor_name]
+    simulation = labels["simulation"]
+    labels["inspection_input"]["source_root"] = str(source_root)
+    try:
+        simulation["phase"] = "source_preparation"
+        raw_core = neutral.core.raw
+        pin = raw_core.get("source_revision")
+        revision = source_revision(source_root, neutral.source_revision)
+        labels["inspection_input"]["source_revision"] = revision
+        if pin is not None and revision != pin:
+            raise ValueError(f"prepared checkout is at {revision}, expected configured revision {pin}")
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        labels.update(characterize_static(source_root, None, core=neutral.core,
+                                          source_revision_verified=False))
+        _write_label_data(label_path, data)
+        logging.warning("Unable to verify prepared source for %s: %s", processor_name, error)
+        _mark_analysis_failed(label_path, None, processor_name, error, neutral_workdir=workdir)
+        return False
+
+    labels.update(characterize_static(source_root, None, core=neutral.core))
+    simulation["phase"] = "frontend"
+    _write_label_data(label_path, data)
+
+    try:
+        frontend, version = frontend_identity(neutral.frontend)
+        simulation.update(phase="input_resolution", frontend_path=str(frontend),
+                          frontend_version=version)
+        _write_label_data(label_path, data)
+        inputs = resolve_inspector_inputs(
+            neutral.core, source_root=source_root, source_revision=revision,
+            frontend=neutral.frontend, frontend_version=version,
+            defaults=NEUTRAL_EXECUTION_DEFAULTS, catalog=neutral.catalog,
+            execution=neutral.execution,
+        )
+        job = inputs.raw
+        design = raw_core.get("design", {})
+        if design.get("selected_values"):
+            labels.update(characterize_static(source_root, inputs))
+        labels["hdl_evidence"]["effective_job_digest"] = inputs.job.digest
+        labels["inspection_input"]["effective_job_digest"] = inputs.job.digest
+        simulation.update(phase="build_plan", execution=job["execution"])
+        _write_label_data(label_path, data)
+        execution = job["execution"]
+        if (execution.keys() != NEUTRAL_EXECUTION_DEFAULTS.keys()
+                or any(type(value) is not int or value <= 0 for value in execution.values())):
+            raise ValueError("Inspector simulation execution supports positive integer timeout_seconds "
+                             "and idle_timeout_seconds")
+        if design.get("preset_id") and not design.get("selected_values"):
+            raise ValueError("Inspector cannot verify the preset without explicit selected values")
+        budgets = workdir / "watchdog.json"
+        budget_temporary = budgets.with_suffix(".tmp")
+        budget_temporary.write_text(json.dumps(execution), encoding="utf-8")
+        budget_temporary.replace(budgets)
+        unsupported_integration = raw_core.get("integration", {}).keys() - {"bindings"}
+        if unsupported_integration:
+            raise ValueError(f"unsupported Inspector integration fields: {', '.join(sorted(unsupported_integration))}")
+        launcher = capture_frontend(frontend, workdir)
+        makefile = create_neutral_cocotb_makefile(
+            inputs, top_dir, output_dir, str(source_root), ollama_flag, frontend_path=launcher,
+            makefile_path=workdir / "Makefile",
+        )
+        simulation["phase"] = "simulation"
+        _write_label_data(label_path, data)
+        _write_core_progress(output_dir, processor_name, "compilation_start")
+        environment = os.environ.copy()
+        environment["PYTHONPATH"] = str(Path(__file__).resolve().parent)
+        for variable in (
+            "GNUMAKEFLAGS", "MAKEFLAGS", "MAKEFILES", "MFLAGS", "MAKEOVERRIDES",
+            "COMPILE_ARGS", "EXTRA_ARGS", "GHDL_RUN_ARGS", "VERILOG_INCLUDE_DIRS",
+            "SIM_ARGS", "SIM_CMD_PREFIX", "SIM_CMD_SUFFIX",
+        ):
+            environment.pop(variable, None)
+        results_file = workdir / "results.xml"
+        subprocess.run(
+            ["make", "-f", str(Path(makefile).resolve()), "regression",
+             f"COCOTB_RESULTS_FILE={results_file}"],
+            cwd=workdir, env=environment, check=True,
+        )
+        _check_cocotb_results(results_file)
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+        logging.warning("Inspector simulation failed for %s: %s", processor_name, error)
+        _mark_analysis_failed(label_path, None, processor_name, error, neutral_workdir=workdir)
+        return False
+
+    data = json.loads(label_path.read_text(encoding="utf-8"))
+    data[processor_name]["simulation"].update(
+        state="completed", frontend_invocations=frontend_invocations(workdir),
+    )
+    _write_label_data(label_path, data)
+    return True
+
+
+def _core_worker(result_queue, *args, neutral=None, workdir=None) -> None:
     """Enter a private session so every compiler/simulator child shares a PGID."""
     try:
         os.setsid()
@@ -253,14 +375,19 @@ def _core_worker(result_queue, *args) -> None:
         # but the outer watchdog still retains the direct-worker fallback.
         pass
     try:
-        directory, _, output_dir, *_ = args
-        processor_name = os.path.basename(os.path.normpath(directory))
+        directory, _, output_dir, top_dir, ollama_flag = args
+        processor_name = neutral.core.config_key if neutral else os.path.basename(os.path.normpath(directory))
         _write_core_progress(
-            output_dir, processor_name, "compilation_start",
+            output_dir, processor_name, "source_preparation" if neutral else "compilation_start",
         )
+        if neutral is None:
+            succeeded = _core_labeler_impl(*args)
+        else:
+            succeeded = _run_neutral_core(directory, output_dir, top_dir, ollama_flag,
+                                          neutral=neutral, workdir=workdir)
         result_queue.put({
             'completed': True,
-            'succeeded': bool(_core_labeler_impl(*args)),
+            'succeeded': bool(succeeded),
         })
     except BaseException as error:
         try:
@@ -358,6 +485,8 @@ def _mark_analysis_failed(
     label_path: Path, previous_labels: Optional[bytes], processor_name: str,
     error: BaseException,
     lifecycle_details: Optional[dict] = None,
+    *,
+    neutral_workdir: Optional[Path] = None,
 ) -> None:
     """Preserve unrelated labels but never resurrect stale forwarding output."""
     current = {}
@@ -366,7 +495,7 @@ def _mark_analysis_failed(
             current = json.loads(label_path.read_text(encoding='utf-8'))
         except (json.JSONDecodeError, OSError):
             current = {}
-    if previous_labels is not None:
+    if previous_labels is not None and neutral_workdir is None:
         try:
             data = json.loads(previous_labels.decode('utf-8'))
         except (UnicodeDecodeError, json.JSONDecodeError):
@@ -389,6 +518,15 @@ def _mark_analysis_failed(
         else {}
     )
     labels = data.setdefault(processor_name, {})
+    if neutral_workdir is not None:
+        from neutral_workflow import frontend_invocations
+
+        labels.setdefault("analysis", {})["state"] = "partial"
+        labels.setdefault("simulation", {}).update(
+            state="failed", reason=str(error), error_type=type(error).__name__,
+            frontend_invocations=frontend_invocations(neutral_workdir),
+            **(lifecycle_details or {}),
+        )
     labels['forwarding'] = {
         'schema_version': 2,
         'probe_suite_version': 'paired-forwarding-v8',
@@ -417,10 +555,7 @@ def _mark_analysis_failed(
             'forwarding': 'not released',
             'branch_prediction': 'not released',
         }
-    label_path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = label_path.with_suffix(label_path.suffix + '.tmp')
-    temporary.write_text(json.dumps(data, indent=4), encoding='utf-8')
-    temporary.replace(label_path)
+    _write_label_data(label_path, data)
     pipeline_path = label_path.parent / f'{processor_name}_pipeline_interface.json'
     pipeline_temporary = pipeline_path.with_suffix(pipeline_path.suffix + '.tmp')
     pipeline_temporary.write_text(json.dumps({
@@ -570,11 +705,38 @@ def core_labeler(
     directory, config_file, output_dir, top_dir, ollama_flag: bool,
     core_timeout: Optional[float] = DEFAULT_CORE_TIMEOUT_SECONDS,
     core_idle_timeout: Optional[float] = DEFAULT_CORE_IDLE_TIMEOUT_SECONDS,
+    *,
+    neutral: Optional["NeutralRun"] = None,
 ) -> bool:
     """Run a core with independent hard and no-progress watchdog deadlines."""
-    processor_name = os.path.basename(os.path.normpath(directory))
+    if neutral is None:
+        return _core_labeler_with_watchdog(
+            directory, config_file, output_dir, top_dir, ollama_flag, core_timeout, core_idle_timeout,
+        )
+    with TemporaryDirectory(prefix="processorci-inspector-") as temporary:
+        return _core_labeler_with_watchdog(
+            directory, config_file, output_dir, top_dir, ollama_flag, core_timeout, core_idle_timeout,
+            neutral=neutral, workdir=Path(temporary),
+        )
+
+
+def _core_labeler_with_watchdog(
+    directory, config_file, output_dir, top_dir, ollama_flag, core_timeout, core_idle_timeout,
+    *, neutral=None, workdir=None,
+) -> bool:
+    processor_name = neutral.core.config_key if neutral else os.path.basename(os.path.normpath(directory))
     label_path = Path(output_dir) / processor_name / f'{processor_name}_labels.json'
-    previous_labels = label_path.read_bytes() if label_path.exists() else None
+    previous_labels = None
+    if neutral is not None:
+        _write_label_data(label_path, {processor_name: {
+            "inspection_input": {"schema_version": "1.0.0",
+                                 "core_digest": neutral.core.core_digest,
+                                 "execution_defaults_version": NEUTRAL_EXECUTION_POLICY_VERSION},
+            "simulation": {"state": "running", "phase": "source_preparation",
+                           "frontend": neutral.frontend},
+        }})
+    elif label_path.exists():
+        previous_labels = label_path.read_bytes()
     progress_path = _core_progress_path(output_dir, processor_name)
     _write_core_progress(output_dir, processor_name, "worker_start")
     context = multiprocessing.get_context('fork')
@@ -585,12 +747,14 @@ def core_labeler(
             result_queue, directory, config_file, output_dir, top_dir,
             ollama_flag,
         ),
+        kwargs={"neutral": neutral, "workdir": workdir} if neutral else {},
         name=f'processor-ci-{processor_name}',
     )
     started = time.monotonic()
     last_progress_at = started
     last_progress_sequence = None
     last_progress = _read_core_progress(progress_path) or {}
+    budgets = workdir / "watchdog.json" if workdir is not None else None
     worker.start()
     try:
         timeout_kind = None
@@ -603,6 +767,11 @@ def core_labeler(
                     last_progress_sequence = sequence
                     last_progress = current_progress
                     last_progress_at = time.monotonic()
+            if budgets is not None and budgets.is_file():
+                settings = json.loads(budgets.read_text(encoding="utf-8"))
+                core_timeout = settings["timeout_seconds"]
+                core_idle_timeout = settings["idle_timeout_seconds"]
+                budgets = None
             now = time.monotonic()
             if (
                 core_timeout is not None
@@ -630,6 +799,7 @@ def core_labeler(
                 'last_progress_marker': last_progress,
                 **cleanup,
             },
+            neutral_workdir=workdir,
         )
         raise
 
@@ -658,6 +828,7 @@ def core_labeler(
                 'last_progress_marker': last_progress,
                 **cleanup,
             },
+            neutral_workdir=workdir,
         )
         return False
 
@@ -690,6 +861,7 @@ def core_labeler(
             'last_progress_marker': last_progress,
             **cleanup,
         },
+        neutral_workdir=workdir,
     )
     return False
 
@@ -781,7 +953,56 @@ def main(
         return False
     return True
 
-        
+
+def _run_neutral_cli(args) -> bool:
+    from neutral_input import read_neutral_core
+    from neutral_workflow import NeutralRun
+
+    config = Path(args.config)
+    if args.batch:
+        if not config.is_dir():
+            raise ValueError("neutral batch mode requires a configuration directory")
+        configs = sorted(config.glob("*.json"))
+        if not configs:
+            raise ValueError(f"no neutral JSON configurations in {config}")
+    elif config.is_dir():
+        configs = [config / f"{args.single_processor}.json"]
+    else:
+        configs = [config]
+
+    catalog = json.loads(Path(args.catalog).read_text(encoding="utf-8")) if args.catalog else None
+    source_parent = Path(args.dir).resolve()
+    execution = {
+        key: value for key, value in {
+            "timeout_seconds": args.core_timeout,
+            "idle_timeout_seconds": args.core_idle_timeout,
+        }.items() if value is not None
+    }
+    if any(value <= 0 for value in execution.values()):
+        raise ValueError("neutral Inspector timeouts must be positive")
+    succeeded = True
+    for path in configs:
+        try:
+            core = read_neutral_core(path)
+            folder = Path(core.raw["folder"])
+            if not args.batch and args.single_processor != core.config_key:
+                raise ValueError(f"selected processor differs from configuration key {core.config_key}")
+            source_root = (source_parent / folder).resolve()
+            if folder.is_absolute() or not source_root.is_relative_to(source_parent):
+                raise ValueError(f"configured source folder escapes the prepared source directory: {folder}")
+            completed = core_labeler(
+                str(source_root), str(path), args.output, args.top, args.ollama_flag,
+                core_timeout=execution.get("timeout_seconds", DEFAULT_CORE_TIMEOUT_SECONDS),
+                core_idle_timeout=execution.get("idle_timeout_seconds", DEFAULT_CORE_IDLE_TIMEOUT_SECONDS),
+                neutral=NeutralRun(core, args.frontend, args.source_revision, catalog, execution),
+            )
+            succeeded = completed and succeeded
+        except (OSError, ValueError) as error:
+            logging.warning("Unable to inspect %s: %s", path, error)
+            succeeded = False
+    return succeeded
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(
         description='Find parameters of a RISC-V based CPU.'
@@ -796,7 +1017,7 @@ if __name__ == '__main__':
         '-c',
         '--config',
         default='config',
-        help='Folder with processors json configuration files.',
+        help='Configuration directory, or a single file with neutral single-processor mode.',
     )
     parser.add_argument(
         '-o',
@@ -820,15 +1041,24 @@ if __name__ == '__main__':
     parser.add_argument(
         '--core-timeout',
         type=int,
-        default=DEFAULT_CORE_TIMEOUT_SECONDS,
         help='Maximum seconds allowed for each core build and simulation.',
     )
     parser.add_argument(
         '--core-idle-timeout',
         type=int,
-        default=DEFAULT_CORE_IDLE_TIMEOUT_SECONDS,
         help='Maximum seconds allowed without a new per-core progress marker.',
     )
+    parser.add_argument(
+        '--input-format', choices=('legacy', 'neutral'), default='legacy',
+        help='Use the flat compatibility path or prepared neutral core-config input.',
+    )
+    parser.add_argument(
+        '--frontend', choices=('verilator', 'ghdl'), help='Simulator for a neutral run.',
+    )
+    parser.add_argument(
+        '--source-revision', help='Revision of a prepared archive in neutral single-processor mode.',
+    )
+    parser.add_argument('--catalog', help='Parameter catalog JSON for neutral selected values.')
     # Mutually exclusive run modes
     run_mode = parser.add_mutually_exclusive_group(required=True)
     run_mode.add_argument(
@@ -843,14 +1073,26 @@ if __name__ == '__main__':
         help='Name of the processor to analyze (for single processor mode).',
     )
     args = parser.parse_args()
+    if args.input_format == 'neutral':
+        if not args.frontend:
+            parser.error('--frontend is required for neutral input')
+        if args.batch and args.source_revision:
+            parser.error('--source-revision applies to one neutral core')
+        try:
+            sys.exit(0 if _run_neutral_cli(args) else 1)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+    if args.frontend or args.source_revision or args.catalog:
+        parser.error('--frontend, --source-revision and --catalog require neutral input')
     dir_to_search = args.dir
     config_json = args.config
     output_folder = args.output
     batch_mode = args.batch
     top_folder = args.top
     ollama_flag = args.ollama_flag
-    core_timeout = args.core_timeout
-    core_idle_timeout = args.core_idle_timeout
+    core_timeout = args.core_timeout if args.core_timeout is not None else DEFAULT_CORE_TIMEOUT_SECONDS
+    core_idle_timeout = (args.core_idle_timeout if args.core_idle_timeout is not None
+                         else DEFAULT_CORE_IDLE_TIMEOUT_SECONDS)
     single_processor = args.single_processor
     if batch_mode:
         # Run in batch mode

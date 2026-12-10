@@ -59,6 +59,8 @@ def load_config(config_path: str, processor_name: str) -> dict:
 
     with open(full_config_path, 'r', encoding='utf-8') as file:
         config_data = json.load(file)
+    if config_data.get('kind') == 'core-config':
+        raise ValueError('neutral core-config input requires --input-format neutral')
 
     # RV-Bench historically used both ``files`` and ``sim_files`` for the
     # source list. Normalize that public config schema once so downstream

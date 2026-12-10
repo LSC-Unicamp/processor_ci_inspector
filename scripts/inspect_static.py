@@ -11,9 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.hdl_discovery import discover_direct_hdl  # noqa: E402
-from src.license_discovery import discover_licenses  # noqa: E402
 from src.neutral_input import load_inspector_inputs  # noqa: E402
+from src.neutral_workflow import characterize_static  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -31,9 +30,7 @@ def main(argv: list[str] | None = None) -> int:
         source_revision=args.source_revision, frontend=args.frontend,
         frontend_version=args.frontend_version, defaults={},
     )
-    result = discover_direct_hdl(inputs, args.source_root)
-    result.update(discover_licenses(args.source_root, inputs, result))
-    result["hdl_evidence"]["effective_job_digest"] = inputs.job.digest
+    result = characterize_static(args.source_root, inputs)
     config_key = inputs.raw["config_key"]
     target_dir = args.reports_dir / config_key
     target_dir.mkdir(parents=True, exist_ok=True)

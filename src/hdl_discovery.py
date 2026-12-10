@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from .neutral_input import InspectorInputs
+if TYPE_CHECKING:
+    from .neutral_input import InspectorInputs
 
 
 _EXTENSIONS = {".v": "Verilog", ".sv": "SystemVerilog",
@@ -73,24 +74,34 @@ def discover_direct_hdl(inputs: InspectorInputs, source_root: str | Path) -> dic
     Authored generator sources require a separate framework analysis. Missing,
     oversized, unreadable or multiply declared tops remain unresolved.
     """
-    job = inputs.raw
+    return discover_source_hdl(
+        source_root, top=inputs.raw["top"], sources=inputs.simulation_sources,
+        overrides=inputs.language_overrides,
+        generated=inputs.generated or bool(inputs.original_sources),
+    )
+
+
+def discover_source_hdl(
+    source_root: str | Path, *, top: str | None, sources: list[str],
+    overrides: dict[str, str], generated: bool,
+) -> dict[str, Any]:
+    source_languages = [(path, _language(path, overrides)) for path in sources]
     result: dict[str, Any] = {"main_hdl": None, "hdl_status": "unresolved",
-                              "other_hdls": [], "simulation_hdls": [],
-                              "hdl_evidence": {"top": job["top"], "paths": []}}
-    if inputs.original_sources:
+                              "other_hdls": [], "simulation_hdls": list(dict.fromkeys(
+                                  language for _, language in source_languages if language)),
+                              "hdl_evidence": {"top": top, "paths": []}}
+    if generated:
         result["hdl_evidence"]["reason"] = "authored_source_framework_analysis_pending"
         return result
-    overrides = inputs.language_overrides
-    languages: list[str] = []
+    if top is None:
+        result["hdl_evidence"]["reason"] = "top_unresolved"
+        return result
     declarations: list[tuple[str, str]] = []
-    root = Path(source_root).resolve(strict=True)
-    for path in inputs.simulation_sources:
-        language = _language(path, overrides)
+    root = Path(source_root).resolve()
+    for path, language in source_languages:
         if language is None:
             result["hdl_evidence"]["reason"] = "unsupported_simulation_source_language"
             return result
-        if language not in languages:
-            languages.append(language)
         try:
             source = (root / path).resolve(strict=True)
             size = source.stat().st_size
@@ -110,10 +121,9 @@ def discover_direct_hdl(inputs: InspectorInputs, source_root: str | Path) -> dic
         for declaration in parser.finditer(code):
             name = declaration.group(1)
             if (name.casefold() if language == "VHDL" else name) == (
-                job["top"].casefold() if language == "VHDL" else job["top"]
+                top.casefold() if language == "VHDL" else top
             ):
                 declarations.append((path, language))
-    result["simulation_hdls"] = languages
     if len(declarations) == 1:
         path, language = declarations[0]
         result["main_hdl"] = language

@@ -8,17 +8,19 @@ simulator argv later, at the build boundary.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping
 
-from processor_ci_configuration_contracts import EffectiveJob, load_core, resolve_job
+from processor_ci_configuration_contracts import CoreDocument, EffectiveJob, load_core, resolve_job
 
 
 @dataclass(frozen=True)
 class InspectorInputs:
     job: EffectiveJob
     _language_overrides_json: str = "{}"
+    generated: bool = False
 
     @property
     def raw(self) -> dict[str, Any]:
@@ -39,6 +41,13 @@ class InspectorInputs:
         return json.loads(self._language_overrides_json)
 
 
+def read_neutral_core(config_file: str | Path) -> CoreDocument:
+    path = Path(config_file)
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", path.stem):
+        raise ValueError(f"unsupported Inspector configuration key: {path.stem!r}")
+    return load_core(json.loads(path.read_text(encoding="utf-8")), config_key=path.stem)
+
+
 def load_inspector_inputs(
     config_file: str | Path,
     *,
@@ -56,9 +65,24 @@ def load_inspector_inputs(
     Legacy flat input needs a separate explicit adapter; this route never
     guesses the original HDL from generated simulation RTL.
     """
-    path = Path(config_file)
-    document = json.loads(path.read_text(encoding="utf-8"))
-    core = load_core(document, config_key=path.stem)
+    return resolve_inspector_inputs(
+        read_neutral_core(config_file), source_root=source_root,
+        source_revision=source_revision, frontend=frontend, frontend_version=frontend_version,
+        defaults=defaults, catalog=catalog, execution=execution,
+    )
+
+
+def resolve_inspector_inputs(
+    core: CoreDocument,
+    *,
+    source_root: str | Path,
+    source_revision: str,
+    frontend: str,
+    frontend_version: str,
+    defaults: Mapping[str, Any],
+    catalog: Mapping[str, Any] | None = None,
+    execution: Mapping[str, Any] | None = None,
+) -> InspectorInputs:
     request: dict[str, Any] = {"frontend": frontend,
                                "frontend_version": frontend_version}
     if execution is not None:
@@ -68,5 +92,8 @@ def load_inspector_inputs(
         source_root=Path(source_root), catalog=catalog, defaults=dict(defaults),
         request=request, consumer="inspector",
     )
-    overrides = core.raw["source_sets"].get("language_overrides", {})
-    return InspectorInputs(job, json.dumps(overrides, sort_keys=True))
+    raw = core.raw
+    overrides = raw["source_sets"].get("language_overrides", {})
+    generated = (raw.get("preparation", {}).get("generator") is not None
+                 or bool(job.raw["design"]["generator_inputs"]))
+    return InspectorInputs(job, json.dumps(overrides, sort_keys=True), generated)

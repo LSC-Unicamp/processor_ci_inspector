@@ -72,12 +72,33 @@ A typical configuration entry looks like:
 
 ## Quick Start
 
-Run a single processor inspection:
+Run a prepared checkout with a neutral `core-config/v1` document and an
+existing ProcessorCI wrapper.
 
 ```bash
-python src/main.py \
-  -s \
-  -d /path/to/processor \
+python src/main.py --input-format neutral --frontend verilator -s ibex \
+  -d /path/to/prepared-checkouts -c /path/to/ibex.json \
+  -t /path/to/wrappers -o /path/to/output
+```
+
+Inspector reads the checkout from the config's `folder` relative to `-d` and
+records its Git revision. For a prepared archive, pass its revision with
+`--source-revision`. Use `--catalog` if a configuration contains catalog
+selections. For neutral batch mode, use `-b` with a configuration directory
+and select a frontend compatible with the batch.
+
+Neutral reports include `main_hdl`, `main_license`, and their evidence even
+when a later build or simulation fails. The report records the selected
+frontend and its observed argument vectors. Use `ghdl` for supported native
+VHDL work-library jobs. See the [neutral input checkpoint](docs/neutral_input_checkpoint.md)
+for the supported wrapper and build inputs.
+
+For existing flat configurations, run the compatibility path.
+
+```bash
+python src/main.py --input-format legacy \
+  -s darkriscv \
+  -d /path/to/processors \
   -c /path/to/configs \
   -o /path/to/output \
   -t /path/to/wrappers

@@ -1,18 +1,26 @@
 # Inspector neutral input checkpoint
 
-The initial resolved input boundary is `src/neutral_input.py`. It reads one
-neutral core-config/v1 document, requires the caller's prepared source root,
-source revision, selected frontend/version and execution defaults, then calls
-the shared `load_core` and `resolve_job` contracts for the simulation stage.
-The result keeps ordered simulation RTL, authored source files, include paths,
-per-file VHDL libraries, top, typed selections, defines and flags separate.
-Absent authored sources remain absent; explicitly empty authored sources stay
-empty. Final simulator argv must be captured at the later build boundary.
+The normal Inspector CLI selects this boundary with `--input-format neutral`.
+It loads one `core-config/v1` document through `load_core`, verifies the
+prepared source revision, probes the selected frontend version, and calls
+`resolve_job` for the simulation stage. The Makefile receives that effective
+job. The flat compatibility path remains available as `--input-format legacy`,
+which is the CLI default for existing callers.
 
-This route rejects flat 2.0 and unknown majors through `load_core`, and fails
-when the requested prepared source is missing. The existing main.py and
-Makefile generator still consume flat input; they are not yet wired to this
-projection. No neutral config is silently converted to flat form.
+The neutral report preserves static HDL and License evidence through source
+resolution, preflight, compilation, simulation failures and watchdog
+termination. It records the input and effective job digests, frontend
+version, failure phase, and observed frontend command arguments. Original HDL
+is derived from source evidence. The selected simulator and simulation
+source languages control the build.
+
+Verilator supports compatible Verilog and SystemVerilog source lists,
+simulation defines and the supported stage flags. GHDL supports native VHDL
+using the work library and supported flags. Builds require an existing
+`processorci_top` wrapper that instantiates the resolved top. Wrapper
+parameter/generic changes, generator inputs, custom integration metadata,
+mixed-language simulation and multi-library VHDL still require additional
+adapters. The neutral workflow reports these cases as unsupported.
 
 ## M0 pinned baseline
 
@@ -31,6 +39,18 @@ projection. No neutral config is silently converted to flat form.
   The other 190 configurations have no report in that directory. This is a
   historical output snapshot, not a new Inspector collection run.
 
-The next static characterization module must produce a saved report with its
-new label and run the CSV comparison for the same configuration. A match is
-review evidence; it does not establish simulation or behavioral correctness.
+## M1 normal-workflow verification
+
+The normal neutral command completed the Cocotb processor test for ibex at
+`19592a1fc7ba7e85427906cd4d86b8356b91a45d` using Cocotb 2.1.0 and Verilator
+5.054. It used the published neutral v1.0 config and the workspace
+`wrappers/ibex.sv` with SHA-256
+`ea5b567ae37fd6c74164b33161fdfcfe47992c5de89c4e2d610151b23ae7e88b`.
+`RVB_INSPECTOR_SKIP_EXPERIMENTAL=1` disabled the experimental probes.
+
+The comparator recorded three matches for ibex (Apache-2.0, SystemVerilog
+and XLEN 32), two unavailable reviewed fields (datapath organization and
+superscalar) and seven unreviewed fields. The collection pass had one
+report across 202 rows. Controlled tests also exercised a missing
+prepared include directory, compilation failure and watchdog termination.
+Native GHDL coverage is a controlled Cocotb smoke test.

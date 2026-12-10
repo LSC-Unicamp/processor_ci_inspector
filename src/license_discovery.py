@@ -5,12 +5,13 @@ from __future__ import annotations
 import os
 import re
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from license_expression import ExpressionError, get_spdx_licensing
 from licenseclassifier import identify_license
 
-from .neutral_input import InspectorInputs
+if TYPE_CHECKING:
+    from .neutral_input import InspectorInputs
 
 
 _DOC_NAME = re.compile(r"^(?:license|licence|copying|copyright|notice|unlicense)(?:[._-].*)?$", re.I)
@@ -77,7 +78,7 @@ def _top_expression(root: Path, top_path: str | None) -> tuple[str | None, bool]
 
 
 def discover_licenses(
-    source_root: str | Path, inputs: InspectorInputs,
+    source_root: str | Path, inputs: InspectorInputs | None,
     hdl_result: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Select a scoped main license; preserve other repository evidence.

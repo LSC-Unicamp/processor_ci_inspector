@@ -1,0 +1,134 @@
+"""The normal CLI preserves neutral static labels when simulation cannot finish."""
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+
+@pytest.fixture
+def neutral_run(tmp_path):
+    source = tmp_path / "prepared" / "checkout"
+    source.mkdir(parents=True)
+    (source / "selected.sv").write_text(
+        "// SPDX-License-Identifier: Apache-2.0\nmodule cpu; endmodule\n",
+        encoding="utf-8",
+    )
+    (source / "excluded.v").write_text("module cpu; endmodule\n", encoding="utf-8")
+    (source / "include").mkdir()
+    document = {
+        "kind": "core-config", "schema_version": "1.1.0",
+        "config_key": "sample", "name": "Sample", "folder": "checkout",
+        "repository": "https://example.invalid/sample", "source_revision": "abc123",
+        "source_sets": {
+            "files": ["excluded.v"],
+            "include_dirs": ["include"],
+            "stages": {"simulation": {"exclude": ["excluded.v"], "include": ["selected.sv"]}},
+        },
+        "elaboration": {"top": "cpu"},
+        "tool_options": {"simulation": {
+            "defines": ["FEATURE=1"], "flags": {
+                "verilator": ["-Wno-WIDTH"], "ghdl": ["--std=08"],
+            },
+        }},
+    }
+    config = tmp_path / "sample.json"
+    config.write_text(json.dumps(document), encoding="utf-8")
+    wrappers = tmp_path / "wrappers"
+    internal = wrappers / "internal"
+    internal.mkdir(parents=True)
+    (wrappers / "sample.sv").write_text(
+        "module processorci_top; cpu u_cpu(); endmodule\n", encoding="utf-8",
+    )
+    for name in ("ahblite_to_wishbone.sv", "axi4lite_to_wishbone.sv",
+                 "axi4_to_wishbone.sv", "memory.hex"):
+        (internal / name).touch()
+
+    binaries = tmp_path / "bin"
+    binaries.mkdir()
+    frontend = binaries / "verilator"
+    frontend.write_text(
+        "#!/bin/sh\n"
+        "case \"$1\" in\n"
+        "  --version) echo 'Verilator 5.054 test fixture';;\n"
+        "  -getenv) echo /unused;;\n"
+        "  -cc) if [ -n \"$INSPECTOR_TEST_HANG\" ]; then exec sleep 15; fi; exit 7;;\n"
+        "esac\n",
+        encoding="utf-8",
+    )
+    frontend.chmod(0o755)
+    cli = Path(__file__).resolve().parents[1] / "src" / "main.py"
+    output = tmp_path / "labels"
+    args = [
+        sys.executable, str(cli), "--input-format", "neutral", "--frontend", "verilator",
+        "--source-revision", "abc123", "-s", "sample", "-d", str(source.parent),
+        "-c", str(config), "-t", str(wrappers), "-o", str(output),
+    ]
+    env = {**os.environ, "PATH": f"{binaries}:{Path(sys.executable).parent}:{os.environ['PATH']}"}
+    report = output / "sample" / "sample_labels.json"
+    return source, config, args, env, report
+
+
+def test_cli_keeps_new_static_labels_and_actual_argv_after_compile_failure(neutral_run):
+    source, _, args, env, report = neutral_run
+    report.parent.mkdir(parents=True)
+    report.write_text(json.dumps({"sample": {"main_hdl": "VHDL", "main_license": "MIT", "bits": 64}}))
+    env["EXTRA_ARGS"] = "-GUNRESOLVED=1"
+
+    result = subprocess.run(args, env=env, capture_output=True, text=True, timeout=15)
+    assert result.returncode == 1, result.stdout + result.stderr
+    labels = json.loads(report.read_text())["sample"]
+    assert labels["main_hdl"] == "SystemVerilog"
+    assert labels["main_license"] == "Apache-2.0"
+    assert "bits" not in labels
+    assert labels["analysis"]["state"] == "partial"
+    assert labels["simulation"]["state"] == "failed"
+    assert labels["inspection_input"]["source_revision"] == "abc123"
+    assert labels["simulation"]["frontend_version"] == "Verilator 5.054 test fixture"
+    compile_args = next(call["argv"] for call in labels["simulation"]["frontend_invocations"]
+                        if call["argv"][1] == "-cc")
+    assert str(source / "selected.sv") in compile_args
+    assert str(source / "excluded.v") not in compile_args
+    assert f"-I{source / 'include'}" in compile_args
+    assert "-DFEATURE=1" in compile_args
+    assert "-Wno-WIDTH" in compile_args
+    assert "--std=08" not in compile_args
+    assert "-GUNRESOLVED=1" not in compile_args
+
+
+def test_missing_prepared_include_keeps_static_findings(neutral_run):
+    source, _, args, env, report = neutral_run
+    (source / "include").rmdir()
+
+    result = subprocess.run(args, env=env, capture_output=True, text=True, timeout=15)
+    assert result.returncode == 1, result.stdout + result.stderr
+    labels = json.loads(report.read_text())["sample"]
+    assert labels["main_hdl"] == "SystemVerilog"
+    assert labels["main_license"] == "Apache-2.0"
+    assert labels["simulation"]["phase"] == "input_resolution"
+    assert "missing_include_dir" in labels["simulation"]["reason"]
+    assert labels["simulation"]["frontend_invocations"] == []
+
+
+def test_cli_timeout_keeps_neutral_static_labels_and_killed_frontend_argv(neutral_run):
+    _, config, args, env, report = neutral_run
+    document = json.loads(config.read_text())
+    document["execution"] = {"simulation": {
+        "reason": "fixture timeout", "evidence_ref": "test_neutral_workflow.py",
+        "review_target": "watchdog behavior", "timeout_seconds": 2,
+    }}
+    config.write_text(json.dumps(document))
+    env["INSPECTOR_TEST_HANG"] = "1"
+
+    result = subprocess.run(args, env=env, capture_output=True, text=True, timeout=15)
+    assert result.returncode == 1, result.stdout + result.stderr
+    labels = json.loads(report.read_text())["sample"]
+    assert labels["main_hdl"] == "SystemVerilog"
+    assert labels["main_license"] == "Apache-2.0"
+    assert labels["simulation"]["timeout_kind"] == "hard"
+    assert labels["simulation"]["hard_timeout_seconds"] == 2
+    assert labels["simulation"]["descendants_reaped"]
+    assert any(call["argv"][1] == "-cc" for call in labels["simulation"]["frontend_invocations"])
