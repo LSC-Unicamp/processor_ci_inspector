@@ -6,7 +6,11 @@ import re
 import shlex
 
 from pathlib import Path
+from typing import TYPE_CHECKING
 from config import load_config
+
+if TYPE_CHECKING:
+    from neutral_input import InspectorInputs
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 VERILATOR_VISIBILITY_FLAGS = "--public-flat-rw --trace --trace-structs --trace-underscore"
@@ -19,6 +23,12 @@ VERILATOR_LANGUAGE_ALIASES = {
     '2001': '1364-2001',
     '1995': '1364-1995',
 }
+
+PROCESSOR_CI_BRIDGES = (
+    'ahblite_to_wishbone.sv',
+    'axi4lite_to_wishbone.sv',
+    'axi4_to_wishbone.sv',
+)
 
 
 def verilator_compile_args(config: dict, requires_timing: bool = False,
@@ -98,12 +108,15 @@ def source_requires_timing(path: str) -> bool:
         text = Path(path).read_text(encoding='utf-8')
     except (OSError, UnicodeDecodeError):
         return False
-    text = re.sub(r'/\*.*?\*/', '', text, flags=re.DOTALL)
-    text = re.sub(r'//.*', '', text)
+    text = _without_verilog_comments(text)
     # Parenthesized ``module #(...) instance`` parameter overrides are not
     # timing controls. Numeric ``#10`` delays are sufficient for the wrappers
     # currently supported and avoid that false positive.
     return re.search(r'(?<![\w$])#\s*\d', text) is not None
+
+
+def _without_verilog_comments(text: str) -> str:
+    return re.sub(r'/\*.*?\*/|//[^\n]*', ' ', text, flags=re.DOTALL)
 
 
 def resolve_internal_rtl_directory(top_folder: str) -> Path:
@@ -114,20 +127,37 @@ def resolve_internal_rtl_directory(top_folder: str) -> Path:
         top_path.parent / 'wrappers_golden' / 'internal',
         BASE_DIR / 'RV-Bench' / 'wrappers_golden' / 'internal',
     )
-    required = (
-        'ahblite_to_wishbone.sv',
-        'axi4lite_to_wishbone.sv',
-        'axi4_to_wishbone.sv',
-    )
     for candidate in candidates:
-        if all((candidate / filename).is_file() for filename in required):
+        if all((candidate / filename).is_file() for filename in PROCESSOR_CI_BRIDGES):
             return candidate
     raise FileNotFoundError(
         f"Could not locate shared Processor CI bridge RTL for wrapper folder {top_folder}"
     )
 
 
-def _write_isolated_verilator_vpath(makefile) -> None:
+def _verification_memory(internal_rtl: Path) -> Path:
+    # The bridges can live in RV-Bench's overlay. The signature program
+    # belongs to the pinned wrapper simulator.
+    candidates = (
+        BASE_DIR / 'wrappers' / 'internal' / 'memory.hex',
+        internal_rtl / 'memory.hex',
+    )
+    for path in candidates:
+        if path.is_file():
+            return path.resolve()
+    raise FileNotFoundError('Inspector verification memory not found in wrapper simulator or shared RTL')
+
+
+def _processor_ci_bridges(internal_rtl: Path, processor_name: str) -> list[Path]:
+    bridges = list(PROCESSOR_CI_BRIDGES)
+    if processor_name == 'soft_riscv':
+        bridges.append('memory.sv')
+    if processor_name == 'black-parrot':
+        bridges.append('blackparrot_dma_to_wishbone.sv')
+    return [internal_rtl / name for name in bridges]
+
+
+def _write_isolated_verilator_vpath(makefile, frontend: str = 'verilator') -> None:
     """Keep runtime sources visible without searching neighboring builds."""
     # Generated Vtop.mk files add parent/source directories to VPATH. A nested
     # build can then accept sim_build/verilator.o from a different processor,
@@ -135,7 +165,7 @@ def _write_isolated_verilator_vpath(makefile) -> None:
     # Command-line VPATH overrides those broad entries; retain only the actual
     # Verilator runtime sources and Cocotb's simulator harness.
     makefile.write(
-        'PROCESSOR_CI_VERILATOR_ROOT = $(shell verilator -V | '
+        f'PROCESSOR_CI_VERILATOR_ROOT = $(shell {frontend} -V | '
         "sed -n 's/^[[:space:]]*VERILATOR_ROOT[[:space:]]*=[[:space:]]*//p' | head -1)\n"
     )
     makefile.write(
@@ -149,9 +179,9 @@ def _write_isolated_verilator_vpath(makefile) -> None:
     )
 
 
-def standard_makefile(processor_name: str, language: str, config_folder: str, output_dir: str, makefile_path: str, core_directory: str, cocotb_name: str = 'cocotb_labeler'):
+def standard_makefile(processor_name: str, language: str, config_folder: str, output_dir: str, makefile_path: str, core_directory: str, cocotb_name: str = 'cocotb_labeler', *, resolved_config: dict | None = None):
 
-    config = load_config(config_folder, processor_name)
+    config = load_config(config_folder, processor_name) if resolved_config is None else resolved_config
 
     # Load the processor configuration
     inc_dir = config['include_dirs']
@@ -207,8 +237,8 @@ def standard_makefile(processor_name: str, language: str, config_folder: str, ou
 
 
 
-def processor_top_makefile(processor_name: str, language: str, config_folder: str, top_folder: str, output_dir: str, makefile_path: str, core_directory: str, ollama_flag: bool, cocotb_name: str = 'cocotb_labeler'):
-    config = load_config(config_folder, processor_name)
+def processor_top_makefile(processor_name: str, language: str, config_folder: str, top_folder: str, output_dir: str, makefile_path: str, core_directory: str, ollama_flag: bool, cocotb_name: str = 'cocotb_labeler', *, resolved_config: dict | None = None):
+    config = load_config(config_folder, processor_name) if resolved_config is None else resolved_config
     top_module = "processorci_top"
     inc_dir = config['include_dirs']
     sim_files = config['files']
@@ -226,17 +256,7 @@ def processor_top_makefile(processor_name: str, language: str, config_folder: st
     if config.get('inspector_simulator') and not native_vhdl:
         raise ValueError('inspector_simulator requires a native VHDL wrapper')
     internal_rtl = None if native_vhdl else resolve_internal_rtl_directory(top_folder)
-    verification_memory = None
-    if not native_vhdl:
-        # The shared bridges can live in RV-Bench's overlay, while the
-        # signature program belongs to the pinned wrapper simulator.
-        candidates = (
-            BASE_DIR / 'wrappers' / 'internal' / 'memory.hex',
-            internal_rtl / 'memory.hex',
-        )
-        verification_memory = next((path.resolve() for path in candidates if path.is_file()), None)
-        if verification_memory is None:
-            raise FileNotFoundError('Inspector verification memory not found in wrapper simulator or shared RTL')
+    verification_memory = _verification_memory(internal_rtl) if internal_rtl is not None else None
 
     # Write the Makefile content
     with open(makefile_path, 'a', encoding='utf-8') as makefile:
@@ -325,13 +345,8 @@ def processor_top_makefile(processor_name: str, language: str, config_folder: st
             vhdl_dir = Path(os.environ.get('RVB_SCRATCH_DIR', BASE_DIR / 'build')) / 'vhdl'
             makefile.write(f'VERILOG_SOURCES += {escape_spaces(str(vhdl_dir / f"{processor_name}.v"))}\n')
         if not native_vhdl:
-            makefile.write(f'VERILOG_SOURCES += {escape_spaces(str(internal_rtl / "ahblite_to_wishbone.sv"))}\n')
-            makefile.write(f'VERILOG_SOURCES += {escape_spaces(str(internal_rtl / "axi4lite_to_wishbone.sv"))}\n')
-            makefile.write(f'VERILOG_SOURCES += {escape_spaces(str(internal_rtl / "axi4_to_wishbone.sv"))}\n')
-            if processor_name == 'soft_riscv':
-                makefile.write(f'VERILOG_SOURCES += {escape_spaces(str(internal_rtl / "memory.sv"))}\n')
-            if processor_name == 'black-parrot':
-                makefile.write(f'VERILOG_SOURCES += {escape_spaces(str(internal_rtl / "blackparrot_dma_to_wishbone.sv"))}\n')
+            for bridge in _processor_ci_bridges(internal_rtl, processor_name):
+                makefile.write(f'VERILOG_SOURCES += {escape_spaces(str(bridge))}\n')
             makefile.write(f'VERILOG_SOURCES += {escape_spaces(wrapper_path)}\n')
         makefile.write(f'TOPLEVEL = {top_module}\n')
         makefile.write(f'MODULE = {cocotb_name}\n')
@@ -345,7 +360,7 @@ def processor_top_makefile(processor_name: str, language: str, config_folder: st
     return makefile_path
 
 
-def create_cocotb_makefile(processor_name: str, language: str, config_folder: str, top_folder: str, output_dir: str, core_directory: str, ollama_flag: bool, cocotb_name: str = 'cocotb_labeler'):
+def create_cocotb_makefile(processor_name: str, language: str, config_folder: str, top_folder: str, output_dir: str, core_directory: str, ollama_flag: bool, cocotb_name: str = 'cocotb_labeler', *, resolved_config: dict | None = None):
     """Create a Makefile for cocotb simulation.
 
     Args:
@@ -399,6 +414,7 @@ def create_cocotb_makefile(processor_name: str, language: str, config_folder: st
         top_file = ""
 
     # Check if there is a top file for the processor
+    config_argument = {'resolved_config': resolved_config} if resolved_config is not None else {}
     if not os.path.exists(top_file):
         logging.warning(f'Top file {top_file} does not exist. Simulating without processor_ci top file.')
         makefile_path = standard_makefile(
@@ -408,7 +424,8 @@ def create_cocotb_makefile(processor_name: str, language: str, config_folder: st
             output_dir, 
             makefile_path, 
             core_directory,
-            cocotb_name
+            cocotb_name,
+            **config_argument,
         )
     else:
         makefile_path = processor_top_makefile(
@@ -420,10 +437,199 @@ def create_cocotb_makefile(processor_name: str, language: str, config_folder: st
             makefile_path, 
             core_directory,
             ollama_flag,
-            cocotb_name
+            cocotb_name,
+            **config_argument,
         )
 
     return makefile_path
+
+
+_VERILATOR_STAGE_FLAGS = {
+    '--assert', '--no-assert', '--timing', '--no-timing', '--trace',
+    '--trace-structs', '--trace-underscore', '-Wall', '-Wno-fatal', '-Wno-lint',
+}
+_GHDL_STAGE_FLAGS = {
+    '-fexplicit', '-fsynopsys', '-frelaxed', '-frelaxed-rules',
+    '--ieee=standard', '--ieee=synopsys', '--ieee=mentor', '--ieee=none',
+}
+_VERILATOR_STANDARD = r'(?:1364-(?:1995|2001|2005)|1800-(?:2005|2009|2012|2017|2023))'
+_HDL_EXTENSIONS = {'.v': 'verilog', '.sv': 'systemverilog', '.vhd': 'vhdl', '.vhdl': 'vhdl'}
+
+
+def _neutral_stage_standard(frontend: str, flags: list[str]) -> str | None:
+    """Validate options expressible without changing Cocotb's build boundary."""
+    standard = None
+    tokens = iter(flags)
+    for flag in tokens:
+        if frontend == 'verilator':
+            if flag in _VERILATOR_STAGE_FLAGS or re.fullmatch(r'-W(?:no-|error-)?[A-Z][A-Z0-9_-]*', flag):
+                continue
+            if flag != '--language':
+                raise ValueError(f'unsupported neutral verilator simulation flag: {flag!r}')
+            value = next(tokens, '')
+            valid_standard = re.fullmatch(_VERILATOR_STANDARD, value)
+        else:
+            if flag in _GHDL_STAGE_FLAGS or re.fullmatch(r'-W(?:no-)?[a-z][a-z0-9-]*', flag):
+                continue
+            if not flag.startswith('--std='):
+                raise ValueError(f'unsupported neutral ghdl simulation flag: {flag!r}')
+            value = flag.removeprefix('--std=')
+            valid_standard = re.fullmatch(r'87|93|93c|00|02|08|19', value)
+        if not valid_standard or standard is not None:
+            raise ValueError(f'invalid or repeated neutral {frontend} language standard: {value!r}')
+        standard = value
+    return standard
+
+
+def _neutral_wrapper(folder: Path, key: str, top: str, frontend: str) -> Path:
+    extensions = ('.sv',) if frontend == 'verilator' else ('.vhd', '.vhdl')
+    wrapper = next((folder / f'{stem}{extension}'
+                    for stem in (key, f'{key}_wrapper') for extension in extensions
+                    if (folder / f'{stem}{extension}').is_file()), None)
+    if wrapper is None:
+        raise FileNotFoundError(f'neutral {frontend} job requires a processorci_top wrapper for {key}')
+    source = wrapper.read_text(encoding='utf-8')
+    core = re.escape(top)
+    if frontend == 'verilator':
+        source = _without_verilog_comments(source)
+        body = re.search(r'\bmodule\s+processorci_top\b(.*?)\bendmodule\b', source, re.DOTALL)
+        instance = rf'(?<![\w$]){core}(?:\s+[\w$]+\s*\(|\s*#\s*\()'
+        compatible = body and re.search(instance, body[1])
+    else:
+        source = re.sub(r'--[^\n]*', ' ', source)
+        entity = re.search(r'\bentity\s+processorci_top\s+is\b', source, re.IGNORECASE)
+        body = re.search(r'\barchitecture\s+\w+\s+of\s+processorci_top\s+is\b(.*)',
+                         source, re.IGNORECASE | re.DOTALL)
+        instance = rf':\s*(?:entity\s+work\s*\.\s*|component\s+)?{core}\b'
+        compatible = entity and body and re.search(instance, body[1], re.IGNORECASE)
+    if not compatible:
+        raise ValueError(f'wrapper {wrapper} must instantiate resolved core top {top!r} in processorci_top')
+    return wrapper
+
+
+def _neutral_verilator_languages(sources: list[tuple[Path, str]], standard: str | None) -> list[str]:
+    extension_languages: dict[str, str] = {}
+    for path, language in sources:
+        extension = path.suffix
+        if not re.fullmatch(r'\.[A-Za-z0-9_]+', extension):
+            raise ValueError(f'unsupported neutral Verilator source suffix: {path}')
+        if extension_languages.setdefault(extension, language) != language:
+            raise ValueError(f'cannot preserve per-file Verilator language for {path}: '
+                             'each suffix must select one language')
+    verilog = standard if standard and standard.startswith('1364-') else '1364-2005'
+    systemverilog = standard if standard and standard.startswith('1800-') else '1800-2017'
+    versions = {'verilog': verilog, 'systemverilog': systemverilog}
+    return [f'+{versions[language]}ext+{extension}'
+            for extension, language in extension_languages.items()]
+
+
+def _neutral_make_value(value: str) -> str:
+    if any(character in value for character in '\r\n\0'):
+        raise ValueError('neutral Makefile values cannot contain line breaks or NUL')
+    return value.replace('$', '$$').replace('#', '$(PROCESSOR_CI_HASH)')
+
+
+def _neutral_make_args(values: list[str]) -> str:
+    return ' '.join(_neutral_make_value(shlex.quote(value)) for value in values)
+
+
+def _neutral_make_source(path: Path) -> str:
+    # Cocotb reuses this list both as make prerequisites and as shell words.
+    if not re.fullmatch(r'[a-zA-Z0-9_./ +\-]+', str(path)):
+        raise ValueError(f'source path is unsupported by the neutral Cocotb Makefile: {path}')
+    return escape_spaces(str(path))
+
+
+def create_neutral_cocotb_makefile(
+    inputs: 'InspectorInputs', top_folder: str, output_dir: str, core_directory: str,
+    ollama_flag: bool, *, frontend_path: str | Path, cocotb_name: str = 'cocotb_labeler',
+    makefile_path: str | Path | None = None,
+) -> str:
+    """Build the resolved simulation inputs with an existing Inspector wrapper."""
+    job = inputs.raw
+    frontend = job['frontend']
+    if job['stage'] != 'simulation' or job['consumer'] != 'inspector':
+        raise ValueError('neutral Makefile requires an Inspector simulation job')
+    if frontend not in {'verilator', 'ghdl'}:
+        raise ValueError(f'unsupported neutral Inspector frontend: {frontend}')
+    if any(job['design'][field] for field in ('verilog_params', 'vhdl_generics', 'generator_inputs')):
+        raise ValueError('neutral Inspector wrappers do not support parameters, generics or generator inputs')
+    if job.get('integration_bindings'):
+        raise ValueError('neutral Inspector wrappers do not support integration bindings')
+    key, top = job['config_key'], job['top']
+    if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]*', key):
+        raise ValueError(f'unsupported neutral Inspector config key: {key!r}')
+    if not re.fullmatch(r'[a-zA-Z_][a-zA-Z0-9_$]*', top) or top.lower() == 'processorci_top':
+        raise ValueError(f'unsupported neutral Inspector core top: {top!r}')
+    if not re.fullmatch(r'\w+(?:\.\w+)*', cocotb_name, re.ASCII):
+        raise ValueError(f'unsupported Cocotb module name: {cocotb_name!r}')
+    executable = Path(frontend_path).absolute()
+    if not executable.is_file() or not os.access(executable, os.X_OK):
+        raise FileNotFoundError(f'neutral {frontend} executable unavailable: {executable}')
+
+    wrapper = _neutral_wrapper(Path(top_folder).resolve(), key, top, frontend)
+    source_root = Path(core_directory).resolve()
+    language_overrides = inputs.language_overrides
+    sources = [(source_root / path, language_overrides.get(path, _HDL_EXTENSIONS.get(Path(path).suffix.lower())))
+               for path in job['rtl_files']]
+    supported = {'verilog', 'systemverilog'} if frontend == 'verilator' else {'vhdl'}
+    if not sources or any(language not in supported for _, language in sources):
+        raise ValueError(f'neutral {frontend} job requires nonempty, compatible HDL sources')
+    tool_options = job.get('tool_options', {})
+    defines = tool_options.get('defines', [])
+    flags = tool_options.get('flags', [])
+    standard = _neutral_stage_standard(frontend, flags)
+
+    if frontend == 'verilator':
+        internal = resolve_internal_rtl_directory(str(wrapper.parent))
+        bridges = _processor_ci_bridges(internal, key)
+        memory = _verification_memory(internal)
+        sources.extend((path, 'systemverilog') for path in (*bridges, wrapper))
+        language_args = _neutral_verilator_languages(sources, standard)
+        defaults = ['-Wno-fatal', '-Wno-lint', '--trace', '--trace-structs']
+        if key not in TRACE_UNDERSCORE_INCOMPATIBLE_CORES:
+            defaults.append('--trace-underscore')
+        if source_requires_timing(str(wrapper)) and '--no-timing' not in flags:
+            defaults.append('--timing')
+        wrapper_defines = [] if any(define.split('=', 1)[0] == 'SIMULATION' for define in defines) else ['-DSIMULATION']
+        args = [*language_args, *(flag for flag in defaults if flag not in flags),
+                *wrapper_defines, *('-D' + define for define in defines), *flags,
+                *('-I' + str(source_root / path) for path in job['include_dirs'])]
+        args_variable, source_variable, cocotb_language = 'COMPILE_ARGS', 'VERILOG_SOURCES', 'verilog'
+    else:
+        if defines or job['include_dirs']:
+            raise ValueError('neutral ghdl does not support simulation defines or include directories')
+        if any(library.lower() != 'work' for library in job['vhdl_libraries'].values()):
+            raise ValueError('neutral ghdl cannot preserve source order across VHDL libraries')
+        sources.append((wrapper, 'vhdl'))
+        args = flags if standard else ['--std=08', *flags]
+        args_variable, source_variable, cocotb_language = 'GHDL_ARGS', 'VHDL_SOURCES', 'vhdl'
+
+    source_words = ' '.join(_neutral_make_source(path) for path, _ in sources)
+    output = Path(output_dir).resolve() / key
+    destination = Path(makefile_path).absolute() if makefile_path is not None else output / f'{key}.mk'
+    output.mkdir(parents=True, exist_ok=True)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open('w', encoding='utf-8') as makefile:
+        makefile.write('# Makefile generated for a resolved neutral Inspector simulation job.\n')
+        makefile.write('PROCESSOR_CI_HASH := \\#\n')
+        makefile.write(f'override SIM := {frontend}\n')
+        makefile.write(f'override CMD := {_neutral_make_args([str(executable)])}\n')
+        makefile.write(f'override TOPLEVEL_LANG := {cocotb_language}\n')
+        makefile.write('override COCOTB_TOPLEVEL := processorci_top\n')
+        makefile.write(f'override COCOTB_TEST_MODULES := {cocotb_name}\n')
+        makefile.write(f'override {source_variable} := {source_words}\n')
+        makefile.write(f'{args_variable} := {_neutral_make_args(args)}\n')
+        makefile.write(f'export OUTPUT_DIR := {_neutral_make_value(str(output))}\n')
+        makefile.write(f'export OLLAMA := {bool(ollama_flag)}\n')
+        makefile.write('override SIM_BUILD := sim_build\n')
+        if frontend == 'verilator':
+            makefile.write(f'COCOTB_PLUSARGS := {_neutral_make_args([f"+MEMORY_HEX={memory}"])}\n')
+            _write_isolated_verilator_vpath(makefile, '$(CMD)')
+        else:
+            makefile.write('override TOPLEVEL_LIBRARY := work\n')
+        makefile.write('include $(shell cocotb-config --makefiles)/Makefile.sim\n')
+    return str(destination)
 
 
 def main(processor_name: str, config_folder: str, output_dir: str, ollama_flag: bool, cocotb_name: str):
