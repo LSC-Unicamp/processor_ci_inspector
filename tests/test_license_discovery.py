@@ -591,3 +591,34 @@ def test_license_2c_component_document_conflict_and_unreadable_only(tmp_path, mo
     assert result["license_status"] == "unrecognized"
     assert result["license_evidence"]["paths"] == ["rtl/COPYING", "rtl/LICENSE"]
     assert not result["license_evidence"]["scan_complete"]
+
+
+@pytest.mark.parametrize("document_ids", [[], None])
+def test_license_2c_root_readme_cannot_bypass_unresolved_component_document(
+    tmp_path, monkeypatch, document_ids,
+):
+    root, inputs, hdl = _fixture(tmp_path)
+    (root / "rtl" / "COPYING").write_text("unresolved terms")
+    (root / "README.md").write_text("License: MIT\n")
+    monkeypatch.setattr(license_discovery, "_document_ids", lambda _: document_ids)
+
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] is None
+    assert result["license_status"] == "unrecognized"
+    assert result["license_evidence"]["method"] == "unrecognized_scoped_documents"
+    assert result["license_evidence"]["paths"] == ["rtl/COPYING"]
+    assert result["other_licenses"] == ["MIT"]
+    assert result["license_evidence"]["scan_complete"] is (document_ids is not None)
+
+    (root / "rtl" / "README.md").write_text("License: Apache-2.0\n")
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] == "Apache-2.0"
+    assert result["license_status"] == "inferred"
+    assert result["license_evidence"]["paths"] == ["rtl/README.md"]
+    assert result["other_licenses"] == ["MIT"]
+
+    (root / "rtl" / "COPYING").unlink()
+    (root / "rtl" / "README.md").unlink()
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] == "MIT"
+    assert result["license_evidence"]["paths"] == ["README.md"]

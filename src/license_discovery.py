@@ -444,8 +444,14 @@ def discover_licenses(
     elif not main:
         # Only READMEs on the scope chain were scanned. The closest one with
         # licensing evidence (including unresolved evidence) is the fallback.
+        # An unresolved component document cannot be bypassed by an ancestor
+        # README; a notice at that component or deeper can still resolve it.
+        document_depth = max((path.count("/") for path in scoped_paths), default=0)
         relevant_readmes = ({entry["path"] for entry in readme["entries"]}
                             | set(readme["unreadable_paths"]))
+        if scoped_paths:
+            relevant_readmes = {path for path in relevant_readmes
+                                if path.count("/") >= document_depth}
         if relevant_readmes:
             depth = max(path.count("/") for path in relevant_readmes)
             closest_paths = sorted(path for path in relevant_readmes if path.count("/") == depth)

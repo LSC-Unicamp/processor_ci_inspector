@@ -251,8 +251,11 @@ the text cannot be recognized or read. A recognized document at that same
 directory can still provide an inferred main license; unreadable paths mark
 `scan_complete` false and unrecognized paths appear in
 `license_evidence.unrecognized_paths`. With no recognized document, a valid
-scoped README notice may supply an inferred main. If no usable expression is
-found, relevant unrecognized documents or README notices yield
+README notice at the unresolved document's directory or deeper may supply an
+inferred main. A README in an ancestor directory cannot bypass an unresolved
+component document; its expression remains in `other_licenses`. When there is
+no closer document, the root README remains a valid fallback. If no usable
+expression is found, relevant unrecognized documents or README notices yield
 `unrecognized`; a checkout without relevant licensing evidence yields
 `undetected`. Unrelated vendor documents stay in the other-license inventory
 and do not turn an otherwise empty processor result into `unrecognized`.
@@ -261,9 +264,12 @@ The focused parameterized matrix covers root document conflict, explicit
 `OR`/`AND`/`WITH`, scoped README conflict, and no evidence. Existing tests
 cover top marker conflict, document and README precedence, header-only
 inventory, two configurations of a monorepo, vendor-heavy scope widening,
-and missing/generated sources. The license discovery and source-header suite
+and missing/generated sources. A focused regression also covers both
+unrecognized and unreadable component `COPYING` files with a root README,
+same-component README resolution, and the root README fallback after removing
+the component evidence. The license discovery and source-header suite
 passes with `python -m pytest -q tests/test_license_discovery.py
-tests/test_license_headers.py` (58 passed). No pinned `main_license` changes:
+tests/test_license_headers.py` (60 passed). No pinned `main_license` changes:
 Ibex and NEORV32 still use their stronger top declarations, while VexRiscv
 and CV32E40X still use the recognized root document, so the 202-row
 comparator was not rerun. This is static evidence classification, not a
