@@ -18,6 +18,7 @@ Status on 2026-12-10. Checkmarks identify accepted bounded checks, not whole-mod
 - [x] HDL 2C LOC retirement and source-role classification: `417704b`, with generated flat-config legacy simulator routing corrected in `e059c9a`. Focused tests passed 26, with one real simulator smoke deselected. Five pinned static reports yielded 10 matches, 0 discrepancies, 15 unavailable reviewed fields and 35 unreviewed fields among 202 rows. The CSV result is not simulation or waveform evidence.
 - [x] ISA 0A read-only basic test-corpus audit: `65089f6`; 166 legacy source/memory/reference triples yielded only 68 nonempty memory/reference pairs, alongside 599 tracked package sources. RV32I, RV32M and RV64 samples were inspected. The Tests checkout had 31 unrelated dirty entries, while counted basic assets were clean at pinned HEAD `adb5029`; no test execution or ISA support was inferred.
 - [x] ISA 0B five-artifact readiness audit: `ca70883`; pinned ignored JSON/ELF hashes expose linked target PCs and memory symbols, while target-instance identity, reset, completion and timing contracts are unresolved. This read-only prerequisite is not ISA 0B acceptance.
+- [x] ISA 0B focused fixture specification: `f5f0592`; seven rows stage the existing GPR, memory, compressed/relocated, non-observable timing and invalid/stale metadata cases against the coordinator's ownership decision. Inputs, implementation and execution remain pending; ISA 0B stays open.
 
 ## Active and next evidence
 
