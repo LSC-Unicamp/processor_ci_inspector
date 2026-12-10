@@ -322,3 +322,68 @@ does not establish instruction execution, a completed bus transaction,
 Wishbone response behavior, or an ISA pass. GHDL still emitted startup
 metavalue warnings, and no NVC run or waveform was made. No reference CSV
 applies to this probe-only evidence.
+
+### HDL 3A pinned ORCA native preflight
+
+On `gabcro/inspector-hdl3a-orca` based on `c1f1b15`, one bounded run used
+RV-Bench `bc479527debe00bee704f16a86b2ae739114adad`, prepared ORCA
+`0117900aefe71c1faf6d55d4d791b49a21aa32db`, the unchanged
+`overlay/ORCA/wrappers/ORCA.vhd`, `/usr/bin/ghdl` 6.0.0, and Cocotb 2.1.0.
+The temporary `core-config/v1` 1.1.0 projection retained all 23 configured
+sources in order, assigned every source to `work`, selected top `orca`, and
+passed `--std=08 -frelaxed -Wno-hide`. The wrapper maps `rst_n` through an
+inverter to core reset and maps its `core_*` instruction and `data_mem_*` data
+ports to the core's Wishbone ports. Its default `PIPELINED_WISHBONE=false`
+uses direct ACK and read-data passthrough. No source or wrapper was changed.
+
+```sh
+PATH=/tmp/inspector-hdl3a-cocotb-210/bin:$PATH \
+  /tmp/inspector-hdl3a-cocotb-210/bin/python -m pytest -q \
+  tests/test_neutral_ghdl_orca.py \
+  --basetemp=/tmp/inspector-hdl3a-orca-attempt
+```
+
+The test invoked one `make -f
+/tmp/inspector-hdl3a-orca-attempt/test_pinned_orca_native_prefli0/Makefile
+regression
+COCOTB_RESULTS_FILE=/tmp/inspector-hdl3a-orca-attempt/test_pinned_orca_native_prefli0/cocotb.xml`
+with a 120-second subprocess timeout. The full actual frontend argv is in
+the sibling `attempt.log`. Each of the following source basenames was passed
+as `/home/gabcro/Code/Processor_CI/RV-Bench/cores/ORCA/ip/orca/hdl/NAME`
+to `/usr/bin/ghdl -a --std=08 -frelaxed -Wno-hide --workdir=sim_build
+-Psim_build --work=work`, in this observed order:
+
+```text
+utils.vhd constants_pkg.vhd components.vhd register_file.vhd alu.vhd
+branch_unit.vhd load_store_unit.vhd sys_call.vhd vcp_handler.vhd
+instruction_fetch.vhd decode.vhd execute.vhd orca_core.vhd
+bram_sdp_write_first.vhd oimm_throttler.vhd oimm_register.vhd cache.vhd
+cache_controller.vhd a4l_master.vhd axi_master.vhd cache_mux.vhd
+memory_interface.vhd orca.vhd
+```
+
+The remaining actual frontend argv (Make printed an extra space after the
+flags) was:
+
+```sh
+/usr/bin/ghdl -i --std=08 -frelaxed -Wno-hide --workdir=sim_build --work=work /tmp/inspector-hdl3a-orca-attempt/test_pinned_orca_native_prefli0/wrappers/ORCA.vhd
+/usr/bin/ghdl -m --std=08 -frelaxed -Wno-hide --workdir=sim_build -Psim_build --work=work processorci_top
+/usr/bin/ghdl -r --std=08 -frelaxed -Wno-hide --time-resolution=ps --workdir=sim_build -Psim_build --work=work processorci_top --vpi=/tmp/inspector-hdl3a-cocotb-210/lib/python3.13/site-packages/cocotb/libs/libcocotbvpi_ghdl.so
+```
+
+**Disposition: compile and elaboration passed; the bounded native request
+observation failed.** Cocotb reached the wrapper and held `rst_n=0` through
+four rising edges. At 30 ns, `core_cyc=0` and `core_stb=0` were known; at
+35 ns it drove `rst_n=1`. With `core_ack=0`, `core_data_in=0x00000013`,
+`data_mem_ack=0`, and `data_mem_data_in=0`, the probe found no cycle where
+both instruction `core_cyc` and `core_stb` were known high during the next
+80 rising edges. It sampled no inactive address. At 830 ns its assertion
+`no known active instruction request in 80 cycles` failed; Make exited 2.
+The actual Cocotb XML reports `tests=1`, `failures=1`, `errors=0`,
+`skipped=0`, `sim_time_stop=830.0 ns`, and failure type `AssertionError`.
+GHDL emitted startup `numeric_std` metavalue warnings. This evidence does
+not identify whether the absent request is caused by the core, wrapper
+defaults, or the probe's bounded stimulus. No instruction transaction,
+execution, ISA result, or characterization is established. NVC was not
+available and was not run. No pinned report field changed, so no 202-row
+CSV comparison applies.
