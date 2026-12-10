@@ -69,10 +69,16 @@ def _one(key: str, base: Path, references: dict[str, dict[str, str]]) -> dict:
            "tracked_dirty": bool(_git(source, "status", "--porcelain", "--untracked-files=no")),
            "reference": references.get(key, {}).get("csv_license"),
            "reference_assessment": references.get(key, {}).get("assessment")}
-    selected = config.get("sim_files") or config["files"]
+    raw_selected = config.get("sim_files") or config["files"]
+    # Legacy VHDL config may attach a library to each source; License needs
+    # the declared path but does not interpret the simulator library.
+    selected = [item["file"] if isinstance(item, dict) else item
+                for item in raw_selected]
     original = config.get("source_files")
     row["projection"] = {"rtl_field": "sim_files" if config.get("sim_files") else "files",
                          "rtl_count": len(selected), "original_count": len(original or []),
+                         "library_mapped_count": sum(isinstance(item, dict)
+                                                     for item in raw_selected),
                          "top": config["top_module"], "generated": bool(config.get("pre_script"))}
     start = time.monotonic()
     try:
