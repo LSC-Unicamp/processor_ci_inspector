@@ -403,6 +403,7 @@ def discover_licenses(
     docs, complete = _documents(root)
     by_path: dict[str, list[str]] = {}
     unreadable: list[str] = []
+    unrecognized: list[str] = []
     for path in docs:
         relative = path.relative_to(root).as_posix()
         ids = _document_ids(path)
@@ -411,48 +412,60 @@ def discover_licenses(
             complete = False
         elif ids:
             by_path[relative] = ids
+        else:
+            unrecognized.append(relative)
     scope_basis, scope_anchor, scope_chain = _scope_resolution(top_path, sources)
     readme, readme_by_path = _readme_evidence(root, scope_chain)
 
-    # The closest license document directory on the scoped ancestor chain
-    # takes precedence over a repository-wide document. Same-tier conflict
-    # remains ambiguous.
+    # A document's presence establishes the closest applicable directory,
+    # even when its text cannot be classified. A weaker root document cannot
+    # stand in for an unreadable or unrecognized component document.
+    document_paths = sorted(path.relative_to(root).as_posix() for path in docs)
     scoped_paths: list[str] = []
-    for parent in reversed(scope_chain):
-        matches = [name for name in by_path if Path(name).parent == parent]
+    for parent in [*reversed(scope_chain), Path(".")]:
+        matches = [name for name in document_paths if Path(name).parent == parent]
         if matches:
-            scoped_paths = matches
+            scoped_paths = sorted(matches)
             break
-    if not scoped_paths:
-        scoped_paths = [name for name in by_path if Path(name).parent == Path(".")]
-    scoped = sorted({id for path in scoped_paths for id in by_path[path]})
+    scoped = sorted({identifier for path in scoped_paths for identifier in by_path.get(path, [])})
     main = top_expression
     method = "top_source_spdx" if main else "none"
     status = "detected" if main else "undetected"
+    main_candidates: list[str] = []
     if not main and top_ambiguous:
         status, method = "ambiguous", "invalid_or_conflicting_top_spdx"
+        main_candidates = sorted(top_header.expressions)
     elif not main and len(scoped) == 1:
         main, status = scoped[0], "inferred"
         method = "component_license_document" if scoped_paths[0].count("/") else "root_license_document"
     elif not main and len(scoped) > 1:
         status, method = "ambiguous", "conflicting_scoped_documents"
-    elif not main and readme_by_path:
-        # Use the closest README on the scoped ancestor chain. A README
-        # elsewhere in the repository is never a processor-license candidate.
-        depth = max(path.count("/") for path in readme_by_path)
-        closest_paths = sorted(path for path in readme_by_path if path.count("/") == depth)
-        candidates = sorted({id for path in closest_paths for id in readme_by_path[path]})
-        unresolved = any(entry["path"] in closest_paths and entry["status"] == "unresolved"
-                         for entry in readme["entries"])
-        if len(candidates) == 1 and not unresolved and not any(
-                path in readme["unreadable_paths"] for path in closest_paths):
-            main, status, method = candidates[0], "inferred", "readme_license_notice"
-            scoped_paths = closest_paths
-        else:
-            status, method = "ambiguous", "conflicting_or_incomplete_readme"
-            scoped_paths = closest_paths
-    elif not main and docs:
-        status = "unrecognized"
+        main_candidates = scoped
+    elif not main:
+        # Only READMEs on the scope chain were scanned. The closest one with
+        # licensing evidence (including unresolved evidence) is the fallback.
+        relevant_readmes = ({entry["path"] for entry in readme["entries"]}
+                            | set(readme["unreadable_paths"]))
+        if relevant_readmes:
+            depth = max(path.count("/") for path in relevant_readmes)
+            closest_paths = sorted(path for path in relevant_readmes if path.count("/") == depth)
+            candidates = sorted({identifier for path in closest_paths
+                                 for identifier in readme_by_path.get(path, set())})
+            unresolved = any(entry["path"] in closest_paths and entry["status"] == "unresolved"
+                             for entry in readme["entries"])
+            incomplete = any(path in readme["unreadable_paths"] for path in closest_paths)
+            if len(candidates) == 1 and not unresolved and not incomplete:
+                main, status, method = candidates[0], "inferred", "readme_license_notice"
+                scoped_paths = closest_paths
+            elif candidates:
+                status, method = "ambiguous", "conflicting_or_incomplete_readme"
+                main_candidates = candidates
+                scoped_paths = closest_paths
+            else:
+                status, method = "unrecognized", "unrecognized_readme_notice"
+                scoped_paths = closest_paths
+        elif scoped_paths:
+            status, method = "unrecognized", "unrecognized_scoped_documents"
     other = sorted(({id for ids in by_path.values() for id in ids} | header_expressions
                     | repo_expressions
                     | {id for ids in readme_by_path.values() for id in ids})
@@ -474,11 +487,12 @@ def discover_licenses(
                 "scope_directories": [scope_anchor.as_posix()] if scope_anchor else [],
                 "scan_complete": scan_complete,
                 "unreadable_paths": unreadable,
+                "unrecognized_paths": unrecognized,
                 "source_headers": header_evidence,
                 "repository_headers": repo_evidence,
                 "readme_sections": readme}
-    if top_ambiguous:
-        evidence["main_candidates"] = sorted(top_header.expressions)
+    if status == "ambiguous":
+        evidence["main_candidates"] = main_candidates
     if revision is not None:
         evidence["source_revision"] = revision
     return {"main_license": main, "other_licenses": other,

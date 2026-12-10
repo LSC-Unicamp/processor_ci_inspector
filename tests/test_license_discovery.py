@@ -2,6 +2,8 @@
 
 import json
 
+import pytest
+
 from scripts.compare_reference_csv import evaluate
 from src import license_discovery
 from src.hdl_discovery import discover_direct_hdl
@@ -155,6 +157,7 @@ def test_unconfigured_repository_header_is_inventory_never_main(tmp_path, monkey
     (root / "LICENSE").unlink()
     result = license_discovery.discover_licenses(root, inputs, hdl)
     assert result["main_license"] is None
+    assert result["license_status"] == "undetected"
     assert result["other_licenses"] == ["GPL-2.0-only"]
 
 
@@ -500,3 +503,91 @@ def test_readme_ancestor_scope_and_document_precedence(tmp_path, monkeypatch):
     assert result["main_license"] == "BSD-3-Clause"
     assert result["license_evidence"]["method"] == "root_license_document"
     assert result["other_licenses"] == ["Apache-2.0", "MIT"]
+
+
+@pytest.mark.parametrize(
+    "header,documents,readmes,expected_main,expected_status,expected_candidates",
+    [
+        ("", {"LICENSE": "MIT", "COPYING": "Apache-2.0"}, {}, None,
+         "ambiguous", ["Apache-2.0", "MIT"]),
+        ("// SPDX-License-Identifier: MIT OR Apache-2.0", {}, {},
+         "MIT OR Apache-2.0", "detected", None),
+        ("// SPDX-License-Identifier: MIT AND Apache-2.0", {}, {},
+         "MIT AND Apache-2.0", "detected", None),
+        ("// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1", {}, {},
+         "Apache-2.0 WITH SHL-2.1", "detected", None),
+        ("", {}, {"rtl/README.md": "License: MIT\n",
+                  "rtl/README.txt": "License: BSD-3-Clause\n"}, None,
+         "ambiguous", ["BSD-3-Clause", "MIT"]),
+        ("", {}, {}, None, "undetected", None),
+    ],
+)
+def test_license_2c_classification_matrix(
+    tmp_path, monkeypatch, header, documents, readmes,
+    expected_main, expected_status, expected_candidates,
+):
+    root, inputs, hdl = _fixture(tmp_path, header=header)
+    for name, expression in {**documents, **readmes}.items():
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(expression, encoding="utf-8")
+    monkeypatch.setattr(license_discovery, "_document_ids",
+                        lambda path: [path.read_text(encoding="utf-8")])
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] == expected_main
+    assert result["license_status"] == expected_status
+    assert result["license_evidence"].get("main_candidates") == expected_candidates
+    assert result == license_discovery.discover_licenses(root, inputs, hdl)
+
+
+def test_license_2c_relevant_document_gaps_and_stronger_main(tmp_path, monkeypatch):
+    root, inputs, hdl = _fixture(tmp_path)
+    (root / "LICENSE").write_text("MIT")
+    (root / "rtl" / "COPYING").write_text("unrecognized")
+    monkeypatch.setattr(license_discovery, "_document_ids",
+                        lambda path: ["MIT"] if path.name == "LICENSE" else [])
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] is None
+    assert result["license_status"] == "unrecognized"
+    assert result["license_evidence"]["paths"] == ["rtl/COPYING"]
+    assert result["license_evidence"]["unrecognized_paths"] == ["rtl/COPYING"]
+
+    (root / "rtl" / "COPYING").write_text("Apache-2.0")
+    (root / "rtl" / "NOTICE").write_text("unreadable")
+    monkeypatch.setattr(license_discovery, "_document_ids",
+                        lambda path: None if path.name == "NOTICE" else [path.read_text()])
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] == "Apache-2.0"
+    assert result["license_status"] == "inferred"
+    assert not result["license_evidence"]["scan_complete"]
+    assert result["license_evidence"]["unreadable_paths"] == ["rtl/NOTICE"]
+
+    (root / "rtl" / "cpu.sv").write_text(
+        "// SPDX-License-Identifier: BSD-3-Clause\nmodule cpu; endmodule\n")
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] == "BSD-3-Clause"
+    assert result["license_status"] == "detected"
+    assert not result["license_evidence"]["scan_complete"]
+
+
+def test_license_2c_component_document_conflict_and_unreadable_only(tmp_path, monkeypatch):
+    root, inputs, hdl = _fixture(tmp_path)
+    (root / "LICENSE").write_text("BSD-3-Clause")
+    (root / "rtl" / "LICENSE").write_text("MIT")
+    (root / "rtl" / "COPYING").write_text("Apache-2.0")
+    monkeypatch.setattr(license_discovery, "_document_ids",
+                        lambda path: [path.read_text()])
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] is None
+    assert result["license_status"] == "ambiguous"
+    assert result["license_evidence"]["main_candidates"] == ["Apache-2.0", "MIT"]
+    assert result["license_evidence"]["paths"] == ["rtl/COPYING", "rtl/LICENSE"]
+    assert result["other_licenses"] == ["Apache-2.0", "BSD-3-Clause", "MIT"]
+
+    monkeypatch.setattr(license_discovery, "_document_ids",
+                        lambda path: None if path.parent.name == "rtl" else ["BSD-3-Clause"])
+    result = license_discovery.discover_licenses(root, inputs, hdl)
+    assert result["main_license"] is None
+    assert result["license_status"] == "unrecognized"
+    assert result["license_evidence"]["paths"] == ["rtl/COPYING", "rtl/LICENSE"]
+    assert not result["license_evidence"]["scan_complete"]

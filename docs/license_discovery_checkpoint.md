@@ -225,3 +225,47 @@ value is identical, and the 202-row comparator — which reads only
 legal attribution, and the 2C applicability policies, modified-license and
 hardware-license corpus checks, legacy `license_types` integration, and 3B
 collection evaluation remain separate gates.
+
+## LICENSE 2C deterministic classification
+
+The main-license tiers for the evidence currently collected are: a valid,
+unique SPDX expression in the reliably identified top source; recognized
+license documents in the closest directory on the configured scope chain;
+then an explicit notice or licensing section in the closest relevant README
+on that chain. A component directory outranks its ancestors, and a root
+document outranks a root README. Configured non-top headers, unrelated
+component documents, and unconfigured repository headers are inventory only.
+No file count or majority vote changes the tier or chooses among candidates.
+
+Within the selected tier, repeated identical expressions deduplicate. Two
+distinct expressions in separate top markers, same-directory documents, or
+same-directory README notices leave `main_license` null with `ambiguous`
+status and sorted `license_evidence.main_candidates`. An explicit SPDX
+`OR`, `AND`, or `WITH` expression remains one expression. Recognized
+expressions from other evidence enter sorted, deduplicated `other_licenses`,
+excluding the selected main expression. An invalid or incomplete top header
+stays ambiguous rather than promoting a weaker declaration.
+
+Document presence fixes the nearest applicable document directory even if
+the text cannot be recognized or read. A recognized document at that same
+directory can still provide an inferred main license; unreadable paths mark
+`scan_complete` false and unrecognized paths appear in
+`license_evidence.unrecognized_paths`. With no recognized document, a valid
+scoped README notice may supply an inferred main. If no usable expression is
+found, relevant unrecognized documents or README notices yield
+`unrecognized`; a checkout without relevant licensing evidence yields
+`undetected`. Unrelated vendor documents stay in the other-license inventory
+and do not turn an otherwise empty processor result into `unrecognized`.
+
+The focused parameterized matrix covers root document conflict, explicit
+`OR`/`AND`/`WITH`, scoped README conflict, and no evidence. Existing tests
+cover top marker conflict, document and README precedence, header-only
+inventory, two configurations of a monorepo, vendor-heavy scope widening,
+and missing/generated sources. The license discovery and source-header suite
+passes with `python -m pytest -q tests/test_license_discovery.py
+tests/test_license_headers.py` (58 passed). No pinned `main_license` changes:
+Ibex and NEORV32 still use their stronger top declarations, while VexRiscv
+and CV32E40X still use the recognized root document, so the 202-row
+comparator was not rerun. This is static evidence classification, not a
+simulation or waveform result. Recognition of substantively modified license
+text remains a separate License 1 corpus/matcher gate.
