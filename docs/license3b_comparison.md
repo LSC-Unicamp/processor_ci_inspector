@@ -272,3 +272,16 @@ raw nominations, four with no raw nomination, four without applicable
 processor evidence, four FemtoRV component-document ambiguities, four Sodor
 modified-term ambiguities, one same-tier ambiguity and one explicit-expression
 reference disagreement. LICENSE-3B remains **Open**.
+
+## Risco family multi-role boundary
+
+`docs/license3b_risco_scope_review.md` pins the README and three root-document
+bytes for the six Baby-Risco-5, Risco-5 and Grande-Risco-5 rows. Their notices
+assign CERN-OHL-P-2.0 to the processor project, MIT to software and CC BY-SA
+4.0 to documentation. A bounded read-only probe shows the current parser
+leaves the linked multi-role sentence unresolved; even hypothetical full-text
+recognition of all three root documents yields same-tier ambiguity rather than
+a role-aware main selection. A changed README role remains indistinguishable
+to the current scope model. These six rows stay unresolved, and the
+**107/173** agreement count is unchanged. No production edit, six-key rerun
+or full collection rerun was made.
