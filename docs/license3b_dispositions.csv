@@ -176,7 +176,7 @@ rv3n,rv3n,530ad45d17eeb1c4acbdc95188e35500d131813e,Apache-2.0,supported,Apache-2
 rvx,rvx,38bdee0ef8da0b606b7024f85934898e99963756,MIT,supported,MIT,detected,MIT,reviewed_reference_agreement,true
 saturn,Saturn,8ef05c9c6044f05750c49e166a784ef8fbdcb883,BSD-3-Clause,supported,BSD-3-Clause,inferred,Custom License | BSD 3-Clause | Apache 2.0,agreement_reviewed_exact_document,false
 scarv-cpu,scarv-cpu,123606ff372c39992928222a360aedc06b68b63f,MIT,supported,MIT,inferred,MIT | Custom License,agreement_reviewed_exact_document,false
-scr1,scr1,ebb5e3551a9d93c0ee95f0b767dd878b8927e702,SHL-2.0,supported,,unrecognized,Apache 2.0 | Custom License,document_no_raw_nomination,false
+scr1,scr1,ebb5e3551a9d93c0ee95f0b767dd878b8927e702,SHL-2.0,supported,Apache-2.0 WITH SHL-2.0,inferred,Apache 2.0 | Custom License,selected_pinned_project_exception_disagrees_with_audit,false
 serv,serv,64e475c40c473666f53389e308929fb737fc7d84,ISC,supported,ISC,detected,Custom License,reviewed_reference_agreement,true
 shuttle,Shuttle,622f08b9fd3697e3fd75e7799885ecdf9e2f13f2,BSD-3-Clause,provisional,,undetected,Undetected,provisional_reference_excluded,false
 simodense,simodense,a4b7ebb910853f077c61ffc2bb17c1fccae439f0,LicenseRef-Simodense-1.0,supported,LicenseRef-Simodense-1.0,inferred,Custom License | BSD 3-Clause | Apache 2.0,agreement_reviewed_exact_local_reference,true

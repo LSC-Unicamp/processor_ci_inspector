@@ -1,0 +1,63 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 1,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "f2ab4ed0b626d53ec88141b33b2ee8cc0b44bdf4",
+  "new_status_counts": {
+    "inferred": 1
+  },
+  "rows": [
+    {
+      "config": "scr1",
+      "config_sha256": "1e14562711e7043a2d49b8f104713cd2ffc5fa639f9088146e92f4cf87b7b683",
+      "folder": "scr1",
+      "hdl_status": "detected",
+      "new_main": "Apache-2.0 WITH SHL-2.0",
+      "new_method": "pinned_project_exception_notice",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "LICENSE",
+        "README.md",
+        "src/core/scr1_core_top.sv"
+      ],
+      "new_seconds": 0.199971,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE",
+        "dependencies/coremark/LICENSE.md",
+        "dependencies/riscv-arch/COPYING.BSD",
+        "dependencies/riscv-arch/COPYING.CC",
+        "dependencies/riscv-arch/riscv-test-env/LICENSE",
+        "dependencies/riscv-compliance/COPYING.BSD",
+        "dependencies/riscv-compliance/COPYING.CC",
+        "dependencies/riscv-compliance/riscv-target/sifive-formal/formalspec-env/LICENSE",
+        "dependencies/riscv-compliance/riscv-test-env/LICENSE",
+        "dependencies/riscv-tests/LICENSE",
+        "dependencies/riscv-tests/env/LICENSE",
+        "sim/tests/common/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.014152,
+      "old_types": [
+        "Apache 2.0",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 21,
+        "rtl_field": "files",
+        "top": "scr1_core_top"
+      },
+      "reference": "SHL-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "ebb5e3551a9d93c0ee95f0b767dd878b8927e702",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.231337
+}

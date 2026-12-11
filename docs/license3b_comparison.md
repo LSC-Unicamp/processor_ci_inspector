@@ -457,3 +457,13 @@ root document bodies. `docs/license3b_grlib_top_targeted.json` reruns only
 those two jobs. Raw agreement stays **129/173**, with **44** differences:
 21 unresolved mains and 23 source-backed audit disagreements. The accepted
 original comparison gate and one-time collection remain unchanged.
+
+## SCR1 exception text with an exact project notice
+
+`docs/license3b_scr1_review.md` verifies that the root text matches the
+official SHL-2.0 exception after BOM/blank-line normalization, while the
+exact README and selected top apply it to SCR1. The selected expression is
+`Apache-2.0 WITH SHL-2.0`, not the audit's invalid bare exception ID.
+`docs/license3b_scr1_targeted.json` reruns only that job. Raw agreement
+remains **129/173**, with **44** differences: 20 unresolved mains and 24
+source-backed audit disagreements. No full collection was repeated.
