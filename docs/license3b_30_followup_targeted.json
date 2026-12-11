@@ -1,0 +1,302 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 6,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "6b767779cca347c97737dfc404a01d896ac4916d",
+  "new_status_counts": {
+    "inferred": 6
+  },
+  "rows": [
+    {
+      "config": "Baby-Risco-5",
+      "config_sha256": "baaaeee8dbfe15c2b372ef047b28f8a1ad423a6c012fa7edb9c5a3fff9cdc4e0",
+      "folder": "Baby-Risco-5",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Risco-Project-CERN-Text",
+      "new_method": "pinned_project_role_notice",
+      "new_other": [
+        "CC-BY-SA-4.0",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.089887,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE-CC",
+        "LICENSE-MIT",
+        "docs/LICENSE",
+        "software/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.012948,
+      "old_types": [
+        "CERN Open Hardware Licence v2 - Permissive",
+        "Public Domain",
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 6,
+        "rtl_field": "files",
+        "top": "Core"
+      },
+      "reference": "CERN-OHL-P-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "d1528b789bbc314b9b6410f4d142c16c1653387d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Risco-5",
+      "config_sha256": "77a226677f845e8a65fc50018cfb5dcd1152ad30c2d8ba30d2ab4d986ed07753",
+      "folder": "Risco-5",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Risco-Project-CERN-Text",
+      "new_method": "pinned_project_role_notice",
+      "new_other": [
+        "CC-BY-SA-4.0",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.043526,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE-CC",
+        "LICENSE-MIT",
+        "docs/LICENSE",
+        "software/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.011419,
+      "old_types": [
+        "CERN Open Hardware Licence v2 - Permissive",
+        "Public Domain",
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 10,
+        "rtl_field": "files",
+        "top": "Core"
+      },
+      "reference": "CERN-OHL-P-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "12a570c7124f5f78f2c9513248f8e6bd85137068",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Grande-Risco-5",
+      "config_sha256": "beef3b83dae625318915b9ff43b936732416875a6bcdec5107bf4c81ce6ca949",
+      "folder": "Grande-Risco-5",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Risco-Project-CERN-Text",
+      "new_method": "pinned_project_role_notice",
+      "new_other": [
+        "CC-BY-SA-4.0",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.084031,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE-CC",
+        "LICENSE-MIT",
+        "benchmarks/bringup-bench/LICENSE",
+        "benchmarks/coremark/LICENSE.md",
+        "docs/LICENSE",
+        "firmware/LICENSE",
+        "rtl/external_peripheral/DRAM_Controller/LICENSE",
+        "rtl/external_peripheral/I2C-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Slave/LICENSE",
+        "verification_tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.016726,
+      "old_types": [
+        "CERN Open Hardware Licence v2 - Permissive",
+        "Public Domain",
+        "MIT",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 17,
+        "rtl_field": "files",
+        "top": "Core"
+      },
+      "reference": "CERN-OHL-P-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "81a6084117741fd99558be7c4d5be4d24692194d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Grande-Risco-5_complete",
+      "config_sha256": "7d43bedc104d188e77804c434cf915fb70dd2cfdf40d1e33a7914f5447284b78",
+      "folder": "Grande-Risco-5",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Risco-Project-CERN-Text",
+      "new_method": "pinned_project_role_notice",
+      "new_other": [
+        "CC-BY-SA-4.0",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.08115,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE-CC",
+        "LICENSE-MIT",
+        "benchmarks/bringup-bench/LICENSE",
+        "benchmarks/coremark/LICENSE.md",
+        "docs/LICENSE",
+        "firmware/LICENSE",
+        "rtl/external_peripheral/DRAM_Controller/LICENSE",
+        "rtl/external_peripheral/I2C-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Slave/LICENSE",
+        "verification_tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.013849,
+      "old_types": [
+        "CERN Open Hardware Licence v2 - Permissive",
+        "Public Domain",
+        "MIT",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 21,
+        "rtl_field": "files",
+        "top": "Grande_Risco5"
+      },
+      "reference": "CERN-OHL-P-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "81a6084117741fd99558be7c4d5be4d24692194d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Grande-Risco-5_max",
+      "config_sha256": "5d9dcee9f90d93332550e895c277d0253a2aac402b6fd049dc67ef6563faac64",
+      "folder": "Grande-Risco-5",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Risco-Project-CERN-Text",
+      "new_method": "pinned_project_role_notice",
+      "new_other": [
+        "CC-BY-SA-4.0",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.080272,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE-CC",
+        "LICENSE-MIT",
+        "benchmarks/bringup-bench/LICENSE",
+        "benchmarks/coremark/LICENSE.md",
+        "docs/LICENSE",
+        "firmware/LICENSE",
+        "rtl/external_peripheral/DRAM_Controller/LICENSE",
+        "rtl/external_peripheral/I2C-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Slave/LICENSE",
+        "verification_tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.02433,
+      "old_types": [
+        "CERN Open Hardware Licence v2 - Permissive",
+        "Public Domain",
+        "MIT",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 21,
+        "rtl_field": "files",
+        "top": "Grande_Risco5"
+      },
+      "reference": "CERN-OHL-P-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "81a6084117741fd99558be7c4d5be4d24692194d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Grande-Risco-5_min",
+      "config_sha256": "d3bcaea663c75708a8daa686cd89e337864b5d5bd6776ce061884f0fe3002286",
+      "folder": "Grande-Risco-5",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Risco-Project-CERN-Text",
+      "new_method": "pinned_project_role_notice",
+      "new_other": [
+        "CC-BY-SA-4.0",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.08258,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE-CC",
+        "LICENSE-MIT",
+        "benchmarks/bringup-bench/LICENSE",
+        "benchmarks/coremark/LICENSE.md",
+        "docs/LICENSE",
+        "firmware/LICENSE",
+        "rtl/external_peripheral/DRAM_Controller/LICENSE",
+        "rtl/external_peripheral/I2C-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Slave/LICENSE",
+        "verification_tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.025758,
+      "old_types": [
+        "CERN Open Hardware Licence v2 - Permissive",
+        "Public Domain",
+        "MIT",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 17,
+        "rtl_field": "files",
+        "top": "Core"
+      },
+      "reference": "CERN-OHL-P-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "81a6084117741fd99558be7c4d5be4d24692194d",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.6348
+}

@@ -3,7 +3,7 @@ AUK-V-Aethia,AUK-V-Aethia,3d54f827367b11d6d53fa45d998af3fdb5a11341,GPL-3.0,suppo
 AdamRiscv,AdamRiscv,8bcbb59e043389c3679ed03fade410bc8ef75e3d,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,false
 Anfield,Anfield,81fd184e0c68f2f40647567e6f1b2a8ff2c72a7d,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,false
 Aquila,Aquila,2e3cdbb2f2e9b794d8eebe3278250f52ecc2acb6,BSD-3-Clause,supported,BSD-3-Clause,inferred,Custom License | Apache 2.0 | MIT,reviewed_reference_agreement,false
-Baby-Risco-5,Baby-Risco-5,d1528b789bbc314b9b6410f4d142c16c1653387d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT,readme_notice_unresolved,true
+Baby-Risco-5,Baby-Risco-5,d1528b789bbc314b9b6410f4d142c16c1653387d,CERN-OHL-P-2.0,supported,LicenseRef-Risco-Project-CERN-Text,inferred,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT,selected_project_role_text_disagrees_with_audit,true
 Cores-VeeR-EH1,Cores-VeeR-EH1,d04b1c7ae675a63dc4307cacfd10547ec937b928,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,false
 Cores-VeeR-EH2,Cores-VeeR-EH2,5299cd1df0710bd672a17cb9774b375ff81762bc,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,false
 Cores-VeeR-EL2,Cores-VeeR-EL2,aefefae20b77fa61ba306bff36a72f42ae4cc028,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,false
@@ -13,10 +13,10 @@ F03x,F03x,c8d82f8b97530aabd5bd11cbb5dc4f0a9dee8a81,N/A,no_license_identified,,un
 Fahad-Habib_RISC-V-Single-Cycle-Processor,Fahad-Habib_RISC-V-Single-Cycle-Processor,91cfa5634c079463241401e3be38c703513e9066,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
 Fede997_RISCV-PROCESSOR,Fede997_RISCV-PROCESSOR,4a27436dc7b35ceb8c6b7b73bc162a883cafd784,GPL-3.0-or-later,supported,GPL-3.0-or-later,inferred,Custom License,reviewed_explicit_notice,true
 Fuxi,Fuxi,8ef5f637cf2e4e5fc78809188a52884c7471b7ba,GPL-3.0,supported,,unrecognized,GPLv3,readme_notice_unresolved,false
-Grande-Risco-5,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,readme_notice_unresolved,true
-Grande-Risco-5_complete,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,readme_notice_unresolved,true
-Grande-Risco-5_max,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,readme_notice_unresolved,true
-Grande-Risco-5_min,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,readme_notice_unresolved,true
+Grande-Risco-5,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,LicenseRef-Risco-Project-CERN-Text,inferred,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,selected_project_role_text_disagrees_with_audit,true
+Grande-Risco-5_complete,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,LicenseRef-Risco-Project-CERN-Text,inferred,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,selected_project_role_text_disagrees_with_audit,true
+Grande-Risco-5_max,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,LicenseRef-Risco-Project-CERN-Text,inferred,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,selected_project_role_text_disagrees_with_audit,true
+Grande-Risco-5_min,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,LicenseRef-Risco-Project-CERN-Text,inferred,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,selected_project_role_text_disagrees_with_audit,true
 Hazard3,Hazard3,5b3a34f6955e50e03bdcb964201c91462f7078c3,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License | BSD 3-Clause,reviewed_reference_agreement,false
 Iguana,Iguana,560f00f1c14a7f2f22861df6bb4816eacf7f2e7e,SHL-0.51,supported,SHL-0.51,inferred,Solderpad | Apache 2.0,reviewed_reference_agreement,false
 KianV,KianV,da994e6c25b0667d6579922f4bab8d800d19e944,ISC,supported,ISC,inferred,Custom License | MIT,agreement_reviewed_exact_document,false
@@ -55,7 +55,7 @@ ReonV,ReonV,c529828eae1b134a5f8d462a8c73644e5e63eaef,GPL-3.0,supported,,unrecogn
 Ridecore,Ridecore,200c6a663e01cb2231004bb2543e7ce8b1c92cca,BSD-3-Clause,supported,,unrecognized,Custom License,document_raw_expected_unverified,true
 Rift2Core,Rift2Core,64b660fb70e0cab491049bdeea87c27936dcbf1e,Apache-2.0 AND LicenseRef-Anti-996-1.0,supported,,ambiguous,Apache 2.0 | Custom License | BSD 3-Clause,same_tier_mixed_scoped_documents,false
 RiftCore,RiftCore,a9b93c5178272982d7f42eea4aefc2f0c2398048,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License,reviewed_reference_agreement,true
-Risco-5,Risco-5,12a570c7124f5f78f2c9513248f8e6bd85137068,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT,readme_notice_unresolved,true
+Risco-5,Risco-5,12a570c7124f5f78f2c9513248f8e6bd85137068,CERN-OHL-P-2.0,supported,LicenseRef-Risco-Project-CERN-Text,inferred,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT,selected_project_role_text_disagrees_with_audit,true
 Rudi-RV32I,Rudi-RV32I,f3d8bedecdb28088d5455285d8c296c55826deed,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
 RudolV,RudolV,a0817dc11c2964279b28472a8e4344e6211c569a,ISC,supported,ISC,inferred,Custom License,agreement_reviewed_exact_document,false
 Sargantana,Sargantana,403975c8a3c64c8eb369021a1ac2a374e5df441b,SHL-2.1,supported,Apache-2.0 WITH SHL-2.1,detected,Solderpad | Apache 2.0,selected_top_expression_disagrees_with_audit,false

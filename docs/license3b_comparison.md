@@ -414,3 +414,16 @@ exception audit label omits Apache. Raw reference agreement is now
 **129/173**, with **44** differences: 30 unresolved mains and 14 selected
 audit disagreements. The original comparison gate and one-time collection
 remain unchanged.
+
+## Ninth review of the remaining 30 unresolved mains
+
+`docs/license3b_30_followup_review.md` resolves the six Baby/Risco/Grande
+processor configurations through exact, role-specific README and document
+pins. Their processor project selects a local reference to its actual CERN
+text; the separate MIT software and CC BY-SA documentation declarations
+remain other-license evidence. The six-key-only result is
+`docs/license3b_30_followup_targeted.json`; 391 focused static License and
+HDL-discovery tests passed. These exact project texts differ from the audit's
+standard CERN label, so raw agreement remains **129/173** with **44**
+differences: 24 unresolved mains and 20 selected audit disagreements. The
+original comparison gate and one-time collection remain unchanged.
