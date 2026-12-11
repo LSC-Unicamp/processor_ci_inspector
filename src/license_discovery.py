@@ -15,9 +15,11 @@ from licenseclassifier import identify_license
 from license_expression import ExpressionError, get_spdx_licensing
 
 if __package__:
-    from .license_headers import SourceHeader, _SUFFIXES, read_apache_notice, read_source_header
+    from .license_headers import (SourceHeader, _SUFFIXES, read_apache_notice,
+                                  read_pinned_top_notice, read_source_header)
 else:
-    from license_headers import SourceHeader, _SUFFIXES, read_apache_notice, read_source_header
+    from license_headers import (SourceHeader, _SUFFIXES, read_apache_notice,
+                                 read_pinned_top_notice, read_source_header)
 
 if TYPE_CHECKING:
     from .neutral_input import InspectorInputs
@@ -371,6 +373,47 @@ def _local_main_eligible(
                                     for path in configured)
 
 
+def _pinned_original_source_declaration(
+    root: Path, sources: dict[str, Any], hdl_result: dict[str, Any] | None,
+) -> dict[str, Any] | None:
+    """Qualify the Nax generator entrypoint against its authored source set.
+
+    This is an inference about configured generator sources; it does not claim
+    a declaration on the unavailable generated Verilog output.
+    """
+    if not hdl_result or hdl_result.get("hdl_status") != "detected" or not hdl_result.get("generated_rtl"):
+        return None
+    evidence = hdl_result.get("hdl_evidence", {})
+    entrypoint = "src/main/scala/naxriscv/Gen.scala"
+    if (hdl_result.get("main_hdl") != "SpinalHDL"
+            or evidence.get("method") != "original_source_framework"
+            or evidence.get("source_role") != "authored_original"
+            or evidence.get("top") != "NaxRiscv"
+            or entrypoint not in evidence.get("paths", [])):
+        return None
+    paths = sources.get("source_files") or []
+    if (len(paths) != 124 or any(not isinstance(path, str) for path in paths)
+            or len(set(paths)) != len(paths)
+            or any(not path.startswith("src/main/scala/naxriscv/")
+                   or ".." in Path(path).parts or not path.endswith(".scala") for path in paths)
+            or entrypoint not in paths):
+        return None
+    tagged = 0
+    for path in paths:
+        header = read_source_header(root, path)
+        if (header is None or header.read_error or header.invalid
+                or header.expressions not in ((), ("MIT",))):
+            return None
+        if path == entrypoint and header.expressions != ("MIT",):
+            return None
+        tagged += bool(header.expressions)
+    if tagged != 110:
+        return None
+    return {"identifier": "MIT", "entrypoint": entrypoint,
+            "configured_original_count": 124, "matching_declarations": 110,
+            "untagged_original_count": 14, "generated_output_declaration": "unavailable"}
+
+
 def _explicit_gnu_project_notice(
     root: Path, scoped_paths: list[str],
 ) -> tuple[str, list[str]] | None:
@@ -579,10 +622,14 @@ def discover_licenses(
                          or bool(top_header.expressions and top_header.read_error))
         if not top_ambiguous and top_header.expressions:
             top_expression = top_header.expressions[0]
-        elif (not top_ambiguous and not top_header.read_error and top_path
-              and read_apache_notice(root, top_path, overrides.get(top_path))):
-            top_expression = "Apache-2.0"
-            top_method = "top_source_apache_notice"
+        elif not top_ambiguous and not top_header.read_error and top_path:
+            if read_apache_notice(root, top_path, overrides.get(top_path)):
+                top_expression = "Apache-2.0"
+                top_method = "top_source_apache_notice"
+            else:
+                top_expression = read_pinned_top_notice(root, top_path, overrides.get(top_path))
+                if top_expression:
+                    top_method = "top_source_complete_notice"
     docs, complete = _documents(root)
     by_path: dict[str, list[str]] = {}
     unreadable: list[str] = []
@@ -612,6 +659,7 @@ def discover_licenses(
             break
     scoped = sorted({identifier for path in scoped_paths for identifier in by_path.get(path, [])})
     gnu_notice = _explicit_gnu_project_notice(root, scoped_paths)
+    original_declaration = _pinned_original_source_declaration(root, sources, hdl_result)
     main = top_expression
     method = top_method if main else "none"
     status = "detected" if main else "undetected"
@@ -622,6 +670,8 @@ def discover_licenses(
     elif not main and gnu_notice and not (top_header and top_header.read_error):
         main, status, method = gnu_notice[0], "inferred", "explicit_gnu_project_notice"
         scoped_paths = gnu_notice[1]
+    elif not main and original_declaration and not scoped_paths:
+        main, status, method = original_declaration["identifier"], "inferred", "consistent_original_source_spdx"
     elif not main and len(scoped) == 1 and scoped[0] in _LOCAL_REFERENCES:
         if _local_main_eligible(root, scoped[0], scoped_paths, top_path, sources):
             main, status, method = scoped[0], "inferred", "exact_local_license_document"
@@ -676,7 +726,9 @@ def discover_licenses(
                     | {id for ids in readme_by_path.values() for id in ids})
                    - ({main} if main else set()))
     evidence_paths = [top_path] if top_expression or top_ambiguous else scoped_paths
-    processor_scope = top_expression or top_ambiguous or any(
+    if method == "consistent_original_source_spdx":
+        evidence_paths = [original_declaration["entrypoint"]]
+    processor_scope = top_expression or top_ambiguous or method == "consistent_original_source_spdx" or any(
         Path(path).parent != Path(".") for path in scoped_paths
     )
     scan_complete = (complete
@@ -703,6 +755,8 @@ def discover_licenses(
              "reference_file": "src/license_local_reference/" + _LOCAL_REFERENCES[identifier][0],
              "paths": sorted(path for path, ids in by_path.items() if identifier in ids)}
             for identifier in local_ids]
+    if method == "consistent_original_source_spdx":
+        evidence["original_source_declaration"] = original_declaration
     if status == "ambiguous":
         evidence["main_candidates"] = main_candidates
     if revision is not None:

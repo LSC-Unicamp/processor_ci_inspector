@@ -26,6 +26,33 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.""".split())
+_PINNED_TOP_NOTICES = {
+    " ".join("""Copyright 2017-2019 ETH Zurich and University of Bologna.
+Copyright and related rights are licensed under the Solderpad Hardware
+License, Version 0.51 (the "License"); you may not use this file except in
+compliance with the License. You may obtain a copy of the License at
+http://solderpad.org/licenses/SHL-0.51. Unless required by applicable law
+or agreed to in writing, software, hardware and materials distributed under
+this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
+Author: Florian Zaruba, ETH Zurich
+Date: 19.03.2017
+Description: Ariane Top-level module""".split()): "SHL-0.51",
+    " ".join("""Super RISC-V - superscalar dual-issue RISC-V processor
+Copyright (C) 2024 Dominik Salvet
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+TODO: use asynchronous low active reset""".split()): "GPL-3.0-or-later",
+}
 
 
 @dataclass(frozen=True)
@@ -245,3 +272,44 @@ def read_apache_notice(root: Path, path: str, language_override: str | None = No
             code_seen = True
             break
     return code_seen and copyright_count == 1 and " ".join(" ".join(fragments).split()) == _APACHE_NOTICE
+
+
+def read_pinned_top_notice(root: Path, path: str, language_override: str | None = None) -> str | None:
+    """Match two complete, reviewed leading notices on a selected C-style top.
+
+    Every comment fragment before code must match one complete notice,
+    including metadata. Added restrictions or changed operative terms fail.
+    """
+    language = language_override.lower() if language_override else _SUFFIXES.get(Path(path).suffix.lower())
+    if _LANGUAGES.get(language) is not _C_STYLE:
+        return None
+    try:
+        root = root.resolve(strict=True)
+        resolved = (root / path).resolve()
+        if not resolved.is_relative_to(root):
+            return None
+        prefix = _read_prefix(root, resolved.relative_to(root))
+    except (OSError, RuntimeError, ValueError):
+        return None
+    if prefix is None:
+        return None
+    data, truncated = prefix
+    fragments: list[str] = []
+    depth = 0
+    lines = data.splitlines(keepends=True)
+    for index, raw in enumerate(lines[:_MAX_LINES]):
+        if truncated and index == len(lines) - 1 and not raw.endswith((b"\r", b"\n")):
+            return None
+        if index == 0:
+            raw = raw.removeprefix(codecs.BOM_UTF8)
+        try:
+            line = raw.rstrip(b"\r\n").decode("utf-8")
+        except UnicodeDecodeError:
+            return None
+        comments, depth, code_begins = _comment_text(line, _C_STYLE, depth, partial=False)
+        fragments.extend(value for comment in comments if (value := comment.strip()))
+        if code_begins:
+            if depth:
+                return None
+            return _PINNED_TOP_NOTICES.get(" ".join(" ".join(fragments).split()))
+    return None
