@@ -1,0 +1,879 @@
+{
+  "format": "license3b-gnu-tracked-notices-v1",
+  "rows": [
+    {
+      "config": "AUK-V-Aethia",
+      "config_sha256": "ef590fa36a578f3ccb7107b9d9e9450e6227191e2b27b920d6154e191ebe8235",
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "scanned_utf8_files": 39,
+      "skipped": [
+        {
+          "path": "doc/peripherals/spi/wavedrom.png",
+          "reason": "not_utf8_text"
+        }
+      ],
+      "source_head": "3d54f827367b11d6d53fa45d998af3fdb5a11341",
+      "tracked_files": 40
+    },
+    {
+      "config": "SprintRV",
+      "config_sha256": "96597e96ae1e0d2167a168e31fcad7d3f61ed75b0591982725395c543f109faa",
+      "notice_hits": [
+        {
+          "line": 3,
+          "path": "examples/test/common/link.ld",
+          "text": "SPDX-License-Identifier: Apache-2.0 */"
+        },
+        {
+          "line": 3,
+          "path": "rtl/tb/bus.v",
+          "text": "// SPDX-License-Identifier: Apache-2.0"
+        },
+        {
+          "line": 3,
+          "path": "rtl/tb/console.v",
+          "text": "// SPDX-License-Identifier: Apache-2.0"
+        },
+        {
+          "line": 4,
+          "path": "rtl/tb/timer.v",
+          "text": "// SPDX-License-Identifier: Apache-2.0"
+        }
+      ],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "scanned_utf8_files": 121,
+      "skipped": [
+        {
+          "path": "docs/coremark_res.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/system_arch.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/system_arch.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/common/crt0.o",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/common/util.o",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/common/xprintf.o",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/coremark/core_list_join.o",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/coremark/core_main.bin",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/coremark/core_main.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/coremark/core_main.o",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/coremark/core_matrix.o",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/coremark/core_portme.o",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/coremark/core_state.o",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/coremark/core_util.o",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/helloworld/hello_test.bin",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/helloworld/hello_test.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/helloworld/hello_test.o",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/helloworld/helloworld.bin",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/helloworld/helloworld.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "examples/test/helloworld/helloworld.o",
+          "reason": "not_utf8_text"
+        }
+      ],
+      "source_head": "518ad91f2fbaf7106b4f46903d58bf87e78bf6c8",
+      "tracked_files": 141
+    },
+    {
+      "config": "arRISCado",
+      "config_sha256": "c905294e803a374a867c2d67d67e341350afcaf030144d3fa4765703aec68d23",
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "scanned_utf8_files": 181,
+      "skipped": [
+        {
+          "path": "codes/bin/CallFunc",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "codes/bin/DivFunc",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "codes/bin/EmptyFunc",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "codes/bin/InsertFunc",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "codes/bin/MultFunc",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "codes/bin/SubFunc",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "codes/bin/SumFunc",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/RISCVGreenCardv8-20151013.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/Tang_Nano_9K_3672_schematic.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/entrega-1/relatorio-entrega-1.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/entrega-1/slides-entrega-1.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/entrega-2/relatorio-entrega-2.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/entrega-2/slides-entrega-2.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/entrega-3/relatorio-entrega-3.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/entrega-3/slides-entrega-3.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/entrega-4/relatorio-entrega-4.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/entrega-4/slides-entrega-4-Parte2.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/entrega-4/slides-entrega-4-parte1.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "docs/riscv-spec-20191213.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "result.ods",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "result.txt",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestPWM",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsArith",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsArithNoDataHazard",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsAtomic",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsAtomic-2",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsBranches",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsBranchesNoDataHazard",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsCPU",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsCall",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsCallNoDataHazard",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsCompare",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsCompareNoDataHazard",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsDiv",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsJumpLink",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsLoadsStores",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsLoadsStoresNoDataHazard",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsLogical",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsLogicalNoDataHazard",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsMult",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsRV32IA",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsRV32IM",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsRegisters",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsSavedRegisters",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsShifts",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsShiftsNoDataHazard",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tests/bin/TestsTempRegisters",
+          "reason": "not_utf8_text"
+        }
+      ],
+      "source_head": "ae4999382f32e10ce5298437f4fd1b9c51facece",
+      "tracked_files": 228
+    },
+    {
+      "config": "nucleusrv",
+      "config_sha256": "ac7071d434dc47bcaaf22cbbe6903d3c490244db6329b6f2122c564915a8a96c",
+      "notice_hits": [
+        {
+          "line": 494,
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/ChangeLog.md",
+          "text": "- mseccfg     (when Cryptographic Extension 0.9.2 or later also selected)"
+        },
+        {
+          "line": 1276,
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/source/riscvCLIC.c",
+          "text": "// MEMORY-MAPPED CALLBACKS, CLIC VERSION 0.9 OR LATER"
+        },
+        {
+          "line": 1614,
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/source/riscvCLIC.c",
+          "text": "// Create CLIC memory-mapped block and data structures (version 0.9 or later)"
+        },
+        {
+          "line": 5909,
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/source/riscvDoc.c",
+          "text": "\"PMA attributes for later commands override those specified \""
+        },
+        {
+          "line": 6825,
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/source/riscvMorph.c",
+          "text": "// for version 0.50.1, first entry is always ra; for later versions, it is"
+        },
+        {
+          "line": 3147,
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/source/riscvParameters.c",
+          "text": "// H extension requires privileged version 1.12 or later (for mstatush)"
+        },
+        {
+          "line": 14,
+          "path": "src/main/resources/sram.v",
+          "text": "// SPDX-License-Identifier: Apache-2.0"
+        }
+      ],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "scanned_utf8_files": 2196,
+      "skipped": [
+        {
+          "path": "berkeley-hardfloat",
+          "reason": "non_regular_or_symlink"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/OVP_FP_LICENSE.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/doc/OVP_Model_Specific_Information_riscv_RV64GCB.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/doc/OVP_Model_Specific_Information_riscv_RV64GCK.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/doc/OVP_Model_Specific_Information_riscv_RV64GCV.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/doc/riscvOVPsimPlus_User_Guide.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/CoreMark/coremark.RISCV32.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/bitmanip/bdep.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/bitmanip/bext.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/bitmanip/clz.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/bitmanip/ctz.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/bitmanip/pcnt.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/dhrystone/dhrystone.RISCV32.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/dhrystone/dhrystone.RISCV64.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/fibonacci/fibonacci.RISCV32.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/fibonacci/fibonacci.RISCV64.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/linpack/linpack.RISCV32.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/vector/16.7.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/vector/6.4.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/vector/7.7.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/vector/conditional.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/vector/memcpy.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/vector/mixed-width-mask.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/vector/saxpy.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/examples/vector/vector-vector-add.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "imperas-riscv-tests/riscv-ovpsim-plus/riscvOVPsimPlus.jpg",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "riscof/riscv-arch-test",
+          "reason": "non_regular_or_symlink"
+        },
+        {
+          "path": "tools/tests/atomic_instructions/asm_test.elf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tools/tests/atomic_instructions/dmem.bin",
+          "reason": "binary"
+        },
+        {
+          "path": "tools/tests/atomic_instructions/imem.bin",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tools/tests/dv_tests/dv_output/asm_test/riscv_floating_point_arithmetic_test_0.bin",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tools/tests/median/median",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "tools/tests/median/median_test_status.png",
+          "reason": "not_utf8_text"
+        }
+      ],
+      "source_head": "ab5fa804685db76f20a565d15b6974e507060622",
+      "tracked_files": 2229
+    },
+    {
+      "config": "phoeniX",
+      "config_sha256": "ea5423f98968dfe4232a34ba3f892725c4e784d81bba564f2b72f670187d4c0a",
+      "notice_hits": [
+        {
+          "line": 21,
+          "path": "README.md",
+          "text": "This repository contains an open source RISC-V embedded core, including RTL, synthesis scripts, and assistant software, under the [GNU V3.0 license](https://en.wikipedia.org/wiki/GNU_General_Public_License) and is free to use. If you use th"
+        }
+      ],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "scanned_utf8_files": 161,
+      "skipped": [
+        {
+          "path": "Documents/Images/frame_mask_table.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/Images/phoeniX_Block_Diagram.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/Images/phoeniX_Block_Diagram_V03.PNG",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/Images/phoenix_full_logotype.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/Images/phoenix_full_logotype_bb.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/Images/phoenix_logo.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/Images/phoenix_logo_db.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/Images/phoenix_logo_wb.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/Images/phoenix_logotype.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/Images/phoenix_logotype_bb.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/Images/phoenix_logotype_bb_transparent.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/Images/phoenix_logotype_transparent.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/Images/phoenix_logotype_wb.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/RISCV_Original_Documents/RISCV_Reference_Card.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/RISCV_Original_Documents/riscv-privileged-20211203.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/RISCV_Original_Documents/riscv-spec-20191213.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "bytes": 4632849,
+          "path": "Documents/RISCV_Original_Documents/riscvcard.pdf",
+          "reason": "over_2mb"
+        },
+        {
+          "path": "Documents/phoeniX_Documentation/Modules.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/phoeniX_Documentation/Sotware.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/phoeniX_Documentation/Synthesis.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Documents/phoeniX_Documentation/phoeniX_Introduction.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Features/Branch_Prediction/2bit_Branch_Prediction.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "bytes": 3370316,
+          "path": "Synthesis/FreePDK45/layout_image/phoeniX_RV32IEM_layout_45nm.png",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 28359248,
+          "path": "Synthesis/FreePDK45/phoeniX_RV32IM.def",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 3548590,
+          "path": "Synthesis/OSU018/layout/phoeniX.cel",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 3009616,
+          "path": "Synthesis/OSU018/layout/phoeniX.def",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 10201122,
+          "path": "Synthesis/OSU018/layout/phoeniX.gds",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 10538574,
+          "path": "Synthesis/OSU018/layout/phoeniX.lef",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 2624596,
+          "path": "Synthesis/OSU018/layout/phoeniX.mag",
+          "reason": "over_2mb"
+        },
+        {
+          "path": "Synthesis/OSU018/layout_pictures/GDS.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "Synthesis/OSU018/layout_pictures/MAG.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "bytes": 13265677,
+          "path": "phoeniX.vcd",
+          "reason": "over_2mb"
+        }
+      ],
+      "source_head": "19bb1697d56cf5631294f248f13f634d40f37f26",
+      "tracked_files": 193
+    },
+    {
+      "config": "riscv-proc",
+      "config_sha256": "d5d9b3104c76da44bc3b7c8c2b6435a71b4f9c66376a0616462393e06f886df3",
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "scanned_utf8_files": 37,
+      "skipped": [
+        {
+          "path": "documentation/32 bit Processor Proposal.docx",
+          "reason": "not_utf8_text"
+        },
+        {
+          "bytes": 7303744,
+          "path": "documentation/Design of a 32 \u2013 bit RISC \u2013 V Core.pptx",
+          "reason": "over_2mb"
+        },
+        {
+          "path": "documentation/Report.pdf",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "images/Microarchitecture.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "images/RTL View.png",
+          "reason": "not_utf8_text"
+        },
+        {
+          "path": "images/critical path.png",
+          "reason": "not_utf8_text"
+        }
+      ],
+      "source_head": "a6bb3f68cb9072944d748c3113d94028b95ddaef",
+      "tracked_files": 43
+    },
+    {
+      "config": "riscv-processor",
+      "config_sha256": "c185321ab85c4e50b22425c08ff73733bb90032a30d8570cdcacb038b91c9cb1",
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "scanned_utf8_files": 44,
+      "skipped": [
+        {
+          "path": "riscv-tests",
+          "reason": "non_regular_or_symlink"
+        }
+      ],
+      "source_head": "1bce33736f11a235c5cf2428a9375c833bcb1bc4",
+      "tracked_files": 45
+    },
+    {
+      "config": "ritter-soc",
+      "config_sha256": "2c6b0dcac6162a4ed903f1b17e02fc49af662f77db8bc7ebe71b95727ada1e69",
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "scanned_utf8_files": 141,
+      "skipped": [
+        {
+          "path": "firmware/bootloader.bin",
+          "reason": "not_utf8_text"
+        }
+      ],
+      "source_head": "4b79541d72cd40c2a57d5a941e4b1016c26bc474",
+      "tracked_files": 142
+    },
+    {
+      "config": "Fuxi",
+      "config_sha256": "8b13303b8ca8aa3e93366c098ba9a312c722c4e7ff2e7de798bf48a484481d51",
+      "notice_hits": [
+        {
+          "line": 102,
+          "path": "README.md",
+          "text": "Copyright (C) 2020-2026 MaxXing. License GPLv3."
+        }
+      ],
+      "root_documents": [
+        {
+          "bytes": 35147,
+          "path": "LICENSE",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        }
+      ],
+      "scanned_utf8_files": 265,
+      "skipped": [
+        {
+          "bytes": 4741919,
+          "path": "soc/soc.srcs/sources_1/bd/soc/ip/soc_ila_0_0/soc_ila_0_0.xml",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 6698286,
+          "path": "soc/soc.srcs/sources_1/bd/soc/ip/soc_mig_7series_0_0/soc_mig_7series_0_0.xml",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 4746370,
+          "path": "soc/soc.srcs/sources_1/bd/soc/ip/soc_system_ila_0_0/bd_0/ip/ip_0/bd_4e6a_ila_lib_0.xml",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 6391139,
+          "path": "soc/soc.srcs/sources_1/bd/soc/ip/soc_system_ila_0_0/bd_0/ip/ip_1/bd_4e6a_g_inst_0.xml",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 2222875,
+          "path": "soc/soc.srcs/sources_1/bd/soc/ip/soc_system_ila_0_0/soc_system_ila_0_0.xml",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 2369648,
+          "path": "soc/soc.srcs/sources_1/bd/soc/ip/soc_xbar_0/soc_xbar_0.xml",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 2380270,
+          "path": "soc/soc.srcs/sources_1/bd/soc/ip/soc_xbar_1/soc_xbar_1.xml",
+          "reason": "over_2mb"
+        },
+        {
+          "bytes": 2356736,
+          "path": "soc/soc.srcs/sources_1/bd/soc/ip/soc_xbar_2/soc_xbar_2.xml",
+          "reason": "over_2mb"
+        }
+      ],
+      "source_head": "8ef5f637cf2e4e5fc78809188a52884c7471b7ba",
+      "tracked_files": 273
+    },
+    {
+      "config": "Stardusten_riscv",
+      "config_sha256": "528fd7f053cf3865b492624e3d0a53163075597d4f0f81698ad93bc29ddeb36d",
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35148,
+          "path": "LICENSE",
+          "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b"
+        }
+      ],
+      "scanned_utf8_files": 23,
+      "skipped": [],
+      "source_head": "b2c2582497f6c46e7d2c4b6fb0e3832385c0569d",
+      "tracked_files": 23
+    },
+    {
+      "config": "simple_riscv_cpu",
+      "config_sha256": "30c4dcf56ec1a75de0aa7fc4cd144ecda2d1090e18b8bdf98733d143eb725548",
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 7652,
+          "path": "LICENSE",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        }
+      ],
+      "scanned_utf8_files": 15,
+      "skipped": [
+        {
+          "path": "riscv-compliance",
+          "reason": "non_regular_or_symlink"
+        }
+      ],
+      "source_head": "23ea00be48f2d8848385988c99a310bc27f1f497",
+      "tracked_files": 16
+    }
+  ],
+  "size_limit": 2000000
+}
