@@ -122,6 +122,10 @@ _LOCAL_REFERENCES = {
         "rv12-license.md.gz", "46affa5896f09407e9c175d375da96ce4b7ca2c504a63a316087a3077eebd478"),
     "LicenseRef-Simodense-1.0": (
         "simodense-license.md.gz", "036205c5a52dfc32952f6db40c74972981879c1628f39379a471ba42086b48ea"),
+    "LicenseRef-Sodor-Regents-Terms": (
+        "sodor-regents-license.txt.gz", "60d5d1530a4b0336dd5e968ce06a84b587e3d0b99789892c1f13ab68485acd5f"),
+    "LicenseRef-BlackParrot-UW-Terms": (
+        "black-parrot-uw-license.txt.gz", "b0ace3b667b34d741066fbf836b7ddaaccf0240fe469a986e580163ea014e69b"),
 }
 _LOCAL_READMES = {
     "LicenseRef-RoaLogic-NonCommercial": (
@@ -348,14 +352,31 @@ def _document_ids(path: Path) -> list[str] | None:
 
 def _local_main_eligible(
     root: Path, identifier: str, scoped_paths: list[str], top_path: str | None,
-    sources: dict[str, Any],
+    sources: dict[str, Any], hdl_result: dict[str, Any] | None,
 ) -> bool:
     """Qualify the exact custom text for its pinned processor scope."""
-    expected = "LICENSE.txt" if identifier == "LicenseRef-VectorBlox-ORCA" else "LICENSE.md"
+    if identifier == "LicenseRef-VectorBlox-ORCA":
+        expected = "LICENSE.txt"
+    elif identifier in {"LicenseRef-Sodor-Regents-Terms", "LicenseRef-BlackParrot-UW-Terms"}:
+        expected = "LICENSE"
+    else:
+        expected = "LICENSE.md"
     if scoped_paths != [expected]:
         return False
     if identifier == "LicenseRef-VectorBlox-ORCA":
         return top_path == "ip/orca/hdl/orca.vhd"
+    if identifier == "LicenseRef-BlackParrot-UW-Terms":
+        return top_path == "bp_top/src/v/bp_unicore.sv"
+    if identifier == "LicenseRef-Sodor-Regents-Terms":
+        evidence = (hdl_result or {}).get("hdl_evidence", {})
+        original = sources.get("source_files") or []
+        return (hdl_result is not None and hdl_result.get("main_hdl") == "Scala (Chisel)"
+                and hdl_result.get("hdl_status") == "detected"
+                and evidence.get("method") == "original_source_framework"
+                and evidence.get("source_role") == "authored_original"
+                and evidence.get("top") == "Core" and len(original) in {17, 18, 20}
+                and all(isinstance(path, str) and path.startswith("src/")
+                        and ".." not in Path(path).parts for path in original))
     name, digest = _LOCAL_READMES[identifier]
     readme = root / "README.md"
     try:
@@ -673,7 +694,7 @@ def discover_licenses(
     elif not main and original_declaration and not scoped_paths:
         main, status, method = original_declaration["identifier"], "inferred", "consistent_original_source_spdx"
     elif not main and len(scoped) == 1 and scoped[0] in _LOCAL_REFERENCES:
-        if _local_main_eligible(root, scoped[0], scoped_paths, top_path, sources):
+        if _local_main_eligible(root, scoped[0], scoped_paths, top_path, sources, hdl_result):
             main, status, method = scoped[0], "inferred", "exact_local_license_document"
         else:
             status, method = "unrecognized", "unqualified_local_license_document"
