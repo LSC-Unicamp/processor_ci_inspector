@@ -1,8 +1,11 @@
 # Finite local LicenseRef definitions
 
-Date: 2026-12-11. `main_license` may contain one of the eleven local identifiers
-below when the exact complete project document and its processor applicability
-checks pass. These are **local references to the bundled text**, not entries
+Date: 2026-12-11. `main_license` may contain one of the eleven main-eligible
+local identifiers below when the exact complete project document and its
+processor applicability checks pass. Three further identifiers are
+**inventory-only**: they describe exact peer documents but cannot become a
+processor main while the same-tier relationship remains unresolved. These are
+**local references to the bundled text**, not entries
 on the SPDX License List and not assertions that the text is equivalent to a
 standard license. This follows the [SPDX LicenseRef form](https://spdx.github.io/spdx-spec/v3.0/annexes/SPDX-license-expressions/):
 an exporter making an SPDX document must carry the associated extracted text
@@ -23,6 +26,9 @@ custom-text path.
 | `LicenseRef-Minerva-Project-Text` | `src/license_local_reference/minerva-license.txt.gz`; `1228141371f2695eaa231af17002f5ca9a310b6b46a2bbf18684523d352d2e28` | Exact sole root `LICENSE.txt` and exact README SHA-256 `3f5cdf12d83ef57bcd0dbaada559bce102c21e2b62279862b75c913bdd022235`, which applies that document to Minerva. The generated `minerva_cpu` job must have 23 distinct authored Python sources under `minerva/`, one `minerva_cpu.v` simulation output, and detected Python (Amaranth) framework evidence. The document includes a contribution and “otherwise noted” paragraph beyond its two redistribution conditions, so this ID preserves its actual terms without asserting BSD-2-Clause text equivalence. |
 | `LicenseRef-Ridecore-Combined-Text` | `src/license_local_reference/ridecore-license.txt.gz`; `dc46ff253f0314ab6159675814356a350c6dba4fd96da2793bd0df661e9f4fa3` | Exact sole root `LICENSE` for the uniquely resolved `src/fpga/pipeline.v` processor top among 39 configured Verilog sources under `src/fpga/`. The document has an author-based three-condition grant followed by a distinct Regents grant and disclaimer. The local ID names those complete bytes without equating them to BSD-3-Clause or imposing an `AND`/`OR` interpretation. |
 | `LicenseRef-MRiscv-Component-Combined-Text` | `src/license_local_reference/mriscvcore-license.txt.gz`; `2067f0e0da8ff4f124a9b7709587ccadaae5236ffccb2fb099178cd5c9f38a16` | Exact sole nearer `mriscvcore/LICENSE` for the uniquely resolved `mriscvcore/mriscvcore.v` top among nine configured component Verilog sources. The component file combines an MIT grant with Regents clauses, so it is kept as one exact local text rather than labeled MIT. The different root `LICENSE` remains repository evidence. The pinned `IRQ.v` comment-byte decoder permits top discovery only for SHA-256 `94971fe6628aa5e8ff6f8ad7894deee35f837ac768f9978ff5cc47ed3007d136`. |
+| `LicenseRef-Rocket-Berkeley-Text` | `src/license_local_reference/rocket-berkeley-terms.txt.gz`; `54349a017a8a0876fcc5ef281fc37aedbf5a008158395eaad0f589ade7f019cc` | Inventory-only exact `rocket-chip/LICENSE.Berkeley`. Its Regents disclaimer/maintenance terms differ from standard BSD-3-Clause. The selected Rocket source points to this and `LICENSE.SiFive`, with a separate JTAG document; no main expression is elected. |
+| `LicenseRef-Rocket-Jtag-Text` | `src/license_local_reference/rocket-jtag-terms.txt.gz`; `8d0cdcf66ae00aefe3b2f4d48798bca923651cb1ad297ff007b16cfab122ec00` | Inventory-only exact `rocket-chip/LICENSE.jtag` for a distinct component; it is not a processor-main attribution. |
+| `LicenseRef-Rift-Anti996-Draft-Text` | `src/license_local_reference/rift-anti996-draft.txt.gz`; `678f1db8ad3b1eaa3bfd78bbaff27c4245aaa7f52e49828821e98f61a56f262e` | Inventory-only exact `Rift2Core/LICENSE.NPL`, titled Anti 996 License Version 1.0 (Draft). It is a peer of root `LICENSE.Apache`; the README badges do not establish a unique main or the audit's `AND` expression. |
 
 The full source document bytes are bundled as deterministic gzip files under `src/license_local_reference/`; `gzip -dc` reconstructs the exact source text, including its original whitespace.
 The detector verifies each packaged SHA and exact checkout bytes before

@@ -53,7 +53,7 @@ RV32i-Verilog,RV32i-Verilog,99ec0f905897598863f064d414363952807314c6,N/A,no_lice
 RVCoreP,RVCoreP,ad909ffde741a2e757f43e0428c26c589569f442,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,true
 ReonV,ReonV,c529828eae1b134a5f8d462a8c73644e5e63eaef,GPL-3.0,supported,GPL-2.0-or-later,detected,GPLv3,selected_pinned_top_gpl2_or_later_disagrees_with_audit,false
 Ridecore,Ridecore,200c6a663e01cb2231004bb2543e7ce8b1c92cca,BSD-3-Clause,supported,LicenseRef-Ridecore-Combined-Text,inferred,Custom License,selected_exact_combined_text_disagrees_with_audit,true
-Rift2Core,Rift2Core,64b660fb70e0cab491049bdeea87c27936dcbf1e,Apache-2.0 AND LicenseRef-Anti-996-1.0,supported,,ambiguous,Apache 2.0 | Custom License | BSD 3-Clause,same_tier_mixed_scoped_documents,false
+Rift2Core,Rift2Core,64b660fb70e0cab491049bdeea87c27936dcbf1e,Apache-2.0 AND LicenseRef-Anti-996-1.0,supported,,ambiguous,Apache 2.0 | Custom License | BSD 3-Clause,exact_peer_documents_main_unresolved,false
 RiftCore,RiftCore,a9b93c5178272982d7f42eea4aefc2f0c2398048,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License,reviewed_reference_agreement,true
 Risco-5,Risco-5,12a570c7124f5f78f2c9513248f8e6bd85137068,CERN-OHL-P-2.0,supported,LicenseRef-Risco-Project-CERN-Text,inferred,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT,selected_project_role_text_disagrees_with_audit,true
 Rudi-RV32I,Rudi-RV32I,f3d8bedecdb28088d5455285d8c296c55826deed,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
@@ -152,7 +152,7 @@ pulpino,pulpino,6631c49ba38a9258da44d6b120d902f7b81f9233,SHL-0.51,supported,SHL-
 riscado-v,riscado-v,f107af716a4e3f49b640a63fb56195dce562a9e8,BSD-3-Clause,supported,BSD-3-Clause,inferred,BSD 3-Clause,agreement_reviewed_exact_document,true
 riscv,riscv,7ae6f803e30f78c6ea3121e73c3adf50ff912730,BSD-3-Clause,supported,LicenseRef-Ultraembedded-Unfilled-Text,inferred,BSD 3-Clause,selected_unfilled_text_disagrees_with_audit,true
 riscv-atom,riscv-atom,8596cc01c497ae10f303031f5c359c594df80db3,MIT,supported,MIT,inferred,MIT | Apache 2.0,agreement_reviewed_exact_document,true
-riscv-boom,riscv-boom,58ef2720eae13be26b3008c02b5a74ce29c61c44,BSD-3-Clause AND Apache-2.0,supported,,unrecognized,Custom License | Apache 2.0,document_raw_other_or_ambiguous,false
+riscv-boom,riscv-boom,58ef2720eae13be26b3008c02b5a74ce29c61c44,BSD-3-Clause AND Apache-2.0,supported,,ambiguous,Custom License | Apache 2.0,exact_peer_documents_main_unresolved,false
 riscv-core,riscv-core,b255c567dd5f242a3edad7746a7c20c5820510c2,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
 riscv-hls,riscv-hls,c2d40eb8ff6899b70f81cbb67690039c932a2c42,EPL-2.0,supported,EPL-2.0,inferred,Eclipse Public License,agreement_reviewed_exact_document,false
 riscv-invicta,riscv-invicta,c978f2ec416b7ecce07af461dd7a2cd311aec9f4,BSD-2-Clause,supported,BSD-2-Clause,inferred,Custom License,agreement_reviewed_exact_document,true
@@ -170,7 +170,7 @@ riscv_pipeline,riscv_pipeline,f511e8751506fe2766a52e5ae14de06c62906fa5,MIT,suppo
 riscv_vhdl,riscv_vhdl,7f3e3a366726443c40ba19f0459451683988d48e,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,false
 riskow,riskow,6f3d9dc02185e17dcb20f515687386c7c724cad8,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,false
 ritter-soc,ritter-soc,4b79541d72cd40c2a57d5a941e4b1016c26bc474,GPL-3.0,supported,,unrecognized,GPLv3,reference_election_unresolved,false
-rocket-chip,rocket-chip,ece7b9ad544b07df39cd13b6fd7236562a26355d,BSD-3-Clause AND Apache-2.0,supported,,unrecognized,Custom License | Apache 2.0 | BSD 3-Clause,document_raw_other_or_ambiguous,false
+rocket-chip,rocket-chip,ece7b9ad544b07df39cd13b6fd7236562a26355d,BSD-3-Clause AND Apache-2.0,supported,,ambiguous,Custom License | Apache 2.0 | BSD 3-Clause,exact_peer_documents_main_unresolved,false
 rsd,rsd,7b65f6ba0bce58d4d859082660123b7100aae975,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,false
 rv3n,rv3n,530ad45d17eeb1c4acbdc95188e35500d131813e,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
 rvx,rvx,38bdee0ef8da0b606b7024f85934898e99963756,MIT,supported,MIT,detected,MIT,reviewed_reference_agreement,true

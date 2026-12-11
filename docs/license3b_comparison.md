@@ -490,3 +490,14 @@ separate evidence. Raw agreement is **130/173**, with **43** differences:
 17 unresolved mains and 26 selected source-backed audit disagreements.
 `docs/license3b_remaining_17_review.md` records the present unresolved set.
 No full collection or simulator was rerun.
+
+## Exact peer-document inventory for three unresolved jobs
+
+`docs/license3b_peer_documents_review.md` pins the complete riscv-boom BSD
+and shared SiFive Apache texts as exact standard variants, plus three
+inventory-only custom texts for Rocket Berkeley/JTAG and Rift's Anti 996
+draft. The three-key result in `docs/license3b_peer_documents_targeted.json`
+retains ambiguous mains while preserving more source-backed
+`other_licenses` evidence. Raw agreement remains **130/173** with **43**
+differences (17 unresolved mains and 26 selected audit disagreements). No
+compound `AND` expression, full collection or simulator run was added.

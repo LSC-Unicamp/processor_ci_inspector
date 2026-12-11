@@ -1,0 +1,149 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 3,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "4c19e282b295cf1388e3b6cce5d7479a54bc4724",
+  "new_status_counts": {
+    "ambiguous": 3
+  },
+  "rows": [
+    {
+      "config": "riscv-boom",
+      "config_sha256": "9ac7243921b85b54992b779d1f42728a07519106dfee16d52847bdf01be9c43e",
+      "folder": "riscv-boom",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "conflicting_scoped_documents",
+      "new_other": [
+        "Apache-2.0",
+        "BSD-3-Clause"
+      ],
+      "new_paths": [
+        "LICENSE",
+        "LICENSE.SiFive"
+      ],
+      "new_seconds": 0.20449,
+      "new_status": "ambiguous",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.005359,
+      "old_types": [
+        "Custom License",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 58,
+        "rtl_count": 392,
+        "rtl_field": "files",
+        "top": "BoomTile"
+      },
+      "reference": "BSD-3-Clause AND Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "58ef2720eae13be26b3008c02b5a74ce29c61c44",
+      "tracked_dirty": false
+    },
+    {
+      "config": "rocket-chip",
+      "config_sha256": "06a398706b9904ea7ad9ac21131cb12545f61da2a6e1cb6f5aa4f372e7799190",
+      "folder": "rocket-chip",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "conflicting_scoped_documents",
+      "new_other": [
+        "Apache-2.0",
+        "LicenseRef-Rocket-Berkeley-Text",
+        "LicenseRef-Rocket-Jtag-Text"
+      ],
+      "new_paths": [
+        "LICENSE.Berkeley",
+        "LICENSE.SiFive",
+        "LICENSE.jtag"
+      ],
+      "new_seconds": 0.463004,
+      "new_status": "ambiguous",
+      "new_unrecognized": [
+        "dependencies/chisel/LICENSE",
+        "dependencies/hardfloat/LICENSE",
+        "dependencies/hardfloat/berkeley-softfloat-3/COPYING.txt",
+        "dependencies/hardfloat/berkeley-testfloat-3/COPYING.txt",
+        "scripts/copyright-file"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.013065,
+      "old_types": [
+        "Custom License",
+        "Apache 2.0",
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 322,
+        "rtl_count": 72,
+        "rtl_field": "files",
+        "top": "RocketTile"
+      },
+      "reference": "BSD-3-Clause AND Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "ece7b9ad544b07df39cd13b6fd7236562a26355d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Rift2Core",
+      "config_sha256": "35f6adb2ba4282e0779f852202649b69b0bf6ab243fe0934fb20644d05c95ce4",
+      "folder": "Rift2Core",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "conflicting_scoped_documents",
+      "new_other": [
+        "Apache-2.0",
+        "LicenseRef-Rift-Anti996-Draft-Text",
+        "LicenseRef-Rocket-Berkeley-Text",
+        "LicenseRef-Rocket-Jtag-Text"
+      ],
+      "new_paths": [
+        "LICENSE.Apache",
+        "LICENSE.NPL"
+      ],
+      "new_seconds": 0.130968,
+      "new_status": "ambiguous",
+      "new_unrecognized": [
+        "dependencies/constellation/LICENSE",
+        "dependencies/constellation/src/main/resources/csrc/netrace/LICENSE",
+        "dependencies/inclusivecache/LICENSE",
+        "dependencies/rocket-chip/hardfloat/LICENSE",
+        "dependencies/rocket-chip/hardfloat/berkeley-softfloat-3/COPYING.txt",
+        "dependencies/rocket-chip/hardfloat/berkeley-testfloat-3/COPYING.txt",
+        "dependencies/rocket-chip/scripts/copyright-file",
+        "dependencies/rocket-chip/torture/env/LICENSE",
+        "tb/compile/coremark/LICENSE",
+        "tb/compile/riscv-tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.030173,
+      "old_types": [
+        "Apache 2.0",
+        "Custom License",
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 4,
+        "rtl_count": 299,
+        "rtl_field": "files",
+        "top": "Rift2Core"
+      },
+      "reference": "Apache-2.0 AND LicenseRef-Anti-996-1.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "64b660fb70e0cab491049bdeea87c27936dcbf1e",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.89778
+}
