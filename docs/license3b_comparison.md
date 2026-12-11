@@ -373,3 +373,16 @@ comparison is **128/173** audit-reference agreements and **45** differences
 Nax's generated Verilog remains absent and its MIT selection is an authored
 source inference, not a generated-output declaration. The one-time 202-row
 collection was not repeated.
+
+## Sixth review of the remaining 45
+
+`docs/license3b_45_followup_review.md` checks all 45 rows against pinned
+source and scope evidence. Four Sodor configurations and Black Parrot now
+select exact local references for their changed operative terms; Sargantana
+selects its explicit top-source expression after SystemVerilog header
+recognition. The six-key-only result is
+`docs/license3b_45_followup_targeted.json`; 369 focused License and HDL
+discovery tests passed. These six selections disagree with the audit labels,
+so merged reference agreement remains **128/173**, with **45** explained
+differences: 37 unresolved mains and eight selected audit disagreements. The
+accepted LICENSE-3B gate and original collection remain unchanged.

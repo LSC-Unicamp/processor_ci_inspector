@@ -1,0 +1,244 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 6,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "ed27dfaf6e83b540094d8c4ccbd822c14f3b1c0c",
+  "new_status_counts": {
+    "detected": 1,
+    "inferred": 5
+  },
+  "rows": [
+    {
+      "config": "sodor_1stage",
+      "config_sha256": "b83c88be7c591809131f1cbcdd774df49d88df4044155299c067201521ddc5fd",
+      "folder": "Sodor",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Sodor-Regents-Terms",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.087067,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "riscv-isa-sim/LICENSE",
+        "riscv-tests/LICENSE",
+        "riscv-tests/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.007357,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 17,
+        "rtl_count": 2,
+        "rtl_field": "sim_files",
+        "top": "Core"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "e5638c39e5750ea98527547fbc3f9d269c451f3a",
+      "tracked_dirty": false
+    },
+    {
+      "config": "sodor_2stage",
+      "config_sha256": "566bf178a4bd502fb39c3e72f52fde7f3e9d2382a1da44bcae511f3f5cca2ab2",
+      "folder": "Sodor",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Sodor-Regents-Terms",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.046744,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "riscv-isa-sim/LICENSE",
+        "riscv-tests/LICENSE",
+        "riscv-tests/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004672,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 17,
+        "rtl_count": 2,
+        "rtl_field": "sim_files",
+        "top": "Core"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "e5638c39e5750ea98527547fbc3f9d269c451f3a",
+      "tracked_dirty": false
+    },
+    {
+      "config": "sodor_3stage",
+      "config_sha256": "0572b533e8d49788d7060b9007c3e1dce6119045e3be3bf1ab256277054f0c84",
+      "folder": "Sodor",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Sodor-Regents-Terms",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.054083,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "riscv-isa-sim/LICENSE",
+        "riscv-tests/LICENSE",
+        "riscv-tests/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004828,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 20,
+        "rtl_count": 2,
+        "rtl_field": "sim_files",
+        "top": "Core"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "e5638c39e5750ea98527547fbc3f9d269c451f3a",
+      "tracked_dirty": false
+    },
+    {
+      "config": "sodor_5stage",
+      "config_sha256": "a1707a33a1b6dc0aa4e78055b2dc1144e17e849424630f3c1ed038d4d55b7116",
+      "folder": "Sodor",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Sodor-Regents-Terms",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.049933,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "riscv-isa-sim/LICENSE",
+        "riscv-tests/LICENSE",
+        "riscv-tests/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004656,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 18,
+        "rtl_count": 2,
+        "rtl_field": "sim_files",
+        "top": "Core"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "e5638c39e5750ea98527547fbc3f9d269c451f3a",
+      "tracked_dirty": false
+    },
+    {
+      "config": "black-parrot",
+      "config_sha256": "e0b033127c4bdf017c5e531a893a6993cb6cffd930bca27af476e4385878027b",
+      "folder": "black-parrot",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-BlackParrot-UW-Terms",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.469128,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "external/HardFloat/COPYING.txt",
+        "external/basejump_stl/LICENSE",
+        "external/basejump_stl/imports/DRAMSim3/LICENSE",
+        "external/basejump_stl/imports/DRAMSim3/ext/SuperLU_MT_3.1/License.txt",
+        "external/basejump_stl/imports/DRAMSim3/ext/fmt/LICENSE.rst",
+        "external/basejump_stl/imports/ramulator/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.012841,
+      "old_types": [
+        "BSD 3-Clause",
+        "Solderpad",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 285,
+        "rtl_field": "files",
+        "top": "bp_unicore"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "c1ebfca3aa3c485004f83e2ee038b2bf68a08060",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Sargantana",
+      "config_sha256": "677c46d0e56681489a188181856daae294be378c5b02dffb66fdd6b954954582",
+      "folder": "Sargantana",
+      "hdl_status": "detected",
+      "new_main": "Apache-2.0 WITH SHL-2.1",
+      "new_method": "top_source_spdx",
+      "new_other": [
+        "Apache-2.0",
+        "SHL-0.51"
+      ],
+      "new_paths": [
+        "rtl/top_drac.sv"
+      ],
+      "new_seconds": 0.519087,
+      "new_status": "detected",
+      "new_unrecognized": [
+        "LICENSE",
+        "rtl/csr/LICENSE",
+        "rtl/mmu/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.021248,
+      "old_types": [
+        "Solderpad",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 151,
+        "rtl_field": "files",
+        "top": "top_drac"
+      },
+      "reference": "SHL-2.1",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "403975c8a3c64c8eb369021a1ac2a374e5df441b",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 1.345765
+}
