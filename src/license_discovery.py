@@ -134,6 +134,10 @@ _LOCAL_REFERENCES = {
         "risco-cern-project-license.txt.gz", "548ac8343222ee991a06eeabfee0a1010a9bb229343c061819a319f98743090f"),
     "LicenseRef-Minerva-Project-Text": (
         "minerva-license.txt.gz", "1228141371f2695eaa231af17002f5ca9a310b6b46a2bbf18684523d352d2e28"),
+    "LicenseRef-Ridecore-Combined-Text": (
+        "ridecore-license.txt.gz", "dc46ff253f0314ab6159675814356a350c6dba4fd96da2793bd0df661e9f4fa3"),
+    "LicenseRef-MRiscv-Component-Combined-Text": (
+        "mriscvcore-license.txt.gz", "2067f0e0da8ff4f124a9b7709587ccadaae5236ffccb2fb099178cd5c9f38a16"),
 }
 _RISCO_CC_SHA = "0eb022222f7a20fabfcb24943180ba034f9ae66ac59fb0699d97f6703e049a8e"
 _RISCO_ROLE_PROFILES = (
@@ -387,12 +391,15 @@ def _local_main_eligible(
     if identifier == "LicenseRef-VectorBlox-ORCA":
         expected = "LICENSE.txt"
     elif identifier in {"LicenseRef-Sodor-Regents-Terms", "LicenseRef-BlackParrot-UW-Terms",
-                        "LicenseRef-Ultraembedded-Unfilled-Text"}:
+                        "LicenseRef-Ultraembedded-Unfilled-Text",
+                        "LicenseRef-Ridecore-Combined-Text"}:
         expected = "LICENSE"
     elif identifier == "LicenseRef-FemtoRV-Component-Text":
         expected = "FemtoRV/LICENSE.md"
     elif identifier == "LicenseRef-Minerva-Project-Text":
         expected = "LICENSE.txt"
+    elif identifier == "LicenseRef-MRiscv-Component-Combined-Text":
+        expected = "mriscvcore/LICENSE"
     else:
         expected = "LICENSE.md"
     if scoped_paths != [expected]:
@@ -439,6 +446,34 @@ def _local_main_eligible(
                         and path.endswith(".v") and ".." not in Path(path).parts
                         for path in configured)
                 and top_path in configured)
+    if identifier == "LicenseRef-Ridecore-Combined-Text":
+        evidence = (hdl_result or {}).get("hdl_evidence", {})
+        configured = sources.get("rtl_files") or []
+        return (top_path == "src/fpga/pipeline.v"
+                and hdl_result is not None and hdl_result.get("main_hdl") == "Verilog"
+                and hdl_result.get("hdl_status") == "detected"
+                and evidence.get("method") == "top_declaration"
+                and evidence.get("source_role") == "simulation_direct_rtl"
+                and not sources.get("source_files") and isinstance(configured, list)
+                and len(configured) == 39
+                and all(isinstance(path, str) and path.startswith("src/fpga/")
+                        and path.endswith(".v") and ".." not in Path(path).parts
+                        for path in configured)
+                and len(set(configured)) == 39 and top_path in configured)
+    if identifier == "LicenseRef-MRiscv-Component-Combined-Text":
+        evidence = (hdl_result or {}).get("hdl_evidence", {})
+        configured = sources.get("rtl_files") or []
+        return (top_path == "mriscvcore/mriscvcore.v"
+                and hdl_result is not None and hdl_result.get("main_hdl") == "Verilog"
+                and hdl_result.get("hdl_status") == "detected"
+                and evidence.get("method") == "top_declaration"
+                and evidence.get("source_role") == "simulation_direct_rtl"
+                and not sources.get("source_files") and isinstance(configured, list)
+                and len(configured) == 9
+                and all(isinstance(path, str) and path.startswith("mriscvcore/")
+                        and path.endswith(".v") and ".." not in Path(path).parts
+                        for path in configured)
+                and len(set(configured)) == 9 and top_path in configured)
     name, digest = _LOCAL_READMES[identifier]
     readme = root / "README.md"
     try:

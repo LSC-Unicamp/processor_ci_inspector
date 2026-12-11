@@ -36,6 +36,8 @@ _PINNED_COMMENT_DECODINGS = {
         {"f350b38e89f974a750117769009d5409d1fefd7f304f6369256e262adbfea937"}, b"//"),
     "src/core/pipeline/scr1_pipe_hdu.sv": (
         {"a351ff7e50b9cf2d42887338ff779fcc044d28b5062ce9ba9c70ddf4f2d0b5e6"}, b"//"),
+    "mriscvcore/IRQ/IRQ.v": (
+        {"94971fe6628aa5e8ff6f8ad7894deee35f837ac768f9978ff5cc47ed3007d136"}, b"//"),
 }
 
 
