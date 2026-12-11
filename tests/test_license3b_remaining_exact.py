@@ -14,12 +14,14 @@ REFERENCES = Path(__file__).resolve().parents[1] / "src" / "license_text_referen
 CASES = (
     ("isc-kianv.txt", "011a25f63fc0f022ee38d374c9fb42c9c2a4b8e5af72f1b1db760d5428557edd", "ISC", "for any\npurpose with or without fee", "only for noncommercial use"),
     ("isc-kianv-component.txt", "63c4cfb3a73aa3c8701e1689a58f75f702441759addc5820bee446ed56996ddf", "ISC", "for any\npurpose with or without fee", "only for noncommercial use"),
+    ("isc-rudolv.txt", "0506ba997b7ccd99da3906884b441fa4f34517a262ec97746b668c9f9364f14f", "ISC", "for any\npurpose with or without fee", "only for noncommercial use"),
     ("isc-nerv.txt", "65a1427ddfbf2b2f7178d6b2f6c03baf45b74a3e47f177bff98f09acced02bf5", "ISC", "for any\npurpose with or without fee", "only for noncommercial use"),
     ("isc-yarvi.txt", "dc05e984faaca69cf63c1b58e280031782c2503cc0497f6f20d6d6a5e58f2a69", "ISC", "for any\npurpose with or without fee", "only for noncommercial use"),
     ("bsd3-riscv-mini.txt", "1f00c0e1886b11ffb7f49d30243b97a9af91bea9785ec6a8f4c7c3e62380568c", "BSD-3-Clause", "with or without\nmodification", "only without modification"),
     ("mr1-unlicense.txt", "88d9b4eb60579c191ec391ca04c16130572d7eedc4a86daa58bf28c6e14c9bcd", "Unlicense", "for any purpose, commercial or non-commercial", "only for noncommercial purposes"),
     ("mit-risc-v-pipelined-processor.txt", "a4acc3ee52bb65a3bb5839547b8fde41e26c3f72f4e870df6fc61a79633b6712", "MIT", "without restriction", "only for noncommercial use"),
     ("bsd3-darkriscv.txt", "3c44e0a14c097e8713e0796234c11bef79bd64a9dfc576c1eaf4a13c93638028", "BSD-3-Clause", "with or without\nmodification", "only without modification"),
+    ("riscv-hls-epl-2.0.txt", "8c349f80764d0648e645f41ef23772a70c995a0924b5235f735f4a3d09df127c", "EPL-2.0", "Program may be made available", "Program may not be made available"),
 )
 
 
@@ -90,3 +92,15 @@ def test_nutshell_complete_mulan_text_and_project_notice(tmp_path):
         document.write_text(text.replace(old, new, 1), encoding="utf-8")
         assert _document_ids(document) == []
         assert discover_licenses(tmp_path, None)["main_license"] is None
+
+
+def test_riscv_hls_epl_differs_from_spdx_only_in_quote_and_dash_glyphs():
+    canonical = (REFERENCES / "spdx-EPL-2.0.txt").read_bytes()
+    assert sha256(canonical).hexdigest() == (
+        "61616a4066701bc7888ad910de1633dbc55eb4d4d30d930feef55afb9492e33c"
+    )
+    source = (REFERENCES / "riscv-hls-epl-2.0.txt").read_text(encoding="utf-8")
+    punctuation = str.maketrans({"“": '"', "”": '"', "‘": '"', "’": '"', "–": "-"})
+    assert " ".join(canonical.decode("utf-8").translate(punctuation).split()) == " ".join(source.split())
+    assert "Simply including a copy of this Agreement" in source
+    assert "is not sufficient to license the Source Code under Secondary Licenses" in source
