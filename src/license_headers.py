@@ -17,6 +17,15 @@ _MAX_BYTES = 16 * 1024
 _MAX_LINES = 100
 _MARKER = re.compile(r"^SPDX-License-Identifier[ \t]*:", re.I | re.ASCII)
 _spdx_licensing = cache(get_spdx_licensing)
+_APACHE_NOTICE = " ".join("""Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+http://www.apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.""".split())
 
 
 @dataclass(frozen=True)
@@ -187,3 +196,52 @@ def read_source_header(root: Path, path: str, language_override: str | None = No
         return SourceHeader(read_error="not_regular_file")
     data, truncated = prefix
     return _scan_prefix(data, syntax, byte_limit=truncated)
+
+
+def read_apache_notice(root: Path, path: str, language_override: str | None = None) -> bool:
+    """Recognize only the complete ASF boilerplate in a leading C-style header.
+
+    This is a declaration on one selected source, not a full license-document
+    match. Copyright owner metadata may vary; every notice clause must match.
+    """
+    language = language_override.lower() if language_override else _SUFFIXES.get(Path(path).suffix.lower())
+    if _LANGUAGES.get(language) is not _C_STYLE:
+        return False
+    try:
+        root = root.resolve(strict=True)
+        resolved = (root / path).resolve()
+        if not resolved.is_relative_to(root):
+            return False
+        prefix = _read_prefix(root, resolved.relative_to(root))
+    except (OSError, RuntimeError, ValueError):
+        return False
+    if prefix is None:
+        return False
+    data, truncated = prefix
+    fragments: list[str] = []
+    copyright_count = 0
+    depth = 0
+    code_seen = False
+    for index, raw in enumerate(data.splitlines(keepends=True)[:_MAX_LINES]):
+        partial = truncated and not raw.endswith((b"\r", b"\n"))
+        if partial:
+            return False
+        if index == 0:
+            raw = raw.removeprefix(codecs.BOM_UTF8)
+        try:
+            line = raw.rstrip(b"\r\n").decode("utf-8")
+        except UnicodeDecodeError:
+            return False
+        comments, depth, code_begins = _comment_text(line, _C_STYLE, depth, partial=False)
+        for comment in comments:
+            value = comment.strip()
+            if not value or set(value) <= {"/", "*", "-"}:
+                continue
+            if value.lower().startswith("copyright "):
+                copyright_count += 1
+            else:
+                fragments.append(value)
+        if code_begins:
+            code_seen = True
+            break
+    return code_seen and copyright_count == 1 and " ".join(" ".join(fragments).split()) == _APACHE_NOTICE

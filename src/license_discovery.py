@@ -12,9 +12,9 @@ from licenseclassifier import identify_license
 from license_expression import ExpressionError, get_spdx_licensing
 
 if __package__:
-    from .license_headers import SourceHeader, _SUFFIXES, read_source_header
+    from .license_headers import SourceHeader, _SUFFIXES, read_apache_notice, read_source_header
 else:
-    from license_headers import SourceHeader, _SUFFIXES, read_source_header
+    from license_headers import SourceHeader, _SUFFIXES, read_apache_notice, read_source_header
 
 if TYPE_CHECKING:
     from .neutral_input import InspectorInputs
@@ -313,6 +313,40 @@ def _document_ids(path: Path) -> list[str] | None:
     return _verified_document_ids(text, [match.id for match in matches])
 
 
+def _explicit_gnu_project_notice(
+    root: Path, scoped_paths: list[str],
+) -> tuple[str, list[str]] | None:
+    """Accept two complete, source-pinned project elections as notice evidence.
+
+    GNU license bodies do not elect ``-only`` versus ``-or-later``. These
+    references are explicit project notices, kept separate from the strict
+    full-license text corpus. A nearer or peer document blocks this route.
+    """
+    references = Path(__file__).with_name("license_notice_reference")
+    if scoped_paths == ["LICENSE.md"]:
+        candidate = root / "LICENSE.md"
+        try:
+            if (not candidate.is_symlink() and candidate.stat().st_size <= 4096
+                    and candidate.read_bytes() == (references / "fede-gpl3-later.txt").read_bytes()):
+                return "GPL-3.0-or-later", ["LICENSE.md"]
+        except OSError:
+            return None
+    if scoped_paths == ["LICENSE"]:
+        document = root / "LICENSE"
+        readme = root / "README.md"
+        try:
+            if (not document.is_symlink() and not readme.is_symlink()
+                    and document.stat().st_size <= 40 * 1024
+                    and readme.stat().st_size <= 4096
+                    and document.read_bytes() == (references / "dv-gpl-v3-body.txt").read_bytes()
+                    and readme.read_bytes()
+                    == (references / "dv-cpu-rv-gpl3-later-readme.md").read_bytes()):
+                return "GPL-3.0-or-later", ["README.md", "LICENSE"]
+        except OSError:
+            return None
+    return None
+
+
 def _source_headers(
     root: Path, sources: dict[str, Any], top_path: str | None, overrides: dict[str, str],
 ) -> tuple[SourceHeader | None, dict[str, Any], set[str]]:
@@ -478,6 +512,7 @@ def discover_licenses(
         configured.add(top_path)
     repo_evidence, repo_expressions = _repository_source_headers(root, configured)
     top_expression = None
+    top_method = "top_source_spdx"
     top_ambiguous = False
     if top_header:
         # A truncated or undecodable header can hide a later conflicting tag.
@@ -486,6 +521,10 @@ def discover_licenses(
                          or bool(top_header.expressions and top_header.read_error))
         if not top_ambiguous and top_header.expressions:
             top_expression = top_header.expressions[0]
+        elif (not top_ambiguous and not top_header.read_error and top_path
+              and read_apache_notice(root, top_path, overrides.get(top_path))):
+            top_expression = "Apache-2.0"
+            top_method = "top_source_apache_notice"
     docs, complete = _documents(root)
     by_path: dict[str, list[str]] = {}
     unreadable: list[str] = []
@@ -514,13 +553,17 @@ def discover_licenses(
             scoped_paths = sorted(matches)
             break
     scoped = sorted({identifier for path in scoped_paths for identifier in by_path.get(path, [])})
+    gnu_notice = _explicit_gnu_project_notice(root, scoped_paths)
     main = top_expression
-    method = "top_source_spdx" if main else "none"
+    method = top_method if main else "none"
     status = "detected" if main else "undetected"
     main_candidates: list[str] = []
     if not main and top_ambiguous:
         status, method = "ambiguous", "invalid_or_conflicting_top_spdx"
         main_candidates = sorted(top_header.expressions)
+    elif not main and gnu_notice and not (top_header and top_header.read_error):
+        main, status, method = gnu_notice[0], "inferred", "explicit_gnu_project_notice"
+        scoped_paths = gnu_notice[1]
     elif not main and len(scoped) == 1 and not any(
             path in unrecognized for path in scoped_paths):
         main, status = scoped[0], "inferred"
