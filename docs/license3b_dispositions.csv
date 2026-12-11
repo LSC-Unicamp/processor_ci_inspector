@@ -95,7 +95,7 @@ cv32e40p,cv32e40p,e1891cd1f76082420c9035d82be55a7c7d6a80db,SHL-0.51,supported,SH
 cv32e40s,cv32e40s,9d9cae78b01a11458953133d1173c61933a2ba86,SHL-0.51,supported,SHL-0.51,inferred,Solderpad,reviewed_reference_agreement,true
 cv32e40x,cv32e40x,d952cd63bc1b4eb58cd893c28ef8283c781e345e,SHL-0.51,supported,SHL-0.51,inferred,Solderpad,reviewed_reference_agreement,true
 cv32e41p,cv32e41p,b5d1ba149f06f0d5e02717df849afccb61ef4e15,SHL-0.51,supported,SHL-0.51,inferred,Solderpad,reviewed_reference_agreement,true
-cva5,cva5,2acf79fa87a94869eb8650c9b5805f14a7d3d9f8,Apache-2.0,supported,,unrecognized,Apache 2.0,readme_notice_unresolved,true
+cva5,cva5,2acf79fa87a94869eb8650c9b5805f14a7d3d9f8,Apache-2.0,supported,,ambiguous,Apache 2.0,project_notice_conflicts_with_root_document,true
 cva6,cva6,c62515de1a624d0c10a8bf4592028464dfe76b83,SHL-0.51,supported,,ambiguous,Solderpad | Custom License | Apache 2.0 | MIT | Public Domain | BSD 3-Clause,document_raw_expected_unverified,false
 cve2,cve2,53076d64c97685b1d2f5d07cd7f5cc439cf1f351,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,false
 darkriscv,darkriscv,c9ae63f758e356457896dc1b7a2eb9d80a2287ed,BSD-3-Clause,supported,BSD-3-Clause,inferred,BSD 3-Clause | GPLv2 | GPLv3 | Custom License,agreement_reviewed_exact_document,false

@@ -427,3 +427,12 @@ HDL-discovery tests passed. These exact project texts differ from the audit's
 standard CERN label, so raw agreement remains **129/173** with **44**
 differences: 24 unresolved mains and 20 selected audit disagreements. The
 original comparison gate and one-time collection remain unchanged.
+
+## CVA5 conflict correction within the remaining 24
+
+`docs/license3b_cva5_conflict_review.md` records the current root Apache
+document against CVA5's pinned project Solderpad notice. The exact one-key
+`docs/license3b_cva5_conflict_targeted.json` result is ambiguous and retains
+Apache as other-license evidence; the 393-test focused static suite passed.
+This prevents a stale inferred Apache main from obscuring the source conflict.
+The raw **129/173** agreement and **44** difference totals are unchanged.

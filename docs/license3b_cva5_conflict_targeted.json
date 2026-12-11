@@ -1,0 +1,48 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 1,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "d79ac18979d6af003a3ba42a38974d5120131049",
+  "new_status_counts": {
+    "ambiguous": 1
+  },
+  "rows": [
+    {
+      "config": "cva5",
+      "config_sha256": "f09a3483e62ed325307018ed061e1b2a0b35ca756ca37df2d54edbabd90fa786",
+      "folder": "cva5",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "pinned_project_notice_conflict",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "LICENSE",
+        "README.md"
+      ],
+      "new_seconds": 0.152893,
+      "new_status": "ambiguous",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.006304,
+      "old_types": [
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 84,
+        "rtl_field": "files",
+        "top": "cva5"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "2acf79fa87a94869eb8650c9b5805f14a7d3d9f8",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.164292
+}
