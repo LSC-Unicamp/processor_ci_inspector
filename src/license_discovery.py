@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import os
 import re
+from gzip import decompress
+from hashlib import sha256
 from itertools import product
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
+from zlib import error as ZlibError
 
 from licenseclassifier import identify_license
 from license_expression import ExpressionError, get_spdx_licensing
@@ -103,6 +106,26 @@ _TEXT_REFERENCES = {
     "CERN-OHL-S-2.0": ("spdx-CERN-OHL-S-2.0.txt",),
     "TAPR-OHL-1.0": ("spdx-TAPR-OHL-1.0.txt",),
     "MulanPSL-2.0": ("spdx-MulanPSL-2.0.txt", "nutshell-mulanpsl-2.0.txt"),
+}
+
+# Deliberately defined local references, not entries on the SPDX License List.
+# Each name maps to one complete, immutable project text. The packaged copy is
+# the identifier definition; exact bytes and the applicability rule below are
+# required before it may become a processor main. No arbitrary LicenseRef tag
+# is admitted by the strict SPDX declaration parser.
+_LOCAL_REFERENCES = {
+    "LicenseRef-VectorBlox-ORCA": (
+        "orca-license.txt.gz", "5a0b85689fe2cf576bebafc18bcba4f8b1a19d61aff1bd84785f7db8a7a12401"),
+    "LicenseRef-RoaLogic-NonCommercial": (
+        "rv12-license.md.gz", "46affa5896f09407e9c175d375da96ce4b7ca2c504a63a316087a3077eebd478"),
+    "LicenseRef-Simodense-1.0": (
+        "simodense-license.md.gz", "036205c5a52dfc32952f6db40c74972981879c1628f39379a471ba42086b48ea"),
+}
+_LOCAL_READMES = {
+    "LicenseRef-RoaLogic-NonCommercial": (
+        "rv12-readme.md.gz", "fac8233b9c8b7ff5c548e0e073a854e5f1f93c66ac2e2f34e2d45f7aec550ac0"),
+    "LicenseRef-Simodense-1.0": (
+        "simodense-readme.md.gz", "f03a15aa08629a5774bbe5b10a795cd9903582c3aa3ccaf616afbfb011cde00e"),
 }
 
 
@@ -302,15 +325,50 @@ def _document_ids(path: Path) -> list[str] | None:
     try:
         if path.stat().st_size > _MAX_BYTES:
             return None
-        text = path.read_text(encoding="utf-8")
+        data = path.read_bytes()
+        text = data.decode("utf-8")
     except (OSError, UnicodeError):
         return None
+    for identifier, (name, digest) in _LOCAL_REFERENCES.items():
+        try:
+            reference = decompress((Path(__file__).with_name("license_local_reference") / name).read_bytes())
+        except (OSError, EOFError, ValueError, ZlibError):
+            continue
+        if sha256(reference).hexdigest() == digest and data == reference:
+            return [identifier]
     matches = identify_license(text)
     if not matches:
         # The installed candidate library does not nominate MulanPSL-2.0.
         # Permit only an independently reviewed, whole-document exact match.
         return _verified_document_ids(text, ["MulanPSL-2.0"])
     return _verified_document_ids(text, [match.id for match in matches])
+
+
+def _local_main_eligible(
+    root: Path, identifier: str, scoped_paths: list[str], top_path: str | None,
+    sources: dict[str, Any],
+) -> bool:
+    """Qualify the exact custom text for its pinned processor scope."""
+    expected = "LICENSE.txt" if identifier == "LicenseRef-VectorBlox-ORCA" else "LICENSE.md"
+    if scoped_paths != [expected]:
+        return False
+    if identifier == "LicenseRef-VectorBlox-ORCA":
+        return top_path == "ip/orca/hdl/orca.vhd"
+    name, digest = _LOCAL_READMES[identifier]
+    readme = root / "README.md"
+    try:
+        packaged = decompress((Path(__file__).with_name("license_local_reference") / name).read_bytes())
+        if (readme.is_symlink() or readme.stat().st_size > _MAX_README_BYTES
+                or sha256(packaged).hexdigest() != digest or readme.read_bytes() != packaged):
+            return False
+    except (OSError, EOFError, ValueError, ZlibError):
+        return False
+    if identifier == "LicenseRef-RoaLogic-NonCommercial":
+        return top_path == "rtl/verilog/core/riscv_core.sv"
+    configured = (_relative_source_paths(sources.get("source_files"))
+                  + _relative_source_paths(sources.get("rtl_files")))
+    return bool(configured) and all(path.startswith("FPGA_Implementation_AXI_peripheral/")
+                                    for path in configured)
 
 
 def _explicit_gnu_project_notice(
@@ -564,6 +622,11 @@ def discover_licenses(
     elif not main and gnu_notice and not (top_header and top_header.read_error):
         main, status, method = gnu_notice[0], "inferred", "explicit_gnu_project_notice"
         scoped_paths = gnu_notice[1]
+    elif not main and len(scoped) == 1 and scoped[0] in _LOCAL_REFERENCES:
+        if _local_main_eligible(root, scoped[0], scoped_paths, top_path, sources):
+            main, status, method = scoped[0], "inferred", "exact_local_license_document"
+        else:
+            status, method = "unrecognized", "unqualified_local_license_document"
     elif not main and len(scoped) == 1 and not any(
             path in unrecognized for path in scoped_paths):
         main, status = scoped[0], "inferred"
@@ -633,6 +696,13 @@ def discover_licenses(
                 "source_headers": header_evidence,
                 "repository_headers": repo_evidence,
                 "readme_sections": readme}
+    local_ids = sorted(({id for ids in by_path.values() for id in ids}) & _LOCAL_REFERENCES.keys())
+    if local_ids:
+        evidence["local_references"] = [
+            {"identifier": identifier, "text_sha256": _LOCAL_REFERENCES[identifier][1],
+             "reference_file": "src/license_local_reference/" + _LOCAL_REFERENCES[identifier][0],
+             "paths": sorted(path for path, ids in by_path.items() if identifier in ids)}
+            for identifier in local_ids]
     if status == "ambiguous":
         evidence["main_candidates"] = main_candidates
     if revision is not None:
