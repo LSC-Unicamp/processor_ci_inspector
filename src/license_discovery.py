@@ -633,6 +633,49 @@ def _pinned_cva5_project_conflict(root: Path, scoped_paths: list[str],
             == "60a98df371efc39645c6d430a07b8fd8e15abda12282f59c493add70f6bddc13")
 
 
+def _pinned_cva6_original_top_notice(
+    root: Path, sources: dict[str, Any], hdl_result: dict[str, Any] | None,
+    scoped_paths: list[str],
+) -> dict[str, str] | None:
+    """Attribute the pinned original CVA6 processor, not its absent generated adapter.
+
+    The config's generated top instantiates ``cva6``. This exact source and
+    source-set profile has a complete processor notice; peer root documents
+    remain separate evidence and cannot be used as substitute proof.
+    """
+    if (not hdl_result or hdl_result.get("hdl_status") != "unresolved"
+            or hdl_result.get("generated_rtl") is not True
+            or hdl_result.get("hdl_evidence", {}).get("top") != "cva6_processorci"
+            or hdl_result.get("hdl_evidence", {}).get("reason")
+            != "original_framework_unrecognized"
+            or sources.get("source_revision")
+            != "c62515de1a624d0c10a8bf4592028464dfe76b83"
+            or scoped_paths != ["LICENSE", "LICENSE.Berkeley", "LICENSE.SiFive"]):
+        return None
+    originals, simulation = sources.get("source_files"), sources.get("rtl_files")
+    if (not isinstance(originals, list) or not isinstance(simulation, list)
+            or any(not isinstance(path, str) for path in [*originals, *simulation])
+            or "core/cva6.sv" not in originals
+            or sha256("\0".join(originals).encode()).hexdigest()
+            != "85a1884b0252a261ed9167eae287332bef7152f0ec8de1a0b2ee99eea0b2132f"
+            or sha256("\0".join(simulation).encode()).hexdigest()
+            != "d15bce49db66690bbd43756adc868304dee87261fd195f9e3521af613ccc88ff"):
+        return None
+    pins = {
+        "core/cva6.sv": "29dc885c1291aab2ac11c2437957010266ed49b27a5f4f45fc1f8440c36be2b9",
+        "LICENSE": "b41106a9d0de1cf6ab4ea56bedf677503085c0570248f37fe2cdf657a5e72601",
+        "LICENSE.Berkeley": "54c5a8c0be80052cb17867634ec02ec06700b7bb4517ae189cc780aba2cc7c9c",
+        "LICENSE.SiFive": "63b453c2c3f5e5d31007f55eaacc2b72e8b7a40e6ab33eae6972ba010fa7acc4",
+    }
+    if any(_pinned_file_digest(root, path, _MAX_BYTES) != digest
+           for path, digest in pins.items()):
+        return None
+    if read_pinned_top_notice(root, "core/cva6.sv") != "SHL-0.51":
+        return None
+    return {"identifier": "SHL-0.51", "entrypoint": "core/cva6.sv",
+            "source_sha256": pins["core/cva6.sv"]}
+
+
 def _pinned_original_source_declaration(
     root: Path, sources: dict[str, Any], hdl_result: dict[str, Any] | None,
 ) -> dict[str, Any] | None:
@@ -923,6 +966,7 @@ def discover_licenses(
     risco_roles = _pinned_risco_hardware_role(
         root, scoped_paths, top_path, sources, hdl_result, top_header)
     cva5_conflict = _pinned_cva5_project_conflict(root, scoped_paths, top_path)
+    cva6_notice = _pinned_cva6_original_top_notice(root, sources, hdl_result, scoped_paths)
     scr1_exception = _pinned_scr1_exception_notice(root, scoped_paths, top_path, sources, hdl_result)
     main = top_expression
     method = top_method if main else "none"
@@ -933,6 +977,8 @@ def discover_licenses(
         main_candidates = sorted(top_header.expressions)
     elif not main and cva5_conflict:
         status, method = "ambiguous", "pinned_project_notice_conflict"
+    elif not main and cva6_notice:
+        main, status, method = ("SHL-0.51", "inferred", "pinned_original_processor_notice")
     elif not main and scr1_exception:
         main, status, method = ("Apache-2.0 WITH SHL-2.0", "inferred",
                                 "pinned_project_exception_notice")
@@ -1007,8 +1053,11 @@ def discover_licenses(
         evidence_paths = ["LICENSE", "README.md", top_path]
     if method == "consistent_original_source_spdx":
         evidence_paths = [original_declaration["entrypoint"]]
+    if method == "pinned_original_processor_notice":
+        evidence_paths = [cva6_notice["entrypoint"]]
     processor_scope = (top_expression or top_ambiguous
-                       or method in {"consistent_original_source_spdx", "pinned_project_role_notice",
+                       or method in {"consistent_original_source_spdx", "pinned_original_processor_notice",
+                                     "pinned_project_role_notice",
                                      "pinned_project_notice_conflict"}
                        or any(
         Path(path).parent != Path(".") for path in scoped_paths
@@ -1051,6 +1100,8 @@ def discover_licenses(
             for identifier in local_ids]
     if method == "consistent_original_source_spdx":
         evidence["original_source_declaration"] = original_declaration
+    if method == "pinned_original_processor_notice":
+        evidence["original_processor_notice"] = cva6_notice
     if method == "pinned_project_role_notice":
         evidence["role_assignments"] = risco_roles
     if method == "pinned_project_notice_conflict":
