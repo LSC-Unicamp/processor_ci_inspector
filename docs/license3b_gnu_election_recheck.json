@@ -1,0 +1,199 @@
+{
+  "format": "license3b-gnu-election-recheck-v1",
+  "rows": [
+    {
+      "config": "AUK-V-Aethia",
+      "config_sha256": "ef590fa36a578f3ccb7107b9d9e9450e6227191e2b27b920d6154e191ebe8235",
+      "missing_selected_paths": [],
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "selected_path_count": 9,
+      "source_head": "3d54f827367b11d6d53fa45d998af3fdb5a11341",
+      "unreadable_selected_paths": []
+    },
+    {
+      "config": "SprintRV",
+      "config_sha256": "96597e96ae1e0d2167a168e31fcad7d3f61ed75b0591982725395c543f109faa",
+      "missing_selected_paths": [],
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "selected_path_count": 15,
+      "source_head": "518ad91f2fbaf7106b4f46903d58bf87e78bf6c8",
+      "unreadable_selected_paths": []
+    },
+    {
+      "config": "arRISCado",
+      "config_sha256": "c905294e803a374a867c2d67d67e341350afcaf030144d3fa4765703aec68d23",
+      "missing_selected_paths": [],
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "selected_path_count": 18,
+      "source_head": "ae4999382f32e10ce5298437f4fd1b9c51facece",
+      "unreadable_selected_paths": []
+    },
+    {
+      "config": "nucleusrv",
+      "config_sha256": "ac7071d434dc47bcaaf22cbbe6903d3c490244db6329b6f2122c564915a8a96c",
+      "missing_selected_paths": [
+        "generated/Core.v"
+      ],
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "selected_path_count": 38,
+      "source_head": "ab5fa804685db76f20a565d15b6974e507060622",
+      "unreadable_selected_paths": []
+    },
+    {
+      "config": "phoeniX",
+      "config_sha256": "ea5423f98968dfe4232a34ba3f892725c4e784d81bba564f2b72f670187d4c0a",
+      "missing_selected_paths": [],
+      "notice_hits": [
+        {
+          "line": 21,
+          "path": "README.md",
+          "text": "This repository contains an open source RISC-V embedded core, including RTL, synthesis scripts, and assistant software, under the [GNU V3.0 license](https://en.wikipedia.org/wiki/GNU_General_Public_License) and is free to use. If you use these works in your research, please cite the following papers"
+        }
+      ],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "selected_path_count": 2,
+      "source_head": "19bb1697d56cf5631294f248f13f634d40f37f26",
+      "unreadable_selected_paths": []
+    },
+    {
+      "config": "riscv-proc",
+      "config_sha256": "d5d9b3104c76da44bc3b7c8c2b6435a71b4f9c66376a0616462393e06f886df3",
+      "missing_selected_paths": [],
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "selected_path_count": 24,
+      "source_head": "a6bb3f68cb9072944d748c3113d94028b95ddaef",
+      "unreadable_selected_paths": []
+    },
+    {
+      "config": "riscv-processor",
+      "config_sha256": "c185321ab85c4e50b22425c08ff73733bb90032a30d8570cdcacb038b91c9cb1",
+      "missing_selected_paths": [],
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "selected_path_count": 22,
+      "source_head": "1bce33736f11a235c5cf2428a9375c833bcb1bc4",
+      "unreadable_selected_paths": []
+    },
+    {
+      "config": "ritter-soc",
+      "config_sha256": "2c6b0dcac6162a4ed903f1b17e02fc49af662f77db8bc7ebe71b95727ada1e69",
+      "missing_selected_paths": [
+        "project/al_ip/gowin_cells_behav.v"
+      ],
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35149,
+          "path": "LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "selected_path_count": 30,
+      "source_head": "4b79541d72cd40c2a57d5a941e4b1016c26bc474",
+      "unreadable_selected_paths": []
+    },
+    {
+      "config": "Fuxi",
+      "config_sha256": "8b13303b8ca8aa3e93366c098ba9a312c722c4e7ff2e7de798bf48a484481d51",
+      "missing_selected_paths": [
+        "generated/Fuxi.v"
+      ],
+      "notice_hits": [
+        {
+          "line": 102,
+          "path": "README.md",
+          "text": "Copyright (C) 2020-2026 MaxXing. License GPLv3."
+        }
+      ],
+      "root_documents": [
+        {
+          "bytes": 35147,
+          "path": "LICENSE",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        }
+      ],
+      "selected_path_count": 56,
+      "source_head": "8ef5f637cf2e4e5fc78809188a52884c7471b7ba",
+      "unreadable_selected_paths": []
+    },
+    {
+      "config": "Stardusten_riscv",
+      "config_sha256": "528fd7f053cf3865b492624e3d0a53163075597d4f0f81698ad93bc29ddeb36d",
+      "missing_selected_paths": [],
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 35148,
+          "path": "LICENSE",
+          "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b"
+        }
+      ],
+      "selected_path_count": 13,
+      "source_head": "b2c2582497f6c46e7d2c4b6fb0e3832385c0569d",
+      "unreadable_selected_paths": []
+    },
+    {
+      "config": "simple_riscv_cpu",
+      "config_sha256": "30c4dcf56ec1a75de0aa7fc4cd144ecda2d1090e18b8bdf98733d143eb725548",
+      "missing_selected_paths": [],
+      "notice_hits": [],
+      "root_documents": [
+        {
+          "bytes": 7652,
+          "path": "LICENSE",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        }
+      ],
+      "selected_path_count": 4,
+      "source_head": "23ea00be48f2d8848385988c99a310bc27f1f497",
+      "unreadable_selected_paths": []
+    }
+  ]
+}

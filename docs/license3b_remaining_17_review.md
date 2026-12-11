@@ -8,7 +8,7 @@ reports and `docs/license3b_remaining_18_review.md` (a historical snapshot).
 
 | Group | Rows | Why a main cannot yet be selected safely |
 | --- | ---: | --- |
-| GNU election: AUK-V-Aethia, SprintRV, arRISCado, nucleusrv, phoeniX, riscv-proc, riscv-processor, ritter-soc, Fuxi, Stardusten_riscv, simple_riscv_cpu | 11 | A GPL/LGPL body or “GPLv3” shorthand does not choose only versus or-later; the reviewed configured-source evidence has no explicit election. |
+| GNU election: AUK-V-Aethia, SprintRV, arRISCado, nucleusrv, phoeniX, riscv-proc, riscv-processor, ritter-soc, Fuxi, Stardusten_riscv, simple_riscv_cpu | 11 | A GPL/LGPL body or “GPLv3” shorthand does not choose only versus or-later; the pinned selected-source/README recheck has no explicit election (`docs/license3b_gnu_election_recheck.md`). Three unprepared selected paths remain unavailable. |
 | PulseRain_RISCV_MCU | 1 | Its root document offers GPLv3 or separate commercial terms, but the commercial terms and exact GPL election are not available as a verified expression. |
 | riscv-boom, rocket-chip, Rift2Core | 3 | Multiple same-tier documents or top references do not establish the audit's `AND` relation or a unique applicable main; some source terms differ from standard references. |
 | cva5 | 1 | Its project README names Solderpad 2.1 and some Apache contributions while the selected source/root Apache document exists; applying one to the whole processor would erase the conflict. |

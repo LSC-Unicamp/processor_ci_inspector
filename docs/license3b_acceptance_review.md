@@ -1,5 +1,9 @@
 # LICENSE-3B original-gate acceptance review
 
+Historical acceptance snapshot. Its 107/173 and 66-difference counts are
+from the original gate review; current dispositions are in
+`docs/license3b_comparison.md` and `docs/license3b_remaining_17_review.md`.
+
 Date: 2026-12-10. This review applies the unchanged acceptance gate in
 `inspector_license_discovery_refactoring_plan.md` §6 LICENSE 3B: reproducible
 comparison; no unexplained regressions on confirmed baseline cases; documented
