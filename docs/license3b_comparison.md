@@ -344,3 +344,17 @@ agreements and **51** differences: 49 unresolved mains and two selected
 expressions that disagree with the audit. Risco's altered CERN/CC texts,
 Black Parrot's changed disclaimer and other unresolved scope/term cases were
 not promoted. The accepted LICENSE-3B gate and one-time collection are unchanged.
+
+## Fourth review of the remaining 51
+
+`docs/license3b_51_followup_review.md` checks all 51 rows against pinned
+source text, scope and reference evidence. Three complete, named custom
+agreements now have deliberately defined local references: ORCA, RV12 and
+simodense. Their exact text, scope constraints and fail-closed controls are
+in `docs/license_local_reference_contract.md`; no standard SPDX ID or legal
+equivalence is asserted. The three-key affected-row result is
+`docs/license3b_51_followup_targeted.json`. The merged comparison now has
+**125/173** audit-reference agreements and **48** differences (46 unresolved
+mains, two selected-expression disagreements). GNU body-only election,
+changed operative text, mixed component roles and unsupported custom notices
+remain unresolved. The original 202-row collection was not repeated.

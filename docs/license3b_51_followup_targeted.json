@@ -1,0 +1,124 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 3,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "048914ebd4542f7fb6f07609f8e8ce238fd7f073",
+  "new_status_counts": {
+    "inferred": 3
+  },
+  "rows": [
+    {
+      "config": "ORCA",
+      "config_sha256": "6df349b5ae2a941955d20ae318200ee67f724164ef737f11c7695481218e6d95",
+      "folder": "ORCA",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-VectorBlox-ORCA",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE.txt"
+      ],
+      "new_seconds": 0.136837,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "software/riscv-tests/LICENSE",
+        "software/riscv-tests/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.00829,
+      "old_types": [
+        "BSD 3-Clause",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 23,
+        "rtl_field": "files",
+        "top": "orca"
+      },
+      "reference": "LicenseRef-VectorBlox-ORCA",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "0117900aefe71c1faf6d55d4d791b49a21aa32db",
+      "tracked_dirty": false
+    },
+    {
+      "config": "RV12",
+      "config_sha256": "0d49ab5fb64ad6fb4c3c86d3e75f7aad06498ccde24ce0cd7589304f3d65494f",
+      "folder": "RV12",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-RoaLogic-NonCommercial",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE.md"
+      ],
+      "new_seconds": 0.078057,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "submodules/memory/LICENSE.txt"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004035,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 33,
+        "rtl_field": "files",
+        "top": "riscv_core"
+      },
+      "reference": "LicenseRef-RoaLogic-NonCommercial",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "526bd14da6f6eb0bf04460d5d50519f61bcbc84a",
+      "tracked_dirty": false
+    },
+    {
+      "config": "simodense",
+      "config_sha256": "47bbf1e7a4fb6766dc1f7554f4a07aee2dc063f240cf630aeffa7370d43b6ea3",
+      "folder": "simodense",
+      "hdl_status": "unresolved",
+      "new_main": "LicenseRef-Simodense-1.0",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE.md"
+      ],
+      "new_seconds": 0.019691,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "Benchmarks/STREAM/LICENSE.txt",
+        "Benchmarks/benchmark-dhrystone/LICENSE",
+        "Benchmarks/riscv-coremark/LICENSE",
+        "Benchmarks/riscv-coremark/coremark/LICENSE.md"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004973,
+      "old_types": [
+        "Custom License",
+        "BSD 3-Clause",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "Core"
+      },
+      "reference": "LicenseRef-Simodense-1.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "a4b7ebb910853f077c61ffc2bb17c1fccae439f0",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.271995
+}
