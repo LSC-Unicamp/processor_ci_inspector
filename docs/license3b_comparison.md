@@ -317,3 +317,14 @@ disposition is **117/173** supported-reference agreements and **56** differences
 `docs/license3b_remaining_safe_targeted.json` records the ten current results;
 the original 202-row collection remains the historical one-time run. This
 follow-up does not reopen or expand the accepted LICENSE-3B gate.
+
+## Second review of the remaining 56
+
+`docs/license3b_56_followup_review.md` records the source and reference review
+of every previously remaining category. Exact complete ISC and EPL-2.0 texts
+resolve RudolV and riscv-hls in the two-key targeted result, leaving **119/173**
+supported-reference agreements and **54** differences (53 unresolved mains,
+one audited-expression disagreement). It separately identifies audit shorthand
+or applicability concerns for Sargantana, Vicuna, dv-cpu-rv and cva5 without
+forcing the detector to reproduce those labels. The original 202-row run was
+not repeated; these are merged affected-row dispositions.

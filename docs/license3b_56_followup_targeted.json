@@ -1,0 +1,80 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 2,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "f413a307467d0804fc695937e41ac67f15076bb0",
+  "new_status_counts": {
+    "inferred": 2
+  },
+  "rows": [
+    {
+      "config": "RudolV",
+      "config_sha256": "12bb0cadfe1a4c1e5227ecc09af800776241bb10bb7311a94d3cf42206a7b5e9",
+      "folder": "RudolV",
+      "hdl_status": "detected",
+      "new_main": "ISC",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.097112,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "sw/tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.005654,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 4,
+        "rtl_field": "files",
+        "top": "Pipeline"
+      },
+      "reference": "ISC",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "a0817dc11c2964279b28472a8e4344e6211c569a",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscv-hls",
+      "config_sha256": "373081a3dd2516fed8652928b4814d3200cae9d5cc54a1de73c0e75e4c37f962",
+      "folder": "riscv-hls",
+      "hdl_status": "detected",
+      "new_main": "EPL-2.0",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.054654,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.004418,
+      "old_types": [
+        "Eclipse Public License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 3,
+        "rtl_field": "files",
+        "top": "cpu_step"
+      },
+      "reference": "EPL-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "c2d40eb8ff6899b70f81cbb67690039c932a2c42",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.170978
+}

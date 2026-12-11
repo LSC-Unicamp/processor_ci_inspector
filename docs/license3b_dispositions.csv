@@ -57,7 +57,7 @@ Rift2Core,Rift2Core,64b660fb70e0cab491049bdeea87c27936dcbf1e,Apache-2.0 AND Lice
 RiftCore,RiftCore,a9b93c5178272982d7f42eea4aefc2f0c2398048,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License,reviewed_reference_agreement,true
 Risco-5,Risco-5,12a570c7124f5f78f2c9513248f8e6bd85137068,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT,readme_notice_unresolved,true
 Rudi-RV32I,Rudi-RV32I,f3d8bedecdb28088d5455285d8c296c55826deed,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
-RudolV,RudolV,a0817dc11c2964279b28472a8e4344e6211c569a,ISC,supported,,unrecognized,Custom License,readme_notice_unresolved,false
+RudolV,RudolV,a0817dc11c2964279b28472a8e4344e6211c569a,ISC,supported,ISC,inferred,Custom License,agreement_reviewed_exact_document,false
 Sargantana,Sargantana,403975c8a3c64c8eb369021a1ac2a374e5df441b,SHL-2.1,supported,,unrecognized,Solderpad | Apache 2.0,document_no_raw_nomination,false
 SiFive_Freedom_E310,SiFive_Freedom_E310,b348a50d5d10ffa94ab2a07a33622b1c634a01ea,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License | BSD 3-Clause | GPLv2 | MIT | GPLv3,agreement_reviewed_exact_document,false
 SparrowRV,SparrowRV,2b74868f0e0f5ec80b7b6dbcf1d502c0e8b5dff0,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
@@ -154,7 +154,7 @@ riscv,riscv,7ae6f803e30f78c6ea3121e73c3adf50ff912730,BSD-3-Clause,supported,,unr
 riscv-atom,riscv-atom,8596cc01c497ae10f303031f5c359c594df80db3,MIT,supported,MIT,inferred,MIT | Apache 2.0,agreement_reviewed_exact_document,true
 riscv-boom,riscv-boom,58ef2720eae13be26b3008c02b5a74ce29c61c44,BSD-3-Clause AND Apache-2.0,supported,,unrecognized,Custom License | Apache 2.0,document_raw_other_or_ambiguous,false
 riscv-core,riscv-core,b255c567dd5f242a3edad7746a7c20c5820510c2,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
-riscv-hls,riscv-hls,c2d40eb8ff6899b70f81cbb67690039c932a2c42,EPL-2.0,supported,,unrecognized,Eclipse Public License,document_raw_expected_unverified,false
+riscv-hls,riscv-hls,c2d40eb8ff6899b70f81cbb67690039c932a2c42,EPL-2.0,supported,EPL-2.0,inferred,Eclipse Public License,agreement_reviewed_exact_document,false
 riscv-invicta,riscv-invicta,c978f2ec416b7ecce07af461dd7a2cd311aec9f4,BSD-2-Clause,supported,BSD-2-Clause,inferred,Custom License,agreement_reviewed_exact_document,true
 riscv-mini,riscv-mini,3eda724c437c73f3192fcbaaf76ae93b5eb870b0,BSD-3-Clause,supported,BSD-3-Clause,inferred,BSD 3-Clause,agreement_reviewed_exact_document,false
 riscv-multi-core-lotr,riscv-multi-core-lotr,3415b85c7c535f422a98e6a6cf0ef0b805459edd,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,false
