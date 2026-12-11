@@ -28,9 +28,14 @@ _FRAMEWORK_SUFFIXES = {".scala", ".py", ".bsv", ".bs"}
 _MAX_FRAMEWORK_SOURCES = 512
 _MAX_FRAMEWORK_BYTES = 64 * 1024 * 1024
 _MAX_EVIDENCE_PATHS = 8
-_GRLIB_CHARROM_COMMENT_DIGESTS = {
-    "7f531012f5bc58215ba1c896b70add03defa93c30e9daca1070e9997789195b5",
-    "86deb2f3ede3cf0e3fa19b317c9857794a92c1f4bae6ce15d7bed1607a67ef55",
+_PINNED_COMMENT_DECODINGS = {
+    "lib/gaisler/misc/charrom.vhd": (
+        {"7f531012f5bc58215ba1c896b70add03defa93c30e9daca1070e9997789195b5",
+         "86deb2f3ede3cf0e3fa19b317c9857794a92c1f4bae6ce15d7bed1607a67ef55"}, b"--"),
+    "src/core/scr1_tapc.sv": (
+        {"f350b38e89f974a750117769009d5409d1fefd7f304f6369256e262adbfea937"}, b"//"),
+    "src/core/pipeline/scr1_pipe_hdu.sv": (
+        {"a351ff7e50b9cf2d42887338ff779fcc044d28b5062ce9ba9c70ddf4f2d0b5e6"}, b"//"),
 }
 
 
@@ -99,14 +104,13 @@ def _read_source(root: Path, path: str, limit: int = _MAX_SOURCE_BYTES) -> tuple
         try:
             return content.decode("utf-8"), None
         except UnicodeDecodeError:
-            # Two pinned GRLIB snapshots contain Latin-1 glyph names only
-            # after VHDL comment markers in charrom.vhd. Preserve strict decoding
-            # for every other source and any changed source bytes.
-            if (path != "lib/gaisler/misc/charrom.vhd"
-                    or sha256(content).hexdigest() not in _GRLIB_CHARROM_COMMENT_DIGESTS):
+            # Pinned GRLIB glyph names and SCR1 copyright signs occur only
+            # after comment markers. All other undecodable bytes stay fatal.
+            profile = _PINNED_COMMENT_DECODINGS.get(path)
+            if profile is None or sha256(content).hexdigest() not in profile[0]:
                 return None, "source_unreadable"
             lines = content.splitlines(keepends=True)
-            if not all(b"--" in line[:next(i for i, value in enumerate(line) if value >= 128)]
+            if not all(profile[1] in line[:next(i for i, value in enumerate(line) if value >= 128)]
                        for line in lines if any(value >= 128 for value in line)):
                 return None, "source_unreadable"
             return content.translate(bytes(range(128)) + b" " * 128).decode("utf-8"), None

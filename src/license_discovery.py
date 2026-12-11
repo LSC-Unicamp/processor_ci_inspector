@@ -483,6 +483,45 @@ def _pinned_file_digest(root: Path, name: str, limit: int) -> str | None:
         return None
 
 
+def _pinned_scr1_exception_notice(
+    root: Path, scoped_paths: list[str], top_path: str | None,
+    sources: dict[str, Any], hdl_result: dict[str, Any] | None,
+) -> bool:
+    """Apply the exact SCR1 project notice to its complete SHL-2.0 exception."""
+    top = "src/core/scr1_core_top.sv"
+    configured = sources.get("rtl_files") or []
+    evidence = (hdl_result or {}).get("hdl_evidence", {})
+    if (scoped_paths != ["LICENSE"] or top_path != top
+            or sources.get("source_files") or not isinstance(configured, list)
+            or len(configured) != 21
+            or not all(isinstance(path, str) and path.startswith("src/core/")
+                       and path.endswith(".sv") and ".." not in Path(path).parts
+                       for path in configured)
+            or len(set(configured)) != 21 or top not in configured
+            or sha256("\n".join(configured).encode("utf-8")).hexdigest()
+               != "068bd06f69152546b8bb391894fd5b62437d1ae5d9c900366ce8f9138941b860"
+            or hdl_result is None or hdl_result.get("main_hdl") != "SystemVerilog"
+            or hdl_result.get("hdl_status") != "detected"
+            or evidence.get("method") != "top_declaration"
+            or evidence.get("source_role") != "simulation_direct_rtl"
+            or _pinned_file_digest(root, top, 64 * 1024)
+               != "27f06641ee2a04fdbc38ad93ba0e19f2153398c8ec00101b5500bfcd368a11a4"
+            or _pinned_file_digest(root, "README.md", _MAX_README_BYTES)
+               != "18eeb2fa460c0e6d4aea6c4015d51c62e315a9a87d1738f0b6c5a281c5259596"
+            or _pinned_file_digest(root, "LICENSE", _MAX_BYTES)
+               != "6823a19d8397f32c94d1197c0b1e917d93d5f2efdfcb10ef0deb6afd9bc15da7"):
+        return False
+    try:
+        official = decompress((Path(__file__).with_name("license_exception_reference")
+                               / "spdx-shl-2.0.txt.gz").read_bytes())
+        if sha256(official).hexdigest() != "0d4bb5faca4b9bb1b22a56369bc7f3380a8ee5a2d228f0ebcd2fe95d8b10a62f":
+            return False
+        source = (root / "LICENSE").read_bytes().decode("utf-8-sig")
+        return " ".join(source.split()) == " ".join(official.decode("utf-8").split())
+    except (OSError, UnicodeError, EOFError, ValueError, ZlibError):
+        return False
+
+
 def _pinned_risco_hardware_role(
     root: Path, scoped_paths: list[str], top_path: str | None,
     sources: dict[str, Any], hdl_result: dict[str, Any] | None,
@@ -849,6 +888,7 @@ def discover_licenses(
     risco_roles = _pinned_risco_hardware_role(
         root, scoped_paths, top_path, sources, hdl_result, top_header)
     cva5_conflict = _pinned_cva5_project_conflict(root, scoped_paths, top_path)
+    scr1_exception = _pinned_scr1_exception_notice(root, scoped_paths, top_path, sources, hdl_result)
     main = top_expression
     method = top_method if main else "none"
     status = "detected" if main else "undetected"
@@ -858,6 +898,9 @@ def discover_licenses(
         main_candidates = sorted(top_header.expressions)
     elif not main and cva5_conflict:
         status, method = "ambiguous", "pinned_project_notice_conflict"
+    elif not main and scr1_exception:
+        main, status, method = ("Apache-2.0 WITH SHL-2.0", "inferred",
+                                "pinned_project_exception_notice")
     elif not main and risco_roles:
         main, status, method = (risco_roles["hardware"]["identifier"], "inferred",
                                 "pinned_project_role_notice")
