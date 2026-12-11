@@ -527,6 +527,16 @@ def _pinned_risco_hardware_role(
     }
 
 
+def _pinned_cva5_project_conflict(root: Path, scoped_paths: list[str],
+                                  top_path: str | None) -> bool:
+    """Keep the reviewed CVA5 project Solderpad notice distinct from Apache text."""
+    return (top_path == "core/cva5.sv" and scoped_paths == ["LICENSE"]
+            and _pinned_file_digest(root, "LICENSE", _MAX_BYTES)
+            == "7469dea44c718c4e87b30bbc4cbfceeba0cd287f49af0d0d52dbd9040829b1c8"
+            and _pinned_file_digest(root, "README.md", _MAX_README_BYTES)
+            == "60a98df371efc39645c6d430a07b8fd8e15abda12282f59c493add70f6bddc13")
+
+
 def _pinned_original_source_declaration(
     root: Path, sources: dict[str, Any], hdl_result: dict[str, Any] | None,
 ) -> dict[str, Any] | None:
@@ -816,6 +826,7 @@ def discover_licenses(
     original_declaration = _pinned_original_source_declaration(root, sources, hdl_result)
     risco_roles = _pinned_risco_hardware_role(
         root, scoped_paths, top_path, sources, hdl_result, top_header)
+    cva5_conflict = _pinned_cva5_project_conflict(root, scoped_paths, top_path)
     main = top_expression
     method = top_method if main else "none"
     status = "detected" if main else "undetected"
@@ -823,6 +834,8 @@ def discover_licenses(
     if not main and top_ambiguous:
         status, method = "ambiguous", "invalid_or_conflicting_top_spdx"
         main_candidates = sorted(top_header.expressions)
+    elif not main and cva5_conflict:
+        status, method = "ambiguous", "pinned_project_notice_conflict"
     elif not main and risco_roles:
         main, status, method = (risco_roles["hardware"]["identifier"], "inferred",
                                 "pinned_project_role_notice")
@@ -888,10 +901,13 @@ def discover_licenses(
                     | {id for ids in readme_by_path.values() for id in ids} | role_others)
                    - ({main} if main else set()))
     evidence_paths = [top_path] if top_expression or top_ambiguous else scoped_paths
+    if method == "pinned_project_notice_conflict":
+        evidence_paths = ["LICENSE", "README.md"]
     if method == "consistent_original_source_spdx":
         evidence_paths = [original_declaration["entrypoint"]]
     processor_scope = (top_expression or top_ambiguous
-                       or method in {"consistent_original_source_spdx", "pinned_project_role_notice"}
+                       or method in {"consistent_original_source_spdx", "pinned_project_role_notice",
+                                     "pinned_project_notice_conflict"}
                        or any(
         Path(path).parent != Path(".") for path in scoped_paths
     ))
@@ -923,6 +939,11 @@ def discover_licenses(
         evidence["original_source_declaration"] = original_declaration
     if method == "pinned_project_role_notice":
         evidence["role_assignments"] = risco_roles
+    if method == "pinned_project_notice_conflict":
+        evidence["conflicting_project_notice"] = {
+            "root_document": {"path": "LICENSE", "identifier": "Apache-2.0"},
+            "readme": {"path": "README.md", "stated_license": "Solderpad License Version 2.1"},
+        }
     if status == "ambiguous":
         evidence["main_candidates"] = main_candidates
     if revision is not None:
