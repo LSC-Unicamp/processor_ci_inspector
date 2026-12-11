@@ -1,5 +1,8 @@
 # Current 18 unresolved License mains
 
+Historical snapshot. The current unresolved set is in
+`docs/license3b_remaining_17_review.md` after the cva6 source-notice review.
+
 Date: 2026-12-11. The Ridecore and MRiscv whole-document review selected
 exact local text references for two formerly unresolved rows. The current
 supported-audit denominator remains 173; **18** rows lack a main. Earlier

@@ -1,0 +1,22 @@
+# Current 17 unresolved License mains
+
+Date: 2026-12-11. The cva6 original processor source notice is now selected
+from exact pinned evidence (`docs/license3b_cva6_original_review.md`). This
+leaves **17** unresolved mains among the fixed 173 supported audit rows.
+Earlier source hashes and per-row findings are retained in the three class
+reports and `docs/license3b_remaining_18_review.md` (a historical snapshot).
+
+| Group | Rows | Why a main cannot yet be selected safely |
+| --- | ---: | --- |
+| GNU election: AUK-V-Aethia, SprintRV, arRISCado, nucleusrv, phoeniX, riscv-proc, riscv-processor, ritter-soc, Fuxi, Stardusten_riscv, simple_riscv_cpu | 11 | A GPL/LGPL body or “GPLv3” shorthand does not choose only versus or-later; the reviewed configured-source evidence has no explicit election. |
+| PulseRain_RISCV_MCU | 1 | Its root document offers GPLv3 or separate commercial terms, but the commercial terms and exact GPL election are not available as a verified expression. |
+| riscv-boom, rocket-chip, Rift2Core | 3 | Multiple same-tier documents or top references do not establish the audit's `AND` relation or a unique applicable main; some source terms differ from standard references. |
+| cva5 | 1 | Its project README names Solderpad 2.1 and some Apache contributions while the selected source/root Apache document exists; applying one to the whole processor would erase the conflict. |
+| e603_hbird | 1 | The academic/noncommercial README restriction lacks a complete applicable processor license text. |
+
+The other **26** raw differences have selected source-backed mains that
+disagree with fallible audit labels; they are not detector misses. Merged raw
+audit-reference agreement is now **130/173**, with **43** differences (17
+unresolved, 26 selected disagreements). Neither number is a legal accuracy
+score. No unverified compound expression, GNU version election, general text
+normalizer or new local identifier was introduced for these 17 rows.

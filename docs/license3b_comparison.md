@@ -477,3 +477,16 @@ terms in those files. The two-key-only result is
 `docs/license3b_combined_text_targeted.json`. Raw agreement remains
 **129/173**, with **44** differences: 18 unresolved mains and 26 selected
 source-backed audit disagreements. No full collection was repeated.
+
+## CVA6 original processor notice
+
+`docs/license3b_cva6_original_review.md` pins the configured original
+`core/cva6.sv` processor module, its complete SHL-0.51 notice, the generated
+integration top relationship, ordered source profile and three distinct root
+documents. The one-key result in `docs/license3b_cva6_targeted.json` selects
+SHL-0.51 for the original processor with zero evaluation errors and an
+incomplete unprepared dependency scan. The other root documents remain
+separate evidence. Raw agreement is **130/173**, with **43** differences:
+17 unresolved mains and 26 selected source-backed audit disagreements.
+`docs/license3b_remaining_17_review.md` records the present unresolved set.
+No full collection or simulator was rerun.

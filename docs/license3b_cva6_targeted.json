@@ -1,0 +1,81 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 1,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "b9c70b17d802d1de2199d93d8825be8b79b58ca4",
+  "new_status_counts": {
+    "inferred": 1
+  },
+  "rows": [
+    {
+      "config": "cva6",
+      "config_sha256": "61f125a69b3eb6e236f134cbfda1a12901ecf5699e6f606731f3eb46200a6c18",
+      "folder": "cva6",
+      "hdl_status": "unresolved",
+      "new_main": "SHL-0.51",
+      "new_method": "pinned_original_processor_notice",
+      "new_other": [
+        "Apache-2.0",
+        "Apache-2.0 WITH SHL-2.0",
+        "Apache-2.0 WITH SHL-2.1"
+      ],
+      "new_paths": [
+        "core/cva6.sv"
+      ],
+      "new_seconds": 0.629667,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE.Berkeley",
+        "LICENSE.SiFive",
+        "core/cache_subsystem/hpdcache/LICENSE",
+        "core/cache_subsystem/hpdcache/docs/LICENSE",
+        "corev_apu/fpga/src/ariane-ethernet/LICENSE",
+        "corev_apu/riscv-dbg/LICENSE.SiFive",
+        "corev_apu/riscv-dbg/tb/LICENSE.Berkeley",
+        "corev_apu/riscv-dbg/tb/LICENSE.SiFive",
+        "docs/riscv-isa/riscv-isa-manual/LICENSE",
+        "docs/riscv-isa/riscv-isa-manual/docs-resources/LICENSE",
+        "docs/riscv-isa/riscv-isa-manual/docs-resources/fonts/LICENSE-FiraCode.txt",
+        "vendor/riscv/riscv-config/LICENSE",
+        "verif/core-v-verif/LICENSE.md",
+        "verif/core-v-verif/cv32e40p/tests/programs/custom/coremark/LICENSE.md",
+        "verif/core-v-verif/cv32e40s/tests/programs/custom/coremark/LICENSE.md",
+        "verif/core-v-verif/cv32e40x/tests/programs/custom/coremark/LICENSE.md",
+        "verif/core-v-verif/lib/cv_dv_utils/uvm/bp_gen/LICENSE",
+        "verif/core-v-verif/lib/cv_dv_utils/uvm/pulse_gen/LICENSE",
+        "verif/core-v-verif/lib/dpi_dasm/spike/LICENSE",
+        "verif/core-v-verif/lib/uvm_agents/uvma_pma/LICENSE.md",
+        "verif/core-v-verif/vendor/riscv/riscv-isa-sim/LICENSE",
+        "verif/core-v-verif/vendor/riscv/riscv-isa-sim/yaml-cpp/LICENSE",
+        "verif/core-v-verif/vendor/riscv/riscv-isa-sim/yaml-cpp/test/gtest-1.11.0/LICENSE",
+        "verif/core-v-verif/vendor/riscv/riscv-isa-sim/yaml-cpp/test/gtest-1.11.0/googlemock/scripts/generator/LICENSE",
+        "verif/tests/custom/coremark/LICENSE.md",
+        "verif/tests/custom/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.09318,
+      "old_types": [
+        "Solderpad",
+        "Custom License",
+        "Apache 2.0",
+        "MIT",
+        "Public Domain",
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 117,
+        "rtl_count": 320,
+        "rtl_field": "sim_files",
+        "top": "cva6_processorci"
+      },
+      "reference": "SHL-0.51",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "c62515de1a624d0c10a8bf4592028464dfe76b83",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.824132
+}
