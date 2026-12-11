@@ -27,3 +27,14 @@ records all three mains as ambiguous and keeps distinct document paths.
 The raw audit comparison remains **130/173** agreement with **43** differences
 (17 unresolved mains, 26 selected source-backed disagreements). No full
 202-config collection or simulator was rerun.
+
+The exact document bytes also occur in vendored trees. A hash scan of the
+published `cores` tree found these five pinned documents in six configured
+source folders: the three rows above plus `OpenPiton_Ariane`,
+`SiFive_Freedom_E310` and `cva6`. The latter three were rerun in
+`docs/license3b_peer_documents_controls.json`: their mains remain
+SHL-0.51, Apache-2.0 and SHL-0.51 respectively, with zero evaluation errors.
+Any new Rocket local IDs in `other_licenses` for SiFive's vendored tree are
+repository inventory, not a new main attribution. No other configured source
+folder contained one of the five exact document digests in the bounded
+license-filename scan.

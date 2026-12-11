@@ -501,3 +501,6 @@ retains ambiguous mains while preserving more source-backed
 `other_licenses` evidence. Raw agreement remains **130/173** with **43**
 differences (17 unresolved mains and 26 selected audit disagreements). No
 compound `AND` expression, full collection or simulator run was added.
+Three other source folders contain the same exact document bytes; the
+affected-key controls in `docs/license3b_peer_documents_controls.json`
+preserve all three prior mains.
