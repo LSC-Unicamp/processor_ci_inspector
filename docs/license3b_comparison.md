@@ -386,3 +386,17 @@ discovery tests passed. These six selections disagree with the audit labels,
 so merged reference agreement remains **128/173**, with **45** explained
 differences: 37 unresolved mains and eight selected audit disagreements. The
 accepted LICENSE-3B gate and original collection remain unchanged.
+
+## Seventh review of the remaining 37 unresolved mains
+
+`docs/license3b_37_followup_review.md` checks the four FemtoRV variants
+against their nearer component document and `riscv` against its root text.
+Each exact extracted text retains literal unfilled holder or organization
+placeholders, so neither is called BSD-3-Clause. FemtoRV's distinct root BSD
+document remains other-license evidence. The five-key-only result is
+`docs/license3b_37_followup_targeted.json`; 376 focused static License and
+HDL-discovery tests passed. All five selections disagree with the audit's
+BSD-3-Clause labels. The raw reference count remains **128/173** agreements
+and **45** differences, now 32 unresolved mains and 13 selected audit
+disagreements. The original comparison gate and 202-row collection are
+unchanged.
