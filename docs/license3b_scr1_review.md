@@ -8,8 +8,10 @@ After a UTF-8 BOM and one blank line are normalized, its complete operative
 words match the independently pinned official SPDX v3.27.0 SHL-2.0
 **exception** text (SHA-256
 `0d4bb5faca4b9bb1b22a56369bc7f3380a8ee5a2d228f0ebcd2fe95d8b10a62f`).
-The exception itself incorporates Apache-2.0 by reference. Bare `SHL-2.0`
-is not a standalone SPDX license ID.
+The [SPDX SHL-2.0 entry](https://spdx.org/licenses/SHL-2.0.html) says it is
+used with Apache-2.0, and the [SPDX exception index](https://spdx.org/licenses/exceptions-index.html)
+lists it as an exception. The exception itself incorporates Apache-2.0 by
+reference. Bare `SHL-2.0` is not a standalone SPDX license ID.
 
 Exception text alone still does not elect a processor license. The exact
 README (SHA-256
