@@ -1,4 +1,4 @@
-# Current 17 unresolved License mains
+# Accepted unresolved 17 License mains
 
 Date: 2026-12-11. The cva6 original processor source notice is now selected
 from exact pinned evidence (`docs/license3b_cva6_original_review.md`). This
@@ -22,3 +22,6 @@ score. No unverified compound expression, GNU version election, general text
 normalizer or new local identifier was introduced for these 17 rows.
 `docs/license3b_remaining_evidence_requests.md` lists the specific missing
 declarations, terms and scope statements for a later source-backed decision.
+The user chose to keep these 17 mains null under the current evidence policy;
+`docs/license3b_unresolved_policy_decision.md` records the 17-key verification
+and accepted disposition.

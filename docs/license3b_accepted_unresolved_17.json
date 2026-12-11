@@ -1,0 +1,673 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 17,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "2ce7998358f0575d21392f7918251fb5a51bef62",
+  "new_status_counts": {
+    "ambiguous": 4,
+    "unrecognized": 13
+  },
+  "rows": [
+    {
+      "config": "AUK-V-Aethia",
+      "config_sha256": "ef590fa36a578f3ccb7107b9d9e9450e6227191e2b27b920d6154e191ebe8235",
+      "folder": "AUK-V-Aethia",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "unrecognized_scoped_documents",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.080279,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.002768,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 8,
+        "rtl_field": "files",
+        "top": "aukv"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "3d54f827367b11d6d53fa45d998af3fdb5a11341",
+      "tracked_dirty": false
+    },
+    {
+      "config": "SprintRV",
+      "config_sha256": "96597e96ae1e0d2167a168e31fcad7d3f61ed75b0591982725395c543f109faa",
+      "folder": "SprintRV",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "unrecognized_scoped_documents",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.044456,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.001635,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 14,
+        "rtl_field": "files",
+        "top": "core_top"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "518ad91f2fbaf7106b4f46903d58bf87e78bf6c8",
+      "tracked_dirty": false
+    },
+    {
+      "config": "arRISCado",
+      "config_sha256": "c905294e803a374a867c2d67d67e341350afcaf030144d3fa4765703aec68d23",
+      "folder": "arRISCado",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "unrecognized_scoped_documents",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.025863,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.001603,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 17,
+        "rtl_field": "files",
+        "top": "cpu"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "ae4999382f32e10ce5298437f4fd1b9c51facece",
+      "tracked_dirty": false
+    },
+    {
+      "config": "nucleusrv",
+      "config_sha256": "ac7071d434dc47bcaaf22cbbe6903d3c490244db6329b6f2122c564915a8a96c",
+      "folder": "nucleusrv",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "unrecognized_scoped_documents",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.130268,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE",
+        "berkeley-hardfloat/LICENSE",
+        "berkeley-hardfloat/berkeley-softfloat-3/COPYING.txt",
+        "berkeley-hardfloat/berkeley-testfloat-3/COPYING.txt",
+        "imperas-riscv-tests/riscv-ovpsim-plus/examples/CoreMark/LICENSE.md",
+        "imperas-riscv-tests/riscv-test-env/LICENSE",
+        "riscof/riscv-arch-test/COPYING.BSD",
+        "riscof/riscv-arch-test/COPYING.CC",
+        "riscof/riscv-arch-test/riscv-ctg/LICENSE.incore",
+        "riscof/riscv-arch-test/riscv-isac/LICENSE.incore"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.02961,
+      "old_types": [
+        "GPLv3",
+        "Custom License",
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 36,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "Core"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "ab5fa804685db76f20a565d15b6974e507060622",
+      "tracked_dirty": false
+    },
+    {
+      "config": "phoeniX",
+      "config_sha256": "ea5423f98968dfe4232a34ba3f892725c4e784d81bba564f2b72f670187d4c0a",
+      "folder": "phoeniX",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "unrecognized_scoped_documents",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.021863,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.002619,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "sim_files",
+        "top": "phoeniX"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "19bb1697d56cf5631294f248f13f634d40f37f26",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscv-proc",
+      "config_sha256": "d5d9b3104c76da44bc3b7c8c2b6435a71b4f9c66376a0616462393e06f886df3",
+      "folder": "riscv-proc",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "unrecognized_scoped_documents",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.016843,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.001326,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 23,
+        "rtl_field": "files",
+        "top": "riscv_pip_27"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "a6bb3f68cb9072944d748c3113d94028b95ddaef",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscv-processor",
+      "config_sha256": "c185321ab85c4e50b22425c08ff73733bb90032a30d8570cdcacb038b91c9cb1",
+      "folder": "mmxsrup_riscv-processor",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "unrecognized_scoped_documents",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.024691,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE",
+        "riscv-tests/LICENSE",
+        "riscv-tests/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.003027,
+      "old_types": [
+        "GPLv3",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 2,
+        "rtl_field": "sim_files",
+        "top": "core"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "1bce33736f11a235c5cf2428a9375c833bcb1bc4",
+      "tracked_dirty": false
+    },
+    {
+      "config": "ritter-soc",
+      "config_sha256": "2c6b0dcac6162a4ed903f1b17e02fc49af662f77db8bc7ebe71b95727ada1e69",
+      "folder": "ritter-soc",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "unrecognized_scoped_documents",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.064383,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.001501,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 29,
+        "rtl_count": 30,
+        "rtl_field": "files",
+        "top": "RITTER_TOP"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "4b79541d72cd40c2a57d5a941e4b1016c26bc474",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Fuxi",
+      "config_sha256": "8b13303b8ca8aa3e93366c098ba9a312c722c4e7ff2e7de798bf48a484481d51",
+      "folder": "Fuxi",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "unrecognized_readme_notice",
+      "new_other": [],
+      "new_paths": [
+        "README.md"
+      ],
+      "new_seconds": 0.054522,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.002417,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 54,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "Fuxi"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "8ef5f637cf2e4e5fc78809188a52884c7471b7ba",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Stardusten_riscv",
+      "config_sha256": "528fd7f053cf3865b492624e3d0a53163075597d4f0f81698ad93bc29ddeb36d",
+      "folder": "Stardusten_riscv",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "unrecognized_scoped_documents",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.016257,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.001196,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "sim_files",
+        "top": "riscv"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "b2c2582497f6c46e7d2c4b6fb0e3832385c0569d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "simple_riscv_cpu",
+      "config_sha256": "30c4dcf56ec1a75de0aa7fc4cd144ecda2d1090e18b8bdf98733d143eb725548",
+      "folder": "simple_riscv_cpu",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "unrecognized_scoped_documents",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.025846,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE",
+        "riscv-compliance/COPYING.BSD",
+        "riscv-compliance/COPYING.CC",
+        "riscv-compliance/riscv-ovpsim/examples/CoreMark/LICENSE.md",
+        "riscv-compliance/riscv-test-env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.022612,
+      "old_types": [
+        "LGPLv3",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 3,
+        "rtl_field": "sim_files",
+        "top": "simple_cpu"
+      },
+      "reference": "LGPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "23ea00be48f2d8848385988c99a310bc27f1f497",
+      "tracked_dirty": false
+    },
+    {
+      "config": "PulseRain_RISCV_MCU",
+      "config_sha256": "d31c4a2e46eafa50cee1073f0b5e75d718fe242efa14c39c6f91402c8dc433df",
+      "folder": "PulseRain_RISCV_MCU",
+      "hdl_status": "unresolved",
+      "new_main": null,
+      "new_method": "unrecognized_scoped_documents",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.075201,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE",
+        "peripherals/PulseRain_rtl_lib/LICENSE",
+        "submodules/FRV2100/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.002031,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 18,
+        "rtl_field": "sim_files",
+        "top": "PulseRain_Reindeer_core"
+      },
+      "reference": "GPL-3.0 OR LicenseRef-PulseRain-Commercial",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "516bfad1f05d9812ee2a1afda787c6e76016efdb",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Rift2Core",
+      "config_sha256": "35f6adb2ba4282e0779f852202649b69b0bf6ab243fe0934fb20644d05c95ce4",
+      "folder": "Rift2Core",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "conflicting_scoped_documents",
+      "new_other": [
+        "Apache-2.0",
+        "LicenseRef-Rift-Anti996-Draft-Text",
+        "LicenseRef-Rocket-Berkeley-Text",
+        "LicenseRef-Rocket-Jtag-Text"
+      ],
+      "new_paths": [
+        "LICENSE.Apache",
+        "LICENSE.NPL"
+      ],
+      "new_seconds": 0.126434,
+      "new_status": "ambiguous",
+      "new_unrecognized": [
+        "dependencies/constellation/LICENSE",
+        "dependencies/constellation/src/main/resources/csrc/netrace/LICENSE",
+        "dependencies/inclusivecache/LICENSE",
+        "dependencies/rocket-chip/hardfloat/LICENSE",
+        "dependencies/rocket-chip/hardfloat/berkeley-softfloat-3/COPYING.txt",
+        "dependencies/rocket-chip/hardfloat/berkeley-testfloat-3/COPYING.txt",
+        "dependencies/rocket-chip/scripts/copyright-file",
+        "dependencies/rocket-chip/torture/env/LICENSE",
+        "tb/compile/coremark/LICENSE",
+        "tb/compile/riscv-tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.025834,
+      "old_types": [
+        "Apache 2.0",
+        "Custom License",
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 4,
+        "rtl_count": 299,
+        "rtl_field": "files",
+        "top": "Rift2Core"
+      },
+      "reference": "Apache-2.0 AND LicenseRef-Anti-996-1.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "64b660fb70e0cab491049bdeea87c27936dcbf1e",
+      "tracked_dirty": false
+    },
+    {
+      "config": "cva5",
+      "config_sha256": "f09a3483e62ed325307018ed061e1b2a0b35ca756ca37df2d54edbabd90fa786",
+      "folder": "cva5",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "pinned_project_notice_conflict",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "LICENSE",
+        "README.md"
+      ],
+      "new_seconds": 0.102772,
+      "new_status": "ambiguous",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.002903,
+      "old_types": [
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 84,
+        "rtl_field": "files",
+        "top": "cva5"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "2acf79fa87a94869eb8650c9b5805f14a7d3d9f8",
+      "tracked_dirty": false
+    },
+    {
+      "config": "e603_hbird",
+      "config_sha256": "c9e70b6632c675b7543211b4c01cdf096f2ae030646d3d23e125c6b79192d05f",
+      "folder": "e603_hbird",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "pinned_restricted_readme_notice",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "README.md"
+      ],
+      "new_seconds": 0.047208,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "nuclei-sdk/OS/FreeRTOS/License/license.txt",
+        "nuclei-sdk/OS/FreeRTOS/Source/LICENSE.md",
+        "nuclei-sdk/OS/ThreadX/LICENSE.txt",
+        "nuclei-sdk/OS/UCOSII/license.txt"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.006271,
+      "old_types": [
+        "Apache 2.0",
+        "MIT",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 3,
+        "rtl_field": "sim_files",
+        "top": "e603_core_rams"
+      },
+      "reference": "LicenseRef-Nuclei-Academic",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "b246aaa5343b195c0e73ab0776871a3a60b29e0d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscv-boom",
+      "config_sha256": "9ac7243921b85b54992b779d1f42728a07519106dfee16d52847bdf01be9c43e",
+      "folder": "riscv-boom",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "conflicting_scoped_documents",
+      "new_other": [
+        "Apache-2.0",
+        "BSD-3-Clause"
+      ],
+      "new_paths": [
+        "LICENSE",
+        "LICENSE.SiFive"
+      ],
+      "new_seconds": 0.144755,
+      "new_status": "ambiguous",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.003582,
+      "old_types": [
+        "Custom License",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 58,
+        "rtl_count": 392,
+        "rtl_field": "files",
+        "top": "BoomTile"
+      },
+      "reference": "BSD-3-Clause AND Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "58ef2720eae13be26b3008c02b5a74ce29c61c44",
+      "tracked_dirty": false
+    },
+    {
+      "config": "rocket-chip",
+      "config_sha256": "06a398706b9904ea7ad9ac21131cb12545f61da2a6e1cb6f5aa4f372e7799190",
+      "folder": "rocket-chip",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "conflicting_scoped_documents",
+      "new_other": [
+        "Apache-2.0",
+        "LicenseRef-Rocket-Berkeley-Text",
+        "LicenseRef-Rocket-Jtag-Text"
+      ],
+      "new_paths": [
+        "LICENSE.Berkeley",
+        "LICENSE.SiFive",
+        "LICENSE.jtag"
+      ],
+      "new_seconds": 0.443932,
+      "new_status": "ambiguous",
+      "new_unrecognized": [
+        "dependencies/chisel/LICENSE",
+        "dependencies/hardfloat/LICENSE",
+        "dependencies/hardfloat/berkeley-softfloat-3/COPYING.txt",
+        "dependencies/hardfloat/berkeley-testfloat-3/COPYING.txt",
+        "scripts/copyright-file"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.013972,
+      "old_types": [
+        "Custom License",
+        "Apache 2.0",
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 322,
+        "rtl_count": 72,
+        "rtl_field": "files",
+        "top": "RocketTile"
+      },
+      "reference": "BSD-3-Clause AND Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "ece7b9ad544b07df39cd13b6fd7236562a26355d",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 1.716948
+}

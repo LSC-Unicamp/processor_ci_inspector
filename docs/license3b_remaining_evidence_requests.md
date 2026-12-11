@@ -29,6 +29,7 @@ Current review evidence is in `docs/license3b_gnu_election_recheck.md`,
 `docs/license3b_peer_documents_review.md` and
 `docs/license3b_remaining_17_review.md`. No audit label is silently copied,
 no `LicenseRef` is created from incomplete terms, and no `AND`/`OR` relation
-is guessed. If the policy choice is to keep unknown mains null, their present
-unrecognized or ambiguous statuses are the supported result; this list is
-then a request for future source evidence rather than an implementation gate.
+is guessed. The user chose to keep unknown mains null under the current
+policy (`docs/license3b_unresolved_policy_decision.md`); their present
+unrecognized or ambiguous statuses are the supported result. This list is a
+request for future source evidence, not an open implementation gate.

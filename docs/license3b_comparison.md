@@ -543,3 +543,14 @@ project elections, complete custom terms and processor-scope statements for
 the 17 null mains. The current plan does not support converting a generic
 GNU body into a version election or treating peer documents as an `AND`/`OR`
 expression without source evidence.
+
+## Accepted unresolved policy for the remaining 17
+
+The user chose to keep the 17 null mains unresolved under the current
+evidence policy. `docs/license3b_unresolved_policy_decision.md` records that
+decision and the 17-key verification in
+`docs/license3b_accepted_unresolved_17.json`: 13 `unrecognized`, four
+`ambiguous`, zero evaluation errors and unchanged pinned source HEADs. The
+other 26 disagreements have source-backed selections. The historical raw
+130/173 comparison is preserved; the 17 nulls are intentional classifications
+until authoritative project evidence changes a particular case.
