@@ -141,7 +141,7 @@ neorv32_max,neorv32,352535060d629fe2d268020e85b7959b83774581,BSD-3-Clause,suppor
 neorv32_min,neorv32,352535060d629fe2d268020e85b7959b83774581,BSD-3-Clause,supported,BSD-3-Clause,detected,Custom License | Apache 2.0 | BSD 3-Clause,reviewed_reference_agreement,false
 nerv,nerv,6de2a41977975e0c2f175f5b8df0f3ad14e2dd0d,ISC,supported,ISC,inferred,Undetected,agreement_reviewed_exact_document,true
 nox,nox,bb724edabec71ce1db125da53c98c1deed7e8a08,MIT,supported,MIT,inferred,MIT | Apache 2.0 | GPLv3,agreement_reviewed_exact_document,false
-nucleusrv,nucleusrv,ab5fa804685db76f20a565d15b6974e507060622,GPL-3.0,supported,,unrecognized,GPLv3 | Custom License | BSD 3-Clause,reference_election_unresolved,false
+nucleusrv,nucleusrv,ab5fa804685db76f20a565d15b6974e507060622,GPL-3.0,supported,,unrecognized,GPLv3 | Custom License | BSD 3-Clause,reference_election_and_selected_component_scope_unresolved,false
 openc910,openc910,b91c90914c19f114d35c8f6b73408eb241ed847c,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
 phoeniX,phoeniX,19bb1697d56cf5631294f248f13f634d40f37f26,GPL-3.0,supported,,unrecognized,GPLv3,reference_election_unresolved,true
 piccolo_intermediate,Piccolo,8a80b63af7e0036833836c91fc95f18f74c5fafa,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,agreement_reviewed_exact_document,false

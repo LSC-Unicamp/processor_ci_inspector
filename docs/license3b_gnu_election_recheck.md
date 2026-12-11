@@ -24,6 +24,18 @@ were scanned. The GPL body appendix's “or any later version” instructions
 are general template wording, not a statement that a particular project
 chose that option. The LGPL body has the same applicability limit.
 
+The pinned nucleusrv configuration also selects
+`src/main/scala/components/AluControl.scala` (SHA-256
+`d368719a7831e5a56d5287b9a625256eb0652bd1de3191317915d2c9daf83ff0`)
+at source HEAD `ab5fa804685db76f20a565d15b6974e507060622`. Its header
+explicitly says Apache-2.0; the root `LICENSE` is the GPLv3 body (SHA-256
+`3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`).
+The selected top source `Core.scala` has no license declaration in its header.
+This is component-scope evidence, not an election for the processor as a
+whole. Resolving the GPL only/or-later choice alone would not establish one
+license for all selected nucleusrv sources; `generated/Core.v` is still
+unavailable for inspection.
+
 This recheck supplies no safe new main expression. The fixed 17 unresolved
 mains, 130/173 raw audit agreements and 26 selected source-backed audit
 disagreements remain unchanged. A specific project election or prepared
