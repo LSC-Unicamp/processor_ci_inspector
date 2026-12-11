@@ -16,6 +16,7 @@ if TYPE_CHECKING:
 
 
 _EXTENSIONS = {".v": "Verilog", ".sv": "SystemVerilog",
+               ".svh": "SystemVerilog",
                ".vhd": "VHDL", ".vhdl": "VHDL"}
 _OVERRIDES = {"verilog": "Verilog", "systemverilog": "SystemVerilog",
               "vhdl": "VHDL"}

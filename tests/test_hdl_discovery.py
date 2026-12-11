@@ -52,6 +52,18 @@ def test_top_declaration_beats_larger_dependency_and_comment_decoys(tmp_path):
     assert result["other_hdls"] == ["Verilog"]
 
 
+def test_systemverilog_headers_do_not_block_selected_top(tmp_path):
+    inputs, root = _inputs(tmp_path, {
+        "defs.svh": "`define WIDTH 32\n// module cpu;\n",
+        "top.sv": "// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1\n"
+                  "module cpu; endmodule\n",
+    })
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] == "SystemVerilog"
+    assert result["hdl_status"] == "detected"
+    assert result["hdl_evidence"]["paths"] == ["top.sv"]
+
+
 def test_multiline_parameterized_top_with_instantiation_decoys(tmp_path):
     inputs, root = _inputs(tmp_path, {
         "wrap.v": "module wrapper;\n  cpu #(.WIDTH(8)) u_cpu (.clk(clk));\nendmodule\n",
