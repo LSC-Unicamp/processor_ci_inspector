@@ -24,10 +24,10 @@ MagiCore,MagiCore,1d519f8ed98c86234b53add4a36bfdad29214977,N/A,no_license_identi
 Minimax,Minimax,9d443f5fe5c9147bff1a86ee8758fb82cfb2d78c,BSD-3-Clause,supported,BSD-3-Clause,inferred,Custom License,agreement_reviewed_exact_document,true
 NF5,NF5,d38d19de8cd7c27edff05fd9298e482ddae2366f,BSD-3-Clause,supported,BSD-3-Clause,inferred,Custom License,agreement_reviewed_exact_document,false
 NOEL-V,NOEL-V,46010c63148aa63d45051a8ed76abc0ff2af3e90,GPL-3.0,supported,,unrecognized,GPLv3,reference_election_unresolved,false
-NaxRiscv,NaxRiscv,9f452d50560d02fb391bc8039f5453c54e0911af,MIT,supported,,undetected,Custom License | LGPLv3 | MIT,no_applicable_processor_evidence,false
+NaxRiscv,NaxRiscv,9f452d50560d02fb391bc8039f5453c54e0911af,MIT,supported,MIT,inferred,Custom License | LGPLv3 | MIT,agreement_reviewed_original_source_inference,false
 NutShell,NutShell,aa012afae711e2a496c13a17f49eaba380715a37,MulanPSL-2.0,supported,MulanPSL-2.0,inferred,Custom License,agreement_reviewed_exact_document,false
 ORCA,ORCA,0117900aefe71c1faf6d55d4d791b49a21aa32db,LicenseRef-VectorBlox-ORCA,supported,LicenseRef-VectorBlox-ORCA,inferred,BSD 3-Clause | Custom License,agreement_reviewed_exact_local_reference,false
-OpenPiton_Ariane,OpenPiton_Ariane,1c6bfd2d2ea53ddd7b6f933fa2d439d1a540e207,SHL-0.51,supported,,unrecognized,GPLv2 | Apache 2.0 | Custom License | Solderpad | MIT,readme_notice_unresolved,false
+OpenPiton_Ariane,OpenPiton_Ariane,1c6bfd2d2ea53ddd7b6f933fa2d439d1a540e207,SHL-0.51,supported,SHL-0.51,detected,GPLv2 | Apache 2.0 | Custom License | Solderpad | MIT,agreement_reviewed_top_notice,false
 OpenXuantie_C906,OpenXuantie_C906,b0c06eb1f8b3bae663bd8b87eac89ff48e68a57f,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
 Pequeno-Risco-5,Pequeno-Risco-5,27b7a9561618504e1465d2707973e8efaf507f6e,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
 PipyV,PipyV,86310b8edb70fa7bc78afa9a5007b8530a51261b,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
@@ -189,7 +189,7 @@ sodor_5stage,Sodor,e5638c39e5750ea98527547fbc3f9d269c451f3a,BSD-3-Clause,support
 soft_riscv,soft_riscv,ca78a228650392ba91b5a0cb4150474ea44e9336,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
 soric_project,soric_project,a15b32788eab5c1f386d8eb8a76979bba4fdb973,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,false
 starsea_riscv,starsea_riscv,a44c59d7b92e940ad9a4d4a1cb7bba8c58d87312,Apache-2.0,supported,Apache-2.0,detected,Custom License | GPLv2,reviewed_explicit_notice,false
-super-riscv,super-riscv,f1f022779ccfe43a6bcff8a34627b622c4507abe,GPL-3.0-or-later,supported,,unrecognized,GPLv3,document_raw_other_or_ambiguous,true
+super-riscv,super-riscv,f1f022779ccfe43a6bcff8a34627b622c4507abe,GPL-3.0-or-later,supported,GPL-3.0-or-later,detected,GPLv3,agreement_reviewed_top_notice,true
 tinyriscv,tinyriscv,7cb8c8aa0676a27bacb574a80ac20a3c4508c939,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License,agreement_reviewed_exact_document,true
 undefined01_riscv,undefined01_riscv,6576f0bee3d48bbb6135319c7b7137ae746a40f3,N/A,no_license_identified,,undetected,Custom License,no_license_reference_no_evidence,false
 vanilla-riscv,vanilla-riscv,22ffff3eed40f169f2918643ce20830f25dd54c7,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true

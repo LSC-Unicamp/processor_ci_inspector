@@ -358,3 +358,18 @@ equivalence is asserted. The three-key affected-row result is
 mains, two selected-expression disagreements). GNU body-only election,
 changed operative text, mixed component roles and unsupported custom notices
 remain unresolved. The original 202-row collection was not repeated.
+
+## Fifth review of the remaining 48
+
+`docs/license3b_48_followup_review.md` revisits all 48 rows against current
+source and scope evidence. OpenPiton_Ariane's uniquely resolved top has a
+complete SHL-0.51 notice; super-riscv's uniquely resolved top explicitly
+elects GPL-3.0-or-later; NaxRiscv's configured generator entrypoint and 109
+other authored sources declare MIT without a conflicting tag. The three-key
+result is `docs/license3b_48_followup_targeted.json`; five prior selected
+controls are pinned in `docs/license3b_48_control_targeted.json`. The merged
+comparison is **128/173** audit-reference agreements and **45** differences
+(43 unresolved mains, two selected-expression/reference disagreements).
+Nax's generated Verilog remains absent and its MIT selection is an authored
+source inference, not a generated-output declaration. The one-time 202-row
+collection was not repeated.
