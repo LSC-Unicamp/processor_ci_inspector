@@ -518,3 +518,14 @@ for the documented version-election, scope or compound-expression reasons.
 Raw audit-reference agreement remains **130/173**, with **17** unresolved
 mains and **26** selected source-backed audit disagreements. This was an
 affected-key-only static rerun, not another 202-config collection.
+
+## Explicit-source reference adjudication
+
+`docs/license3b_explicit_reference_adjudication.md` independently rechecks
+seven already selected mains against pinned top-source or project declarations.
+The generated audit labels are contradicted by the selected source: two
+GRLIB GPL-2.0-or-later notices, three Apache-2.0 WITH SHL-2.1 top tags, one
+explicit GPL-3.0-or-later README and one SCR1 Apache-2.0 WITH SHL-2.0
+project notice. The Inspector values already match those source expressions;
+no detector edit or new main selection follows. Historical raw agreement
+remains 130/173, with 17 null mains and 26 source-backed audit disagreements.
