@@ -1,0 +1,160 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 4,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "6616d506e25c96e9c833363214314a2fd2a40031",
+  "new_status_counts": {
+    "detected": 2,
+    "inferred": 2
+  },
+  "rows": [
+    {
+      "config": "Fede997_RISCV-PROCESSOR",
+      "config_sha256": "fe0622b50a966f4cea03163e61a1985746d9ae95c5d939c07a3357639498848b",
+      "folder": "Fede997_RISCV-PROCESSOR",
+      "hdl_status": "detected",
+      "new_main": "GPL-3.0-or-later",
+      "new_method": "explicit_gnu_project_notice",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE.md"
+      ],
+      "new_seconds": 0.050825,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE.md"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004932,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "sim_files",
+        "top": "core"
+      },
+      "reference": "GPL-3.0-or-later",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "4a27436dc7b35ceb8c6b7b73bc162a883cafd784",
+      "tracked_dirty": false
+    },
+    {
+      "config": "dv-cpu-rv",
+      "config_sha256": "2ae7687281f15e100eb4e5d65b1eae480e094265b3b975a0efde34ee37e5e1f7",
+      "folder": "dv-cpu-rv",
+      "hdl_status": "detected",
+      "new_main": "GPL-3.0-or-later",
+      "new_method": "explicit_gnu_project_notice",
+      "new_other": [],
+      "new_paths": [
+        "README.md",
+        "LICENSE"
+      ],
+      "new_seconds": 0.030594,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.001397,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 16,
+        "rtl_field": "files",
+        "top": "rv_core"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "253d2c1fafab0db07ff577ce7c59f790c7e91ff6",
+      "tracked_dirty": false
+    },
+    {
+      "config": "SuperScalar-RISCV-CPU",
+      "config_sha256": "bdbe2e51be6d50f6e57eeb0d3aa483767920ce7afe937791f6c4c67f29cbf866",
+      "folder": "SuperScalar-RISCV-CPU",
+      "hdl_status": "detected",
+      "new_main": "Apache-2.0",
+      "new_method": "top_source_apache_notice",
+      "new_other": [],
+      "new_paths": [
+        "rtl/ssrv_top.v"
+      ],
+      "new_seconds": 0.048936,
+      "new_status": "detected",
+      "new_unrecognized": [
+        "scr1/sim/tests/common/LICENSE",
+        "ssrv-on-scr1/sim/scr1/sim/tests/common/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.003142,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 11,
+        "rtl_field": "files",
+        "top": "ssrv_top"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "fbfb8bd033a5731f98c0b1d0412bf283f8b124af",
+      "tracked_dirty": false
+    },
+    {
+      "config": "starsea_riscv",
+      "config_sha256": "f813fccc728583dc15782ea6d11142cddf1291c3fa1d1401ca84309a61b3fe15",
+      "folder": "starsea_riscv",
+      "hdl_status": "detected",
+      "new_main": "Apache-2.0",
+      "new_method": "top_source_apache_notice",
+      "new_other": [],
+      "new_paths": [
+        "rtl/core/starsea_core.v"
+      ],
+      "new_seconds": 0.042641,
+      "new_status": "detected",
+      "new_unrecognized": [
+        "riscv-compliance-master/COPYING.BSD",
+        "riscv-compliance-master/COPYING.CC",
+        "riscv-compliance-master/riscv-ovpsim/examples/CoreMark/LICENSE.md",
+        "riscv-compliance-master/riscv-target/sifive-formal/formalspec-env/LICENSE",
+        "riscv-compliance-master/riscv-test-env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.012768,
+      "old_types": [
+        "Custom License",
+        "GPLv2"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 10,
+        "rtl_field": "files",
+        "top": "starsea_core"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "a44c59d7b92e940ad9a4d4a1cb7bba8c58d87312",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.213164
+}

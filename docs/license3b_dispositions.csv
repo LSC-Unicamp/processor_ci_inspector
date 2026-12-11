@@ -11,7 +11,7 @@ Croc,Croc,b301ef4439ab9b55322d2ac31d672fdcc67bc0c6,SHL-0.51,supported,SHL-0.51,i
 Evensgn_RISC-V-CPU,Evensgn_RISC-V-CPU,bdd2d7c9e6a8954d6eae98a0b73f4c52ce2d2bbb,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
 F03x,F03x,c8d82f8b97530aabd5bd11cbb5dc4f0a9dee8a81,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
 Fahad-Habib_RISC-V-Single-Cycle-Processor,Fahad-Habib_RISC-V-Single-Cycle-Processor,91cfa5634c079463241401e3be38c703513e9066,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
-Fede997_RISCV-PROCESSOR,Fede997_RISCV-PROCESSOR,4a27436dc7b35ceb8c6b7b73bc162a883cafd784,GPL-3.0-or-later,supported,,unrecognized,Custom License,document_raw_expected_unverified,true
+Fede997_RISCV-PROCESSOR,Fede997_RISCV-PROCESSOR,4a27436dc7b35ceb8c6b7b73bc162a883cafd784,GPL-3.0-or-later,supported,GPL-3.0-or-later,inferred,Custom License,reviewed_explicit_notice,true
 Fuxi,Fuxi,8ef5f637cf2e4e5fc78809188a52884c7471b7ba,GPL-3.0,supported,,unrecognized,GPLv3,readme_notice_unresolved,false
 Grande-Risco-5,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,readme_notice_unresolved,true
 Grande-Risco-5_complete,Grande-Risco-5,81a6084117741fd99558be7c4d5be4d24692194d,CERN-OHL-P-2.0,supported,,unrecognized,CERN Open Hardware Licence v2 - Permissive | Public Domain | MIT | Apache 2.0,readme_notice_unresolved,true
@@ -63,7 +63,7 @@ SiFive_Freedom_E310,SiFive_Freedom_E310,b348a50d5d10ffa94ab2a07a33622b1c634a01ea
 SparrowRV,SparrowRV,2b74868f0e0f5ec80b7b6dbcf1d502c0e8b5dff0,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
 SprintRV,SprintRV,518ad91f2fbaf7106b4f46903d58bf87e78bf6c8,GPL-3.0,supported,,unrecognized,GPLv3,reference_election_unresolved,true
 Stardusten_riscv,Stardusten_riscv,b2c2582497f6c46e7d2c4b6fb0e3832385c0569d,GPL-3.0,supported,,unrecognized,GPLv3,document_raw_expected_unverified,true
-SuperScalar-RISCV-CPU,SuperScalar-RISCV-CPU,fbfb8bd033a5731f98c0b1d0412bf283f8b124af,Apache-2.0,supported,,undetected,Custom License,no_applicable_processor_evidence,true
+SuperScalar-RISCV-CPU,SuperScalar-RISCV-CPU,fbfb8bd033a5731f98c0b1d0412bf283f8b124af,Apache-2.0,supported,Apache-2.0,detected,Custom License,reviewed_explicit_notice,true
 T-Head_E902,T-Head_E902,991836411b405ac6a0a8d7668f2f5de6fa2a5b8c,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
 T-Head_E906,T-Head_E906,c5b878958e73e0b8f324a8132943f184a7831c07,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0,reviewed_reference_agreement,true
 T02x,T02x,9eee6d732b2fd023d5fc3b99d77a9c500b0d2750,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
@@ -102,7 +102,7 @@ darkriscv,darkriscv,c9ae63f758e356457896dc1b7a2eb9d80a2287ed,BSD-3-Clause,suppor
 darkriscv_max,darkriscv,c9ae63f758e356457896dc1b7a2eb9d80a2287ed,BSD-3-Clause,supported,BSD-3-Clause,inferred,BSD 3-Clause | GPLv2 | GPLv3 | Custom License,agreement_reviewed_exact_document,false
 darkriscv_min,darkriscv,c9ae63f758e356457896dc1b7a2eb9d80a2287ed,BSD-3-Clause,supported,BSD-3-Clause,inferred,BSD 3-Clause | GPLv2 | GPLv3 | Custom License,agreement_reviewed_exact_document,false
 drim-s,drim-s,d9e9352f68a21be1641a05265660d7b019d47ff5,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
-dv-cpu-rv,dv-cpu-rv,253d2c1fafab0db07ff577ce7c59f790c7e91ff6,GPL-3.0,supported,,unrecognized,GPLv3,readme_notice_unresolved,true
+dv-cpu-rv,dv-cpu-rv,253d2c1fafab0db07ff577ce7c59f790c7e91ff6,GPL-3.0,supported,GPL-3.0-or-later,inferred,GPLv3,explicit_election_disagrees_with_reference,true
 e203_hbirdv2,e203_hbirdv2,9f3e34f337f5d0a1236a285871ffa2032491617a,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License,reviewed_reference_agreement,false
 e603_hbird,e603_hbird,b246aaa5343b195c0e73ab0776871a3a60b29e0d,LicenseRef-Nuclei-Academic,supported,,undetected,Apache 2.0 | MIT | Custom License,no_applicable_processor_evidence,true
 f32c,f32c,94a268a8fccadb2e5cd131e77b2b8566c10d5a06,BSD-2-Clause,supported,BSD-2-Clause,inferred,Custom License | MIT,agreement_reviewed_exact_document,false
@@ -188,7 +188,7 @@ sodor_3stage,Sodor,e5638c39e5750ea98527547fbc3f9d269c451f3a,BSD-3-Clause,support
 sodor_5stage,Sodor,e5638c39e5750ea98527547fbc3f9d269c451f3a,BSD-3-Clause,supported,,unrecognized,Custom License,reference_modified_terms_unresolved,false
 soft_riscv,soft_riscv,ca78a228650392ba91b5a0cb4150474ea44e9336,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
 soric_project,soric_project,a15b32788eab5c1f386d8eb8a76979bba4fdb973,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,false
-starsea_riscv,starsea_riscv,a44c59d7b92e940ad9a4d4a1cb7bba8c58d87312,Apache-2.0,supported,,undetected,Custom License | GPLv2,no_applicable_processor_evidence,false
+starsea_riscv,starsea_riscv,a44c59d7b92e940ad9a4d4a1cb7bba8c58d87312,Apache-2.0,supported,Apache-2.0,detected,Custom License | GPLv2,reviewed_explicit_notice,false
 super-riscv,super-riscv,f1f022779ccfe43a6bcff8a34627b622c4507abe,GPL-3.0-or-later,supported,,unrecognized,GPLv3,document_raw_other_or_ambiguous,true
 tinyriscv,tinyriscv,7cb8c8aa0676a27bacb574a80ac20a3c4508c939,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License,agreement_reviewed_exact_document,true
 undefined01_riscv,undefined01_riscv,6576f0bee3d48bbb6135319c7b7137ae746a40f3,N/A,no_license_identified,,undetected,Custom License,no_license_reference_no_evidence,false

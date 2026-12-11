@@ -328,3 +328,19 @@ one audited-expression disagreement). It separately identifies audit shorthand
 or applicability concerns for Sargantana, Vicuna, dv-cpu-rv and cva5 without
 forcing the detector to reproduce those labels. The original 202-row run was
 not repeated; these are merged affected-row dispositions.
+
+## Third review of the remaining 54
+
+`docs/license3b_54_followup_review.md` reviews all 54 differences against the
+source-pinned text, scope and reference reports. Four exact notice cases now
+select a main: Fede997's GPL-3.0-or-later project notice, dv-cpu-rv's explicit
+GPL-3.0-or-later README with the matching GPLv3 body, and the complete Apache
+2.0 leading boilerplate on each uniquely selected SuperScalar and starsea top.
+The targeted four-key result is `docs/license3b_54_followup_targeted.json`.
+Three rows newly agree with the audit. `dv-cpu-rv` remains a visible audit
+disagreement because its source explicitly says “or any later version” while
+the audit uses bare `GPL-3.0`. The merged disposition is **122/173** audit
+agreements and **51** differences: 49 unresolved mains and two selected
+expressions that disagree with the audit. Risco's altered CERN/CC texts,
+Black Parrot's changed disclaimer and other unresolved scope/term cases were
+not promoted. The accepted LICENSE-3B gate and one-time collection are unchanged.
