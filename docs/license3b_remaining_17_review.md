@@ -12,7 +12,7 @@ reports and `docs/license3b_remaining_18_review.md` (a historical snapshot).
 | PulseRain_RISCV_MCU | 1 | Its root document offers GPLv3 or separate commercial terms, but the commercial terms and exact GPL election are not available as a verified expression. |
 | riscv-boom, rocket-chip, Rift2Core | 3 | Multiple same-tier documents or top references do not establish the audit's `AND` relation or a unique applicable main. Their exact standard and custom document identities are now preserved in `other_licenses` (`docs/license3b_peer_documents_review.md`), including distinct Rocket and Anti 996 terms. |
 | cva5 | 1 | Its project README names Solderpad 2.1 and some Apache contributions while the selected source/root Apache document exists; applying one to the whole processor would erase the conflict. |
-| e603_hbird | 1 | The academic/noncommercial README restriction lacks a complete applicable processor license text. |
+| e603_hbird | 1 | The exact academic/noncommercial README restriction is now explicit `unrecognized` evidence (`docs/license3b_non_gnu_remaining_recheck.md`), but it lacks complete applicable processor terms. |
 
 The other **26** raw differences have selected source-backed mains that
 disagree with fallible audit labels; they are not detector misses. Merged raw

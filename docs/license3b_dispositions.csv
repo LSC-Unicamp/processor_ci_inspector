@@ -104,7 +104,7 @@ darkriscv_min,darkriscv,c9ae63f758e356457896dc1b7a2eb9d80a2287ed,BSD-3-Clause,su
 drim-s,drim-s,d9e9352f68a21be1641a05265660d7b019d47ff5,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true
 dv-cpu-rv,dv-cpu-rv,253d2c1fafab0db07ff577ce7c59f790c7e91ff6,GPL-3.0,supported,GPL-3.0-or-later,inferred,GPLv3,explicit_election_disagrees_with_reference,true
 e203_hbirdv2,e203_hbirdv2,9f3e34f337f5d0a1236a285871ffa2032491617a,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License,reviewed_reference_agreement,false
-e603_hbird,e603_hbird,b246aaa5343b195c0e73ab0776871a3a60b29e0d,LicenseRef-Nuclei-Academic,supported,,undetected,Apache 2.0 | MIT | Custom License,no_applicable_processor_evidence,true
+e603_hbird,e603_hbird,b246aaa5343b195c0e73ab0776871a3a60b29e0d,LicenseRef-Nuclei-Academic,supported,,unrecognized,Apache 2.0 | MIT | Custom License,pinned_restricted_readme_notice,true
 f32c,f32c,94a268a8fccadb2e5cd131e77b2b8566c10d5a06,BSD-2-Clause,supported,BSD-2-Clause,inferred,Custom License | MIT,agreement_reviewed_exact_document,false
 fazyrv,fazyrv,c8d9c7971b91c0c166aef6c236f1134b2c6ac1a1,MIT,supported,MIT,detected,MIT | Custom License,reviewed_reference_agreement,true
 fedar-e1-rv32i,fedar-e1-rv32i,dfc88c5d2bdd646ed9c2afcfc948cb6cd7629eb4,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,true

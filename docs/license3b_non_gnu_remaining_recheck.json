@@ -1,0 +1,265 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 6,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "d06daaea9d67b7eb64f438bf64adfe783103d7df",
+  "new_status_counts": {
+    "ambiguous": 4,
+    "unrecognized": 2
+  },
+  "rows": [
+    {
+      "config": "PulseRain_RISCV_MCU",
+      "config_sha256": "d31c4a2e46eafa50cee1073f0b5e75d718fe242efa14c39c6f91402c8dc433df",
+      "folder": "PulseRain_RISCV_MCU",
+      "hdl_status": "unresolved",
+      "new_main": null,
+      "new_method": "unrecognized_scoped_documents",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.125235,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "LICENSE",
+        "peripherals/PulseRain_rtl_lib/LICENSE",
+        "submodules/FRV2100/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.00227,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 18,
+        "rtl_field": "sim_files",
+        "top": "PulseRain_Reindeer_core"
+      },
+      "reference": "GPL-3.0 OR LicenseRef-PulseRain-Commercial",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "516bfad1f05d9812ee2a1afda787c6e76016efdb",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Rift2Core",
+      "config_sha256": "35f6adb2ba4282e0779f852202649b69b0bf6ab243fe0934fb20644d05c95ce4",
+      "folder": "Rift2Core",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "conflicting_scoped_documents",
+      "new_other": [
+        "Apache-2.0",
+        "LicenseRef-Rift-Anti996-Draft-Text",
+        "LicenseRef-Rocket-Berkeley-Text",
+        "LicenseRef-Rocket-Jtag-Text"
+      ],
+      "new_paths": [
+        "LICENSE.Apache",
+        "LICENSE.NPL"
+      ],
+      "new_seconds": 0.1502,
+      "new_status": "ambiguous",
+      "new_unrecognized": [
+        "dependencies/constellation/LICENSE",
+        "dependencies/constellation/src/main/resources/csrc/netrace/LICENSE",
+        "dependencies/inclusivecache/LICENSE",
+        "dependencies/rocket-chip/hardfloat/LICENSE",
+        "dependencies/rocket-chip/hardfloat/berkeley-softfloat-3/COPYING.txt",
+        "dependencies/rocket-chip/hardfloat/berkeley-testfloat-3/COPYING.txt",
+        "dependencies/rocket-chip/scripts/copyright-file",
+        "dependencies/rocket-chip/torture/env/LICENSE",
+        "tb/compile/coremark/LICENSE",
+        "tb/compile/riscv-tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.02255,
+      "old_types": [
+        "Apache 2.0",
+        "Custom License",
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 4,
+        "rtl_count": 299,
+        "rtl_field": "files",
+        "top": "Rift2Core"
+      },
+      "reference": "Apache-2.0 AND LicenseRef-Anti-996-1.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "64b660fb70e0cab491049bdeea87c27936dcbf1e",
+      "tracked_dirty": false
+    },
+    {
+      "config": "cva5",
+      "config_sha256": "f09a3483e62ed325307018ed061e1b2a0b35ca756ca37df2d54edbabd90fa786",
+      "folder": "cva5",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "pinned_project_notice_conflict",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "LICENSE",
+        "README.md"
+      ],
+      "new_seconds": 0.103739,
+      "new_status": "ambiguous",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.002107,
+      "old_types": [
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 84,
+        "rtl_field": "files",
+        "top": "cva5"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "2acf79fa87a94869eb8650c9b5805f14a7d3d9f8",
+      "tracked_dirty": false
+    },
+    {
+      "config": "e603_hbird",
+      "config_sha256": "c9e70b6632c675b7543211b4c01cdf096f2ae030646d3d23e125c6b79192d05f",
+      "folder": "e603_hbird",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "pinned_restricted_readme_notice",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "README.md"
+      ],
+      "new_seconds": 0.048156,
+      "new_status": "unrecognized",
+      "new_unrecognized": [
+        "nuclei-sdk/OS/FreeRTOS/License/license.txt",
+        "nuclei-sdk/OS/FreeRTOS/Source/LICENSE.md",
+        "nuclei-sdk/OS/ThreadX/LICENSE.txt",
+        "nuclei-sdk/OS/UCOSII/license.txt"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.006173,
+      "old_types": [
+        "Apache 2.0",
+        "MIT",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 3,
+        "rtl_field": "sim_files",
+        "top": "e603_core_rams"
+      },
+      "reference": "LicenseRef-Nuclei-Academic",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "b246aaa5343b195c0e73ab0776871a3a60b29e0d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscv-boom",
+      "config_sha256": "9ac7243921b85b54992b779d1f42728a07519106dfee16d52847bdf01be9c43e",
+      "folder": "riscv-boom",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "conflicting_scoped_documents",
+      "new_other": [
+        "Apache-2.0",
+        "BSD-3-Clause"
+      ],
+      "new_paths": [
+        "LICENSE",
+        "LICENSE.SiFive"
+      ],
+      "new_seconds": 0.14712,
+      "new_status": "ambiguous",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.003601,
+      "old_types": [
+        "Custom License",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 58,
+        "rtl_count": 392,
+        "rtl_field": "files",
+        "top": "BoomTile"
+      },
+      "reference": "BSD-3-Clause AND Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "58ef2720eae13be26b3008c02b5a74ce29c61c44",
+      "tracked_dirty": false
+    },
+    {
+      "config": "rocket-chip",
+      "config_sha256": "06a398706b9904ea7ad9ac21131cb12545f61da2a6e1cb6f5aa4f372e7799190",
+      "folder": "rocket-chip",
+      "hdl_status": "detected",
+      "new_main": null,
+      "new_method": "conflicting_scoped_documents",
+      "new_other": [
+        "Apache-2.0",
+        "LicenseRef-Rocket-Berkeley-Text",
+        "LicenseRef-Rocket-Jtag-Text"
+      ],
+      "new_paths": [
+        "LICENSE.Berkeley",
+        "LICENSE.SiFive",
+        "LICENSE.jtag"
+      ],
+      "new_seconds": 0.46173,
+      "new_status": "ambiguous",
+      "new_unrecognized": [
+        "dependencies/chisel/LICENSE",
+        "dependencies/hardfloat/LICENSE",
+        "dependencies/hardfloat/berkeley-softfloat-3/COPYING.txt",
+        "dependencies/hardfloat/berkeley-testfloat-3/COPYING.txt",
+        "scripts/copyright-file"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.015322,
+      "old_types": [
+        "Custom License",
+        "Apache 2.0",
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 322,
+        "rtl_count": 72,
+        "rtl_field": "files",
+        "top": "RocketTile"
+      },
+      "reference": "BSD-3-Clause AND Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "ece7b9ad544b07df39cd13b6fd7236562a26355d",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 1.152626
+}

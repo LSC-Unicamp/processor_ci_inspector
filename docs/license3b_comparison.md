@@ -504,3 +504,17 @@ compound `AND` expression, full collection or simulator run was added.
 Three other source folders contain the same exact document bytes; the
 affected-key controls in `docs/license3b_peer_documents_controls.json`
 preserve all three prior mains.
+
+## Six remaining non-GNU unresolved mains
+
+`docs/license3b_non_gnu_remaining_recheck.md` and its six-key JSON rerun
+review PulseRain_RISCV_MCU, Rift2Core, cva5, e603_hbird, riscv-boom and
+rocket-chip at their pinned source and config revisions. All six evaluations
+completed without error and retained null mains. The E603 README's pinned
+academic-use restriction is now reported as `unrecognized` processor evidence
+instead of `undetected`; it does not supply complete processor license terms
+or establish the survey's proposed local ID. The other five remain unresolved
+for the documented version-election, scope or compound-expression reasons.
+Raw audit-reference agreement remains **130/173**, with **17** unresolved
+mains and **26** selected source-backed audit disagreements. This was an
+affected-key-only static rerun, not another 202-config collection.
