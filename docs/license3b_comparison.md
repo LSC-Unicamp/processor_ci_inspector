@@ -400,3 +400,17 @@ BSD-3-Clause labels. The raw reference count remains **128/173** agreements
 and **45** differences, now 32 unresolved mains and 13 selected audit
 disagreements. The original comparison gate and 202-row collection are
 unchanged.
+
+## Eighth review of the remaining 32 unresolved mains
+
+`docs/license3b_32_followup_review.md` checks generated simulation jobs that
+also list authored RTL. Unique top declarations in that authored set now
+qualify Vicuna's explicit `Apache-2.0 WITH SHL-2.1` declaration and Vroom's
+complete, pinned GPL-3.0-or-later notice; generated simulation status remains
+true. `docs/license3b_32_followup_targeted.json` reruns only the nine affected
+or control jobs, seven of which retain their previous main result. The 380-test
+focused static suite passed. Vroom agrees with the audit, while Vicuna's bare
+exception audit label omits Apache. Raw reference agreement is now
+**129/173**, with **44** differences: 30 unresolved mains and 14 selected
+audit disagreements. The original comparison gate and one-time collection
+remain unchanged.
