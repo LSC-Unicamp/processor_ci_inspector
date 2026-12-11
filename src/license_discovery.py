@@ -63,6 +63,7 @@ _TEXT_REFERENCES = {
         "mit-riscv-core.txt", "mit-riscv-multi-core-lotr.txt",
         "mit-riscv-fpga.txt", "mit-riscv-pipeline.txt", "mit-drim-s.txt",
         "mit-friscv.txt", "mit-riscv-atom.txt", "mit-riscv32-cpu-chisel.txt",
+        "mit-risc-v-pipelined-processor.txt",
     ),
     "Apache-2.0": (
         "apache-2.0.txt", "spdx-Apache-2.0.txt", "veer-apache-2.0.txt",
@@ -81,8 +82,11 @@ _TEXT_REFERENCES = {
         "bsd3-riscuinho.txt", "bsd3-ataradov-riscv.txt",
         "bsd3-homemade-riscv.txt", "bsd3-potato.txt", "bsd3-riscado-v.txt",
         "bsd3-riscv-self.txt", "bsd3-riscv-simple.txt", "bsd3-saturn.txt",
+        "bsd3-riscv-mini.txt", "bsd3-darkriscv.txt",
     ),
-    "ISC": ("spdx-ISC.txt", "spdx-v3.0-ISC.txt", "picorv32-isc.txt"),
+    "ISC": ("spdx-ISC.txt", "spdx-v3.0-ISC.txt", "picorv32-isc.txt",
+            "isc-kianv.txt", "isc-kianv-component.txt", "isc-nerv.txt", "isc-yarvi.txt"),
+    "Unlicense": ("spdx-Unlicense.txt", "mr1-unlicense.txt"),
     "Zlib": ("spdx-Zlib.txt", "spdx-v3.0-Zlib.txt"),
     "CC0-1.0": ("spdx-CC0-1.0.txt",),
     "CC-BY-4.0": ("spdx-CC-BY-4.0.txt",),
@@ -96,6 +100,7 @@ _TEXT_REFERENCES = {
     "CERN-OHL-W-2.0": ("spdx-CERN-OHL-W-2.0.txt", "choosealicense-cern-ohl-w-2.0.txt"),
     "CERN-OHL-S-2.0": ("spdx-CERN-OHL-S-2.0.txt",),
     "TAPR-OHL-1.0": ("spdx-TAPR-OHL-1.0.txt",),
+    "MulanPSL-2.0": ("spdx-MulanPSL-2.0.txt", "nutshell-mulanpsl-2.0.txt"),
 }
 
 
@@ -300,7 +305,9 @@ def _document_ids(path: Path) -> list[str] | None:
         return None
     matches = identify_license(text)
     if not matches:
-        return []
+        # The installed candidate library does not nominate MulanPSL-2.0.
+        # Permit only an independently reviewed, whole-document exact match.
+        return _verified_document_ids(text, ["MulanPSL-2.0"])
     return _verified_document_ids(text, [match.id for match in matches])
 
 
