@@ -1,0 +1,372 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 10,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "4e518af973f688347ba1402a8943c1f6e6adfe53",
+  "new_status_counts": {
+    "inferred": 10
+  },
+  "rows": [
+    {
+      "config": "KianV",
+      "config_sha256": "40afaf62422a2f744429c63c4cf83537f1a2b57a2b30cdd9f7d712ada5010309",
+      "folder": "KianV",
+      "hdl_status": "detected",
+      "new_main": "ISC",
+      "new_method": "component_license_document",
+      "new_other": [
+        "Apache-2.0"
+      ],
+      "new_paths": [
+        "linux_socs/kianv_mc_rv32ima_sv32/LICENSE.md"
+      ],
+      "new_seconds": 0.118604,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "linux_socs/kianv_mc_rv32ima_sv32/os/xv6/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.006551,
+      "old_types": [
+        "Custom License",
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 29,
+        "rtl_field": "files",
+        "top": "kianv_harris_mc_edition"
+      },
+      "reference": "ISC",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "da994e6c25b0667d6579922f4bab8d800d19e944",
+      "tracked_dirty": false
+    },
+    {
+      "config": "nerv",
+      "config_sha256": "c07f6768310e3f5686541e2bd925d516971e644b8b107fcd7ba73dde741db5bf",
+      "folder": "nerv",
+      "hdl_status": "detected",
+      "new_main": "ISC",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "COPYING"
+      ],
+      "new_seconds": 0.016644,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.002411,
+      "old_types": [
+        "Undetected"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "nerv"
+      },
+      "reference": "ISC",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "6de2a41977975e0c2f175f5b8df0f3ad14e2dd0d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "yarvi",
+      "config_sha256": "9ef318dc9ff80c419d06a4ca37ddb2af3562d15cca97bd20ff3bb982f1bc8eac",
+      "folder": "yarvi",
+      "hdl_status": "detected",
+      "new_main": "ISC",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "COPYING"
+      ],
+      "new_seconds": 0.033775,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "sw/jtaguart/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.002879,
+      "old_types": [
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 5,
+        "rtl_field": "files",
+        "top": "yarvi"
+      },
+      "reference": "ISC",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "1fa4014267b0628be37e3ec0b71c4627456c9acb",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscv-mini",
+      "config_sha256": "c0a502412843106376362738b4ba023d783c1983d32d17bedf44988b03e4c5c0",
+      "folder": "riscv-mini",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.018438,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.001559,
+      "old_types": [
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 14,
+        "rtl_count": 1,
+        "rtl_field": "sim_files",
+        "top": "Core"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "3eda724c437c73f3192fcbaaf76ae93b5eb870b0",
+      "tracked_dirty": false
+    },
+    {
+      "config": "mr1",
+      "config_sha256": "c5917a1289e4135e7ac6d679f723d48a0ee59445a0aa4c87922981135d1dac45",
+      "folder": "mr1",
+      "hdl_status": "detected",
+      "new_main": "Unlicense",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.012845,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.001449,
+      "old_types": [
+        "Unlicense"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 8,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "MR1"
+      },
+      "reference": "Unlicense",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "801f0433fa49274eb94683df0f1a51c0540355c8",
+      "tracked_dirty": false
+    },
+    {
+      "config": "RISC-V-Pipelined-Processor",
+      "config_sha256": "685fc53ba42a0c1b8ae387a49816872244b57130a90322d6260e8dbbc246d31b",
+      "folder": "RISC-V-Pipelined-Processor",
+      "hdl_status": "detected",
+      "new_main": "MIT",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.028137,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.001467,
+      "old_types": [
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "sim_files",
+        "top": "RISC_V_Processor"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "15e878fc24cbd5c67049bb7b00a2e9c13d82ecb7",
+      "tracked_dirty": false
+    },
+    {
+      "config": "darkriscv",
+      "config_sha256": "deafbb8a3033cc61a1bc123f8d3b1c296d889de5a295be773c8588cd7ee4b7d5",
+      "folder": "darkriscv",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.059834,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "boards/de10nano_cyclonev_mister/LICENSE",
+        "rtl/lib/spi/LICENSE",
+        "src/dhrystone/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.00335,
+      "old_types": [
+        "BSD 3-Clause",
+        "GPLv2",
+        "GPLv3",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 2,
+        "rtl_field": "files",
+        "top": "darkriscv"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "c9ae63f758e356457896dc1b7a2eb9d80a2287ed",
+      "tracked_dirty": false
+    },
+    {
+      "config": "darkriscv_max",
+      "config_sha256": "28fab5f47e284a8e619b797de6c1b3a42ec4e8b9b40b0ed347d0bccaaea497c1",
+      "folder": "darkriscv",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.046642,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "boards/de10nano_cyclonev_mister/LICENSE",
+        "rtl/lib/spi/LICENSE",
+        "src/dhrystone/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.002219,
+      "old_types": [
+        "BSD 3-Clause",
+        "GPLv2",
+        "GPLv3",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 2,
+        "rtl_field": "files",
+        "top": "darkriscv"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "c9ae63f758e356457896dc1b7a2eb9d80a2287ed",
+      "tracked_dirty": false
+    },
+    {
+      "config": "darkriscv_min",
+      "config_sha256": "a2dc0494f0012a037bb56a58cbd21ec0c60a4e760ce54b3e0b7e945cb35ae690",
+      "folder": "darkriscv",
+      "hdl_status": "detected",
+      "new_main": "BSD-3-Clause",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.0401,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "boards/de10nano_cyclonev_mister/LICENSE",
+        "rtl/lib/spi/LICENSE",
+        "src/dhrystone/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.002343,
+      "old_types": [
+        "BSD 3-Clause",
+        "GPLv2",
+        "GPLv3",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 2,
+        "rtl_field": "files",
+        "top": "darkriscv"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "c9ae63f758e356457896dc1b7a2eb9d80a2287ed",
+      "tracked_dirty": false
+    },
+    {
+      "config": "NutShell",
+      "config_sha256": "41dd0eb7251618d57cbcebd952a1476eee1f0d055b88f02b56a91750060f33ed",
+      "folder": "NutShell",
+      "hdl_status": "detected",
+      "new_main": "MulanPSL-2.0",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.109833,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "difftest/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004659,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 76,
+        "rtl_count": 58,
+        "rtl_field": "files",
+        "top": "NutCore"
+      },
+      "reference": "MulanPSL-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "aa012afae711e2a496c13a17f49eaba380715a37",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.553561
+}

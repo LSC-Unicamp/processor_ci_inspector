@@ -305,3 +305,15 @@ LICENSE-3B is **Accepted** for its reproducible comparison, documented
 unresolved cases, explained confirmed-baseline differences and stable bounded
 repeat. The 107/173 figure remains audit-reference agreement, not a legal
 accuracy rate or a target for this gate.
+
+## Post-acceptance review of the 66 differences
+
+`docs/license3b_remaining_safe_review.md` revisits all 66 through the three
+source-pinned class reviews while treating the LLM-assisted audit labels as
+fallible. Exact complete-text references and substantive-negative tests
+corrected ten configurations in an affected-key-only run. The current merged
+disposition is **117/173** supported-reference agreements and **56** differences
+(55 unresolved mains, one selected expression that conflicts with the audit).
+`docs/license3b_remaining_safe_targeted.json` records the ten current results;
+the original 202-row collection remains the historical one-time run. This
+follow-up does not reopen or expand the accepted LICENSE-3B gate.
