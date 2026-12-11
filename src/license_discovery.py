@@ -75,6 +75,7 @@ _TEXT_REFERENCES = {
         "flute-apache-2.0.txt", "apache-sifive-freedom-e310.txt",
         "apache-tinyriscv.txt", "apache-riscv-pipeline-core.txt",
         "apache-taiga.txt",
+        "sifive-apache-2.0.txt",
     ),
     "BSD-2-Clause": (
         "bsd-2-clause.txt", "spdx-BSD-2-Clause.txt", "spdx-v3.0-BSD-2-Clause.txt",
@@ -83,6 +84,7 @@ _TEXT_REFERENCES = {
     ),
     "BSD-3-Clause": (
         "spdx-BSD-3-Clause.txt", "aquila-bsd-3-clause.txt",
+        "boom-bsd-3-clause.txt",
         "femtorv-bsd-3-clause.txt", "bsd3-minimax.txt", "bsd3-nf5.txt",
         "bsd3-riscuinho.txt", "bsd3-ataradov-riscv.txt",
         "bsd3-homemade-riscv.txt", "bsd3-potato.txt", "bsd3-riscado-v.txt",
@@ -138,6 +140,14 @@ _LOCAL_REFERENCES = {
         "ridecore-license.txt.gz", "dc46ff253f0314ab6159675814356a350c6dba4fd96da2793bd0df661e9f4fa3"),
     "LicenseRef-MRiscv-Component-Combined-Text": (
         "mriscvcore-license.txt.gz", "2067f0e0da8ff4f124a9b7709587ccadaae5236ffccb2fb099178cd5c9f38a16"),
+    # Exact peer documents for inventory only. No processor-main eligibility
+    # is defined while their same-tier relationships remain unresolved.
+    "LicenseRef-Rocket-Berkeley-Text": (
+        "rocket-berkeley-terms.txt.gz", "54349a017a8a0876fcc5ef281fc37aedbf5a008158395eaad0f589ade7f019cc"),
+    "LicenseRef-Rocket-Jtag-Text": (
+        "rocket-jtag-terms.txt.gz", "8d0cdcf66ae00aefe3b2f4d48798bca923651cb1ad297ff007b16cfab122ec00"),
+    "LicenseRef-Rift-Anti996-Draft-Text": (
+        "rift-anti996-draft.txt.gz", "678f1db8ad3b1eaa3bfd78bbaff27c4245aaa7f52e49828821e98f61a56f262e"),
 }
 _RISCO_CC_SHA = "0eb022222f7a20fabfcb24943180ba034f9ae66ac59fb0699d97f6703e049a8e"
 _RISCO_ROLE_PROFILES = (
