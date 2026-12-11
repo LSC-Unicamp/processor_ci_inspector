@@ -132,6 +132,8 @@ _LOCAL_REFERENCES = {
         "ultraembedded-unfilled-license.txt.gz", "cfe3e4243d5479542e6ab09128f119585c60aea378f030681ce50f8546c01aa4"),
     "LicenseRef-Risco-Project-CERN-Text": (
         "risco-cern-project-license.txt.gz", "548ac8343222ee991a06eeabfee0a1010a9bb229343c061819a319f98743090f"),
+    "LicenseRef-Minerva-Project-Text": (
+        "minerva-license.txt.gz", "1228141371f2695eaa231af17002f5ca9a310b6b46a2bbf18684523d352d2e28"),
 }
 _RISCO_CC_SHA = "0eb022222f7a20fabfcb24943180ba034f9ae66ac59fb0699d97f6703e049a8e"
 _RISCO_ROLE_PROFILES = (
@@ -157,6 +159,8 @@ _LOCAL_READMES = {
         "rv12-readme.md.gz", "fac8233b9c8b7ff5c548e0e073a854e5f1f93c66ac2e2f34e2d45f7aec550ac0"),
     "LicenseRef-Simodense-1.0": (
         "simodense-readme.md.gz", "f03a15aa08629a5774bbe5b10a795cd9903582c3aa3ccaf616afbfb011cde00e"),
+    "LicenseRef-Minerva-Project-Text": (
+        "minerva-readme.md.gz", "3f5cdf12d83ef57bcd0dbaada559bce102c21e2b62279862b75c913bdd022235"),
 }
 
 
@@ -387,6 +391,8 @@ def _local_main_eligible(
         expected = "LICENSE"
     elif identifier == "LicenseRef-FemtoRV-Component-Text":
         expected = "FemtoRV/LICENSE.md"
+    elif identifier == "LicenseRef-Minerva-Project-Text":
+        expected = "LICENSE.txt"
     else:
         expected = "LICENSE.md"
     if scoped_paths != [expected]:
@@ -444,6 +450,22 @@ def _local_main_eligible(
         return False
     if identifier == "LicenseRef-RoaLogic-NonCommercial":
         return top_path == "rtl/verilog/core/riscv_core.sv"
+    if identifier == "LicenseRef-Minerva-Project-Text":
+        originals = sources.get("source_files") or []
+        simulation = sources.get("rtl_files") or []
+        evidence = (hdl_result or {}).get("hdl_evidence", {})
+        return (top_path is None and hdl_result is not None
+                and hdl_result.get("main_hdl") == "Python (Amaranth)"
+                and hdl_result.get("hdl_status") == "detected"
+                and hdl_result.get("generated_rtl") is True
+                and evidence.get("method") == "original_source_framework"
+                and evidence.get("source_role") == "authored_original"
+                and evidence.get("top") == "minerva_cpu"
+                and simulation == ["minerva_cpu.v"]
+                and len(originals) == 23 and len(set(originals)) == 23
+                and all(isinstance(path, str) and path.startswith("minerva/")
+                        and path.endswith(".py") and ".." not in Path(path).parts
+                        for path in originals))
     configured = (_relative_source_paths(sources.get("source_files"))
                   + _relative_source_paths(sources.get("rtl_files")))
     return bool(configured) and all(path.startswith("FPGA_Implementation_AXI_peripheral/")
