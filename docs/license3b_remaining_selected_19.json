@@ -1,0 +1,786 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 19,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "34f191778e6b041d7f813a1756cf90e8bfddac30",
+  "new_status_counts": {
+    "inferred": 19
+  },
+  "rows": [
+    {
+      "config": "Baby-Risco-5",
+      "config_sha256": "baaaeee8dbfe15c2b372ef047b28f8a1ad423a6c012fa7edb9c5a3fff9cdc4e0",
+      "folder": "Baby-Risco-5",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Risco-Project-CERN-Text",
+      "new_method": "pinned_project_role_notice",
+      "new_other": [
+        "CC-BY-SA-4.0",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.091935,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE-CC",
+        "LICENSE-MIT",
+        "docs/LICENSE",
+        "software/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.011426,
+      "old_types": [
+        "CERN Open Hardware Licence v2 - Permissive",
+        "Public Domain",
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 6,
+        "rtl_field": "files",
+        "top": "Core"
+      },
+      "reference": "CERN-OHL-P-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "d1528b789bbc314b9b6410f4d142c16c1653387d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Grande-Risco-5",
+      "config_sha256": "beef3b83dae625318915b9ff43b936732416875a6bcdec5107bf4c81ce6ca949",
+      "folder": "Grande-Risco-5",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Risco-Project-CERN-Text",
+      "new_method": "pinned_project_role_notice",
+      "new_other": [
+        "CC-BY-SA-4.0",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.087833,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE-CC",
+        "LICENSE-MIT",
+        "benchmarks/bringup-bench/LICENSE",
+        "benchmarks/coremark/LICENSE.md",
+        "docs/LICENSE",
+        "firmware/LICENSE",
+        "rtl/external_peripheral/DRAM_Controller/LICENSE",
+        "rtl/external_peripheral/I2C-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Slave/LICENSE",
+        "verification_tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.024436,
+      "old_types": [
+        "CERN Open Hardware Licence v2 - Permissive",
+        "Public Domain",
+        "MIT",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 17,
+        "rtl_field": "files",
+        "top": "Core"
+      },
+      "reference": "CERN-OHL-P-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "81a6084117741fd99558be7c4d5be4d24692194d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Grande-Risco-5_complete",
+      "config_sha256": "7d43bedc104d188e77804c434cf915fb70dd2cfdf40d1e33a7914f5447284b78",
+      "folder": "Grande-Risco-5",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Risco-Project-CERN-Text",
+      "new_method": "pinned_project_role_notice",
+      "new_other": [
+        "CC-BY-SA-4.0",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.082907,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE-CC",
+        "LICENSE-MIT",
+        "benchmarks/bringup-bench/LICENSE",
+        "benchmarks/coremark/LICENSE.md",
+        "docs/LICENSE",
+        "firmware/LICENSE",
+        "rtl/external_peripheral/DRAM_Controller/LICENSE",
+        "rtl/external_peripheral/I2C-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Slave/LICENSE",
+        "verification_tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.025659,
+      "old_types": [
+        "CERN Open Hardware Licence v2 - Permissive",
+        "Public Domain",
+        "MIT",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 21,
+        "rtl_field": "files",
+        "top": "Grande_Risco5"
+      },
+      "reference": "CERN-OHL-P-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "81a6084117741fd99558be7c4d5be4d24692194d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Grande-Risco-5_max",
+      "config_sha256": "5d9dcee9f90d93332550e895c277d0253a2aac402b6fd049dc67ef6563faac64",
+      "folder": "Grande-Risco-5",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Risco-Project-CERN-Text",
+      "new_method": "pinned_project_role_notice",
+      "new_other": [
+        "CC-BY-SA-4.0",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.083244,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE-CC",
+        "LICENSE-MIT",
+        "benchmarks/bringup-bench/LICENSE",
+        "benchmarks/coremark/LICENSE.md",
+        "docs/LICENSE",
+        "firmware/LICENSE",
+        "rtl/external_peripheral/DRAM_Controller/LICENSE",
+        "rtl/external_peripheral/I2C-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Slave/LICENSE",
+        "verification_tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.023016,
+      "old_types": [
+        "CERN Open Hardware Licence v2 - Permissive",
+        "Public Domain",
+        "MIT",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 21,
+        "rtl_field": "files",
+        "top": "Grande_Risco5"
+      },
+      "reference": "CERN-OHL-P-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "81a6084117741fd99558be7c4d5be4d24692194d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Grande-Risco-5_min",
+      "config_sha256": "d3bcaea663c75708a8daa686cd89e337864b5d5bd6776ce061884f0fe3002286",
+      "folder": "Grande-Risco-5",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Risco-Project-CERN-Text",
+      "new_method": "pinned_project_role_notice",
+      "new_other": [
+        "CC-BY-SA-4.0",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.080713,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE-CC",
+        "LICENSE-MIT",
+        "benchmarks/bringup-bench/LICENSE",
+        "benchmarks/coremark/LICENSE.md",
+        "docs/LICENSE",
+        "firmware/LICENSE",
+        "rtl/external_peripheral/DRAM_Controller/LICENSE",
+        "rtl/external_peripheral/I2C-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Master/LICENSE",
+        "rtl/external_peripheral/SPI-Slave/LICENSE",
+        "verification_tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.025835,
+      "old_types": [
+        "CERN Open Hardware Licence v2 - Permissive",
+        "Public Domain",
+        "MIT",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 17,
+        "rtl_field": "files",
+        "top": "Core"
+      },
+      "reference": "CERN-OHL-P-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "81a6084117741fd99558be7c4d5be4d24692194d",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Ridecore",
+      "config_sha256": "9690af30c95f7e9bafe8c0a8d14b1576b8436bd5196d8e8e42b9d1cf833b4372",
+      "folder": "Ridecore",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Ridecore-Combined-Text",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.04789,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "toolchain/memgen-v0.9/COPYING"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.002417,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 39,
+        "rtl_field": "files",
+        "top": "pipeline"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "200c6a663e01cb2231004bb2543e7ce8b1c92cca",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Risco-5",
+      "config_sha256": "77a226677f845e8a65fc50018cfb5dcd1152ad30c2d8ba30d2ab4d986ed07753",
+      "folder": "Risco-5",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Risco-Project-CERN-Text",
+      "new_method": "pinned_project_role_notice",
+      "new_other": [
+        "CC-BY-SA-4.0",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.039,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE-CC",
+        "LICENSE-MIT",
+        "docs/LICENSE",
+        "software/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.010159,
+      "old_types": [
+        "CERN Open Hardware Licence v2 - Permissive",
+        "Public Domain",
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 10,
+        "rtl_field": "files",
+        "top": "Core"
+      },
+      "reference": "CERN-OHL-P-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "12a570c7124f5f78f2c9513248f8e6bd85137068",
+      "tracked_dirty": false
+    },
+    {
+      "config": "black-parrot",
+      "config_sha256": "e0b033127c4bdf017c5e531a893a6993cb6cffd930bca27af476e4385878027b",
+      "folder": "black-parrot",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-BlackParrot-UW-Terms",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.44316,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "external/HardFloat/COPYING.txt",
+        "external/basejump_stl/LICENSE",
+        "external/basejump_stl/imports/DRAMSim3/LICENSE",
+        "external/basejump_stl/imports/DRAMSim3/ext/SuperLU_MT_3.1/License.txt",
+        "external/basejump_stl/imports/DRAMSim3/ext/fmt/LICENSE.rst",
+        "external/basejump_stl/imports/ramulator/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.008496,
+      "old_types": [
+        "BSD 3-Clause",
+        "Solderpad",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 285,
+        "rtl_field": "files",
+        "top": "bp_unicore"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "c1ebfca3aa3c485004f83e2ee038b2bf68a08060",
+      "tracked_dirty": false
+    },
+    {
+      "config": "femtorv_electron",
+      "config_sha256": "cee74157b7ad7dcf6b0b96b673e23272c754a8f39576b74accd6e19db9da2cff",
+      "folder": "FemtoRV",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-FemtoRV-Component-Text",
+      "new_method": "exact_local_license_document",
+      "new_other": [
+        "BSD-3-Clause"
+      ],
+      "new_paths": [
+        "FemtoRV/LICENSE.md"
+      ],
+      "new_seconds": 0.028138,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LiteX/software/Libs/imgui/LICENSE.txt"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.003184,
+      "old_types": [
+        "BSD 3-Clause",
+        "Custom License",
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "FemtoRV32"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "5c08c870315c09ccd9ec64ccde20ab3375b3f273",
+      "tracked_dirty": false
+    },
+    {
+      "config": "femtorv_gracilis",
+      "config_sha256": "01c9a48f123f3b867a075d349d91e8ef12d837e353eec9bd148f711c5ca19431",
+      "folder": "FemtoRV",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-FemtoRV-Component-Text",
+      "new_method": "exact_local_license_document",
+      "new_other": [
+        "BSD-3-Clause"
+      ],
+      "new_paths": [
+        "FemtoRV/LICENSE.md"
+      ],
+      "new_seconds": 0.028799,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LiteX/software/Libs/imgui/LICENSE.txt"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.003146,
+      "old_types": [
+        "BSD 3-Clause",
+        "Custom License",
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "FemtoRV32"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "5c08c870315c09ccd9ec64ccde20ab3375b3f273",
+      "tracked_dirty": false
+    },
+    {
+      "config": "femtorv_petitbateau",
+      "config_sha256": "302f26a07aceba2f30aeef7d109caa42f11d9d36b36e5ea12cd792c06fd67ee3",
+      "folder": "FemtoRV",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-FemtoRV-Component-Text",
+      "new_method": "exact_local_license_document",
+      "new_other": [
+        "BSD-3-Clause"
+      ],
+      "new_paths": [
+        "FemtoRV/LICENSE.md"
+      ],
+      "new_seconds": 0.038276,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LiteX/software/Libs/imgui/LICENSE.txt"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.003128,
+      "old_types": [
+        "BSD 3-Clause",
+        "Custom License",
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "FemtoRV32"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "5c08c870315c09ccd9ec64ccde20ab3375b3f273",
+      "tracked_dirty": false
+    },
+    {
+      "config": "femtorv_quark",
+      "config_sha256": "9bf21e5cbb5ded12114f60be52bc0f5f540afb2da28087f35d4880c3e7348ae1",
+      "folder": "FemtoRV",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-FemtoRV-Component-Text",
+      "new_method": "exact_local_license_document",
+      "new_other": [
+        "BSD-3-Clause"
+      ],
+      "new_paths": [
+        "FemtoRV/LICENSE.md"
+      ],
+      "new_seconds": 0.031038,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LiteX/software/Libs/imgui/LICENSE.txt"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.00315,
+      "old_types": [
+        "BSD 3-Clause",
+        "Custom License",
+        "MIT"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "FemtoRV32"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "5c08c870315c09ccd9ec64ccde20ab3375b3f273",
+      "tracked_dirty": false
+    },
+    {
+      "config": "minerva",
+      "config_sha256": "dab97c9af2653ab59131a93f148a0220178e3311dfae9229ed01bf235769259f",
+      "folder": "minerva",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Minerva-Project-Text",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE.txt"
+      ],
+      "new_seconds": 0.053699,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.001855,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 23,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "minerva_cpu"
+      },
+      "reference": "BSD-2-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "6109879ea78c7f026ef42dc8ad7ae7780ab95ca1",
+      "tracked_dirty": false
+    },
+    {
+      "config": "mriscv",
+      "config_sha256": "daeb7438e3de031d96e7a9bb2cb9433c0330c2b85eebc2348bb0d373d0c048b3",
+      "folder": "mriscv",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-MRiscv-Component-Combined-Text",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "mriscvcore/LICENSE"
+      ],
+      "new_seconds": 0.026719,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE",
+        "mriscvcore/tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.002834,
+      "old_types": [
+        "MIT",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 9,
+        "rtl_field": "files",
+        "top": "mriscvcore"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "62c09e4e21058ad5315865df84b57baaabdefb58",
+      "tracked_dirty": false
+    },
+    {
+      "config": "riscv",
+      "config_sha256": "c90d125c305b91ae3f14dafb8d4027cfca08a5d5373dd1f368fa10e4adb718d8",
+      "folder": "riscv",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Ultraembedded-Unfilled-Text",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.050304,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.00193,
+      "old_types": [
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 16,
+        "rtl_field": "files",
+        "top": "riscv_core"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "7ae6f803e30f78c6ea3121e73c3adf50ff912730",
+      "tracked_dirty": false
+    },
+    {
+      "config": "sodor_1stage",
+      "config_sha256": "b83c88be7c591809131f1cbcdd774df49d88df4044155299c067201521ddc5fd",
+      "folder": "Sodor",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Sodor-Regents-Terms",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.047677,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "riscv-isa-sim/LICENSE",
+        "riscv-tests/LICENSE",
+        "riscv-tests/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.005225,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 17,
+        "rtl_count": 2,
+        "rtl_field": "sim_files",
+        "top": "Core"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "e5638c39e5750ea98527547fbc3f9d269c451f3a",
+      "tracked_dirty": false
+    },
+    {
+      "config": "sodor_2stage",
+      "config_sha256": "566bf178a4bd502fb39c3e72f52fde7f3e9d2382a1da44bcae511f3f5cca2ab2",
+      "folder": "Sodor",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Sodor-Regents-Terms",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.053546,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "riscv-isa-sim/LICENSE",
+        "riscv-tests/LICENSE",
+        "riscv-tests/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004608,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 17,
+        "rtl_count": 2,
+        "rtl_field": "sim_files",
+        "top": "Core"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "e5638c39e5750ea98527547fbc3f9d269c451f3a",
+      "tracked_dirty": false
+    },
+    {
+      "config": "sodor_3stage",
+      "config_sha256": "0572b533e8d49788d7060b9007c3e1dce6119045e3be3bf1ab256277054f0c84",
+      "folder": "Sodor",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Sodor-Regents-Terms",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.04196,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "riscv-isa-sim/LICENSE",
+        "riscv-tests/LICENSE",
+        "riscv-tests/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004625,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 20,
+        "rtl_count": 2,
+        "rtl_field": "sim_files",
+        "top": "Core"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "e5638c39e5750ea98527547fbc3f9d269c451f3a",
+      "tracked_dirty": false
+    },
+    {
+      "config": "sodor_5stage",
+      "config_sha256": "a1707a33a1b6dc0aa4e78055b2dc1144e17e849424630f3c1ed038d4d55b7116",
+      "folder": "Sodor",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Sodor-Regents-Terms",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.043652,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "riscv-isa-sim/LICENSE",
+        "riscv-tests/LICENSE",
+        "riscv-tests/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004275,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 18,
+        "rtl_count": 2,
+        "rtl_field": "sim_files",
+        "top": "Core"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "e5638c39e5750ea98527547fbc3f9d269c451f3a",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 1.713688
+}

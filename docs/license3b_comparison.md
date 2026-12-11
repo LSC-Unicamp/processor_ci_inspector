@@ -529,3 +529,11 @@ explicit GPL-3.0-or-later README and one SCR1 Apache-2.0 WITH SHL-2.0
 project notice. The Inspector values already match those source expressions;
 no detector edit or new main selection follows. Historical raw agreement
 remains 130/173, with 17 null mains and 26 source-backed audit disagreements.
+
+`docs/license3b_remaining_selected_19_review.md` and its affected-key JSON
+rerun verify the other 19 selected-main disagreements against exact checkout
+and packaged local-reference bytes. Together with the seven declarations,
+all 26 selected-main disagreements have source-backed, reviewable reasons for
+not copying the generated audit's standard labels. The 17 null mains still
+need separate applicability or version-election evidence. No production
+selection changed and no full collection was repeated.
