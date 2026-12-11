@@ -52,6 +52,19 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 TODO: use asynchronous low active reset""".split()): "GPL-3.0-or-later",
+    " ".join("""RVOOM! Risc-V superscalar O-O
+Copyright (C) 2019-22 Paul Campbell - paul@taniwha.com
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.""".split()):
+        "GPL-3.0-or-later",
 }
 
 
@@ -275,7 +288,7 @@ def read_apache_notice(root: Path, path: str, language_override: str | None = No
 
 
 def read_pinned_top_notice(root: Path, path: str, language_override: str | None = None) -> str | None:
-    """Match two complete, reviewed leading notices on a selected C-style top.
+    """Match complete, reviewed leading notices on a selected C-style top.
 
     Every comment fragment before code must match one complete notice,
     including metadata. Added restrictions or changed operative terms fail.

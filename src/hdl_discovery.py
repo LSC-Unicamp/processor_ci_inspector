@@ -178,7 +178,11 @@ def discover_source_hdl(
     frameworks, errors = _framework_evidence(root, originals)
     original_languages.extend(framework for framework in sorted(frameworks)
                               if framework not in original_languages)
-    declarations, reason = _find_top(root, top, direct_sources) if not generated else ([], None)
+    # A preparation step can generate simulation artifacts while the selected
+    # processor top still belongs to an explicitly listed authored RTL set.
+    # Resolve that top from originals; generated output is never substituted.
+    declarations, reason = (_find_top(root, top, direct_sources)
+                            if not generated or conventional else ([], None))
 
     if errors:
         evidence["original_source_errors"] = dict(list(errors.items())[:_MAX_EVIDENCE_PATHS])
@@ -199,10 +203,10 @@ def discover_source_hdl(
         evidence["reason"] = "original_source_analysis_incomplete"
     elif len(declarations) == 1:
         path, language = declarations[0]
-        result.update(main_hdl=language, hdl_status="detected", generated_rtl=False)
+        result.update(main_hdl=language, hdl_status="detected", generated_rtl=bool(generated))
         evidence.update(paths=[path], method="top_declaration",
                         source_role="authored_original" if originals else "simulation_direct_rtl")
-    elif generated or (originals and not conventional):
+    elif (generated and not declarations) or (originals and not conventional):
         if original_sources is None:
             evidence["reason"] = "original_sources_absent"
         elif not original_sources:

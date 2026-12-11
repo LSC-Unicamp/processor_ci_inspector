@@ -1,4 +1,4 @@
-"""Two source-pinned complete notices on uniquely resolved processor tops."""
+"""Source-pinned complete notices on uniquely resolved processor tops."""
 
 from hashlib import sha256
 from pathlib import Path
@@ -15,6 +15,9 @@ CASES = (
      "rtl/ariane.sv", "SHL-0.51", "you may not use this file", "you may use this file"),
     ("super-riscv.txt", "862f03f7ae3b91ea03674657d4ce3a0f3c5ddaf148173fe413ad3b4b1e7adced",
      "rtl/super_riscv.sv", "GPL-3.0-or-later",
+     "(at your option) any later version", "only version 3"),
+    ("vroom.txt", "f518364176741b3a39744a9f8c3ee798dc14ef199ef521e50f1ac0e739978db4",
+     "rv/chip.sv", "GPL-3.0-or-later",
      "(at your option) any later version", "only version 3"),
 )
 
@@ -50,7 +53,8 @@ def test_changed_clause_or_added_restriction_does_not_select(entry, tmp_path):
     changed = body.replace(old.encode(), new.encode(), 1)
     assert _result(tmp_path, changed, path)["main_license"] is None
     # The extra comment is before the first code token, not after the module.
-    marker = b"module ariane" if name.startswith("open") else b"module super_riscv"
+    marker = (b"module ariane" if name.startswith("open") else
+              b"module chip" if name == "vroom.txt" else b"module super_riscv")
     restricted = body.replace(marker, b"// Noncommercial use only.\n" + marker, 1)
     assert _result(tmp_path, restricted, path)["main_license"] is None
 

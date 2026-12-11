@@ -155,6 +155,28 @@ def test_original_framework_does_not_require_generated_top_name_or_order(tmp_pat
     assert discover_direct_hdl(reordered, other_root) == result
 
 
+def test_generated_simulation_keeps_uniquely_declared_authored_rtl_top(tmp_path):
+    files = {
+        "authored/top.sv": "// SPDX-License-Identifier: MIT\nmodule cpu; endmodule\n",
+        "authored/helper.sv": "module helper; endmodule\n",
+        "generated/wrap.sv": "module generated_wrap; endmodule\n",
+    }
+    inputs, root = _inputs(tmp_path, files,
+                           original=["authored/top.sv", "authored/helper.sv"],
+                           generator=True)
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] == "SystemVerilog"
+    assert result["hdl_status"] == "detected"
+    assert result["generated_rtl"] is True
+    assert result["hdl_evidence"]["paths"] == ["authored/top.sv"]
+    assert result["hdl_evidence"]["source_role"] == "authored_original"
+
+    (root / "authored/helper.sv").write_text("module cpu; endmodule\n", encoding="utf-8")
+    ambiguous = discover_direct_hdl(inputs, root)
+    assert ambiguous["hdl_status"] == "unresolved"
+    assert ambiguous["hdl_evidence"]["reason"] == "top_ambiguous"
+
+
 def test_competing_frameworks_remain_ambiguous(tmp_path):
     inputs, root = _inputs(tmp_path, {
         "one.scala": "import chisel3._\nclass One extends Module",
