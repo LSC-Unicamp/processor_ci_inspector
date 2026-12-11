@@ -16,6 +16,9 @@ BLACK_PARROT = ("LicenseRef-BlackParrot-UW-Terms", "black-parrot-uw-license.txt.
                 "b0ace3b667b34d741066fbf836b7ddaaccf0240fe469a986e580163ea014e69b")
 FEMTORV = ("LicenseRef-FemtoRV-Component-Text", "femtorv-component-license.md.gz",
            "4caeba424dffe90d86ffa92e9c232a82143181f304f2b48281ea2ff544fea9f7")
+ULTRAEMBEDDED = ("LicenseRef-Ultraembedded-Unfilled-Text",
+                 "ultraembedded-unfilled-license.txt.gz",
+                 "cfe3e4243d5479542e6ab09128f119585c60aea378f030681ce50f8546c01aa4")
 
 
 def _document(root, reference):
@@ -142,3 +145,38 @@ def test_femtorv_changed_term_peer_document_and_wrong_top_fail_closed(tmp_path):
     hdl["hdl_evidence"]["paths"] = ["FemtoRV/RTL/PROCESSOR/different.v"]
     assert discover_licenses(tmp_path, None, hdl, fallback_sources=sources)["main_license"] is None
     assert (tmp_path / top).exists()
+
+
+def _ultraembedded(tmp_path):
+    document = _document(tmp_path, ULTRAEMBEDDED)
+    top = "core/riscv/riscv_core.v"
+    paths = [top] + [f"core/riscv/dependency_{index}.v" for index in range(15)]
+    for path in paths:
+        source = tmp_path / path
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text("module riscv_core; endmodule\n" if path == top
+                          else "module dependency; endmodule\n", encoding="utf-8")
+    hdl = {"main_hdl": "Verilog", "hdl_status": "detected",
+           "hdl_evidence": {"method": "top_declaration", "paths": [top],
+                            "source_role": "simulation_direct_rtl"}}
+    return document, hdl, {"rtl_files": paths}
+
+
+def test_unfilled_project_text_has_exact_local_identity(tmp_path):
+    document, hdl, sources = _ultraembedded(tmp_path)
+    result = discover_licenses(tmp_path, None, hdl, fallback_sources=sources)
+    assert result["main_license"] == ULTRAEMBEDDED[0]
+    assert result["main_license"] != "BSD-3-Clause"
+    original = document.read_bytes()
+    assert b"{organization}" in original
+    document.write_bytes(original.replace(b"{organization}", b"the author"))
+    assert discover_licenses(tmp_path, None, hdl, fallback_sources=sources)["main_license"] is None
+
+
+def test_unfilled_project_text_requires_exact_selected_job(tmp_path):
+    _, hdl, sources = _ultraembedded(tmp_path)
+    sources["rtl_files"][-1] = "outside/another.v"
+    assert discover_licenses(tmp_path, None, hdl, fallback_sources=sources)["main_license"] is None
+    sources["rtl_files"][-1] = "core/riscv/dependency_14.v"
+    hdl["hdl_evidence"]["paths"] = ["core/riscv/dependency_00.v"]
+    assert discover_licenses(tmp_path, None, hdl, fallback_sources=sources)["main_license"] is None
