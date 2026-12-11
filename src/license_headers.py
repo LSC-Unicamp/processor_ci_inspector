@@ -6,6 +6,7 @@ import codecs
 import os
 import re
 import stat
+from hashlib import sha256
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -65,6 +66,14 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.""".split()):
         "GPL-3.0-or-later",
+}
+_PINNED_VHDL_TOP_SOURCES = {
+    "lib/gaisler/noelv/subsys/noelvcpu.vhd": (
+        "78e78ad93528e1eafe0cb377a2c83d576e19e0f0cd01a6ea0a307fc98e589265",
+        "GPL-2.0-or-later"),
+    "lib/gaisler/leon3v3/leon3x.vhd": (
+        "92a2733214d6d9a7891809ffc443ce748dcd0021d5017f240c0c17fbc277f987",
+        "GPL-2.0-or-later"),
 }
 
 
@@ -294,6 +303,17 @@ def read_pinned_top_notice(root: Path, path: str, language_override: str | None 
     including metadata. Added restrictions or changed operative terms fail.
     """
     language = language_override.lower() if language_override else _SUFFIXES.get(Path(path).suffix.lower())
+    if language == "vhdl" and path in _PINNED_VHDL_TOP_SOURCES:
+        try:
+            root = root.resolve(strict=True)
+            resolved = (root / path).resolve(strict=True)
+            if (not resolved.is_relative_to(root) or not resolved.is_file()
+                    or resolved.stat().st_size > 4 * 1024 * 1024):
+                return None
+            digest, expression = _PINNED_VHDL_TOP_SOURCES[path]
+            return expression if sha256(resolved.read_bytes()).hexdigest() == digest else None
+        except (OSError, RuntimeError, ValueError):
+            return None
     if _LANGUAGES.get(language) is not _C_STYLE:
         return None
     try:

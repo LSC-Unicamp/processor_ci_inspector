@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from hashlib import sha256
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -27,6 +28,10 @@ _FRAMEWORK_SUFFIXES = {".scala", ".py", ".bsv", ".bs"}
 _MAX_FRAMEWORK_SOURCES = 512
 _MAX_FRAMEWORK_BYTES = 64 * 1024 * 1024
 _MAX_EVIDENCE_PATHS = 8
+_GRLIB_CHARROM_COMMENT_DIGESTS = {
+    "7f531012f5bc58215ba1c896b70add03defa93c30e9daca1070e9997789195b5",
+    "86deb2f3ede3cf0e3fa19b317c9857794a92c1f4bae6ce15d7bed1607a67ef55",
+}
 
 
 def _code_only(text: str, *, vhdl: bool) -> str:
@@ -91,7 +96,20 @@ def _read_source(root: Path, path: str, limit: int = _MAX_SOURCE_BYTES) -> tuple
             content = handle.read(limit + 1)
         if len(content) > limit:
             return None, "source_byte_limit"
-        return content.decode("utf-8"), None
+        try:
+            return content.decode("utf-8"), None
+        except UnicodeDecodeError:
+            # Two pinned GRLIB snapshots contain Latin-1 glyph names only
+            # after VHDL comment markers in charrom.vhd. Preserve strict decoding
+            # for every other source and any changed source bytes.
+            if (path != "lib/gaisler/misc/charrom.vhd"
+                    or sha256(content).hexdigest() not in _GRLIB_CHARROM_COMMENT_DIGESTS):
+                return None, "source_unreadable"
+            lines = content.splitlines(keepends=True)
+            if not all(b"--" in line[:next(i for i, value in enumerate(line) if value >= 128)]
+                       for line in lines if any(value >= 128 for value in line)):
+                return None, "source_unreadable"
+            return content.translate(bytes(range(128)) + b" " * 128).decode("utf-8"), None
     except FileNotFoundError:
         return None, "source_missing"
     except (OSError, UnicodeError):
