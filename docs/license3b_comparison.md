@@ -447,3 +447,13 @@ selected local ID deliberately disagrees with the audit's BSD-2-Clause label.
 Raw agreement remains **129/173**, with **44** differences: 23 unresolved
 mains and 21 selected source-backed disagreements. The accepted original
 comparison gate and its one-time collection are unchanged.
+
+## NOEL-V and ReonV configured top notices
+
+`docs/license3b_grlib_top_review.md` records an exact, comment-only GRLIB
+source-decoding correction and the two complete configured VHDL tops. Their
+headers elect `GPL-2.0-or-later`, while the audit's `GPL-3.0` labels track
+root document bodies. `docs/license3b_grlib_top_targeted.json` reruns only
+those two jobs. Raw agreement stays **129/173**, with **44** differences:
+21 unresolved mains and 23 source-backed audit disagreements. The accepted
+original comparison gate and one-time collection remain unchanged.

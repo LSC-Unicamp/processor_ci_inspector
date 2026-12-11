@@ -1,5 +1,9 @@
 # Remaining 23 unresolved License mains
 
+This is the snapshot before the NOEL-V and ReonV top-source correction.
+`docs/license3b_grlib_top_review.md` records the current **21** unresolved
+mains and the exact GPL-2.0-or-later evidence for those two rows.
+
 Date: 2026-12-11. This is a follow-up to the pinned one-time 202-config
 LICENSE-3B comparison. It reviews the 23 supported-audit rows with no
 current main after the Minerva exact-text correction. The original class

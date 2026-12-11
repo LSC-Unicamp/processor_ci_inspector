@@ -1,0 +1,82 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 2,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "4330d1ce3a4bab1736737a4b911bfe1bd58b4244",
+  "new_status_counts": {
+    "detected": 2
+  },
+  "rows": [
+    {
+      "config": "NOEL-V",
+      "config_sha256": "69221156a25d9e99ed9a0dde77d561cee344f16330918a991348203854f503b8",
+      "folder": "NOEL-V",
+      "hdl_status": "detected",
+      "new_main": "GPL-2.0-or-later",
+      "new_method": "top_source_complete_notice",
+      "new_other": [],
+      "new_paths": [
+        "lib/gaisler/noelv/subsys/noelvcpu.vhd"
+      ],
+      "new_seconds": 0.672885,
+      "new_status": "detected",
+      "new_unrecognized": [
+        "LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.00506,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 108,
+        "original_count": 0,
+        "rtl_count": 108,
+        "rtl_field": "files",
+        "top": "noelvcpu"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "46010c63148aa63d45051a8ed76abc0ff2af3e90",
+      "tracked_dirty": false
+    },
+    {
+      "config": "ReonV",
+      "config_sha256": "360cedb5391f93b418086d41ade62db78dbb0016c1d00044a32178a10ab13652",
+      "folder": "ReonV",
+      "hdl_status": "detected",
+      "new_main": "GPL-2.0-or-later",
+      "new_method": "top_source_complete_notice",
+      "new_other": [],
+      "new_paths": [
+        "lib/gaisler/leon3v3/leon3x.vhd"
+      ],
+      "new_seconds": 0.486777,
+      "new_status": "detected",
+      "new_unrecognized": [
+        "LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.004705,
+      "old_types": [
+        "GPLv3"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 109,
+        "original_count": 0,
+        "rtl_count": 109,
+        "rtl_field": "files",
+        "top": "leon3x"
+      },
+      "reference": "GPL-3.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "c529828eae1b134a5f8d462a8c73644e5e63eaef",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 1.180974
+}

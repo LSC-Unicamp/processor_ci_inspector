@@ -23,7 +23,7 @@ KianV,KianV,da994e6c25b0667d6579922f4bab8d800d19e944,ISC,supported,ISC,inferred,
 MagiCore,MagiCore,1d519f8ed98c86234b53add4a36bfdad29214977,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,false
 Minimax,Minimax,9d443f5fe5c9147bff1a86ee8758fb82cfb2d78c,BSD-3-Clause,supported,BSD-3-Clause,inferred,Custom License,agreement_reviewed_exact_document,true
 NF5,NF5,d38d19de8cd7c27edff05fd9298e482ddae2366f,BSD-3-Clause,supported,BSD-3-Clause,inferred,Custom License,agreement_reviewed_exact_document,false
-NOEL-V,NOEL-V,46010c63148aa63d45051a8ed76abc0ff2af3e90,GPL-3.0,supported,,unrecognized,GPLv3,reference_election_unresolved,false
+NOEL-V,NOEL-V,46010c63148aa63d45051a8ed76abc0ff2af3e90,GPL-3.0,supported,GPL-2.0-or-later,detected,GPLv3,selected_pinned_top_gpl2_or_later_disagrees_with_audit,false
 NaxRiscv,NaxRiscv,9f452d50560d02fb391bc8039f5453c54e0911af,MIT,supported,MIT,inferred,Custom License | LGPLv3 | MIT,agreement_reviewed_original_source_inference,false
 NutShell,NutShell,aa012afae711e2a496c13a17f49eaba380715a37,MulanPSL-2.0,supported,MulanPSL-2.0,inferred,Custom License,agreement_reviewed_exact_document,false
 ORCA,ORCA,0117900aefe71c1faf6d55d4d791b49a21aa32db,LicenseRef-VectorBlox-ORCA,supported,LicenseRef-VectorBlox-ORCA,inferred,BSD 3-Clause | Custom License,agreement_reviewed_exact_local_reference,false
@@ -51,7 +51,7 @@ RV12,RV12,526bd14da6f6eb0bf04460d5d50519f61bcbc84a,LicenseRef-RoaLogic-NonCommer
 RV32IC-CPU,RV32IC-CPU,39e1a0feb10108be15045ac6ecf0bda6b8a0b5b2,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
 RV32i-Verilog,RV32i-Verilog,99ec0f905897598863f064d414363952807314c6,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
 RVCoreP,RVCoreP,ad909ffde741a2e757f43e0428c26c589569f442,Apache-2.0,supported,Apache-2.0,detected,Apache 2.0,reviewed_reference_agreement,true
-ReonV,ReonV,c529828eae1b134a5f8d462a8c73644e5e63eaef,GPL-3.0,supported,,unrecognized,GPLv3,document_raw_expected_unverified,false
+ReonV,ReonV,c529828eae1b134a5f8d462a8c73644e5e63eaef,GPL-3.0,supported,GPL-2.0-or-later,detected,GPLv3,selected_pinned_top_gpl2_or_later_disagrees_with_audit,false
 Ridecore,Ridecore,200c6a663e01cb2231004bb2543e7ce8b1c92cca,BSD-3-Clause,supported,,unrecognized,Custom License,document_raw_expected_unverified,true
 Rift2Core,Rift2Core,64b660fb70e0cab491049bdeea87c27936dcbf1e,Apache-2.0 AND LicenseRef-Anti-996-1.0,supported,,ambiguous,Apache 2.0 | Custom License | BSD 3-Clause,same_tier_mixed_scoped_documents,false
 RiftCore,RiftCore,a9b93c5178272982d7f42eea4aefc2f0c2398048,Apache-2.0,supported,Apache-2.0,inferred,Apache 2.0 | Custom License,reviewed_reference_agreement,true
