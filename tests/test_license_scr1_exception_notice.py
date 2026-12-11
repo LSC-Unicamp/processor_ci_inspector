@@ -62,6 +62,8 @@ def test_pinned_scr1_combines_project_notice_and_whole_official_exception(tmp_pa
     assert hdl["hdl_evidence"]["paths"] == [TOP]
     assert result["main_license"] == "Apache-2.0 WITH SHL-2.0"
     assert result["license_evidence"]["method"] == "pinned_project_exception_notice"
+    assert result["license_evidence"]["paths"] == ["LICENSE", "README.md", TOP]
+    assert result["license_evidence"]["project_exception"]["official_exception_sha256"] == sha256(official).hexdigest()
 
 
 def test_changed_exception_notice_or_top_fails_closed(tmp_path):

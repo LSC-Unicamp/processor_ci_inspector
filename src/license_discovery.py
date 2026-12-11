@@ -968,6 +968,8 @@ def discover_licenses(
     evidence_paths = [top_path] if top_expression or top_ambiguous else scoped_paths
     if method == "pinned_project_notice_conflict":
         evidence_paths = ["LICENSE", "README.md"]
+    if method == "pinned_project_exception_notice":
+        evidence_paths = ["LICENSE", "README.md", top_path]
     if method == "consistent_original_source_spdx":
         evidence_paths = [original_declaration["entrypoint"]]
     processor_scope = (top_expression or top_ambiguous
@@ -993,6 +995,18 @@ def discover_licenses(
                 "source_headers": header_evidence,
                 "repository_headers": repo_evidence,
                 "readme_sections": readme}
+    if method == "pinned_project_exception_notice":
+        evidence["project_exception"] = {
+            "base_license": "Apache-2.0", "exception": "SHL-2.0",
+            "official_exception_sha256":
+                "0d4bb5faca4b9bb1b22a56369bc7f3380a8ee5a2d228f0ebcd2fe95d8b10a62f",
+            "source_document_sha256":
+                "6823a19d8397f32c94d1197c0b1e917d93d5f2efdfcb10ef0deb6afd9bc15da7",
+            "readme_sha256":
+                "18eeb2fa460c0e6d4aea6c4015d51c62e315a9a87d1738f0b6c5a281c5259596",
+            "top_source_sha256":
+                "27f06641ee2a04fdbc38ad93ba0e19f2153398c8ec00101b5500bfcd368a11a4",
+        }
     local_ids = sorted(({id for ids in by_path.values() for id in ids}) & _LOCAL_REFERENCES.keys())
     if local_ids:
         evidence["local_references"] = [
