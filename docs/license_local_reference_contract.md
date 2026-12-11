@@ -1,6 +1,6 @@
 # Finite local LicenseRef definitions
 
-Date: 2026-12-11. `main_license` may contain one of the five local identifiers
+Date: 2026-12-11. `main_license` may contain one of the six local identifiers
 below when the exact complete project document and its processor applicability
 checks pass. These are **local references to the bundled text**, not entries
 on the SPDX License List and not assertions that the text is equivalent to a
@@ -17,6 +17,7 @@ custom-text path.
 | `LicenseRef-Simodense-1.0` | `src/license_local_reference/simodense-license.md.gz`; `036205c5a52dfc32952f6db40c74972981879c1628f39379a471ba42086b48ea` | Exact sole scoped root `LICENSE.md`, self-titled Simodense Software License v1.0; exact root README `simodense-readme.md.gz` SHA-256 `f03a15aa08629a5774bbe5b10a795cd9903582c3aa3ccaf616afbfb011cde00e` applies it to project source code except outside benchmark projects; every configured original/simulation source must lie under `FPGA_Implementation_AXI_peripheral/`. Its unresolved HDL top is not claimed to be uniquely identified. |
 | `LicenseRef-Sodor-Regents-Terms` | `src/license_local_reference/sodor-regents-license.txt.gz`; `60d5d1530a4b0336dd5e968ce06a84b587e3d0b99789892c1f13ab68485acd5f` | Exact sole scoped root `LICENSE`, self-titled “Sodor licence terms”; configured detected Scala (Chisel) original-source job for `Core`, with 17, 18 or 20 authored `src/` paths. Its two Regents warranty/liability paragraphs differ from BSD-3-Clause and are retained verbatim. |
 | `LicenseRef-BlackParrot-UW-Terms` | `src/license_local_reference/black-parrot-uw-license.txt.gz`; `b0ace3b667b34d741066fbf836b7ddaaccf0240fe469a986e580163ea014e69b` | Exact sole scoped root `LICENSE`; uniquely resolved configured `bp_top/src/v/bp_unicore.sv`. Its University of Washington liability protection differs from BSD-3-Clause and is retained verbatim. |
+| `LicenseRef-FemtoRV-Component-Text` | `src/license_local_reference/femtorv-component-license.md.gz`; `4caeba424dffe90d86ffa92e9c232a82143181f304f2b48281ea2ff544fea9f7` | Exact sole nearer `FemtoRV/LICENSE.md`; one uniquely resolved configured `FemtoRV/RTL/PROCESSOR/femtorv32_{electron,gracilis,petitbateau,quark}.v` top. Its liability clause and literal `<copyright holder>` placeholders are preserved verbatim. This identifies the component's actual document bytes, **not** completed placeholders or BSD-3-Clause equivalence. The exact root BSD text remains separate `other_licenses` evidence. |
 
 The full source document bytes are bundled as deterministic gzip files under `src/license_local_reference/`; `gzip -dc` reconstructs the exact source text, including its original whitespace.
 The detector verifies each packaged SHA and exact checkout bytes before
@@ -29,7 +30,7 @@ accepted. `other_licenses` can inventory an exact local document separately
 from a stronger top declaration, with the same definition in evidence.
 
 The first three audit names were checked against complete project documents
-and selected-source scope; the two modified BSD-like texts deliberately get
+and selected-source scope; the three modified BSD-like texts deliberately get
 different local identifiers from the audit's BSD-3-Clause labels. Audit labels
 were not used as proof. This contract defines **identifiers for exact texts**, not a legal
 opinion about compliance, sublicensing, or all third-party material in the

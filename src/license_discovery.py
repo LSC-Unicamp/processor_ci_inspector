@@ -126,6 +126,8 @@ _LOCAL_REFERENCES = {
         "sodor-regents-license.txt.gz", "60d5d1530a4b0336dd5e968ce06a84b587e3d0b99789892c1f13ab68485acd5f"),
     "LicenseRef-BlackParrot-UW-Terms": (
         "black-parrot-uw-license.txt.gz", "b0ace3b667b34d741066fbf836b7ddaaccf0240fe469a986e580163ea014e69b"),
+    "LicenseRef-FemtoRV-Component-Text": (
+        "femtorv-component-license.md.gz", "4caeba424dffe90d86ffa92e9c232a82143181f304f2b48281ea2ff544fea9f7"),
 }
 _LOCAL_READMES = {
     "LicenseRef-RoaLogic-NonCommercial": (
@@ -359,6 +361,8 @@ def _local_main_eligible(
         expected = "LICENSE.txt"
     elif identifier in {"LicenseRef-Sodor-Regents-Terms", "LicenseRef-BlackParrot-UW-Terms"}:
         expected = "LICENSE"
+    elif identifier == "LicenseRef-FemtoRV-Component-Text":
+        expected = "FemtoRV/LICENSE.md"
     else:
         expected = "LICENSE.md"
     if scoped_paths != [expected]:
@@ -377,6 +381,19 @@ def _local_main_eligible(
                 and evidence.get("top") == "Core" and len(original) in {17, 18, 20}
                 and all(isinstance(path, str) and path.startswith("src/")
                         and ".." not in Path(path).parts for path in original))
+    if identifier == "LicenseRef-FemtoRV-Component-Text":
+        permitted = {
+            f"FemtoRV/RTL/PROCESSOR/femtorv32_{kind}.v"
+            for kind in ("electron", "gracilis", "petitbateau", "quark")
+        }
+        evidence = (hdl_result or {}).get("hdl_evidence", {})
+        return (top_path in permitted
+                and hdl_result is not None and hdl_result.get("main_hdl") == "Verilog"
+                and hdl_result.get("hdl_status") == "detected"
+                and evidence.get("method") == "top_declaration"
+                and evidence.get("source_role") == "simulation_direct_rtl"
+                and not sources.get("source_files")
+                and sources.get("rtl_files") == [top_path])
     name, digest = _LOCAL_READMES[identifier]
     readme = root / "README.md"
     try:

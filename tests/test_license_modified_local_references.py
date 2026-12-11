@@ -14,6 +14,8 @@ SODOR = ("LicenseRef-Sodor-Regents-Terms", "sodor-regents-license.txt.gz",
          "60d5d1530a4b0336dd5e968ce06a84b587e3d0b99789892c1f13ab68485acd5f")
 BLACK_PARROT = ("LicenseRef-BlackParrot-UW-Terms", "black-parrot-uw-license.txt.gz",
                 "b0ace3b667b34d741066fbf836b7ddaaccf0240fe469a986e580163ea014e69b")
+FEMTORV = ("LicenseRef-FemtoRV-Component-Text", "femtorv-component-license.md.gz",
+           "4caeba424dffe90d86ffa92e9c232a82143181f304f2b48281ea2ff544fea9f7")
 
 
 def _document(root, reference):
@@ -97,3 +99,46 @@ def test_sodor_peer_and_nearer_document_block_root_terms(tmp_path):
     (tmp_path / "COPYING").unlink()
     (tmp_path / "src/common/LICENSE").write_text("Different component terms", encoding="utf-8")
     assert discover_licenses(tmp_path, None, hdl, fallback_sources=sources)["main_license"] is None
+
+
+def _femtorv(tmp_path, kind="electron"):
+    identifier, name, digest = FEMTORV
+    data = decompress((REFERENCES / name).read_bytes())
+    assert sha256(data).hexdigest() == digest
+    document = tmp_path / "FemtoRV/LICENSE.md"
+    document.parent.mkdir(parents=True)
+    document.write_bytes(data)
+    assert _document_ids(document) == [identifier]
+    top = f"FemtoRV/RTL/PROCESSOR/femtorv32_{kind}.v"
+    source = tmp_path / top
+    source.parent.mkdir(parents=True)
+    source.write_text("module FemtoRV32; endmodule\n", encoding="utf-8")
+    hdl = {"main_hdl": "Verilog", "hdl_status": "detected",
+           "hdl_evidence": {"method": "top_declaration", "paths": [top],
+                            "source_role": "simulation_direct_rtl"}}
+    return document, hdl, {"rtl_files": [top]}, top
+
+
+@pytest.mark.parametrize("kind", ["electron", "gracilis", "petitbateau", "quark"])
+def test_femtorv_nearer_exact_component_text(kind, tmp_path):
+    _, hdl, sources, _ = _femtorv(tmp_path, kind)
+    result = discover_licenses(tmp_path, None, hdl, fallback_sources=sources)
+    assert result["main_license"] == FEMTORV[0]
+    assert result["license_status"] == "inferred"
+    assert result["main_license"] != "BSD-3-Clause"
+
+
+def test_femtorv_changed_term_peer_document_and_wrong_top_fail_closed(tmp_path):
+    document, hdl, sources, top = _femtorv(tmp_path)
+    original = document.read_bytes()
+    document.write_bytes(original.replace(b"<COPYRIGHT\nHOLDER> BE LIABLE",
+                                          b"<COPYRIGHT\nHOLDER> NOT LIABLE", 1))
+    assert document.read_bytes() != original
+    assert discover_licenses(tmp_path, None, hdl, fallback_sources=sources)["main_license"] is None
+    document.write_bytes(original)
+    (tmp_path / "FemtoRV/COPYING").write_text("Other component terms", encoding="utf-8")
+    assert discover_licenses(tmp_path, None, hdl, fallback_sources=sources)["main_license"] is None
+    (tmp_path / "FemtoRV/COPYING").unlink()
+    hdl["hdl_evidence"]["paths"] = ["FemtoRV/RTL/PROCESSOR/different.v"]
+    assert discover_licenses(tmp_path, None, hdl, fallback_sources=sources)["main_license"] is None
+    assert (tmp_path / top).exists()
