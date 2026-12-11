@@ -686,6 +686,34 @@ def _pinned_cva6_original_top_notice(
             "source_sha256": pins["core/cva6.sv"]}
 
 
+def _pinned_e603_restricted_readme(
+    root: Path, sources: dict[str, Any], hdl_result: dict[str, Any] | None,
+    top_path: str | None,
+) -> dict[str, str] | None:
+    """Expose exact academic-use terms as unresolved, never as a LicenseRef."""
+    if (not hdl_result or hdl_result.get("hdl_status") != "detected"
+            or hdl_result.get("hdl_evidence", {}).get("method") != "top_declaration"
+            or hdl_result.get("hdl_evidence", {}).get("top") != "e603_core_rams"
+            or top_path != "design/core/e603_core_rams.v"
+            or sources.get("source_revision")
+            != "b246aaa5343b195c0e73ab0776871a3a60b29e0d"):
+        return None
+    simulation = sources.get("rtl_files")
+    if (not isinstance(simulation, list)
+            or any(not isinstance(path, str) for path in simulation)
+            or sha256("\0".join(simulation).encode()).hexdigest()
+            != "ec2f6d2f0959f27f8297c1cc108375e783f4ba28852068cf5e0582ac8a625c1d"):
+        return None
+    readme = "40795070b322062dd83184d23fd67457de8d2d19b849d259144ab9417897f5b7"
+    top = "f9d784f21dedd00afad3b77ac087d4b618cae9b280c6e5b50dfc13cd907361f8"
+    if (_pinned_file_digest(root, "README.md", _MAX_README_BYTES) != readme
+            or _pinned_file_digest(root, top_path, _MAX_BYTES) != top):
+        return None
+    return {"path": "README.md", "sha256": readme,
+            "notice": "academic_or_educational_use_only; commercial_license_required",
+            "complete_processor_terms": "unavailable"}
+
+
 def _pinned_original_source_declaration(
     root: Path, sources: dict[str, Any], hdl_result: dict[str, Any] | None,
 ) -> dict[str, Any] | None:
@@ -977,6 +1005,7 @@ def discover_licenses(
         root, scoped_paths, top_path, sources, hdl_result, top_header)
     cva5_conflict = _pinned_cva5_project_conflict(root, scoped_paths, top_path)
     cva6_notice = _pinned_cva6_original_top_notice(root, sources, hdl_result, scoped_paths)
+    e603_restriction = _pinned_e603_restricted_readme(root, sources, hdl_result, top_path)
     scr1_exception = _pinned_scr1_exception_notice(root, scoped_paths, top_path, sources, hdl_result)
     main = top_expression
     method = top_method if main else "none"
@@ -989,6 +1018,8 @@ def discover_licenses(
         status, method = "ambiguous", "pinned_project_notice_conflict"
     elif not main and cva6_notice:
         main, status, method = ("SHL-0.51", "inferred", "pinned_original_processor_notice")
+    elif not main and e603_restriction:
+        status, method = "unrecognized", "pinned_restricted_readme_notice"
     elif not main and scr1_exception:
         main, status, method = ("Apache-2.0 WITH SHL-2.0", "inferred",
                                 "pinned_project_exception_notice")
@@ -1065,8 +1096,11 @@ def discover_licenses(
         evidence_paths = [original_declaration["entrypoint"]]
     if method == "pinned_original_processor_notice":
         evidence_paths = [cva6_notice["entrypoint"]]
+    if method == "pinned_restricted_readme_notice":
+        evidence_paths = [e603_restriction["path"]]
     processor_scope = (top_expression or top_ambiguous
                        or method in {"consistent_original_source_spdx", "pinned_original_processor_notice",
+                                     "pinned_restricted_readme_notice",
                                      "pinned_project_role_notice",
                                      "pinned_project_notice_conflict"}
                        or any(
@@ -1112,6 +1146,8 @@ def discover_licenses(
         evidence["original_source_declaration"] = original_declaration
     if method == "pinned_original_processor_notice":
         evidence["original_processor_notice"] = cva6_notice
+    if method == "pinned_restricted_readme_notice":
+        evidence["project_restriction"] = e603_restriction
     if method == "pinned_project_role_notice":
         evidence["role_assignments"] = risco_roles
     if method == "pinned_project_notice_conflict":
