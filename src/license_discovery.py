@@ -130,7 +130,28 @@ _LOCAL_REFERENCES = {
         "femtorv-component-license.md.gz", "4caeba424dffe90d86ffa92e9c232a82143181f304f2b48281ea2ff544fea9f7"),
     "LicenseRef-Ultraembedded-Unfilled-Text": (
         "ultraembedded-unfilled-license.txt.gz", "cfe3e4243d5479542e6ab09128f119585c60aea378f030681ce50f8546c01aa4"),
+    "LicenseRef-Risco-Project-CERN-Text": (
+        "risco-cern-project-license.txt.gz", "548ac8343222ee991a06eeabfee0a1010a9bb229343c061819a319f98743090f"),
 }
+_RISCO_CC_SHA = "0eb022222f7a20fabfcb24943180ba034f9ae66ac59fb0699d97f6703e049a8e"
+_RISCO_ROLE_PROFILES = (
+    # Exact README, optional Portuguese README, MIT document, top and source count.
+    ("4666053430ea3a208f0010c96c406236490fb71643fbcd13ad35be2df2705394", None,
+     "904759378bad179456f24cfddca0b537a58a06ec09114cbf3bdac72818371092",
+     "src/core/core.v", 6),
+    ("20d2bd86f7fffc4fa9168655e78106da0826460d1dd18581dd3a0393df26ab7e",
+     "6488f75a831c57dd56b06f47079d9c8e9d07962b6e8ea54b6a236609817fedc2",
+     "904759378bad179456f24cfddca0b537a58a06ec09114cbf3bdac72818371092",
+     "src/core/core.v", 10),
+    ("c81505e790bf77675c7e9832bf578e831a3481447b98d67de3dfadc95039a7ed",
+     "56b272c68a58d1910b3e3c6c4781a501c97a3c192b464d87f81806be91eebea7",
+     "c58649e6342303b635cefe18d8d2d396da5f11d72da1437020784d42d30ce098",
+     "rtl/core/core.sv", 17),
+    ("c81505e790bf77675c7e9832bf578e831a3481447b98d67de3dfadc95039a7ed",
+     "56b272c68a58d1910b3e3c6c4781a501c97a3c192b464d87f81806be91eebea7",
+     "c58649e6342303b635cefe18d8d2d396da5f11d72da1437020784d42d30ce098",
+     "rtl/core/Grande_Risco5.sv", 21),
+)
 _LOCAL_READMES = {
     "LicenseRef-RoaLogic-NonCommercial": (
         "rv12-readme.md.gz", "fac8233b9c8b7ff5c548e0e073a854e5f1f93c66ac2e2f34e2d45f7aec550ac0"),
@@ -429,6 +450,83 @@ def _local_main_eligible(
                                     for path in configured)
 
 
+def _pinned_file_digest(root: Path, name: str, limit: int) -> str | None:
+    path = root / name
+    try:
+        if (path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(root)
+                or path.stat().st_size > limit):
+            return None
+        return sha256(path.read_bytes()).hexdigest()
+    except (OSError, ValueError):
+        return None
+
+
+def _pinned_risco_hardware_role(
+    root: Path, scoped_paths: list[str], top_path: str | None,
+    sources: dict[str, Any], hdl_result: dict[str, Any] | None,
+    top_header: SourceHeader | None,
+) -> dict[str, Any] | None:
+    """Elect only the hardware role of six exact three-document projects.
+
+    The reviewed READMEs assign the project/processor to the CERN document,
+    software to MIT, and documentation to CC BY-SA. The local ID preserves
+    the actual CERN text, which differs from the published standard text.
+    """
+    if (scoped_paths != ["LICENSE", "LICENSE-CC", "LICENSE-MIT"]
+            or not top_path or not hdl_result
+            or hdl_result.get("hdl_status") != "detected"
+            or (top_header and (top_header.read_error or top_header.invalid
+                                   or top_header.expressions))):
+        return None
+    evidence = hdl_result.get("hdl_evidence", {})
+    if evidence.get("method") != "top_declaration":
+        return None
+    configured = sources.get("rtl_files") or []
+    if (sources.get("source_files") or not isinstance(configured, list)
+            or not all(isinstance(path, str) for path in configured)
+            or len(set(configured)) != len(configured)
+            or top_path not in configured):
+        return None
+    matches = [profile for profile in _RISCO_ROLE_PROFILES
+               if profile[3] == top_path and profile[4] == len(configured)]
+    if len(matches) != 1:
+        return None
+    readme_sha, portuguese_sha, mit_sha, _, _ = matches[0]
+    if hdl_result.get("main_hdl") != ("Verilog" if top_path.endswith(".v")
+                                       else "SystemVerilog"):
+        return None
+    prefix = "src/core/" if top_path.endswith(".v") else "rtl/core/"
+    if any(not path.startswith(prefix) or ".." in Path(path).parts
+           or Path(path).suffix.lower() not in {".v", ".sv"}
+           for path in configured):
+        return None
+    expected = {
+        "LICENSE": _LOCAL_REFERENCES["LicenseRef-Risco-Project-CERN-Text"][1],
+        "LICENSE-MIT": mit_sha,
+        "LICENSE-CC": _RISCO_CC_SHA,
+        "README.md": readme_sha,
+    }
+    if any(_pinned_file_digest(root, path, _MAX_README_BYTES if path.startswith("README")
+                               else _MAX_BYTES) != digest
+           for path, digest in expected.items()):
+        return None
+    portuguese = root / "README_pt.md"
+    if portuguese_sha is None:
+        if portuguese.exists() or portuguese.is_symlink():
+            return None
+    elif _pinned_file_digest(root, "README_pt.md", _MAX_README_BYTES) != portuguese_sha:
+        return None
+    return {
+        "hardware": {"path": "LICENSE", "identifier": "LicenseRef-Risco-Project-CERN-Text",
+                     "text_sha256": expected["LICENSE"]},
+        "software": {"path": "LICENSE-MIT", "declared_identifier": "MIT",
+                     "text_sha256": mit_sha},
+        "documentation": {"path": "LICENSE-CC", "declared_identifier": "CC-BY-SA-4.0",
+                          "text_sha256": _RISCO_CC_SHA},
+        "notice_paths": ["README.md"] + (["README_pt.md"] if portuguese_sha else []),
+    }
+
+
 def _pinned_original_source_declaration(
     root: Path, sources: dict[str, Any], hdl_result: dict[str, Any] | None,
 ) -> dict[str, Any] | None:
@@ -716,6 +814,8 @@ def discover_licenses(
     scoped = sorted({identifier for path in scoped_paths for identifier in by_path.get(path, [])})
     gnu_notice = _explicit_gnu_project_notice(root, scoped_paths)
     original_declaration = _pinned_original_source_declaration(root, sources, hdl_result)
+    risco_roles = _pinned_risco_hardware_role(
+        root, scoped_paths, top_path, sources, hdl_result, top_header)
     main = top_expression
     method = top_method if main else "none"
     status = "detected" if main else "undetected"
@@ -723,6 +823,10 @@ def discover_licenses(
     if not main and top_ambiguous:
         status, method = "ambiguous", "invalid_or_conflicting_top_spdx"
         main_candidates = sorted(top_header.expressions)
+    elif not main and risco_roles:
+        main, status, method = (risco_roles["hardware"]["identifier"], "inferred",
+                                "pinned_project_role_notice")
+        scoped_paths = ["LICENSE"]
     elif not main and gnu_notice and not (top_header and top_header.read_error):
         main, status, method = gnu_notice[0], "inferred", "explicit_gnu_project_notice"
         scoped_paths = gnu_notice[1]
@@ -777,16 +881,20 @@ def discover_licenses(
                 scoped_paths = closest_paths
         elif scoped_paths:
             status, method = "unrecognized", "unrecognized_scoped_documents"
+    role_others = ({"MIT", "CC-BY-SA-4.0"}
+                   if method == "pinned_project_role_notice" else set())
     other = sorted(({id for ids in by_path.values() for id in ids} | header_expressions
                     | repo_expressions
-                    | {id for ids in readme_by_path.values() for id in ids})
+                    | {id for ids in readme_by_path.values() for id in ids} | role_others)
                    - ({main} if main else set()))
     evidence_paths = [top_path] if top_expression or top_ambiguous else scoped_paths
     if method == "consistent_original_source_spdx":
         evidence_paths = [original_declaration["entrypoint"]]
-    processor_scope = top_expression or top_ambiguous or method == "consistent_original_source_spdx" or any(
+    processor_scope = (top_expression or top_ambiguous
+                       or method in {"consistent_original_source_spdx", "pinned_project_role_notice"}
+                       or any(
         Path(path).parent != Path(".") for path in scoped_paths
-    )
+    ))
     scan_complete = (complete
                      and not (header_evidence["read_error_count"]
                               or header_evidence["skipped_path_count"]
@@ -813,6 +921,8 @@ def discover_licenses(
             for identifier in local_ids]
     if method == "consistent_original_source_spdx":
         evidence["original_source_declaration"] = original_declaration
+    if method == "pinned_project_role_notice":
+        evidence["role_assignments"] = risco_roles
     if status == "ambiguous":
         evidence["main_candidates"] = main_candidates
     if revision is not None:

@@ -1,6 +1,6 @@
 # Finite local LicenseRef definitions
 
-Date: 2026-12-11. `main_license` may contain one of the seven local identifiers
+Date: 2026-12-11. `main_license` may contain one of the eight local identifiers
 below when the exact complete project document and its processor applicability
 checks pass. These are **local references to the bundled text**, not entries
 on the SPDX License List and not assertions that the text is equivalent to a
@@ -19,6 +19,7 @@ custom-text path.
 | `LicenseRef-BlackParrot-UW-Terms` | `src/license_local_reference/black-parrot-uw-license.txt.gz`; `b0ace3b667b34d741066fbf836b7ddaaccf0240fe469a986e580163ea014e69b` | Exact sole scoped root `LICENSE`; uniquely resolved configured `bp_top/src/v/bp_unicore.sv`. Its University of Washington liability protection differs from BSD-3-Clause and is retained verbatim. |
 | `LicenseRef-FemtoRV-Component-Text` | `src/license_local_reference/femtorv-component-license.md.gz`; `4caeba424dffe90d86ffa92e9c232a82143181f304f2b48281ea2ff544fea9f7` | Exact sole nearer `FemtoRV/LICENSE.md`; one uniquely resolved configured `FemtoRV/RTL/PROCESSOR/femtorv32_{electron,gracilis,petitbateau,quark}.v` top. Its liability clause and literal `<copyright holder>` placeholders are preserved verbatim. This identifies the component's actual document bytes, **not** completed placeholders or BSD-3-Clause equivalence. The exact root BSD text remains separate `other_licenses` evidence. |
 | `LicenseRef-Ultraembedded-Unfilled-Text` | `src/license_local_reference/ultraembedded-unfilled-license.txt.gz`; `cfe3e4243d5479542e6ab09128f119585c60aea378f030681ce50f8546c01aa4` | Exact sole root `LICENSE`; uniquely resolved `core/riscv/riscv_core.v` top among 16 configured Verilog sources under `core/riscv/`. The third endorsement condition contains a literal `{organization}` placeholder. This identifies the actual document bytes, **not** a filled organization or BSD-3-Clause equivalence. |
+| `LicenseRef-Risco-Project-CERN-Text` | `src/license_local_reference/risco-cern-project-license.txt.gz`; `548ac8343222ee991a06eeabfee0a1010a9bb229343c061819a319f98743090f` | Exact root `LICENSE` for the six pinned Baby/Risco/Grande processor configurations. Each exact README assigns that document to the hardware project, separate `LICENSE-MIT` to software and `LICENSE-CC` to documentation. The selected top is uniquely resolved under `src/core/` or `rtl/core/`; the source count, both optional Portuguese notices and all three document hashes are checked. The CERN text differs from the published standard text, so its local ID is deliberately **not** `CERN-OHL-P-2.0`. The MIT and CC IDs in `other_licenses` are README declarations; their source documents are pinned but are not asserted to be byte-equivalent to the published texts. |
 
 The full source document bytes are bundled as deterministic gzip files under `src/license_local_reference/`; `gzip -dc` reconstructs the exact source text, including its original whitespace.
 The detector verifies each packaged SHA and exact checkout bytes before
@@ -32,7 +33,9 @@ from a stronger top declaration, with the same definition in evidence.
 
 The first three audit names were checked against complete project documents
 and selected-source scope; the four modified BSD-like texts deliberately get
-different local identifiers from the audit's BSD-3-Clause labels. Audit labels
+different local identifiers from the audit's BSD-3-Clause labels. The Risco
+role pin retains a distinct CERN project text and separate software/documentation
+declarations. Audit labels
 were not used as proof. This contract defines **identifiers for exact texts**, not a legal
 opinion about compliance, sublicensing, or all third-party material in the
 checkout. `scan_complete=false` remains possible when unrelated inventory
