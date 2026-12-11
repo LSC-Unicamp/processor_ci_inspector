@@ -1,0 +1,45 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 1,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "1ed49cccb136aceae31b34b15873693873f8d7fa",
+  "new_status_counts": {
+    "inferred": 1
+  },
+  "rows": [
+    {
+      "config": "minerva",
+      "config_sha256": "dab97c9af2653ab59131a93f148a0220178e3311dfae9229ed01bf235769259f",
+      "folder": "minerva",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Minerva-Project-Text",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE.txt"
+      ],
+      "new_seconds": 0.056465,
+      "new_status": "inferred",
+      "new_unrecognized": [],
+      "old_errors": [],
+      "old_seconds": 0.005246,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 23,
+        "rtl_count": 1,
+        "rtl_field": "files",
+        "top": "minerva_cpu"
+      },
+      "reference": "BSD-2-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "6109879ea78c7f026ef42dc8ad7ae7780ab95ca1",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.066687
+}

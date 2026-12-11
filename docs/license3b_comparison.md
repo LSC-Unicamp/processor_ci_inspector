@@ -436,3 +436,14 @@ document against CVA5's pinned project Solderpad notice. The exact one-key
 Apache as other-license evidence; the 393-test focused static suite passed.
 This prevents a stale inferred Apache main from obscuring the source conflict.
 The raw **129/173** agreement and **44** difference totals are unchanged.
+
+## Minerva exact project text within the remaining 24
+
+`docs/license3b_minerva_review.md` records the complete Minerva license and
+README applicability with an exact local text reference. The one-key result
+is `docs/license3b_minerva_targeted.json`; substantive mutation, scope and
+peer controls pass. The text has an additional contribution paragraph, so the
+selected local ID deliberately disagrees with the audit's BSD-2-Clause label.
+Raw agreement remains **129/173**, with **44** differences: 23 unresolved
+mains and 21 selected source-backed disagreements. The accepted original
+comparison gate and its one-time collection are unchanged.

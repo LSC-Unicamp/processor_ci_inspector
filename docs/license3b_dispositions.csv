@@ -130,7 +130,7 @@ kronos,kronos,13678d47ccae4f889690ec1e0ba648299c7027d8,Apache-2.0,supported,Apac
 leaf,leaf,6ecd2ee4e26aa7f1dcc3e02b8e260bfb67033da9,N/A,no_license_identified,,undetected,Undetected,no_license_reference_no_evidence,true
 learn-rv32i-asap,learn-rv32i-asap,ec87c092f65d20b3fb935efa83dbb8b6191e4332,MIT,supported,MIT,inferred,MIT | Custom License,agreement_reviewed_exact_document,false
 microrv32,microrv32,ada1264e80458b07e61eda9253a353ff134eaffa,MIT,supported,MIT,inferred,MIT,agreement_reviewed_exact_document,false
-minerva,minerva,6109879ea78c7f026ef42dc8ad7ae7780ab95ca1,BSD-2-Clause,supported,,unrecognized,Custom License,readme_notice_unresolved,false
+minerva,minerva,6109879ea78c7f026ef42dc8ad7ae7780ab95ca1,BSD-2-Clause,supported,LicenseRef-Minerva-Project-Text,inferred,Custom License,selected_exact_project_text_disagrees_with_audit,false
 mmRISC-1,mmRISC-1,faa8340bd7cb61027a7c411c3377e2d3d4c9e2ed,BSD-2-Clause,supported,BSD-2-Clause,inferred,Custom License | MIT | Apache 2.0,agreement_reviewed_exact_document,false
 mr1,mr1,801f0433fa49274eb94683df0f1a51c0540355c8,Unlicense,supported,Unlicense,inferred,Unlicense,agreement_reviewed_exact_document,false
 mriscv,mriscv,62c09e4e21058ad5315865df84b57baaabdefb58,MIT,supported,,unrecognized,MIT | Custom License,document_raw_expected_unverified,true

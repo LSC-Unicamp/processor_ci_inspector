@@ -1,6 +1,6 @@
 # Finite local LicenseRef definitions
 
-Date: 2026-12-11. `main_license` may contain one of the eight local identifiers
+Date: 2026-12-11. `main_license` may contain one of the nine local identifiers
 below when the exact complete project document and its processor applicability
 checks pass. These are **local references to the bundled text**, not entries
 on the SPDX License List and not assertions that the text is equivalent to a
@@ -20,6 +20,7 @@ custom-text path.
 | `LicenseRef-FemtoRV-Component-Text` | `src/license_local_reference/femtorv-component-license.md.gz`; `4caeba424dffe90d86ffa92e9c232a82143181f304f2b48281ea2ff544fea9f7` | Exact sole nearer `FemtoRV/LICENSE.md`; one uniquely resolved configured `FemtoRV/RTL/PROCESSOR/femtorv32_{electron,gracilis,petitbateau,quark}.v` top. Its liability clause and literal `<copyright holder>` placeholders are preserved verbatim. This identifies the component's actual document bytes, **not** completed placeholders or BSD-3-Clause equivalence. The exact root BSD text remains separate `other_licenses` evidence. |
 | `LicenseRef-Ultraembedded-Unfilled-Text` | `src/license_local_reference/ultraembedded-unfilled-license.txt.gz`; `cfe3e4243d5479542e6ab09128f119585c60aea378f030681ce50f8546c01aa4` | Exact sole root `LICENSE`; uniquely resolved `core/riscv/riscv_core.v` top among 16 configured Verilog sources under `core/riscv/`. The third endorsement condition contains a literal `{organization}` placeholder. This identifies the actual document bytes, **not** a filled organization or BSD-3-Clause equivalence. |
 | `LicenseRef-Risco-Project-CERN-Text` | `src/license_local_reference/risco-cern-project-license.txt.gz`; `548ac8343222ee991a06eeabfee0a1010a9bb229343c061819a319f98743090f` | Exact root `LICENSE` for the six pinned Baby/Risco/Grande processor configurations. Each exact README assigns that document to the hardware project, separate `LICENSE-MIT` to software and `LICENSE-CC` to documentation. The selected top is uniquely resolved under `src/core/` or `rtl/core/`; the source count, both optional Portuguese notices and all three document hashes are checked. The CERN text differs from the published standard text, so its local ID is deliberately **not** `CERN-OHL-P-2.0`. The MIT and CC IDs in `other_licenses` are README declarations; their source documents are pinned but are not asserted to be byte-equivalent to the published texts. |
+| `LicenseRef-Minerva-Project-Text` | `src/license_local_reference/minerva-license.txt.gz`; `1228141371f2695eaa231af17002f5ca9a310b6b46a2bbf18684523d352d2e28` | Exact sole root `LICENSE.txt` and exact README SHA-256 `3f5cdf12d83ef57bcd0dbaada559bce102c21e2b62279862b75c913bdd022235`, which applies that document to Minerva. The generated `minerva_cpu` job must have 23 distinct authored Python sources under `minerva/`, one `minerva_cpu.v` simulation output, and detected Python (Amaranth) framework evidence. The document includes a contribution and “otherwise noted” paragraph beyond its two redistribution conditions, so this ID preserves its actual terms without asserting BSD-2-Clause text equivalence. |
 
 The full source document bytes are bundled as deterministic gzip files under `src/license_local_reference/`; `gzip -dc` reconstructs the exact source text, including its original whitespace.
 The detector verifies each packaged SHA and exact checkout bytes before
@@ -32,7 +33,7 @@ accepted. `other_licenses` can inventory an exact local document separately
 from a stronger top declaration, with the same definition in evidence.
 
 The first three audit names were checked against complete project documents
-and selected-source scope; the four modified BSD-like texts deliberately get
+and selected-source scope; the five modified BSD-like texts deliberately get
 different local identifiers from the audit's BSD-3-Clause labels. The Risco
 role pin retains a distinct CERN project text and separate software/documentation
 declarations. Audit labels
