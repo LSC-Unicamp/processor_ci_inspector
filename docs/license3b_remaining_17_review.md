@@ -20,3 +20,5 @@ audit-reference agreement is now **130/173**, with **43** differences (17
 unresolved, 26 selected disagreements). Neither number is a legal accuracy
 score. No unverified compound expression, GNU version election, general text
 normalizer or new local identifier was introduced for these 17 rows.
+`docs/license3b_remaining_evidence_requests.md` lists the specific missing
+declarations, terms and scope statements for a later source-backed decision.

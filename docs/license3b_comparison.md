@@ -537,3 +537,9 @@ all 26 selected-main disagreements have source-backed, reviewable reasons for
 not copying the generated audit's standard labels. The 17 null mains still
 need separate applicability or version-election evidence. No production
 selection changed and no full collection was repeated.
+
+`docs/license3b_remaining_evidence_requests.md` enumerates the missing
+project elections, complete custom terms and processor-scope statements for
+the 17 null mains. The current plan does not support converting a generic
+GNU body into a version election or treating peer documents as an `AND`/`OR`
+expression without source evidence.
