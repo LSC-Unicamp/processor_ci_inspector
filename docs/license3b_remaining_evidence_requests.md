@@ -22,7 +22,7 @@ compound expression.
 | riscv-boom | A processor-scope statement resolving the relationship between the selected source's BSD and SiFive Apache references. Their exact documents are already inventoried. |
 | rocket-chip | A processor-scope statement resolving Berkeley and SiFive references on the selected Rocket source, with the JTAG component kept separate. Their exact documents are already inventoried. |
 | cva5 | A processor-scope statement reconciling the project README's Solderpad 2.1 claim with the configured top source's Apache-2.0 header and root Apache document. |
-| e603_hbird | Complete applicable academic-use terms or an authoritative processor license document; the pinned README restriction alone is not a complete grant, and bundled SDK Apache/MIT texts belong to other components. |
+| e603_hbird | Complete applicable academic-use terms or an authoritative processor license document; the pinned README restriction alone is not a complete grant. A full-text keyword pass over the eight configured RTL files found no embedded license/grant statement, and bundled SDK Apache/MIT texts belong to other components. |
 
 Current review evidence is in `docs/license3b_gnu_election_recheck.md`,
 `docs/license3b_non_gnu_remaining_recheck.md`,

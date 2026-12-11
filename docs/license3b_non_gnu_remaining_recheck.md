@@ -25,6 +25,15 @@ source profile, revision or selected top does not inherit the pin. The focused
 E603/CVA5/CVA6 checks passed **8/8**; the bundled E603 fixture has SHA-256
 `33747593cb8a25eab411472805ecf2cb7dbe496f7082a979722dd6aa6456b11a`.
 
+The pinned E603 flat config lists eight actual RTL files (three in
+`sim_files`). A complete-text keyword pass across all eight found no
+`license`, `licence`, `permission`, `redistribute`, `commercial`, `academic`,
+`educational` or `SPDX` token in those files; the configured top and SoC
+source headers carry Nuclei copyright lines only. This is a bounded absence
+of an embedded grant in the configured RTL, not a claim about every repository
+file. SDK Apache/MIT documents remain component evidence and cannot replace
+the missing E603 processor terms.
+
 The eleven GNU cases are covered separately by
 `docs/license3b_gnu_election_recheck.md`. The fixed 17 unresolved mains and
 130/173 raw audit-reference agreement remain unchanged. No full 202-config
