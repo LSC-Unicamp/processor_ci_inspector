@@ -19,6 +19,11 @@ suite passed **369/369**. No simulation or 202-config collection rerun was
 made. `docs/license_local_reference_contract.md` defines the two new local IDs
 and exact packaged texts.
 
+The three other pinned configurations containing `.svh` paths were rerun only
+as suffix-change controls in `docs/license3b_45_svh_controls.json`:
+`Cores-VeeR-EL2` remains Apache-2.0, `Croc` remains SHL-0.51, and `cva6`
+remains unresolved with mixed document evidence. None gained a new main.
+
 These six cases were unresolved before this review, but the audit's five
 BSD-3-Clause labels and bare `SHL-2.1` label disagree with the source-backed
 selections. They are **not** counted as audit-reference agreements. The merged

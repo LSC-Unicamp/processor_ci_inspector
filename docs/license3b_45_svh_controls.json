@@ -1,0 +1,162 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 3,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "9b1b6e021c8ee01cb08ef78d175e320f6ae8b89a",
+  "new_status_counts": {
+    "ambiguous": 1,
+    "inferred": 2
+  },
+  "rows": [
+    {
+      "config": "Cores-VeeR-EL2",
+      "config_sha256": "b3ae6dd5c1ff57efa31d02a8407e03823dff38c478ce1095ecd0e340fafe2018",
+      "folder": "Cores-VeeR-EL2",
+      "hdl_status": "unresolved",
+      "new_main": "Apache-2.0",
+      "new_method": "root_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.267966,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "third_party/picolibc/COPYING.GPL2",
+        "third_party/picolibc/COPYING.NEWLIB",
+        "third_party/picolibc/COPYING.picolibc"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.026006,
+      "old_types": [
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 58,
+        "rtl_count": 55,
+        "rtl_field": "files",
+        "top": "el2_veer_wrapper"
+      },
+      "reference": "Apache-2.0",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "aefefae20b77fa61ba306bff36a72f42ae4cc028",
+      "tracked_dirty": false
+    },
+    {
+      "config": "Croc",
+      "config_sha256": "e7cd5ec6f012ea6c2b6df403a043a64be6c3168fc763819f8df1f6191b41ef1c",
+      "folder": "Croc",
+      "hdl_status": "unresolved",
+      "new_main": "SHL-0.51",
+      "new_method": "root_license_document",
+      "new_other": [
+        "Apache-2.0",
+        "Apache-2.0 WITH SHL-2.1",
+        "MIT"
+      ],
+      "new_paths": [
+        "LICENSE.md"
+      ],
+      "new_seconds": 0.048355,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "scripts/license_cfg.yml"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.006565,
+      "old_types": [
+        "Solderpad",
+        "Apache 2.0"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 195,
+        "rtl_count": 160,
+        "rtl_field": "files",
+        "top": "croc_soc"
+      },
+      "reference": "SHL-0.51",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "b301ef4439ab9b55322d2ac31d672fdcc67bc0c6",
+      "tracked_dirty": false
+    },
+    {
+      "config": "cva6",
+      "config_sha256": "61f125a69b3eb6e236f134cbfda1a12901ecf5699e6f606731f3eb46200a6c18",
+      "folder": "cva6",
+      "hdl_status": "unresolved",
+      "new_main": null,
+      "new_method": "incomplete_scoped_documents",
+      "new_other": [
+        "Apache-2.0",
+        "Apache-2.0 WITH SHL-2.0",
+        "Apache-2.0 WITH SHL-2.1",
+        "SHL-0.51"
+      ],
+      "new_paths": [
+        "LICENSE",
+        "LICENSE.Berkeley",
+        "LICENSE.SiFive"
+      ],
+      "new_seconds": 0.306183,
+      "new_status": "ambiguous",
+      "new_unrecognized": [
+        "LICENSE.Berkeley",
+        "LICENSE.SiFive",
+        "core/cache_subsystem/hpdcache/LICENSE",
+        "core/cache_subsystem/hpdcache/docs/LICENSE",
+        "corev_apu/fpga/src/ariane-ethernet/LICENSE",
+        "corev_apu/riscv-dbg/LICENSE.SiFive",
+        "corev_apu/riscv-dbg/tb/LICENSE.Berkeley",
+        "corev_apu/riscv-dbg/tb/LICENSE.SiFive",
+        "docs/riscv-isa/riscv-isa-manual/LICENSE",
+        "docs/riscv-isa/riscv-isa-manual/docs-resources/LICENSE",
+        "docs/riscv-isa/riscv-isa-manual/docs-resources/fonts/LICENSE-FiraCode.txt",
+        "vendor/riscv/riscv-config/LICENSE",
+        "verif/core-v-verif/LICENSE.md",
+        "verif/core-v-verif/cv32e40p/tests/programs/custom/coremark/LICENSE.md",
+        "verif/core-v-verif/cv32e40s/tests/programs/custom/coremark/LICENSE.md",
+        "verif/core-v-verif/cv32e40x/tests/programs/custom/coremark/LICENSE.md",
+        "verif/core-v-verif/lib/cv_dv_utils/uvm/bp_gen/LICENSE",
+        "verif/core-v-verif/lib/cv_dv_utils/uvm/pulse_gen/LICENSE",
+        "verif/core-v-verif/lib/dpi_dasm/spike/LICENSE",
+        "verif/core-v-verif/lib/uvm_agents/uvma_pma/LICENSE.md",
+        "verif/core-v-verif/vendor/riscv/riscv-isa-sim/LICENSE",
+        "verif/core-v-verif/vendor/riscv/riscv-isa-sim/yaml-cpp/LICENSE",
+        "verif/core-v-verif/vendor/riscv/riscv-isa-sim/yaml-cpp/test/gtest-1.11.0/LICENSE",
+        "verif/core-v-verif/vendor/riscv/riscv-isa-sim/yaml-cpp/test/gtest-1.11.0/googlemock/scripts/generator/LICENSE",
+        "verif/tests/custom/coremark/LICENSE.md",
+        "verif/tests/custom/env/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.087201,
+      "old_types": [
+        "Solderpad",
+        "Custom License",
+        "Apache 2.0",
+        "MIT",
+        "Public Domain",
+        "BSD 3-Clause"
+      ],
+      "projection": {
+        "generated": true,
+        "library_mapped_count": 0,
+        "original_count": 117,
+        "rtl_count": 320,
+        "rtl_field": "sim_files",
+        "top": "cva6_processorci"
+      },
+      "reference": "SHL-0.51",
+      "reference_assessment": "supported",
+      "scan_complete": false,
+      "source_head": "c62515de1a624d0c10a8bf4592028464dfe76b83",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.820945
+}
