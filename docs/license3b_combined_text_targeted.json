@@ -1,0 +1,84 @@
+{
+  "audit_sha256": "c502f09cf14834213fdb0f85f8c5fd28dc4d8abcca442f0b8a0b82d63ea096a6",
+  "config_count": 2,
+  "format": "license3b-flat-projection-v1",
+  "inspector_head": "e72d51fab00fa432e315281d645d5c0dadd9895d",
+  "new_status_counts": {
+    "inferred": 2
+  },
+  "rows": [
+    {
+      "config": "Ridecore",
+      "config_sha256": "9690af30c95f7e9bafe8c0a8d14b1576b8436bd5196d8e8e42b9d1cf833b4372",
+      "folder": "Ridecore",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-Ridecore-Combined-Text",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "LICENSE"
+      ],
+      "new_seconds": 0.102586,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "toolchain/memgen-v0.9/COPYING"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.007113,
+      "old_types": [
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 39,
+        "rtl_field": "files",
+        "top": "pipeline"
+      },
+      "reference": "BSD-3-Clause",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "200c6a663e01cb2231004bb2543e7ce8b1c92cca",
+      "tracked_dirty": false
+    },
+    {
+      "config": "mriscv",
+      "config_sha256": "daeb7438e3de031d96e7a9bb2cb9433c0330c2b85eebc2348bb0d373d0c048b3",
+      "folder": "mriscv",
+      "hdl_status": "detected",
+      "new_main": "LicenseRef-MRiscv-Component-Combined-Text",
+      "new_method": "exact_local_license_document",
+      "new_other": [],
+      "new_paths": [
+        "mriscvcore/LICENSE"
+      ],
+      "new_seconds": 0.027352,
+      "new_status": "inferred",
+      "new_unrecognized": [
+        "LICENSE",
+        "mriscvcore/tests/LICENSE"
+      ],
+      "old_errors": [],
+      "old_seconds": 0.002752,
+      "old_types": [
+        "MIT",
+        "Custom License"
+      ],
+      "projection": {
+        "generated": false,
+        "library_mapped_count": 0,
+        "original_count": 0,
+        "rtl_count": 9,
+        "rtl_field": "files",
+        "top": "mriscvcore"
+      },
+      "reference": "MIT",
+      "reference_assessment": "supported",
+      "scan_complete": true,
+      "source_head": "62c09e4e21058ad5315865df84b57baaabdefb58",
+      "tracked_dirty": false
+    }
+  ],
+  "wall_seconds": 0.150008
+}

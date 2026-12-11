@@ -467,3 +467,13 @@ exact README and selected top apply it to SCR1. The selected expression is
 `docs/license3b_scr1_targeted.json` reruns only that job. Raw agreement
 remains **129/173**, with **44** differences: 20 unresolved mains and 24
 source-backed audit disagreements. No full collection was repeated.
+
+## Ridecore and MRiscv exact mixed-term documents
+
+`docs/license3b_combined_text_review.md` identifies the whole applicable
+documents for the two processor tops and retains both grant/disclaimer
+blocks in local text references. The audit's BSD-3-Clause and MIT names omit
+terms in those files. The two-key-only result is
+`docs/license3b_combined_text_targeted.json`. Raw agreement remains
+**129/173**, with **44** differences: 18 unresolved mains and 26 selected
+source-backed audit disagreements. No full collection was repeated.

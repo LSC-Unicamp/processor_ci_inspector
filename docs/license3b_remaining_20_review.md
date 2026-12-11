@@ -1,5 +1,8 @@
 # Current unresolved License mains
 
+This is the snapshot before Ridecore and MRiscv exact-text selections.
+`docs/license3b_remaining_18_review.md` is the current unresolved set.
+
 Date: 2026-12-11. The merged disposition has **20** supported-audit rows
 without a selected main after the NOEL-V, ReonV and SCR1 corrections.
 Per-source citations and hashes remain in the three
