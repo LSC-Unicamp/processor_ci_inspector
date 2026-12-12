@@ -7,6 +7,7 @@ from scripts.compare_static_audit import (
     classify_hdl,
     classify_license,
     collect_one,
+    hdl_audit_value,
     load_audit,
 )
 
@@ -26,9 +27,9 @@ def test_reviewed_audits_keep_corrections_and_uncertain_rows_distinct():
     assert sum(row["reference_status"] == "unresolved_main"
                for row in license_rows.values()) == 17
     assert sum(row["reference_status"] == "confirmed"
-               for row in hdl_rows.values()) == 14
+               for row in hdl_rows.values()) == 22
     assert sum(row["reference_status"] == "uncertain"
-               for row in hdl_rows.values()) == 11
+               for row in hdl_rows.values()) == 3
 
 
 def test_null_license_main_is_not_promoted_into_a_reference_match():
@@ -41,6 +42,16 @@ def test_null_license_main_is_not_promoted_into_a_reference_match():
     assert classify_license(None, no_license) == "match"
     assert classify_license("MIT", no_license) == "unexpected_selection"
     assert classify_hdl(None, {"csv_hdl": "Verilog", "reference_status": "uncertain"}) == "unresolved"
+
+
+def test_audit_uses_source_set_dialect_only_for_detected_direct_rtl():
+    hdl = {"main_hdl": "Verilog", "hdl_status": "detected",
+           "source_set_compile_dialect": "SystemVerilog"}
+    assert hdl_audit_value(hdl, generated=False) == (
+        "SystemVerilog", "source_set_compile_dialect")
+    assert hdl_audit_value(hdl, generated=True) == ("Verilog", "main_hdl")
+    hdl["source_set_compile_dialect"] = None
+    assert hdl_audit_value(hdl, generated=False) == (None, "source_set_compile_dialect")
 
 
 def test_changed_config_bytes_refuse_comparison_before_discovery(tmp_path):

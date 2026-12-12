@@ -123,9 +123,44 @@ def test_direct_top_is_stable_across_dependency_size_count_and_order(tmp_path):
     assert discover_direct_hdl(second, other_root)["main_hdl"] == baseline["main_hdl"]
 
 
+def test_top_file_language_and_source_set_compile_dialect_are_separate(tmp_path):
+    inputs, root = _inputs(tmp_path, {
+        "top.v": "module cpu; endmodule\n",
+        "dependency.v": "module helper; always_comb begin end endmodule\n",
+    })
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] == result["top_file_language"] == "Verilog"
+    assert result["top_file_compile_dialect"] == "Verilog"
+    assert result["source_set_compile_dialect"] == "SystemVerilog"
+    assert result["source_set_dialect_evidence"]["path"] == "dependency.v"
+    assert result["source_set_dialect_evidence"]["feature"] == "always"
+    assert result["source_set_dialect_evidence"]["preprocessor_evaluated"] is False
+
+    (root / "dependency.v").write_text("module helper; endmodule\n")
+    (root / "top.v").write_text("module cpu(input logic clk); endmodule\n")
+    changed = discover_direct_hdl(inputs, root)
+    assert changed["main_hdl"] == changed["top_file_language"] == "Verilog"
+    assert changed["top_file_compile_dialect"] == "SystemVerilog"
+    assert changed["source_set_compile_dialect"] == "SystemVerilog"
+    assert changed["source_set_dialect_evidence"]["path"] == "top.v"
+    assert changed["source_set_dialect_evidence"]["line"] == 1
+
+
+def test_dialect_scan_ignores_comment_and_string_decoys(tmp_path):
+    inputs, root = _inputs(tmp_path, {
+        "top.v": 'module cpu; // always_comb\n'
+                 'initial $display("logic always_ff package"); endmodule\n',
+        "header.vh": "`define ENABLE 1\n",
+    })
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] == result["source_set_compile_dialect"] == "Verilog"
+    assert result["source_set_dialect_evidence"]["source_count"] == 2
+
+
 def test_vhdl_entity_case_and_language_override(tmp_path):
     inputs, root = _inputs(tmp_path, {"cpu.vhd": "-- entity cpu is\nentity CPU is\nend;"})
     assert discover_direct_hdl(inputs, root)["main_hdl"] == "VHDL"
+    assert discover_direct_hdl(inputs, root)["source_set_compile_dialect"] == "VHDL"
     inputs2, root2 = _inputs(tmp_path / "second", {"cpu.v": "module cpu; endmodule"},
                               overrides={"cpu.v": "systemverilog"})
     assert discover_direct_hdl(inputs2, root2)["main_hdl"] == "SystemVerilog"
@@ -176,6 +211,7 @@ def test_original_framework_does_not_require_generated_top_name_or_order(tmp_pat
     inputs, root = _inputs(tmp_path, files, original=["Helper.scala", "Original.scala", "Original.scala"])
     result = discover_direct_hdl(inputs, root)
     assert result["main_hdl"] == "Scala (Chisel)"
+    assert result["source_set_compile_dialect"] is None
     assert result["generated_rtl"] is True
     assert result["simulation_hdls"] == ["Verilog"]
     assert result["other_hdls"] == []

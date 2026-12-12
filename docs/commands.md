@@ -47,4 +47,6 @@ python scripts/compare_static_audit.py \
 The command checks config and checkout pins, reports agreement and unresolved
 rows separately, and returns a nonzero status if either area lacks a majority
 of reference matches or any row has an input/evaluation error. It runs no
-generator, compiler or simulator.
+generator, compiler or simulator. Direct RTL HDL rows compare the static
+`source_set_compile_dialect`; generated designs compare authored `main_hdl`.
+The report retains the top-file language and states which field was compared.

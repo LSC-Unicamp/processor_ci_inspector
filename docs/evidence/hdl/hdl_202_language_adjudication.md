@@ -68,3 +68,7 @@ The detector does not infer a top from other files in the checkout or from a
 generator's intended output. These three rows remain unresolved until their
 inputs are corrected or prepared. None of the eight disagreement labels or
 three unresolved labels was rewritten to match a detector result.
+
+The later [source-set dialect resolution](hdl_202_dialect_resolution.md)
+adds a separate static dialect field and resolves the eight comparison
+disagreements without changing these historical top-file observations.

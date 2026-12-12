@@ -26,6 +26,13 @@ _VHDL_TOP = re.compile(r"\bentity\s+([a-zA-Z][\w]*)\s+is\b", re.IGNORECASE)
 _MAX_SOURCE_BYTES = 4 * 1024 * 1024
 _FRAMEWORK_SUFFIXES = {".scala", ".py", ".bsv", ".bs"}
 _NON_COMPILATION_HEADERS = {".h", ".vh"}
+_SV_SYNTAX = (
+    ("always", re.compile(r"\balways_(?:ff|comb|latch)\b")),
+    ("logic", re.compile(r"(?m)^[ \t]*logic\b|\b(?:input|output|inout|parameter|localparam)\s+logic\b")),
+    ("package", re.compile(r"(?m)^[ \t]*package[ \t]+[a-zA-Z_]")),
+    ("type", re.compile(r"(?m)^[ \t]*(?:typedef|enum|interface|modport|clocking)\b")),
+    ("unique_or_priority", re.compile(r"\b(?:unique|priority)\s+(?:case|if)\b")),
+)
 _MAX_FRAMEWORK_SOURCES = 512
 _MAX_FRAMEWORK_BYTES = 64 * 1024 * 1024
 _MAX_EVIDENCE_PATHS = 8
@@ -214,6 +221,59 @@ def _find_top(
     return declarations, "top_ambiguous" if len(declarations) > 1 else None
 
 
+def _direct_source_set_dialect(
+    root: Path, sources: list[tuple[str, str | None]],
+) -> tuple[str | None, dict[str, Any], dict[str, str]]:
+    """Classify the selected authored source text without preprocessing it."""
+    dialects: dict[str, str] = {}
+    evidence: dict[str, Any] = {
+        "method": "configured_source_syntax", "preprocessor_evaluated": False,
+        "source_count": len(sources),
+    }
+    decisive: dict[str, Any] | None = None
+    for path, language in sources:
+        if language is None and Path(path).suffix.lower() in _NON_COMPILATION_HEADERS:
+            continue
+        if language not in {"Verilog", "SystemVerilog", "VHDL"}:
+            evidence.update(reason="unsupported_source_language", path=path)
+            return None, evidence, {}
+        text, error = _read_source(root, path)
+        if error is not None:
+            evidence.update(reason=error, path=path)
+            return None, evidence, {}
+        dialect = language
+        feature = "configured_language"
+        line = None
+        if language == "Verilog":
+            code = _code_only(text, vhdl=False)
+            matches = [(match.start(), name) for name, pattern in _SV_SYNTAX
+                       if (match := pattern.search(code)) is not None]
+            if matches:
+                position, feature = min(matches)
+                line = code.count("\n", 0, position) + 1
+                dialect = "SystemVerilog"
+        dialects[path] = dialect
+        if dialect == "SystemVerilog" and decisive is None:
+            decisive = {"path": path, "feature": feature}
+            if line is not None:
+                decisive["line"] = line
+        elif decisive is None and language == "VHDL":
+            decisive = {"path": path, "feature": feature}
+    found = set(dialects.values())
+    if not found:
+        evidence["reason"] = "no_compilation_units"
+        return None, evidence, dialects
+    if "VHDL" in found and len(found) > 1:
+        evidence["reason"] = "incompatible_source_dialects"
+        return None, evidence, dialects
+    result = ("SystemVerilog" if "SystemVerilog" in found else
+              "VHDL" if "VHDL" in found else "Verilog")
+    if decisive is None:
+        decisive = {"path": next(iter(dialects)), "feature": "verilog_source_set"}
+    evidence.update(decisive)
+    return result, evidence, dialects
+
+
 def _framework_evidence(
     root: Path, originals: list[str],
 ) -> tuple[dict[str, list[str]], dict[str, str]]:
@@ -245,6 +305,8 @@ def discover_source_hdl(
     evidence: dict[str, Any] = {"top": top, "paths": []}
     result: dict[str, Any] = {
         "main_hdl": None, "hdl_status": "unresolved", "other_hdls": [],
+        "top_file_language": None, "top_file_compile_dialect": None,
+        "source_set_compile_dialect": None, "source_set_dialect_evidence": {},
         "simulation_hdls": list(dict.fromkeys(language for _, language in simulation if language)),
         "generated_rtl": True if generated else None, "hdl_evidence": evidence,
     }
@@ -286,8 +348,17 @@ def discover_source_hdl(
     elif len(declarations) == 1:
         path, language = declarations[0]
         result.update(main_hdl=language, hdl_status="detected", generated_rtl=bool(generated))
+        result["top_file_language"] = language
         evidence.update(paths=[path], method="top_declaration",
                         source_role="authored_original" if originals else "simulation_direct_rtl")
+        if not generated:
+            dialect, dialect_evidence, path_dialects = _direct_source_set_dialect(
+                root, direct_sources)
+            dialect_evidence["source_role"] = (
+                "authored_original" if originals else "simulation_direct_rtl")
+            result["source_set_compile_dialect"] = dialect
+            result["source_set_dialect_evidence"] = dialect_evidence
+            result["top_file_compile_dialect"] = path_dialects.get(path)
     elif (generated and not declarations) or (originals and not conventional):
         if original_sources is None:
             evidence["reason"] = "original_sources_absent"

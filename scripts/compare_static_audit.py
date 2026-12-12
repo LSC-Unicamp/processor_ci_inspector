@@ -86,6 +86,13 @@ def classify_hdl(actual: str | None, reference: dict[str, str]) -> str:
     )
 
 
+def hdl_audit_value(hdl: dict, *, generated: bool) -> tuple[str | None, str]:
+    """Compare direct RTL by source-set dialect, generators by authored HDL."""
+    if not generated and hdl["hdl_status"] == "detected":
+        return hdl["source_set_compile_dialect"], "source_set_compile_dialect"
+    return hdl["main_hdl"], "main_hdl"
+
+
 def collect_one(key: str, base: Path, license_ref: dict[str, str],
                 hdl_ref: dict[str, str], source_cache: dict[Path, tuple[str, bool]]) -> dict:
     row = {
@@ -138,13 +145,19 @@ def collect_one(key: str, base: Path, license_ref: dict[str, str],
         evidence = license_result["license_evidence"]
         row.update(
             main_hdl=hdl["main_hdl"], hdl_status=hdl["hdl_status"],
+            top_file_language=hdl["top_file_language"],
+            top_file_compile_dialect=hdl["top_file_compile_dialect"],
+            source_set_compile_dialect=hdl["source_set_compile_dialect"],
+            source_set_dialect_evidence=hdl["source_set_dialect_evidence"],
             hdl_source_role=hdl["hdl_evidence"].get("source_role"),
             main_license=license_result["main_license"],
             license_status=license_result["license_status"],
             license_method=evidence["method"], license_scan_complete=evidence["scan_complete"],
             license_paths=evidence["paths"],
         )
-        row["hdl_comparison"] = classify_hdl(row["main_hdl"], hdl_ref)
+        row["hdl_compared_value"], row["hdl_comparison_basis"] = hdl_audit_value(
+            hdl, generated=bool(config.get("pre_script")))
+        row["hdl_comparison"] = classify_hdl(row["hdl_compared_value"], hdl_ref)
         row["license_comparison"] = classify_license(row["main_license"], license_ref)
         row["license_original_audit_match"] = (
             row["main_license"] == license_ref["original_csv_license"]
