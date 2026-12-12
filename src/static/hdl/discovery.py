@@ -155,20 +155,23 @@ def _read_source(root: Path, path: str, limit: int = _MAX_SOURCE_BYTES) -> tuple
         try:
             return content.decode("utf-8"), None
         except UnicodeDecodeError:
+            # Existing exact-byte exceptions retain their hash gate. Other
+            # sources may recover only bytes confined to comments.
+            profile = _PINNED_COMMENT_DECODINGS.get(path)
+            if profile is not None:
+                if sha256(content).hexdigest() not in profile[0]:
+                    return None, "source_unreadable"
+                lines = content.splitlines(keepends=True)
+                if not all(profile[1] in line[:next(i for i, value in enumerate(line)
+                                                     if value >= 128)]
+                           for line in lines if any(value >= 128 for value in line)):
+                    return None, "source_unreadable"
+                return content.translate(bytes(range(128)) + b" " * 128).decode("utf-8"), None
             comment_only = _decode_comment_only_bytes(
                 content, vhdl=source.suffix.lower() in {".vhd", ".vhdl"})
             if comment_only is not None:
                 return comment_only, None
-            # Pinned GRLIB glyph names and SCR1 copyright signs occur only
-            # after comment markers. All other undecodable bytes stay fatal.
-            profile = _PINNED_COMMENT_DECODINGS.get(path)
-            if profile is None or sha256(content).hexdigest() not in profile[0]:
-                return None, "source_unreadable"
-            lines = content.splitlines(keepends=True)
-            if not all(profile[1] in line[:next(i for i, value in enumerate(line) if value >= 128)]
-                       for line in lines if any(value >= 128 for value in line)):
-                return None, "source_unreadable"
-            return content.translate(bytes(range(128)) + b" " * 128).decode("utf-8"), None
+            return None, "source_unreadable"
     except FileNotFoundError:
         return None, "source_missing"
     except (OSError, UnicodeError):
