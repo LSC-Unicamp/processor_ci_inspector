@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 EXCERPT = Path(__file__).parent / "fixtures/m2_picorv32_clocked_reset_excerpt.json"
-VCD = Path("/tmp/m2-picorv32-clocked-reset-g0s4hm0k/dump.vcd")
+VCD = Path(__file__).parent / "fixtures/m2_picorv32_clocked_reset.vcd"
 WRAPPER = Path("/home/gabcro/Code/Processor_CI/wrappers/picorv32.sv")
 EXCERPT_SHA = "86d537d62b1b38b53d711b554d29c85947e1d222d97225e7cf77a8ea77767774"
 VCD_SHA = "f5393f2708564d1a800b3a2454b95f57e71f8be3adf4d387b506f190dd03a6a0"

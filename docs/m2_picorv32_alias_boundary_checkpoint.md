@@ -4,7 +4,7 @@
 
 ## Pinned input and observation
 
-The retained [clocked-reset excerpt](../tests/fixtures/m2_picorv32_clocked_reset_excerpt.json) has SHA-256 `86d537d62b1b38b53d711b554d29c85947e1d222d97225e7cf77a8ea77767774`. Its raw converted VCD at `/tmp/m2-picorv32-clocked-reset-g0s4hm0k/dump.vcd` is 20,520 bytes, SHA-256 `f5393f2708564d1a800b3a2454b95f57e71f8be3adf4d387b506f190dd03a6a0`. The pinned wrapper `/home/gabcro/Code/Processor_CI/wrappers/picorv32.sv` has SHA-256 `a65ce8b18ab0bfc84589ae9e6f52f7678566c2d45f6c423ca89ef5dc3f8d8bae`. The preceding checkpoint verified its core source, config, tool, run and artifact pins and the accepted fetch handshakes.
+The retained [clocked-reset excerpt](../tests/fixtures/m2_picorv32_clocked_reset_excerpt.json) has SHA-256 `86d537d62b1b38b53d711b554d29c85947e1d222d97225e7cf77a8ea77767774`. Its [committed converted VCD](../tests/fixtures/m2_picorv32_clocked_reset.vcd) is 20,520 bytes, SHA-256 `f5393f2708564d1a800b3a2454b95f57e71f8be3adf4d387b506f190dd03a6a0`. The pinned wrapper `/home/gabcro/Code/Processor_CI/wrappers/picorv32.sv` has SHA-256 `a65ce8b18ab0bfc84589ae9e6f52f7678566c2d45f6c423ca89ef5dc3f8d8bae`. The preceding checkpoint verified its core source, config, tool, run and artifact pins and the accepted fetch handshakes.
 
 The wrapper has exactly one `picorv32 Processor` instance and directly associates its `.mem_addr(core_addr)` port. The VCD declares three separate 32-bit `[31:0]` paths with distinct identifiers:
 
