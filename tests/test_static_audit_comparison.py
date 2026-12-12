@@ -26,9 +26,9 @@ def test_reviewed_audits_keep_corrections_and_uncertain_rows_distinct():
     assert sum(row["reference_status"] == "unresolved_main"
                for row in license_rows.values()) == 17
     assert sum(row["reference_status"] == "confirmed"
-               for row in hdl_rows.values()) == 5
+               for row in hdl_rows.values()) == 14
     assert sum(row["reference_status"] == "uncertain"
-               for row in hdl_rows.values()) == 20
+               for row in hdl_rows.values()) == 11
 
 
 def test_null_license_main_is_not_promoted_into_a_reference_match():

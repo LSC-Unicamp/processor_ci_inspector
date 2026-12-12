@@ -38,3 +38,8 @@ The same command was run once more for `ibex`, `picorv32`, `VexRiscv`,
 `NOEL-V` and `soft_riscv`. All five complete semantic row objects matched the
 full collection exactly. The repeat preserved the NOEL-V License correction
 and the soft_riscv HDL disagreement.
+
+The later [20-row HDL investigation](../hdl/hdl_202_language_adjudication.md)
+resolved nine previously unavailable language rows by handling configured
+headers and comment-only encoding damage. This saved result remains the
+original baseline; the follow-up comparison has a separate checkpoint.

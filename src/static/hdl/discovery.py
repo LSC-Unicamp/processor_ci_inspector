@@ -25,6 +25,7 @@ _VERILOG_TOP = re.compile(r"\bmodule\s+(?:automatic\s+)?([a-zA-Z_][\w$]*)\b")
 _VHDL_TOP = re.compile(r"\bentity\s+([a-zA-Z][\w]*)\s+is\b", re.IGNORECASE)
 _MAX_SOURCE_BYTES = 4 * 1024 * 1024
 _FRAMEWORK_SUFFIXES = {".scala", ".py", ".bsv", ".bs"}
+_NON_COMPILATION_HEADERS = {".h", ".vh"}
 _MAX_FRAMEWORK_SOURCES = 512
 _MAX_FRAMEWORK_BYTES = 64 * 1024 * 1024
 _MAX_EVIDENCE_PATHS = 8
@@ -90,6 +91,54 @@ def _language(path: str, overrides: dict[str, str]) -> str | None:
     return _EXTENSIONS.get(Path(path).suffix.lower())
 
 
+def _decode_comment_only_bytes(content: bytes, *, vhdl: bool) -> str | None:
+    """Permit damaged comment text while retaining strict source-code decoding."""
+    masked = bytearray(content)
+    state = "code"
+    index = 0
+    while index < len(content):
+        char = content[index]
+        next_char = content[index + 1] if index + 1 < len(content) else None
+        if state == "code":
+            if char == 34:
+                state = "string"
+            elif char == 47 and next_char == 47:
+                state = "line"
+                index += 2
+                continue
+            elif char == 47 and next_char == 42:
+                state = "block"
+                index += 2
+                continue
+            elif vhdl and char == 45 and next_char == 45:
+                state = "line"
+                index += 2
+                continue
+        elif state == "string":
+            if char == 92 and next_char is not None:
+                index += 2
+                continue
+            if char == 34:
+                state = "code"
+        elif state == "line":
+            if char == 10:
+                state = "code"
+            elif char >= 128:
+                masked[index] = 32
+        elif state == "block":
+            if char == 42 and next_char == 47:
+                index += 2
+                state = "code"
+                continue
+            if char >= 128:
+                masked[index] = 32
+        index += 1
+    try:
+        return masked.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+
+
 def _read_source(root: Path, path: str, limit: int = _MAX_SOURCE_BYTES) -> tuple[str | None, str | None]:
     try:
         source = (root / path).resolve(strict=True)
@@ -106,6 +155,10 @@ def _read_source(root: Path, path: str, limit: int = _MAX_SOURCE_BYTES) -> tuple
         try:
             return content.decode("utf-8"), None
         except UnicodeDecodeError:
+            comment_only = _decode_comment_only_bytes(
+                content, vhdl=source.suffix.lower() in {".vhd", ".vhdl"})
+            if comment_only is not None:
+                return comment_only, None
             # Pinned GRLIB glyph names and SCR1 copyright signs occur only
             # after comment markers. All other undecodable bytes stay fatal.
             profile = _PINNED_COMMENT_DECODINGS.get(path)
@@ -139,6 +192,8 @@ def _find_top(
     declarations: list[tuple[str, str]] = []
     for path, language in source_languages:
         if language is None:
+            if Path(path).suffix.lower() in _NON_COMPILATION_HEADERS:
+                continue
             return [], "unsupported_simulation_source_language"
         text, error = _read_source(root, path)
         if text is None:

@@ -64,6 +64,37 @@ def test_systemverilog_headers_do_not_block_selected_top(tmp_path):
     assert result["hdl_evidence"]["paths"] == ["top.sv"]
 
 
+def test_non_compilation_headers_do_not_block_selected_top(tmp_path):
+    inputs, root = _inputs(tmp_path, {
+        "defs.h": "`define WIDTH 32\n",
+        "regs.vh": "`define REG_COUNT 8\n",
+        "top.v": "module cpu; endmodule\n",
+    })
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] == "Verilog"
+    assert result["hdl_evidence"]["paths"] == ["top.v"]
+    assert result["simulation_hdls"] == ["Verilog"]
+    inputs_with_unknown, unknown_root = _inputs(tmp_path / "unknown", {
+        "unexpected.txt": "module cpu; endmodule\n",
+        "top.v": "module cpu; endmodule\n",
+    })
+    assert discover_direct_hdl(inputs_with_unknown, unknown_root)[
+        "hdl_evidence"]["reason"] == "unsupported_simulation_source_language"
+
+
+def test_damaged_comment_bytes_do_not_hide_top_but_code_bytes_still_fail(tmp_path):
+    inputs, root = _inputs(tmp_path, {
+        "helper.v": "module helper; endmodule\n",
+        "top.v": "module cpu; endmodule\n",
+    })
+    (root / "helper.v").write_bytes(b"// damaged \xff\n/* also \xfe */\nmodule helper; endmodule\n")
+    assert discover_direct_hdl(inputs, root)["main_hdl"] == "Verilog"
+    (root / "helper.v").write_bytes(b"module helper; wire \xff; endmodule\n")
+    result = discover_direct_hdl(inputs, root)
+    assert result["main_hdl"] is None
+    assert result["hdl_evidence"]["reason"] == "source_unreadable"
+
+
 def test_multiline_parameterized_top_with_instantiation_decoys(tmp_path):
     inputs, root = _inputs(tmp_path, {
         "wrap.v": "module wrapper;\n  cpu #(.WIDTH(8)) u_cpu (.clk(clk));\nendmodule\n",
