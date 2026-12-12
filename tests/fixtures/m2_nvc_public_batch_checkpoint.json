@@ -1,0 +1,271 @@
+{
+  "command": [
+    "make",
+    "-j1",
+    "-f",
+    "/tmp/m2-nvc-read-batch-checkpoint/test_native_nvc_public_read_ba0/fixture/scratch/Makefile",
+    "regression",
+    "SIM_ARGS=--format=fst --wave=trace.fst --dump-arrays=2",
+    "COCOTB_HDL_TIMEUNIT=1ns",
+    "COCOTB_HDL_TIMEPRECISION=1ps",
+    "COCOTB_RESULTS_FILE=/tmp/m2-nvc-read-batch-checkpoint/test_native_nvc_public_read_ba0/fixture/scratch/cocotb.xml"
+  ],
+  "duration_seconds": 0.7612356560002809,
+  "returncode": 0,
+  "tool_versions": {
+    "nvc": "nvc 1.23.1 (Using LLVM 23.1.5)",
+    "cocotb_config": "2.1.0",
+    "cocotb_python": "2.1.0"
+  },
+  "tool_sha256": {
+    "nvc": "d3aa823ab66419f6a962c51a4a06f9e061f4800db104ff479ccd6d38e2567ea0",
+    "fst2vcd": "727e1d46c9e0163a2e9fe393dfaab5b73f13915d98d433ffbfc3456ba678c622"
+  },
+  "source_provenance": {
+    "excerpt": {
+      "bytes": 2502,
+      "sha256": "1a6480e75c4445e38f0fba01e9a89b0c5fb59e5187d012ff5440dfc2a184bdc3"
+    },
+    "committed_fst": {
+      "bytes": 498,
+      "sha256": "7f224614b67459ef52e18b42320362bb01c387c0a29e13cfaeb0010ceaa9f1ca"
+    },
+    "converted_vcd": {
+      "bytes": 877,
+      "sha256": "a9b48640aa7ade225f5132f5cc0e730957cd94d13032976f53b9f58ef6cbfd7b"
+    }
+  },
+  "frontend_argv": [
+    [
+      "--version"
+    ],
+    [
+      "--std=2008",
+      "--work=work:sim_build/work",
+      "-L",
+      "sim_build",
+      "-a",
+      "/tmp/m2-nvc-read-batch-checkpoint/test_native_nvc_public_read_ba0/fixture/parity_core.vhd",
+      "--preserve-case"
+    ],
+    [
+      "--std=2008",
+      "--work=work:sim_build/work",
+      "-L",
+      "sim_build",
+      "-a",
+      "/tmp/m2-nvc-read-batch-checkpoint/test_native_nvc_public_read_ba0/fixture/wrappers/parity_wrapper.vhdl",
+      "--preserve-case"
+    ],
+    [
+      "--std=2008",
+      "--work=work:sim_build/work",
+      "-L",
+      "sim_build",
+      "-e",
+      "processorci_top",
+      "--no-save",
+      "-r",
+      "--load",
+      "/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs/libcocotbvhpi_nvc.so",
+      "--format=fst",
+      "--wave=trace.fst",
+      "--dump-arrays=2"
+    ]
+  ],
+  "hashes": {
+    "source": "34d8add309e08dfc0f3010bd507ffd3d2a0426f8bc4d9390d676efb83522d6e0",
+    "wrapper": "f6e9da8e0522937d504606e5273360d8b85b9ba11d5c7e6fee5608533fb15284",
+    "config": "8f5ac0230bcca793d2b7994a1f2220bc762e1006178cb930ded0c6864d2e154a",
+    "case": "3b1a04bb43df5342406fe86f9a240f7742118904d12984f94eb410d142679af5"
+  },
+  "makefile_sha256": "806bef6019b6891bffa05bed60d1d82bea8f57db1c2b34f892c3aa9540c25aff",
+  "log_sha256": "3432dbc6bdbff69ab3a9a5185f0b6632315951ed119b5386a8246ef36537adf4",
+  "xml_sha256": "0e2b75a7ec020a12cd0dbe72f0ac089f30d60166b6ae3f03e245923c4693a8d0",
+  "xml": {
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0"
+  },
+  "trace": {
+    "bytes": 504,
+    "sha256": "e2f551a18d17a0c28266c2963f78f2efd691fbbbc7c08b5831e8b172a7cd9340"
+  },
+  "live": [
+    {
+      "fields": {
+        "internal_word": {
+          "candidate": {
+            "bits": "00000000",
+            "element_ids": [],
+            "index": null,
+            "observed_path": "processorci_top.u_core.internal_word",
+            "phase": "ReadOnly",
+            "phase_verified": true,
+            "source": "live",
+            "source_digest": "34d8add309e08dfc0f3010bd507ffd3d2a0426f8bc4d9390d676efb83522d6e0",
+            "time_ps": 5000,
+            "time_ticks": null,
+            "time_unit_ps_proofs": [],
+            "visible": true,
+            "width": 8
+          },
+          "reason": null
+        },
+        "sentinel": {
+          "candidate": {
+            "bits": "UUUUUUUU",
+            "element_ids": [],
+            "index": null,
+            "observed_path": "processorci_top.u_core.sentinel",
+            "phase": "ReadOnly",
+            "phase_verified": true,
+            "source": "live",
+            "source_digest": "34d8add309e08dfc0f3010bd507ffd3d2a0426f8bc4d9390d676efb83522d6e0",
+            "time_ps": 5000,
+            "time_ticks": null,
+            "time_unit_ps_proofs": [],
+            "visible": true,
+            "width": 8
+          },
+          "reason": null
+        },
+        "words[0]": {
+          "candidate": {
+            "bits": "00000000",
+            "element_ids": [],
+            "index": 0,
+            "observed_path": "processorci_top.u_core.words[0]",
+            "phase": "ReadOnly",
+            "phase_verified": true,
+            "source": "live",
+            "source_digest": "34d8add309e08dfc0f3010bd507ffd3d2a0426f8bc4d9390d676efb83522d6e0",
+            "time_ps": 5000,
+            "time_ticks": null,
+            "time_unit_ps_proofs": [],
+            "visible": true,
+            "width": 8
+          },
+          "reason": null
+        },
+        "words[1]": {
+          "candidate": {
+            "bits": "01010101",
+            "element_ids": [],
+            "index": 1,
+            "observed_path": "processorci_top.u_core.words[1]",
+            "phase": "ReadOnly",
+            "phase_verified": true,
+            "source": "live",
+            "source_digest": "34d8add309e08dfc0f3010bd507ffd3d2a0426f8bc4d9390d676efb83522d6e0",
+            "time_ps": 5000,
+            "time_ticks": null,
+            "time_unit_ps_proofs": [],
+            "visible": true,
+            "width": 8
+          },
+          "reason": null
+        }
+      },
+      "time_ps": 5000
+    },
+    {
+      "fields": {
+        "internal_word": {
+          "candidate": {
+            "bits": "10100011",
+            "element_ids": [],
+            "index": null,
+            "observed_path": "processorci_top.u_core.internal_word",
+            "phase": "ReadOnly",
+            "phase_verified": true,
+            "source": "live",
+            "source_digest": "34d8add309e08dfc0f3010bd507ffd3d2a0426f8bc4d9390d676efb83522d6e0",
+            "time_ps": 15000,
+            "time_ticks": null,
+            "time_unit_ps_proofs": [],
+            "visible": true,
+            "width": 8
+          },
+          "reason": null
+        },
+        "sentinel": {
+          "candidate": {
+            "bits": "UUUUUUUU",
+            "element_ids": [],
+            "index": null,
+            "observed_path": "processorci_top.u_core.sentinel",
+            "phase": "ReadOnly",
+            "phase_verified": true,
+            "source": "live",
+            "source_digest": "34d8add309e08dfc0f3010bd507ffd3d2a0426f8bc4d9390d676efb83522d6e0",
+            "time_ps": 15000,
+            "time_ticks": null,
+            "time_unit_ps_proofs": [],
+            "visible": true,
+            "width": 8
+          },
+          "reason": null
+        },
+        "words[0]": {
+          "candidate": {
+            "bits": "10100011",
+            "element_ids": [],
+            "index": 0,
+            "observed_path": "processorci_top.u_core.words[0]",
+            "phase": "ReadOnly",
+            "phase_verified": true,
+            "source": "live",
+            "source_digest": "34d8add309e08dfc0f3010bd507ffd3d2a0426f8bc4d9390d676efb83522d6e0",
+            "time_ps": 15000,
+            "time_ticks": null,
+            "time_unit_ps_proofs": [],
+            "visible": true,
+            "width": 8
+          },
+          "reason": null
+        },
+        "words[1]": {
+          "candidate": {
+            "bits": "01011100",
+            "element_ids": [],
+            "index": 1,
+            "observed_path": "processorci_top.u_core.words[1]",
+            "phase": "ReadOnly",
+            "phase_verified": true,
+            "source": "live",
+            "source_digest": "34d8add309e08dfc0f3010bd507ffd3d2a0426f8bc4d9390d676efb83522d6e0",
+            "time_ps": 15000,
+            "time_ticks": null,
+            "time_unit_ps_proofs": [],
+            "visible": true,
+            "width": 8
+          },
+          "reason": null
+        }
+      },
+      "time_ps": 15000
+    }
+  ],
+  "ports": [
+    {
+      "ports": {
+        "data_in": "00000000",
+        "data_out": "00000000",
+        "sys_clk": "1",
+        "sys_rst": "1"
+      },
+      "time_ps": 5000
+    },
+    {
+      "ports": {
+        "data_in": "10100011",
+        "data_out": "10100011",
+        "sys_clk": "1",
+        "sys_rst": "0"
+      },
+      "time_ps": 15000
+    }
+  ]
+}
