@@ -1,0 +1,18 @@
+# Frozen M2-OBS PicoRV32 admission and provider check
+
+**Scope:** one source-only real-core composition check on the accepted PicoRV32 two-fetch run. `M2-OBS` stays Open. This check may admit only `processorci_top.Processor.mem_addr[31:0]` for the exact pinned source, wrapper, run and trace; it cannot generalize generated-wrapper mapping, physical aliases, waveform `ReadOnly` phase, consumers in GPR/datapath modules or trace format choice.
+
+## Inputs and ownership
+
+Start from clean Inspector tip `2918e96`. The accepted clocked-reset excerpt is `tests/fixtures/m2_picorv32_clocked_reset_excerpt.json` (SHA-256 `86d537d62b1b38b53d711b554d29c85947e1d222d97225e7cf77a8ea77767774`). The committed same-run VCD is `tests/fixtures/m2_picorv32_clocked_reset.vcd` (20,520 bytes, SHA-256 `f5393f2708564d1a800b3a2454b95f57e71f8be3adf4d387b506f190dd03a6a0`). The accepted raw FST and live log remain at `/tmp/m2-picorv32-clocked-reset-g0s4hm0k/`, with excerpt pins `3f2457504fd6777782cdfa0efe02828e5b8ae061ecc576c6a0d246f31d20fbe6` for the 4,185-byte FST and `1eed9a0716b45043cfa90762a7e7bb79b03356001a8217f88f369d16f0cae9e1` for the 3,241-byte live log. Selected core and wrapper SHA-256 values are `0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622` and `a65ce8b18ab0bfc84589ae9e6f52f7678566c2d45f6c423ca89ef5dc3f8d8bae`.
+
+Worker owns only new `tests/test_m2_picorv32_admission_provider.py`, new `docs/m2_picorv32_admission_provider_checkpoint.md`, and immutable copies of the pinned FST and live log under `tests/fixtures/` if required for a reproducible test. Supervisor owns the frozen ledger and checklist. No simulator build/run or production source change.
+
+## Acceptance boundary
+
+1. Rehash actual selected core and wrapper, committed excerpt/VCD, and copied FST/live log bytes. Independently inspect the exact core `output reg [31:0] mem_addr`, single wrapper `picorv32 Processor` instance and `.mem_addr(core_addr)` association, selected VCD path/range/unique ID `D`, and raw live rows at 34,002/52,005 ps. Equal bits alone cannot establish identity.
+2. Construct `Pins`, `SourceSelection`, `LivePath`, `TraceDeclaration` and explicit `ReviewedIdentity` only after those checks, then call the public `admit_binding`. Require one exact `source_verified=True` binding. Reject stale source/wrapper/run/trace/excerpt hashes, wrong instance/port/path/range/width/ID, duplicate declaration, missing review and changed raw live attribution.
+3. Pass that binding through the existing `observe` provider for a **settled-at-timestamp** request at one accepted checkpoint. If the bounded reader supports this real 4,185-byte FST, select exact 32-bit bits and all-known mask with a verified 1 ps time proof. For a `ReadOnly` request, a waveform-only candidate must remain unresolved; separately attributed live evidence may be selected only with its original phase and source/path/time/width proof. If the reader rejects this trace, record its exact reason as a bounded limitation instead of forcing a pass.
+4. Preserve the prior failed and constant Pico runs as separate evidence. No physical alias or delta parity, general binding, production module consumer, or FST default claim follows.
+
+Budget: at most one bounded `fst2vcd` conversion in the focused test plus pure negative controls; no simulator slot. Run only the new focused test and directly implicated admission/provider/contract tests without extra conversions, then syntax and diff checks. Record exact result and committed fixture hashes in the checkpoint. If a first conversion fails because a pin or parser expectation is wrong, diagnose from saved bytes and report before any retry.
