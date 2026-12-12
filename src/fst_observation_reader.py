@@ -21,6 +21,14 @@ CONVERTER = Path("/usr/bin/fst2vcd")
 MAX_SOURCE = 4096
 MAX_FST = 4096
 MAX_VCD = 16384
+PICO_SOURCE_SHA256 = "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622"
+PICO_FST_SHA256 = "3f2457504fd6777782cdfa0efe02828e5b8ae061ecc576c6a0d246f31d20fbe6"
+PICO_VCD_SHA256 = "f5393f2708564d1a800b3a2454b95f57e71f8be3adf4d387b506f190dd03a6a0"
+PICO_PATH = "processorci_top.Processor.mem_addr"
+PICO_ID = "D"
+PICO_MAX_SOURCE = 98304
+PICO_MAX_FST = 8192
+PICO_MAX_VCD = 32768
 TIMEOUT_SECONDS = 5
 
 
@@ -53,16 +61,21 @@ def _validate_binding(request: Request, binding: Binding) -> str | None:
             or binding.logical_path != request.logical_path
             or not binding.live_path or not binding.waveform_path):
         return "unverified_binding"
-    if request.width != 8 or binding.width != 8:
+    if not ((request.width == binding.width == 8) or
+            (request.width == binding.width == 32 and
+             request.source_digest == PICO_SOURCE_SHA256 and
+             binding.waveform_path == binding.live_path == PICO_PATH and
+             binding.waveform_element_ids == (PICO_ID,) and
+             request.index is None)):
         return "width_mismatch"
     if request.time_ps < 0:
         return "time_mismatch"
     if request.index != binding.index:
         return "index_mismatch"
-    if request.index is None:
+    if request.width == 8 and request.index is None:
         if re.search(r"\[-?\d+\](?:\[7:0\])?$", binding.waveform_path):
             return "index_mismatch"
-    elif not binding.waveform_path.endswith((f"[{request.index}]",
+    elif request.width == 8 and not binding.waveform_path.endswith((f"[{request.index}]",
                                              f"[{request.index}][7:0]")):
         return "index_mismatch"
     if len(binding.waveform_element_ids) != 1 or not binding.waveform_element_ids[0]:
@@ -75,7 +88,8 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
     reason = _validate_binding(request, binding)
     if reason:
         return _fail(reason)
-    if len(data) > MAX_VCD:
+    pico = request.width == 32
+    if len(data) > (PICO_MAX_VCD if pico else MAX_VCD):
         return _fail("output_size_limit")
     try:
         stream = data.decode("ascii")
@@ -120,22 +134,28 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
                     raise VcdError("malformed_vcd")
                 scopes.pop()
             elif directive == "$var":
-                if len(args) not in (4, 5) or args[0] not in ("wire", "logic") or not scopes:
+                kinds = ("wire", "logic", "parameter", "integer") if pico else ("wire", "logic")
+                if len(args) not in (4, 5) or args[0] not in kinds or not scopes:
                     raise VcdError("malformed_vcd")
                 kind, width_text, identifier, name = args[:4]
                 bounds = args[4] if len(args) == 5 else ""
                 if not width_text.isdecimal():
                     raise VcdError("malformed_vcd")
-                if mode == "verilator" and identifier in identifiers:
+                if mode == "verilator" and identifier in identifiers and not pico:
                     raise VcdError("duplicate_identifier")
                 identifiers.add(identifier)
-                if mode == "nvc" and identifier in identifier_widths and identifier_widths[identifier] != int(width_text):
+                if identifier in identifier_widths and identifier_widths[identifier] != int(width_text):
                     raise VcdError("width_mismatch")
                 identifier_widths[identifier] = int(width_text)
                 path = ".".join((*scopes, name))
                 if path in paths:
                     raise VcdError("duplicate_path")
-                if mode == "nvc":
+                if pico:
+                    width = int(width_text)
+                    if mode != "verilator" or width < 1 or width > 128 or bounds != (
+                            f"[{width - 1}:0]" if width > 1 or kind == "parameter" else ""):
+                        raise VcdError("width_mismatch")
+                elif mode == "nvc":
                     if bounds or (int(width_text) > 1 and not re.search(r"\[7:0\]$", name)):
                         raise VcdError("width_mismatch")
                 elif int(width_text) > 1 and bounds != "[7:0]":
@@ -151,11 +171,11 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
         if declaration is None:
             raise VcdError("missing_path")
         identifier, width, bounds, kind = declaration
-        if width != 8 or bounds != ("" if mode == "nvc" else "[7:0]") or kind not in ("logic", "wire"):
+        if width != request.width or bounds != ("" if mode == "nvc" else f"[{width - 1}:0]") or kind not in ("logic", "wire"):
             raise VcdError("width_mismatch")
         if identifier != binding.waveform_element_ids[0]:
             raise VcdError("identifier_mismatch")
-        if mode == "nvc" and sum(row[0] == identifier for row in paths.values()) != 1:
+        if (mode == "nvc" or pico) and sum(row[0] == identifier for row in paths.values()) != 1:
             raise VcdError("duplicate_identifier")
         if request.index is not None and not binding.waveform_path.endswith(
                 f"[{request.index}][7:0]" if mode == "nvc" else f"[{request.index}]"):
@@ -192,10 +212,10 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
                 alphabet = "01U" if mode == "nvc" else "01"
                 if event_id not in identifiers or not bits or any(bit not in alphabet for bit in bits):
                     raise VcdError("invalid_bits" if event_id in identifiers else "malformed_vcd")
-                if mode == "nvc" and len(bits) != identifier_widths[event_id]:
+                if (mode == "nvc" or pico) and len(bits) != identifier_widths[event_id]:
                     raise VcdError("width_mismatch")
                 if event_id == identifier:
-                    if len(bits) != 8:
+                    if len(bits) != request.width:
                         raise VcdError("width_mismatch")
                     if current_tick in selected_events:
                         raise VcdError("ambiguous_events")
@@ -207,7 +227,7 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
                     raise VcdError("malformed_vcd")
                 if mode == "nvc" and token[0] not in "01U":
                     raise VcdError("invalid_bits")
-                if mode == "nvc" and identifier_widths[token[1:]] != 1:
+                if (mode == "nvc" or pico) and identifier_widths[token[1:]] != 1:
                     raise VcdError("width_mismatch")
                 if token[1:] == identifier:
                     raise VcdError("width_mismatch")
@@ -219,7 +239,7 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
             return _fail("missing_value")
         return ReaderResult(Candidate(
             "waveform", request.source_digest, binding.waveform_path,
-            request.time_ps, "settled-at-timestamp", request.index, 8, latest,
+            request.time_ps, "settled-at-timestamp", request.index, request.width, latest,
             phase_verified=True, element_ids=(identifier,),
             time_unit_ps_proofs=(1,) if mode == "verilator" else (),
             time_ticks=target_tick,
@@ -239,16 +259,24 @@ def read_observation(request: Request, binding: Binding, source_file: Path,
                 (expected_source_hash, expected_fst_hash, expected_vcd_hash))
             or expected_source_hash != request.source_digest):
         return _fail("invalid_pin")
+    if request.width == 32:
+        if expected_fst_hash != PICO_FST_SHA256:
+            return _fail("fst_hash_mismatch")
+        if expected_vcd_hash != PICO_VCD_SHA256:
+            return _fail("unsupported_conversion")
+    source_limit, fst_limit, vcd_limit = ((PICO_MAX_SOURCE, PICO_MAX_FST, PICO_MAX_VCD)
+                                           if request.width == 32 else
+                                           (MAX_SOURCE, MAX_FST, MAX_VCD))
     try:
-        if _bounded_hash(Path(source_file), MAX_SOURCE) != expected_source_hash:
+        if _bounded_hash(Path(source_file), source_limit) != expected_source_hash:
             return _fail("source_hash_mismatch")
-        if _bounded_hash(Path(fst_file), MAX_FST) != expected_fst_hash:
+        if _bounded_hash(Path(fst_file), fst_limit) != expected_fst_hash:
             return _fail("fst_hash_mismatch")
         if _bounded_hash(CONVERTER, 1000000) != CONVERTER_SHA256:
             return _fail("unsupported_converter")
         with tempfile.TemporaryFile() as output:
             def bound_output() -> None:
-                resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_VCD, MAX_VCD))
+                resource.setrlimit(resource.RLIMIT_FSIZE, (vcd_limit, vcd_limit))
             run = subprocess.run((str(CONVERTER), str(fst_file)), stdout=output,
                                  stderr=subprocess.DEVNULL, timeout=TIMEOUT_SECONDS,
                                  check=False, preexec_fn=bound_output)
@@ -256,10 +284,10 @@ def read_observation(request: Request, binding: Binding, source_file: Path,
                 return _fail("output_size_limit")
             if run.returncode:
                 return _fail("converter_failed")
-            if output.tell() > MAX_VCD:
+            if output.tell() > vcd_limit:
                 return _fail("output_size_limit")
             output.seek(0)
-            converted = output.read(MAX_VCD + 1)
+            converted = output.read(vcd_limit + 1)
             if hashlib.sha256(converted).hexdigest() != expected_vcd_hash:
                 return _fail("unsupported_conversion")
             return parse_vcd(converted, request, binding)
