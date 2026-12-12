@@ -454,9 +454,13 @@ def create_cocotb_makefile(processor_name: str, language: str, config_folder: st
     return makefile_path
 
 
+# --trace-fst is an exact compile-time token selected through the neutral
+# tool_options.simulation.flags route; value-carrying or prefixed variants
+# remain unsupported and fail closed.
 _VERILATOR_STAGE_FLAGS = {
     '--assert', '--no-assert', '--timing', '--no-timing', '--trace',
-    '--trace-structs', '--trace-underscore', '-Wall', '-Wno-fatal', '-Wno-lint',
+    '--trace-fst', '--trace-structs', '--trace-underscore',
+    '-Wall', '-Wno-fatal', '-Wno-lint',
 }
 _GHDL_STAGE_FLAGS = {
     '-fexplicit', '-fsynopsys', '-frelaxed', '-frelaxed-rules',
