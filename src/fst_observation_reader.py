@@ -35,6 +35,15 @@ PICO_ID = "D"
 PICO_MAX_SOURCE = 98304
 PICO_MAX_FST = 8192
 PICO_MAX_VCD = 32768
+IBEX_SOURCE_SHA256 = "4ac2430fa4467bf9be66afc90465240c216f36d0158ec6d0f7064bb36d9a200e"
+IBEX_FST_SHA256 = "a39e8157de8c8535e6992b9304f0c5ef6d5d1f593cdc7745a6495788fdccb5b2"
+IBEX_VCD_SHA256 = "824ac4489feed7881bb8c3d64d264c3269b596dcdc4fc7a3fde163ea0aadae53"
+IBEX_SAVED_VCD = Path("/tmp/m2-ibex-live-fst-49977827/dump.vcd")
+IBEX_PATH = "processorci_top.Processor.instr_addr_o"
+IBEX_ID = "J#"
+IBEX_MAX_SOURCE = 65536
+IBEX_MAX_FST = 32768
+IBEX_MAX_VCD = 196608
 TIMEOUT_SECONDS = 5
 
 
@@ -61,6 +70,12 @@ def _bounded_hash(path: Path, limit: int) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _ibex_without_date(data: bytes) -> bytes | None:
+    """Remove only the leading converter date text; retain every other byte."""
+    match = re.match(rb"\A\$date\n\t[^\r\n]*\n\n\$end\n", data)
+    return data[match.end():] if match else None
+
+
 def _validate_binding(request: Request, binding: Binding) -> str | None:
     if (not binding.source_verified
             or binding.source_digest != request.source_digest
@@ -69,9 +84,13 @@ def _validate_binding(request: Request, binding: Binding) -> str | None:
         return "unverified_binding"
     if not ((request.width == binding.width == 8) or
             (request.width == binding.width == 32 and
-             request.source_digest == PICO_SOURCE_SHA256 and
-             binding.waveform_path == binding.live_path == PICO_PATH and
-             binding.waveform_element_ids == (PICO_ID,) and
+             ((request.source_digest == PICO_SOURCE_SHA256 and
+               binding.waveform_path == binding.live_path == PICO_PATH and
+               binding.waveform_element_ids == (PICO_ID,)) or
+              (request.source_digest == IBEX_SOURCE_SHA256 and
+               request.logical_path == binding.logical_path == "Processor.instr_addr_o" and
+               binding.waveform_path == binding.live_path == IBEX_PATH and
+               binding.waveform_element_ids == (IBEX_ID,))) and
              request.index is None)):
         return "width_mismatch"
     if request.time_ps < 0:
@@ -94,8 +113,9 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
     reason = _validate_binding(request, binding)
     if reason:
         return _fail(reason)
-    pico = request.width == 32
-    if len(data) > (PICO_MAX_VCD if pico else MAX_VCD):
+    ibex = request.width == 32 and request.source_digest == IBEX_SOURCE_SHA256
+    pico = request.width == 32 and not ibex
+    if len(data) > (IBEX_MAX_VCD if ibex else PICO_MAX_VCD if pico else MAX_VCD):
         return _fail("output_size_limit")
     try:
         stream = data.decode("ascii")
@@ -128,7 +148,8 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
             if directive == "$timescale":
                 timescales.append("".join(args))
             elif directive == "$scope":
-                if len(args) != 2 or args[0] not in ("module", "sv_array", "vhdl_architecture"):
+                scope_kinds = ("module", "sv_array", "struct", "vhdl_architecture") if ibex else ("module", "sv_array", "vhdl_architecture")
+                if len(args) != 2 or args[0] not in scope_kinds:
                     raise VcdError("malformed_vcd")
                 scope_mode = "nvc" if args[0] == "vhdl_architecture" else "verilator"
                 if mode is not None and mode != scope_mode:
@@ -140,14 +161,14 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
                     raise VcdError("malformed_vcd")
                 scopes.pop()
             elif directive == "$var":
-                kinds = ("wire", "logic", "parameter", "integer") if pico else ("wire", "logic")
+                kinds = ("wire", "logic", "parameter", "integer") if pico or ibex else ("wire", "logic")
                 if len(args) not in (4, 5) or args[0] not in kinds or not scopes:
                     raise VcdError("malformed_vcd")
                 kind, width_text, identifier, name = args[:4]
                 bounds = args[4] if len(args) == 5 else ""
                 if not width_text.isdecimal():
                     raise VcdError("malformed_vcd")
-                if mode == "verilator" and identifier in identifiers and not pico:
+                if mode == "verilator" and identifier in identifiers and not (pico or ibex):
                     raise VcdError("duplicate_identifier")
                 identifiers.add(identifier)
                 if identifier in identifier_widths and identifier_widths[identifier] != int(width_text):
@@ -156,7 +177,17 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
                 path = ".".join((*scopes, name))
                 if path in paths:
                     raise VcdError("duplicate_path")
-                if pico:
+                if ibex:
+                    width = int(width_text)
+                    if mode != "verilator" or width < 1 or width > 1024:
+                        raise VcdError("width_mismatch")
+                    if bounds:
+                        match = re.fullmatch(r"\[(\d+):(\d+)\]", bounds)
+                        if not match or int(match[1]) - int(match[2]) + 1 != width:
+                            raise VcdError("width_mismatch")
+                    elif width != 1:
+                        raise VcdError("width_mismatch")
+                elif pico:
                     width = int(width_text)
                     if mode != "verilator" or width < 1 or width > 128 or bounds != (
                             f"[{width - 1}:0]" if width > 1 or kind == "parameter" else ""):
@@ -181,7 +212,7 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
             raise VcdError("width_mismatch")
         if identifier != binding.waveform_element_ids[0]:
             raise VcdError("identifier_mismatch")
-        if (mode == "nvc" or pico) and sum(row[0] == identifier for row in paths.values()) != 1:
+        if (mode == "nvc" or pico or ibex) and sum(row[0] == identifier for row in paths.values()) != 1:
             raise VcdError("duplicate_identifier")
         if request.index is not None and not binding.waveform_path.endswith(
                 f"[{request.index}][7:0]" if mode == "nvc" else f"[{request.index}]"):
@@ -218,7 +249,7 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
                 alphabet = "01U" if mode == "nvc" else "01"
                 if event_id not in identifiers or not bits or any(bit not in alphabet for bit in bits):
                     raise VcdError("invalid_bits" if event_id in identifiers else "malformed_vcd")
-                if (mode == "nvc" or pico) and len(bits) != identifier_widths[event_id]:
+                if (mode == "nvc" or pico or ibex) and len(bits) != identifier_widths[event_id]:
                     raise VcdError("width_mismatch")
                 if event_id == identifier:
                     if len(bits) != request.width:
@@ -233,7 +264,7 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
                     raise VcdError("malformed_vcd")
                 if mode == "nvc" and token[0] not in "01U":
                     raise VcdError("invalid_bits")
-                if (mode == "nvc" or pico) and identifier_widths[token[1:]] != 1:
+                if (mode == "nvc" or pico or ibex) and identifier_widths[token[1:]] != 1:
                     raise VcdError("width_mismatch")
                 if token[1:] == identifier:
                     raise VcdError("width_mismatch")
@@ -265,14 +296,21 @@ def read_observation(request: Request, binding: Binding, source_file: Path,
                 (expected_source_hash, expected_fst_hash, expected_vcd_hash))
             or expected_source_hash != request.source_digest):
         return _fail("invalid_pin")
-    if request.width == 32:
+    ibex = request.width == 32 and request.source_digest == IBEX_SOURCE_SHA256
+    if ibex:
+        if expected_fst_hash != IBEX_FST_SHA256:
+            return _fail("fst_hash_mismatch")
+        if expected_vcd_hash != IBEX_VCD_SHA256:
+            return _fail("unsupported_conversion")
+    elif request.width == 32:
         if expected_fst_hash not in PICO_CONVERSIONS:
             return _fail("fst_hash_mismatch")
         if expected_vcd_hash != PICO_CONVERSIONS[expected_fst_hash]:
             return _fail("unsupported_conversion")
-    source_limit, fst_limit, vcd_limit = ((PICO_MAX_SOURCE, PICO_MAX_FST, PICO_MAX_VCD)
-                                           if request.width == 32 else
-                                           (MAX_SOURCE, MAX_FST, MAX_VCD))
+    source_limit, fst_limit, vcd_limit = (
+        (IBEX_MAX_SOURCE, IBEX_MAX_FST, IBEX_MAX_VCD) if ibex else
+        (PICO_MAX_SOURCE, PICO_MAX_FST, PICO_MAX_VCD) if request.width == 32 else
+        (MAX_SOURCE, MAX_FST, MAX_VCD))
     try:
         if _bounded_hash(Path(source_file), source_limit) != expected_source_hash:
             return _fail("source_hash_mismatch")
@@ -280,6 +318,14 @@ def read_observation(request: Request, binding: Binding, source_file: Path,
             return _fail("fst_hash_mismatch")
         if _bounded_hash(CONVERTER, 1000000) != CONVERTER_SHA256:
             return _fail("unsupported_converter")
+        saved_vcd = None
+        if ibex:
+            if IBEX_SAVED_VCD.stat().st_size > vcd_limit:
+                return _fail("output_size_limit")
+            saved_vcd = IBEX_SAVED_VCD.read_bytes()
+            if (len(saved_vcd) > vcd_limit or
+                    hashlib.sha256(saved_vcd).hexdigest() != IBEX_VCD_SHA256):
+                return _fail("unsupported_conversion")
         with tempfile.TemporaryFile() as output:
             def bound_output() -> None:
                 resource.setrlimit(resource.RLIMIT_FSIZE, (vcd_limit, vcd_limit))
@@ -295,10 +341,13 @@ def read_observation(request: Request, binding: Binding, source_file: Path,
             output.seek(0)
             converted = output.read(vcd_limit + 1)
             if hashlib.sha256(converted).hexdigest() != expected_vcd_hash:
-                return _fail("unsupported_conversion")
+                if (not ibex or saved_vcd is None or
+                        _ibex_without_date(converted) is None or
+                        _ibex_without_date(converted) != _ibex_without_date(saved_vcd)):
+                    return _fail("unsupported_conversion")
             return parse_vcd(converted, request, binding)
     except FileNotFoundError:
-        return _fail("unsupported_converter")
+        return _fail("unsupported_conversion" if ibex else "unsupported_converter")
     except subprocess.TimeoutExpired:
         return _fail("converter_timeout")
     except VcdError as exc:
