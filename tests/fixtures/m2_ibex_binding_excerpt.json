@@ -1,0 +1,191 @@
+{
+  "outcome": "fixture_specific_source_live_settled_waveform_binding",
+  "source_verified": true,
+  "scratch_root": "/tmp/m2-ibex-live-fst-49977827",
+  "source_head": "19592a1fc7ba7e85427906cd4d86b8356b91a45d",
+  "source_hashes": {
+    "published_config": "4bd90ca5fcb2b824fa41ce89616d113f8dcf261daa4e0c873edca06c55b12216",
+    "core_top": "4ac2430fa4467bf9be66afc90465240c216f36d0158ec6d0f7064bb36d9a200e",
+    "wrapper": "ea5b567ae37fd6c74164b33161fdfcfe47992c5de89c4e2d610151b23ae7e88b",
+    "neutral_projection": "e60a60bb8ba866a51b4be58fb2487d972ddabbf4cbcea75278ec3380096f7cf3",
+    "test": "aaee960c032240ee6e73cbd2bdb99f21f61252d4d81a884699b397fa65eab3b4",
+    "makefile": "5eeaab07ab367a1af17f608eda47fdf34d1a74c51c3bec9f60b0f7248994ca2b",
+    "scratch_projection": "699b8f8d1d52ad7bae730b879d5435fb2b7f2c1560c1ed2ccfcc814c3c0c82ef",
+    "verilator": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+    "fst2vcd": "727e1d46c9e0163a2e9fe393dfaab5b73f13915d98d433ffbfc3456ba678c622",
+    "run_test": "5de0afdd33df1b4a37bbf2a1b781c8e69e00f9f23bc395552ff38efb67ebf5fe"
+  },
+  "artifact_hashes": {
+    "stdout.log": {
+      "sha256": "d274ebf0110f44d75b7c9522e141f3e8d785e0f52fe8e0ea52cdfd7ead31b4f5",
+      "size": 22332
+    },
+    "stderr.log": {
+      "sha256": "3afae47272ac501ad3746afd3c1cb2bcefd386ce2a1859c0b7aaedc4b3380ade",
+      "size": 8136
+    },
+    "cocotb.xml": {
+      "sha256": "4c59fc8f19c44bbbfc201d7d5b4d3f50cf4c33ad94d7b21c55ca188db68efae9",
+      "size": 919
+    },
+    "live.jsonl": {
+      "sha256": "b6584e08f74ea4983da11c2ab27e623d6a2058eb8fda76c69fa10b96cd14e4f4",
+      "size": 857
+    },
+    "dump.fst": {
+      "sha256": "a39e8157de8c8535e6992b9304f0c5ef6d5d1f593cdc7745a6495788fdccb5b2",
+      "size": 30497
+    },
+    "dump.vcd": {
+      "sha256": "824ac4489feed7881bb8c3d64d264c3269b596dcdc4fc7a3fde163ea0aadae53",
+      "size": 186216
+    },
+    "frontend_argv.jsonl": {
+      "sha256": "21ebf5551bf15d89a091ea1902a3641b7699280ec4291a3ec258d18f2e41f3be",
+      "size": 2101
+    },
+    "run_test_source.py": {
+      "sha256": "5de0afdd33df1b4a37bbf2a1b781c8e69e00f9f23bc395552ff38efb67ebf5fe",
+      "size": 4744
+    }
+  },
+  "make_argv": [
+    "make",
+    "-j1",
+    "-f",
+    "/tmp/m2-ibex-live-fst-49977827/Makefile",
+    "regression",
+    "SIM_ARGS=--trace",
+    "COCOTB_HDL_TIMEUNIT=1ns",
+    "COCOTB_HDL_TIMEPRECISION=1ps",
+    "COCOTB_RESULTS_FILE=/tmp/m2-ibex-live-fst-49977827/cocotb.xml"
+  ],
+  "compile_argv": [
+    "/usr/bin/verilator",
+    "-cc",
+    "--exe",
+    "-Mdir",
+    "sim_build",
+    "--top-module",
+    "processorci_top",
+    "+1800-2023ext+.sv",
+    "-Wno-fatal",
+    "-Wno-lint",
+    "--trace",
+    "--trace-structs",
+    "--trace-underscore",
+    "-DSIMULATION",
+    "-DPIPELINED_WISHBONE",
+    "--language",
+    "1800-2023",
+    "--trace-fst",
+    "-I/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/rtl",
+    "-I/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/vendor/lowrisc_ip/ip/prim_generic/rtl",
+    "-I/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/vendor/lowrisc_ip/ip/prim/rtl",
+    "-I/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/vendor/lowrisc_ip/ip/prim_xilinx/rtl",
+    "-I/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/vendor/lowrisc_ip/dv/sv/dv_utils",
+    "--timescale",
+    "1ns/1ps",
+    "--vpi",
+    "--public-flat-rw",
+    "--prefix",
+    "Vtop",
+    "-o",
+    "Vtop",
+    "-LDFLAGS",
+    "-Wl,-rpath,/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs -L/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs -lcocotbvpi_verilator",
+    "/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/vendor/lowrisc_ip/ip/prim_generic/rtl/prim_ram_1p_pkg.sv",
+    "/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/vendor/lowrisc_ip/ip/prim/rtl/prim_count_pkg.sv",
+    "/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/vendor/lowrisc_ip/ip/prim/rtl/prim_cipher_pkg.sv",
+    "/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/vendor/lowrisc_ip/ip/prim/rtl/prim_util_pkg.sv",
+    "/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/vendor/lowrisc_ip/ip/prim/rtl/prim_mubi_pkg.sv",
+    "/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/rtl/ibex_pkg.sv",
+    "/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/vendor/lowrisc_ip/ip/prim/rtl/prim_secded_pkg.sv",
+    "/home/gabcro/Code/Processor_CI/RV-Bench/cores/ibex/rtl/ibex_top.sv",
+    "/home/gabcro/Code/Processor_CI/wrappers/internal/ahblite_to_wishbone.sv",
+    "/home/gabcro/Code/Processor_CI/wrappers/internal/axi4lite_to_wishbone.sv",
+    "/home/gabcro/Code/Processor_CI/wrappers/internal/axi4_to_wishbone.sv",
+    "/home/gabcro/Code/Processor_CI/wrappers/ibex.sv",
+    "/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/share/lib/verilator/verilator.cpp"
+  ],
+  "frontend_call_count": 4,
+  "versions": {
+    "verilator": "5.054",
+    "cocotb_config": "2.1.0",
+    "cocotb_python": "2.1.0"
+  },
+  "result": {
+    "exit_code": 0,
+    "elapsed_seconds": 18.897300351000013
+  },
+  "vcd_timescale": "1ps",
+  "vcd_declaration_count": 3302,
+  "selected_declaration": {
+    "path": "processorci_top.Processor.instr_addr_o",
+    "width": 32,
+    "id": "J#",
+    "range": "[31:0]"
+  },
+  "selected_events": [
+    {
+      "time_ps": 0,
+      "id": "J#",
+      "bits": "00000000000000000000000010000000",
+      "known_mask": "ffffffff"
+    }
+  ],
+  "waveform_checkpoints": [
+    {
+      "time_ps": 5000,
+      "phase": "settled-at-timestamp",
+      "last_event_time_ps": 0,
+      "bits": "00000000000000000000000010000000",
+      "known_mask": "ffffffff"
+    },
+    {
+      "time_ps": 15000,
+      "phase": "settled-at-timestamp",
+      "last_event_time_ps": 0,
+      "bits": "00000000000000000000000010000000",
+      "known_mask": "ffffffff"
+    }
+  ],
+  "binding": {
+    "live": [
+      {
+        "bits": "00000000000000000000000010000000",
+        "core_addr_bits": "00000000000000000000000010000000",
+        "core_addr_known_mask": "ffffffff",
+        "core_addr_path": "processorci_top.core_addr",
+        "core_addr_width": 32,
+        "instance_path": "processorci_top.Processor",
+        "known_mask": "ffffffff",
+        "path": "processorci_top.Processor.instr_addr_o",
+        "phase": "ReadOnly",
+        "range": "[31:0]",
+        "time_ps": 5000,
+        "top_path": "processorci_top",
+        "width": 32
+      },
+      {
+        "bits": "00000000000000000000000010000000",
+        "core_addr_bits": "00000000000000000000000010000000",
+        "core_addr_known_mask": "ffffffff",
+        "core_addr_path": "processorci_top.core_addr",
+        "core_addr_width": 32,
+        "instance_path": "processorci_top.Processor",
+        "known_mask": "ffffffff",
+        "path": "processorci_top.Processor.instr_addr_o",
+        "phase": "ReadOnly",
+        "range": "[31:0]",
+        "time_ps": 15000,
+        "top_path": "processorci_top",
+        "width": 32
+      }
+    ],
+    "trace_sha256": "a39e8157de8c8535e6992b9304f0c5ef6d5d1f593cdc7745a6495788fdccb5b2"
+  },
+  "preflight_untracked": [
+    "obj_dir/"
+  ]
+}
