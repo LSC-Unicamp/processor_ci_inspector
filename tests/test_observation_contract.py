@@ -127,3 +127,16 @@ def test_no_candidate_is_explicitly_unresolved():
     request, binding, _, _ = case()
     result = select_observation(replace(request, phase="ReadOnly"), binding, ())
     assert result.selected_source == "unresolved" and result.rejected[0].reason == "no_candidate"
+
+
+def test_runtime_provenance_and_source_kind_fail_closed():
+    request, binding, wave, _ = case()
+    cases = (
+        (replace(request, source_digest=""), binding, wave, "invalid_source_digest"),
+        (request, replace(binding, live_path=""), wave, "unverified_binding"),
+        (request, binding, replace(wave, source="unknown"), "unsupported_source"),
+    )
+    for req, bound, candidate, reason in cases:
+        result = select_observation(req, bound, (candidate,))
+        assert result.selected_source == "unresolved"
+        assert result.rejected[0].reason == reason

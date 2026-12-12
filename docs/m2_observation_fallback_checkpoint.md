@@ -42,14 +42,19 @@ Focused negatives exercise `source_mismatch`, `path_mismatch`,
 still yield `path_mismatch`; they do not establish an alias. These are
 contract cases using saved records, not new simulator or reader evidence.
 
+Supervisor review also rejects empty/noncanonical source digests, missing
+binding paths, and unsupported runtime candidate source kinds. These
+checks guard the boundary even when callers bypass Python type hints.
+
 Run only the focused source check:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q tests/test_observation_contract.py
 ```
 
-Result: **29 passed**. Syntax and diff checks also passed. No simulator was
-compiled or run. `M2-OBS` remains Open for indexed transitions, real FST/GHW
+The worker run passed **29 tests**; after the supervisor provenance guard,
+the focused rerun passed **30 tests**. Syntax and diff checks also passed.
+No simulator was compiled or run. `M2-OBS` remains Open for indexed transitions, real FST/GHW
 decoder integration, alias/source mapping, phase proof, NVC native format,
 and measured format selection. This slice makes no production decoder,
 default format, or module algorithm change.

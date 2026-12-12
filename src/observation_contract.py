@@ -5,6 +5,7 @@ source and capture. This module selects evidence; it does not decode a trace.
 """
 
 from dataclasses import dataclass
+import re
 from typing import Literal
 
 
@@ -78,7 +79,13 @@ class Result:
 
 
 def _reason(request: Request, binding: Binding, candidate: Candidate) -> str | None:
-    if not binding.source_verified or binding.logical_path != request.logical_path:
+    if candidate.source not in ("live", "waveform"):
+        return "unsupported_source"
+    if not re.fullmatch(r"[0-9a-f]{64}", request.source_digest):
+        return "invalid_source_digest"
+    if (not binding.source_verified or not request.logical_path
+            or not binding.live_path or not binding.waveform_path
+            or binding.logical_path != request.logical_path):
         return "unverified_binding"
     if binding.source_digest != request.source_digest or candidate.source_digest != request.source_digest:
         return "source_mismatch"
