@@ -1,6 +1,7 @@
 """One opt-in Verilator check of the reviewed fixture's ReadOnly adapter."""
 import json
 import os
+import hashlib
 from pathlib import Path
 import subprocess
 import time
@@ -13,13 +14,12 @@ from src.observation_contract import Candidate, Request, select_observation
 from test_m2_binding_provenance import EXCERPT, bind, literals, load_excerpt
 from test_m2_cross_format_parity import (_fixture, _hash, _launcher,
                                          create_neutral_cocotb_makefile, load_inspector_inputs)
+from test_m2_fst_date_drift import CANONICAL_HASH, convert, without_header_date
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("internal_word", "words[0]", "words[1]")
 ORACLE = {5000: ("00000000", "00000000", "01010101"),
           15000: ("10100011", "10100011", "01011100")}
-FST_PIN = "150f3c945a6b3bcaeecdba1bd842ec31956128e2f683cd07f9ce30981977e308"
-VCD_PIN = "0e8a436ffba406b279978ebd20380c2cc3cd6a825d91f117cc99c33bb8b28680"
 
 COCOTB_TEST = '''\
 import json
@@ -156,7 +156,16 @@ def test_pinned_verilator_live_adapter(tmp_path):
     assert all(flag in compiles[0] for flag in ("--vpi", "--public-flat-rw", "--trace-structs", "--trace-underscore")), report_path
     assert proc.returncode == 0 and "Initialized cocotb v2.1.0" in log, report_path
     assert xml and (xml["tests"], xml["failures"], xml["errors"]) == (1, 0, 0), report_path
-    assert trace_info == {"bytes": 679, "sha256": FST_PIN}, report_path
+    assert trace_info is not None and trace_info["bytes"] == 679, report_path
+    # Raw FST and VCD hashes are retained for this run. Verilator's FST $date
+    # may change, so require exact identity of every byte outside that block.
+    converted = convert(trace)
+    converted_hash = hashlib.sha256(converted).hexdigest()
+    normalized_hash = hashlib.sha256(without_header_date(converted)).hexdigest()
+    report["trace_conversion"] = {"bytes": len(converted), "sha256": converted_hash,
+                                  "date_removed_sha256": normalized_hash}
+    report_path.write_text(json.dumps(report, indent=2) + "\n")
+    assert len(converted) == 1077 and normalized_hash == CANONICAL_HASH, report_path
     assert [row["time_ps"] for row in rows] == [5000, 15000], report_path
     for offset, row in enumerate(rows):
         tick = row["time_ps"]
@@ -176,7 +185,7 @@ def test_pinned_verilator_live_adapter(tmp_path):
             chosen = select_observation(request, bound, (live,))
             assert chosen.selected_source == "live" and chosen.known_mask == "11111111", report_path
             settled = read_observation(request, bound, root / "parity_core.sv", trace,
-                                       binding["source_digest"], FST_PIN, VCD_PIN)
+                                       binding["source_digest"], trace_info["sha256"], converted_hash)
             report["reader"].append({"time_ps": tick, "field": bound.logical_path,
                                      "reason": settled.reason, "candidate": vars(settled.candidate) if settled.candidate else None})
             assert settled.reason is None and settled.candidate is not None, report_path
