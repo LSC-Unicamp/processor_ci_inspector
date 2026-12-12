@@ -6,7 +6,6 @@ it does not establish source-to-handle provenance for arbitrary designs.
 
 from dataclasses import dataclass
 import re
-from typing import Callable, Awaitable
 
 from src.observation_contract import ALPHABET, Binding, Candidate, Request
 
@@ -119,20 +118,27 @@ def _sample(dut, item: LiveRead, time_ps: int) -> LiveResult:
                                 phase_verified=True), None)
 
 
-async def read_batch(dut, items: tuple[LiveRead, ...], *,
-                     readonly: Callable[[], Awaitable] | None = None,
-                     get_time_ps: Callable[[], int] | None = None) -> tuple[LiveResult, ...]:
+async def _await_readonly() -> None:
+    from cocotb.triggers import ReadOnly
+    await ReadOnly()
+
+
+def _time_ps() -> int:
+    from cocotb.utils import get_sim_time
+    value = get_sim_time(unit="ps")
+    tick = int(value)
+    if value != tick:
+        raise ValueError("nonintegral picosecond time")
+    return tick
+
+
+async def read_batch(dut, items: tuple[LiveRead, ...]) -> tuple[LiveResult, ...]:
     """Await one ReadOnly trigger, then sample all items at that exact ps time."""
     if not items:
         return ()
-    if readonly is None or get_time_ps is None:
-        from cocotb.triggers import ReadOnly
-        from cocotb.utils import get_sim_time
-        readonly = readonly or ReadOnly
-        get_time_ps = get_time_ps or (lambda: int(get_sim_time(unit="ps")))
     try:
-        await readonly()
-        time_ps = get_time_ps()
+        await _await_readonly()
+        time_ps = _time_ps()
     except Exception:
         return tuple(_failure("phase_unverified") for _ in items)
     if type(time_ps) is not int:

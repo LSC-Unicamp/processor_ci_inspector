@@ -76,6 +76,13 @@ focused pure checks passed after the run; they exercise source, binding,
 handle, path, index, width, bits, read, time and phase failures, plus reader
 and selection reason retention.
 
+Supervisor review removed the public `readonly` and `get_time_ps` callback
+parameters so callers cannot substitute a no-op trigger while receiving
+`phase_verified=True`. The adapter now always awaits Cocotb `ReadOnly` and
+rejects a nonintegral picosecond time. The 15 pure checks passed after this
+guard; the single pinned simulator run above preceded this narrow scheduling
+wrapper change and was not rerun.
+
 This proves the adapter's live `ReadOnly` capture and bounded structural
 checks only for this GHDL fixture. It does not prove waveform delta
 equivalence, general source-to-handle mapping or aliases, NVC or Verilator

@@ -5,10 +5,12 @@ import json
 import os
 from pathlib import Path
 import subprocess
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 import pytest
 
+from src import live_observation_reader as live_reader
 from src.live_observation_reader import LiveRead, read_batch
 from src.observation_contract import Candidate, Request, select_observation
 from src.observation_provider import FstCapture, observe
@@ -72,7 +74,8 @@ async def sample(items, dut=None, time=5000):
     count = []
     async def trigger():
         count.append(1)
-    result = await read_batch(dut or fake_dut(), items, readonly=trigger, get_time_ps=lambda: time)
+    with patch.object(live_reader, "_await_readonly", trigger), patch.object(live_reader, "_time_ps", lambda: time):
+        result = await read_batch(dut or fake_dut(), items)
     assert count == [1]
     return result
 
@@ -128,8 +131,8 @@ def test_missing_range_and_phase_proof():
     assert missing_range.reason == "index_mismatch" and missing_range.candidate is None
     async def broken():
         raise RuntimeError("trigger failed")
-    results = asyncio.run(read_batch(fake_dut(), reviewed(5000), readonly=broken,
-                                     get_time_ps=lambda: 5000))
+    with patch.object(live_reader, "_await_readonly", broken), patch.object(live_reader, "_time_ps", lambda: 5000):
+        results = asyncio.run(read_batch(fake_dut(), reviewed(5000)))
     assert len(results) == 4
     assert all(x.reason == "phase_unverified" and x.candidate is None for x in results)
 
