@@ -18,6 +18,13 @@ from typing import TYPE_CHECKING, Optional
 
 from pathlib import Path
 
+if __package__ == "src":
+    from ._legacy_aliases import enable as _enable_legacy_imports
+else:
+    from _legacy_aliases import enable as _enable_legacy_imports
+
+_enable_legacy_imports()
+
 from language import identify_language
 from license import identify_license_type, find_license_files
 from cocotb_makefile_creator import create_cocotb_makefile

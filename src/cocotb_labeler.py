@@ -3,6 +3,14 @@ import re
 import os
 import json
 import logging
+
+if __package__ == "src":
+    from ._legacy_aliases import enable as _enable_legacy_imports
+else:
+    from _legacy_aliases import enable as _enable_legacy_imports
+
+_enable_legacy_imports()
+
 from regfile_finder import (
     run_register_file_finder,
     sample_candidate_value,

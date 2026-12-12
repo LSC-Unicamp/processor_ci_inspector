@@ -8,6 +8,14 @@ import shlex
 
 from pathlib import Path
 from typing import TYPE_CHECKING
+
+if __package__ == "src":
+    from ._legacy_aliases import enable as _enable_legacy_imports
+else:
+    from _legacy_aliases import enable as _enable_legacy_imports
+
+_enable_legacy_imports()
+
 from config import load_config
 
 if TYPE_CHECKING:

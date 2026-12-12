@@ -1,5 +1,9 @@
 """labeler.src package init"""
 
+from ._legacy_aliases import enable as _enable_legacy_imports
+
+_enable_legacy_imports()
+
 __all__ = [
     "main",
     "language",
