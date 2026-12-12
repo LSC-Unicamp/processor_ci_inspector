@@ -1,0 +1,173 @@
+{
+  "schema": "m2-binding-live-excerpt-v1",
+  "runs": {
+    "ghdl": {
+      "checkpoint_revision": "894ada8",
+      "report_sha256": "9f078744cff7f09e30b00bc6c495e2bdf8e27006f77d67c46fe41d356ec4d19a",
+      "source_sha256": "34d8add309e08dfc0f3010bd507ffd3d2a0426f8bc4d9390d676efb83522d6e0",
+      "wrapper_sha256": "f6e9da8e0522937d504606e5273360d8b85b9ba11d5c7e6fee5608533fb15284",
+      "trace": {
+        "bytes": 803,
+        "sha256": "de5e1f1ab1fb901080288b4822ccc0eac97b43312861045d95dc531e19319427"
+      },
+      "live": [
+        {
+          "time_ps": 5000,
+          "core_path": "processorci_top.u_core",
+          "fields": {
+            "internal_word": {
+              "path": "processorci_top.u_core.internal_word",
+              "indices": null,
+              "width": 8,
+              "status": "visible with exact bits"
+            },
+            "sentinel": {
+              "path": "processorci_top.u_core.sentinel",
+              "indices": null,
+              "width": 8,
+              "status": "visible with exact bits"
+            },
+            "words[0]": {
+              "path": "processorci_top.u_core.words[0]",
+              "indices": [
+                0,
+                1
+              ],
+              "width": 8,
+              "status": "visible with exact bits"
+            },
+            "words[1]": {
+              "path": "processorci_top.u_core.words[1]",
+              "indices": [
+                0,
+                1
+              ],
+              "width": 8,
+              "status": "visible with exact bits"
+            }
+          }
+        },
+        {
+          "time_ps": 15000,
+          "core_path": "processorci_top.u_core",
+          "fields": {
+            "internal_word": {
+              "path": "processorci_top.u_core.internal_word",
+              "indices": null,
+              "width": 8,
+              "status": "visible with exact bits"
+            },
+            "sentinel": {
+              "path": "processorci_top.u_core.sentinel",
+              "indices": null,
+              "width": 8,
+              "status": "visible with exact bits"
+            },
+            "words[0]": {
+              "path": "processorci_top.u_core.words[0]",
+              "indices": [
+                0,
+                1
+              ],
+              "width": 8,
+              "status": "visible with exact bits"
+            },
+            "words[1]": {
+              "path": "processorci_top.u_core.words[1]",
+              "indices": [
+                0,
+                1
+              ],
+              "width": 8,
+              "status": "visible with exact bits"
+            }
+          }
+        }
+      ]
+    },
+    "verilator": {
+      "checkpoint_revision": "9f5bbb2",
+      "report_sha256": "1da5fda05b2fac7d5ba8a82d7ec6dafcb531a3af84a18f80effcb3901d113fbf",
+      "source_sha256": "c5ae5537ca8eebc339b1058ccc6719a87efe3c02a5c64b3d386e3b2fbd510baf",
+      "wrapper_sha256": "942c262e5d7090213f904edc7d6336669886969f3c1b62fb8cd7490a76cdc827",
+      "trace": {
+        "bytes": 679,
+        "sha256": "150f3c945a6b3bcaeecdba1bd842ec31956128e2f683cd07f9ce30981977e308"
+      },
+      "live": [
+        {
+          "time_ps": 5000,
+          "core_path": "processorci_top.u_core",
+          "fields": {
+            "internal_word": {
+              "path": "processorci_top.u_core.internal_word",
+              "index": null,
+              "indices": null,
+              "declared_width": 8,
+              "bit_count": 8,
+              "status": "visible with exact bits"
+            },
+            "words[0]": {
+              "path": "processorci_top.u_core.words[0]",
+              "index": 0,
+              "indices": [
+                0,
+                1
+              ],
+              "declared_width": 8,
+              "bit_count": 8,
+              "status": "visible with exact bits"
+            },
+            "words[1]": {
+              "path": "processorci_top.u_core.words[1]",
+              "index": 1,
+              "indices": [
+                0,
+                1
+              ],
+              "declared_width": 8,
+              "bit_count": 8,
+              "status": "visible with exact bits"
+            }
+          }
+        },
+        {
+          "time_ps": 15000,
+          "core_path": "processorci_top.u_core",
+          "fields": {
+            "internal_word": {
+              "path": "processorci_top.u_core.internal_word",
+              "index": null,
+              "indices": null,
+              "declared_width": 8,
+              "bit_count": 8,
+              "status": "visible with exact bits"
+            },
+            "words[0]": {
+              "path": "processorci_top.u_core.words[0]",
+              "index": 0,
+              "indices": [
+                0,
+                1
+              ],
+              "declared_width": 8,
+              "bit_count": 8,
+              "status": "visible with exact bits"
+            },
+            "words[1]": {
+              "path": "processorci_top.u_core.words[1]",
+              "index": 1,
+              "indices": [
+                0,
+                1
+              ],
+              "declared_width": 8,
+              "bit_count": 8,
+              "status": "visible with exact bits"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
