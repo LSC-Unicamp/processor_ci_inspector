@@ -1,0 +1,247 @@
+"""Bounded, two-state FST-to-VCD adapter for the pinned M2 parity fixture.
+
+The caller remains responsible for verifying the source-to-logical Binding.
+Only the trace declaration and events are established here.
+"""
+
+from dataclasses import dataclass
+import hashlib
+from pathlib import Path
+import re
+import resource
+import signal
+import subprocess
+import tempfile
+
+from src.observation_contract import Binding, Candidate, Request
+
+
+SOURCE_SHA256 = "c5ae5537ca8eebc339b1058ccc6719a87efe3c02a5c64b3d386e3b2fbd510baf"
+FST_SHA256 = "150f3c945a6b3bcaeecdba1bd842ec31956128e2f683cd07f9ce30981977e308"
+VCD_SHA256 = "0e8a436ffba406b279978ebd20380c2cc3cd6a825d91f117cc99c33bb8b28680"
+CONVERTER_SHA256 = "727e1d46c9e0163a2e9fe393dfaab5b73f13915d98d433ffbfc3456ba678c622"
+CONVERTER = Path("/usr/bin/fst2vcd")
+MAX_SOURCE = 4096
+MAX_FST = 4096
+MAX_VCD = 16384
+TIMEOUT_SECONDS = 5
+
+
+@dataclass(frozen=True)
+class ReaderResult:
+    candidate: Candidate | None
+    reason: str | None
+
+
+class VcdError(ValueError):
+    pass
+
+
+def _fail(reason: str) -> ReaderResult:
+    return ReaderResult(None, reason)
+
+
+def _bounded_hash(path: Path, limit: int) -> str:
+    if path.stat().st_size > limit:
+        raise VcdError("input_size_limit")
+    data = path.read_bytes()
+    if len(data) > limit:
+        raise VcdError("input_size_limit")
+    return hashlib.sha256(data).hexdigest()
+
+
+def _validate_binding(request: Request, binding: Binding) -> str | None:
+    if (not binding.source_verified or request.source_digest != SOURCE_SHA256
+            or binding.source_digest != request.source_digest
+            or binding.logical_path != request.logical_path
+            or not binding.live_path or not binding.waveform_path):
+        return "unverified_binding"
+    if request.width != 8 or binding.width != 8:
+        return "width_mismatch"
+    if request.time_ps < 0:
+        return "time_mismatch"
+    path = binding.waveform_path
+    if request.index != binding.index:
+        return "index_mismatch"
+    if request.index is None:
+        if path != "processorci_top.u_core.internal_word":
+            return "unsupported_path"
+    elif request.index in (0, 1):
+        # SOURCE_SHA256 pins the source's `logic [7:0] words [0:1]`.
+        if path != f"processorci_top.u_core.words.words[{request.index}]":
+            return "index_mismatch"
+    else:
+        return "index_mismatch"
+    if len(binding.waveform_element_ids) != 1 or not binding.waveform_element_ids[0]:
+        return "identifier_mismatch"
+    return None
+
+
+def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
+    """Parse only the small converted VCD subset; malformed data fails closed."""
+    reason = _validate_binding(request, binding)
+    if reason:
+        return _fail(reason)
+    if len(data) > MAX_VCD:
+        return _fail("output_size_limit")
+    try:
+        stream = data.decode("ascii")
+    except UnicodeDecodeError:
+        return _fail("malformed_vcd")
+    tokens = stream.split()
+    scopes: list[str] = []
+    if not stream.endswith("\n"):
+        return _fail("malformed_vcd")
+    paths: dict[str, tuple[str, int, str, str]] = {}
+    identifiers: set[str] = set()
+    timescales: list[str] = []
+    pos = 0
+    try:
+        while pos < len(tokens):
+            directive = tokens[pos]
+            pos += 1
+            if directive == "$enddefinitions":
+                if tokens[pos] != "$end" or scopes:
+                    raise VcdError("malformed_vcd")
+                pos += 1
+                break
+            if directive not in ("$date", "$version", "$timescale", "$scope", "$upscope", "$var"):
+                raise VcdError("malformed_vcd")
+            end = tokens.index("$end", pos)
+            args = tokens[pos:end]
+            pos = end + 1
+            if directive == "$timescale":
+                timescales.append("".join(args))
+            elif directive == "$scope":
+                if len(args) != 2 or args[0] not in ("module", "sv_array"):
+                    raise VcdError("malformed_vcd")
+                scopes.append(args[1])
+            elif directive == "$upscope":
+                if args or not scopes:
+                    raise VcdError("malformed_vcd")
+                scopes.pop()
+            elif directive == "$var":
+                if len(args) not in (4, 5) or args[0] not in ("wire", "logic") or not scopes:
+                    raise VcdError("malformed_vcd")
+                kind, width_text, identifier, name = args[:4]
+                bounds = args[4] if len(args) == 5 else ""
+                if not width_text.isdecimal() or identifier in identifiers:
+                    raise VcdError("duplicate_identifier" if identifier in identifiers else "malformed_vcd")
+                identifiers.add(identifier)
+                path = ".".join((*scopes, name))
+                if path in paths:
+                    raise VcdError("duplicate_path")
+                paths[path] = (identifier, int(width_text), bounds, kind)
+        else:
+            raise VcdError("malformed_vcd")
+        if not timescales:
+            raise VcdError("missing_timescale")
+        if len(timescales) != 1 or timescales[0] != "1ps":
+            raise VcdError("conflicting_timescale")
+        declaration = paths.get(binding.waveform_path)
+        if declaration is None:
+            raise VcdError("missing_path")
+        identifier, width, bounds, kind = declaration
+        if width != 8 or bounds != "[7:0]" or kind != "logic":
+            raise VcdError("width_mismatch")
+        if identifier != binding.waveform_element_ids[0]:
+            raise VcdError("identifier_mismatch")
+        current_tick: int | None = None
+        latest: str | None = None
+        selected_events: set[int] = set()
+        in_dumpvars = False
+        while pos < len(tokens):
+            token = tokens[pos]
+            pos += 1
+            if token.startswith("#"):
+                if in_dumpvars or not token[1:].isdecimal():
+                    raise VcdError("malformed_vcd")
+                tick = int(token[1:])
+                if current_tick is not None and tick <= current_tick:
+                    raise VcdError("malformed_vcd")
+                current_tick = tick
+            elif token == "$dumpvars":
+                if in_dumpvars or current_tick is None:
+                    raise VcdError("malformed_vcd")
+                in_dumpvars = True
+            elif token == "$end":
+                if not in_dumpvars:
+                    raise VcdError("malformed_vcd")
+                in_dumpvars = False
+            elif token.startswith("b"):
+                if current_tick is None or pos >= len(tokens):
+                    raise VcdError("malformed_vcd")
+                bits = token[1:]
+                event_id = tokens[pos]
+                pos += 1
+                if event_id not in identifiers or not re.fullmatch(r"[01]+", bits):
+                    raise VcdError("invalid_bits" if event_id in identifiers else "malformed_vcd")
+                if event_id == identifier:
+                    if len(bits) != 8:
+                        raise VcdError("width_mismatch")
+                    if current_tick in selected_events:
+                        raise VcdError("ambiguous_events")
+                    selected_events.add(current_tick)
+                    if current_tick <= request.time_ps:
+                        latest = bits
+            elif token and token[0] in "01":
+                if current_tick is None or token[1:] not in identifiers or len(token) < 2:
+                    raise VcdError("malformed_vcd")
+                if token[1:] == identifier:
+                    raise VcdError("width_mismatch")
+            else:
+                raise VcdError("malformed_vcd")
+        if in_dumpvars:
+            raise VcdError("malformed_vcd")
+        if latest is None:
+            return _fail("missing_value")
+        return ReaderResult(Candidate(
+            "waveform", request.source_digest, binding.waveform_path,
+            request.time_ps, "settled-at-timestamp", request.index, 8, latest,
+            phase_verified=True, element_ids=(identifier,),
+            time_unit_ps_proofs=(1,), time_ticks=request.time_ps), None)
+    except (VcdError, ValueError, IndexError) as exc:
+        return _fail(str(exc) if isinstance(exc, VcdError) else "malformed_vcd")
+
+
+def read_observation(request: Request, binding: Binding, source_file: Path,
+                     fst_file: Path, expected_source_hash: str,
+                     expected_fst_hash: str) -> ReaderResult:
+    """Rehash files, verify the pinned converter, and return one settled candidate."""
+    reason = _validate_binding(request, binding)
+    if reason:
+        return _fail(reason)
+    if expected_source_hash != SOURCE_SHA256 or expected_fst_hash != FST_SHA256:
+        return _fail("unsupported_fixture")
+    try:
+        if _bounded_hash(Path(source_file), MAX_SOURCE) != expected_source_hash:
+            return _fail("source_hash_mismatch")
+        if _bounded_hash(Path(fst_file), MAX_FST) != expected_fst_hash:
+            return _fail("fst_hash_mismatch")
+        if _bounded_hash(CONVERTER, 1000000) != CONVERTER_SHA256:
+            return _fail("unsupported_converter")
+        with tempfile.TemporaryFile() as output:
+            def bound_output() -> None:
+                resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_VCD, MAX_VCD))
+            run = subprocess.run((str(CONVERTER), str(fst_file)), stdout=output,
+                                 stderr=subprocess.DEVNULL, timeout=TIMEOUT_SECONDS,
+                                 check=False, preexec_fn=bound_output)
+            if run.returncode == -signal.SIGXFSZ:
+                return _fail("output_size_limit")
+            if run.returncode:
+                return _fail("converter_failed")
+            if output.tell() > MAX_VCD:
+                return _fail("output_size_limit")
+            output.seek(0)
+            converted = output.read(MAX_VCD + 1)
+            if hashlib.sha256(converted).hexdigest() != VCD_SHA256:
+                return _fail("unsupported_conversion")
+            return parse_vcd(converted, request, binding)
+    except FileNotFoundError:
+        return _fail("unsupported_converter")
+    except subprocess.TimeoutExpired:
+        return _fail("converter_timeout")
+    except VcdError as exc:
+        return _fail(str(exc))
+    except OSError:
+        return _fail("input_or_converter_error")
