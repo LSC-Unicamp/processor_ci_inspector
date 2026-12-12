@@ -1,0 +1,175 @@
+{
+  "changed_main_hdl": [
+    {
+      "after": "SystemVerilog",
+      "before": "Verilog",
+      "config": "Anfield",
+      "source_set_compile_dialect": "SystemVerilog",
+      "source_set_dialect_evidence": {
+        "feature": "logic",
+        "line": 34,
+        "method": "configured_source_syntax",
+        "path": "vsrc/Anfield/Balotelli/Pipeline/RegFile.v",
+        "preprocessor_evaluated": false,
+        "source_count": 43,
+        "source_role": "simulation_direct_rtl"
+      },
+      "top_file_compile_dialect": "Verilog",
+      "top_file_language": "Verilog"
+    },
+    {
+      "after": "SystemVerilog",
+      "before": "Verilog",
+      "config": "Minimax",
+      "source_set_compile_dialect": "SystemVerilog",
+      "source_set_dialect_evidence": {
+        "feature": "logic",
+        "line": 71,
+        "method": "configured_source_syntax",
+        "path": "rtl/minimax.v",
+        "preprocessor_evaluated": false,
+        "source_count": 1,
+        "source_role": "simulation_direct_rtl"
+      },
+      "top_file_compile_dialect": "SystemVerilog",
+      "top_file_language": "Verilog"
+    },
+    {
+      "after": "SystemVerilog",
+      "before": "Verilog",
+      "config": "RISCV-RV32IM-AXI4-Lite-SoC",
+      "source_set_compile_dialect": "SystemVerilog",
+      "source_set_dialect_evidence": {
+        "feature": "configured_language",
+        "method": "configured_source_syntax",
+        "path": "src/axi4_lite_interconnect/axi4_lite_addr_map_pkg.sv",
+        "preprocessor_evaluated": false,
+        "source_count": 44,
+        "source_role": "simulation_direct_rtl"
+      },
+      "top_file_compile_dialect": "Verilog",
+      "top_file_language": "Verilog"
+    },
+    {
+      "after": "SystemVerilog",
+      "before": "Verilog",
+      "config": "championnan_RISCV",
+      "source_set_compile_dialect": "SystemVerilog",
+      "source_set_dialect_evidence": {
+        "feature": "configured_language",
+        "method": "configured_source_syntax",
+        "path": "Lab3/Lab3_SrcCode/CacheSrcCode/cache.sv",
+        "preprocessor_evaluated": false,
+        "source_count": 43,
+        "source_role": "simulation_direct_rtl"
+      },
+      "top_file_compile_dialect": "Verilog",
+      "top_file_language": "Verilog"
+    },
+    {
+      "after": "SystemVerilog",
+      "before": "Verilog",
+      "config": "e203_hbirdv2",
+      "source_set_compile_dialect": "SystemVerilog",
+      "source_set_dialect_evidence": {
+        "feature": "always",
+        "line": 264,
+        "method": "configured_source_syntax",
+        "path": "rtl/e203/general/sirv_gnrl_dffs.v",
+        "preprocessor_evaluated": false,
+        "source_count": 46,
+        "source_role": "simulation_direct_rtl"
+      },
+      "top_file_compile_dialect": "Verilog",
+      "top_file_language": "Verilog"
+    },
+    {
+      "after": "SystemVerilog",
+      "before": "Verilog",
+      "config": "riscv-simple",
+      "source_set_compile_dialect": "SystemVerilog",
+      "source_set_dialect_evidence": {
+        "feature": "logic",
+        "line": 12,
+        "method": "configured_source_syntax",
+        "path": "core/memory/MemLoad.v",
+        "preprocessor_evaluated": false,
+        "source_count": 17,
+        "source_role": "authored_original"
+      },
+      "top_file_compile_dialect": "Verilog",
+      "top_file_language": "Verilog"
+    },
+    {
+      "after": "SystemVerilog",
+      "before": "Verilog",
+      "config": "soft_riscv",
+      "source_set_compile_dialect": "SystemVerilog",
+      "source_set_dialect_evidence": {
+        "feature": "package",
+        "line": 1,
+        "method": "configured_source_syntax",
+        "path": "rtl/typePack.v",
+        "preprocessor_evaluated": false,
+        "source_count": 2,
+        "source_role": "simulation_direct_rtl"
+      },
+      "top_file_compile_dialect": "SystemVerilog",
+      "top_file_language": "Verilog"
+    },
+    {
+      "after": "SystemVerilog",
+      "before": "Verilog",
+      "config": "starsea_riscv",
+      "source_set_compile_dialect": "SystemVerilog",
+      "source_set_dialect_evidence": {
+        "feature": "always",
+        "line": 15,
+        "method": "configured_source_syntax",
+        "path": "rtl/core/wb.v",
+        "preprocessor_evaluated": false,
+        "source_count": 10,
+        "source_role": "simulation_direct_rtl"
+      },
+      "top_file_compile_dialect": "Verilog",
+      "top_file_language": "Verilog"
+    }
+  ],
+  "evaluation_errors": 0,
+  "format": "inspector-canonical-hdl-delta-v1",
+  "hdl_audit_sha256": "a59472c90dec14237ce9c3129d09cea318911a0c8b98d6b71227ad102f48a244",
+  "hdl_comparison_changed_count": 0,
+  "inspector_head": "2dad08c631c255ff7e972c174573a29697daf853",
+  "license_audit_sha256": "ffcbf26482a45da46fd77626a992ba57c6f6fc62a5a9373d09a0b2d8c818a767",
+  "license_comparison_changed_count": 0,
+  "license_main_changed_count": 0,
+  "main_hdl_changed_count": 8,
+  "main_hdl_unchanged_count": 194,
+  "previous_full_report_sha256": "a8d04494f8abb6a777908f9cdb7aa9a2c999c5ff694ec4a30ab7df5ca0f643c3",
+  "rvbench_head": "bc479527debe00bee704f16a86b2ae739114adad",
+  "scope": "202 pinned flat configs; source-text dialect; no generator, preprocessor, compiler, or simulator",
+  "summary": {
+    "hdl": {
+      "counts": {
+        "match": 199,
+        "unresolved": 3
+      },
+      "independently_confirmed_matches": 22,
+      "reference_agreement_majority": true,
+      "reference_matches": 199,
+      "selected_configs": 202
+    },
+    "license": {
+      "counts": {
+        "match": 184,
+        "provisional": 1,
+        "unresolved": 17
+      },
+      "original_audit_matches": 158,
+      "reference_agreement_majority": true,
+      "reference_matches": 184,
+      "selected_configs": 202,
+      "source_reviewed_correction_matches": 26
+    }
+  }
+}

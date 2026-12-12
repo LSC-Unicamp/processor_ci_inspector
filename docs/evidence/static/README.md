@@ -67,3 +67,16 @@ independently source-reviewed matches. No other HDL comparison outcome
 changed. License agreement remains **184/202**. The
 [dialect resolution](../hdl/hdl_202_dialect_resolution.md) defines the fields,
 source evidence and preprocessor limit.
+
+The [canonical-language delta](static_audit_canonical_delta.json) records the
+subsequent decision to set direct RTL `main_hdl` to the whole source-set
+dialect. It pins Inspector `2dad08c631c255ff7e972c174573a29697daf853`
+and has SHA-256
+`66c21376a4148a8ece7f173e4c6710775d2eb04e7a3028dcb1da9e1a0bbdfe13`.
+The committed-source 202-key run changed exactly eight `main_hdl` values from
+Verilog to SystemVerilog, while keeping their `top_file_language=Verilog`.
+The other 194 main HDL values, all 202 HDL comparison outcomes, and all 202
+License mains and comparison outcomes stayed the same: **199/202 HDL** and
+**184/202 License** reference matches, with zero evaluation errors. The
+compact delta links to the prior full report hash and avoids copying another
+full 202-row report.

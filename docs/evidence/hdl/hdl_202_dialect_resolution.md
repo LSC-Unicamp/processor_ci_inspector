@@ -58,3 +58,8 @@ that limited definition. The prior nine recovered rows and five original
 representatives bring the independently reviewed HDL matches to 22.
 The three remaining unresolved keys are Iguana, cva6 and simodense, whose
 top/preparation gaps are described in the earlier investigation.
+
+The later [canonical-language delta](../static/static_audit_canonical_delta.json)
+records the explicit choice to publish the whole compile-set dialect as
+direct RTL `main_hdl`. It changed those eight canonical values and no HDL
+comparison or License main.
