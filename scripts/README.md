@@ -1,6 +1,8 @@
 # Inspector scripts
 
-The maintained commands remain at their existing paths:
+Each command has one implementation at its existing `scripts/` path. Run it
+from the repository root or pass its absolute path. The files below are grouped
+by purpose here rather than copied into another tree.
 
 | Command | Purpose |
 | --- | --- |
@@ -9,8 +11,11 @@ The maintained commands remain at their existing paths:
 | `validate_golden_cases.py` | Check selected known-core output cases |
 | `run_cores_from_file.py` | Drive a selected batch from an input list |
 
-Milestone-specific programs live under `reproduce/license/`,
-`reproduce/hdl/` and `reproduce/forwarding/`. The old top-level names remain
-executable/importable wrappers so recorded commands and focused tests keep
-working. Their checkpoint documents retain the arguments and tool revisions
-used for the original run.
+| Evidence area | Commands |
+| --- | --- |
+| License | `audit_gnu_election.py`, `audit_gnu_tracked_notices.py`, `compare_license_only.py`, `verify_license3b_source_identity.py` |
+| HDL | `compare_hdl_pinned.py` |
+| Forwarding | `audit_forwarding_results.py`, `validate_forwarding_regressions.py`, `rerun_forwarding_revision8.py` through `rerun_forwarding_revision11.py` |
+
+The corresponding [evidence index](../docs/evidence/README.md) retains the
+arguments and tool revisions used for the original runs.

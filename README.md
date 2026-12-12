@@ -18,7 +18,7 @@ src/              Stable CLI entry points and feature packages
   discovery/      Branch, Datapath, Forwarding and pipeline discovery
 tests/            Unit tests for classifiers and register-file discovery
 golden_cases/     Expected label outputs for known processors
-scripts/          Maintained commands and reproduction wrappers
+scripts/          Maintained and reproduction commands
 references/       Reviewed configuration expectations for report comparison
 docs/             Current guides and frozen status
   evidence/       Pinned milestone records grouped by area

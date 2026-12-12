@@ -1,16 +1,8 @@
-"""Preserve the documented command and import path for rerun_forwarding_revision9."""
+#!/usr/bin/env python3
+"""Run revision-9 forwarding retries in a revision-specific output tree."""
 
-import importlib as _importlib
-from pathlib import Path as _Path
-import runpy as _runpy
-import sys as _sys
+from rerun_forwarding_revision8 import main
 
-_repo_root = _Path(__file__).resolve().parents[1]
-if str(_repo_root) not in _sys.path:
-    _sys.path.insert(0, str(_repo_root))
 
-_target = "scripts.reproduce.forwarding.rerun_forwarding_revision9"
 if __name__ == "__main__":
-    _runpy.run_module(_target, run_name="__main__")
-else:
-    _sys.modules[__name__] = _importlib.import_module(_target)
+    raise SystemExit(main(9))

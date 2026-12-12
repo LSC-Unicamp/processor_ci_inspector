@@ -22,8 +22,8 @@ source paths; the guides above describe the current layout.
   `src/static/hdl/` and `src/static/license/` hold source-only analysis.
   `src/discovery/` holds the existing Branch, Datapath, Forwarding and
   pipeline observation modules. Their algorithms are unaffected by this move.
-- `scripts/` keeps maintained command paths and forwards milestone-specific
-  commands to `scripts/reproduce/`. `tests/` holds
+- `scripts/` keeps one implementation per command at its existing path;
+  the [script map](../scripts/README.md) groups them by purpose. `tests/` holds
   focused checks and pinned fixtures. `golden_cases/` and `references/` hold
   different kinds of expected results.
 - Generated build output, traces and reports are run artifacts unless
