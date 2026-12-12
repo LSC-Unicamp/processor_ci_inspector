@@ -9,7 +9,7 @@ import subprocess
 import pytest
 
 from src.fst_observation_reader import (
-    FST_SHA256, SOURCE_SHA256, CONVERTER_SHA256, MAX_VCD,
+    CONVERTER_SHA256, MAX_VCD,
     parse_vcd, read_observation,
 )
 from src.observation_contract import Binding, Request, select_observation
@@ -17,6 +17,9 @@ from src.observation_contract import Binding, Request, select_observation
 
 ROOT = Path(__file__).resolve().parents[1]
 FST = ROOT / "tests/fixtures/m2_parity_verilator.fst"
+SOURCE_SHA256 = "c5ae5537ca8eebc339b1058ccc6719a87efe3c02a5c64b3d386e3b2fbd510baf"
+FST_SHA256 = "150f3c945a6b3bcaeecdba1bd842ec31956128e2f683cd07f9ce30981977e308"
+VCD_SHA256 = "0e8a436ffba406b279978ebd20380c2cc3cd6a825d91f117cc99c33bb8b28680"
 
 
 def source_text():
@@ -56,7 +59,7 @@ def test_pinned_fst_selects_six_settled_values(tmp_path, time, values):
     assert hashlib.sha256(FST.read_bytes()).hexdigest() == FST_SHA256
     for index, bits in zip((None, 0, 1), values):
         request, binding = pair(index, time)
-        read = read_observation(request, binding, source, FST, SOURCE_SHA256, FST_SHA256)
+        read = read_observation(request, binding, source, FST, SOURCE_SHA256, FST_SHA256, VCD_SHA256)
         assert read.reason is None
         candidate = read.candidate
         assert candidate is not None
@@ -71,6 +74,23 @@ def test_pinned_fst_selects_six_settled_values(tmp_path, time, values):
         readonly = select_observation(replace(request, phase="ReadOnly"), binding, (candidate,))
         assert readonly.selected_source == "unresolved"
         assert readonly.rejected[0].reason == "phase_mismatch"
+
+
+@pytest.mark.parametrize("time,bits", ((5000, "00000000"), (15000, "10100011")))
+def test_reader_uses_another_source_bound_vector_in_same_capture(tmp_path, time, bits):
+    source = tmp_path / "parity_core.sv"
+    source.write_text(source_text())
+    path = "processorci_top.u_core.data_in"
+    request = Request("u_core.data_in", SOURCE_SHA256, time,
+                      "settled-at-timestamp", None, 8)
+    binding = Binding(request.logical_path, SOURCE_SHA256, None, 8,
+                      path, path, ("+",), True)
+    read = read_observation(request, binding, source, FST,
+                            SOURCE_SHA256, FST_SHA256, VCD_SHA256)
+    assert read.reason is None and read.candidate is not None
+    assert read.candidate.bits == bits
+    selected = select_observation(request, binding, (read.candidate,))
+    assert (selected.selected_source, selected.bits) == ("waveform", bits)
 
 
 @pytest.mark.parametrize("old,new,reason", (
@@ -112,20 +132,34 @@ def test_hashes_converter_and_limits(tmp_path, monkeypatch):
     source = tmp_path / "source.sv"
     source.write_text(source_text())
     request, binding = pair()
-    read = lambda: read_observation(request, binding, source, FST, SOURCE_SHA256, FST_SHA256)
+    read = lambda: read_observation(request, binding, source, FST, SOURCE_SHA256, FST_SHA256, VCD_SHA256)
     source.write_bytes(b"wrong")
     assert read().reason == "source_hash_mismatch"
     source.write_text(source_text())
     changed_fst = tmp_path / "changed.fst"
     changed_fst.write_bytes(b"wrong")
-    assert read_observation(request, binding, source, changed_fst, SOURCE_SHA256, FST_SHA256).reason == "fst_hash_mismatch"
-    assert read_observation(request, binding, source, FST, SOURCE_SHA256, "0" * 64).reason == "unsupported_fixture"
+    assert read_observation(request, binding, source, changed_fst, SOURCE_SHA256, FST_SHA256, VCD_SHA256).reason == "fst_hash_mismatch"
+    assert read_observation(request, binding, source, FST, SOURCE_SHA256, "0" * 64, VCD_SHA256).reason == "fst_hash_mismatch"
+    assert read_observation(request, binding, source, FST, SOURCE_SHA256, FST_SHA256, "0" * 64).reason == "unsupported_conversion"
     monkeypatch.setattr("src.fst_observation_reader.CONVERTER_SHA256", "0" * 64)
     assert read().reason == "unsupported_converter"
     monkeypatch.setattr("src.fst_observation_reader.CONVERTER_SHA256", CONVERTER_SHA256)
     monkeypatch.setattr("src.fst_observation_reader.MAX_FST", 1)
     assert read().reason == "input_size_limit"
     assert parse_vcd(b"x" * (MAX_VCD + 1), request, binding).reason == "output_size_limit"
+
+
+@pytest.mark.parametrize("pins", (
+    ("", FST_SHA256, VCD_SHA256),
+    (SOURCE_SHA256, "bad", VCD_SHA256),
+    (SOURCE_SHA256, FST_SHA256, VCD_SHA256.upper()),
+))
+def test_noncanonical_caller_pins_fail_closed(tmp_path, pins):
+    source = tmp_path / "source.sv"
+    source.write_text(source_text())
+    request, binding = pair()
+    result = read_observation(request, binding, source, FST, *pins)
+    assert result.candidate is None and result.reason == "invalid_pin"
 
 
 def test_converter_failure_and_timeout(tmp_path, monkeypatch):
@@ -135,13 +169,13 @@ def test_converter_failure_and_timeout(tmp_path, monkeypatch):
     def fail(*args, **kwargs):
         return subprocess.CompletedProcess(args[0], 1)
     monkeypatch.setattr(subprocess, "run", fail)
-    assert read_observation(request, binding, source, FST, SOURCE_SHA256, FST_SHA256).reason == "converter_failed"
+    assert read_observation(request, binding, source, FST, SOURCE_SHA256, FST_SHA256, VCD_SHA256).reason == "converter_failed"
     def timeout(*args, **kwargs):
         raise subprocess.TimeoutExpired(args[0], 5)
     monkeypatch.setattr(subprocess, "run", timeout)
-    assert read_observation(request, binding, source, FST, SOURCE_SHA256, FST_SHA256).reason == "converter_timeout"
+    assert read_observation(request, binding, source, FST, SOURCE_SHA256, FST_SHA256, VCD_SHA256).reason == "converter_timeout"
     def truncated(*args, **kwargs):
         kwargs["stdout"].write(small_vcd())
         return subprocess.CompletedProcess(args[0], 0)
     monkeypatch.setattr(subprocess, "run", truncated)
-    assert read_observation(request, binding, source, FST, SOURCE_SHA256, FST_SHA256).reason == "unsupported_conversion"
+    assert read_observation(request, binding, source, FST, SOURCE_SHA256, FST_SHA256, VCD_SHA256).reason == "unsupported_conversion"

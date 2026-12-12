@@ -27,7 +27,8 @@ caller supplied FST path as its second argument. The converter is fixed at
 `unsupported_converter`; no alternate converter is selected. Each call has a
 5 second timeout, 4,096 byte source and FST limits, and a 16,384 byte output
 file limit enforced in the converter process. The output is read only after a
-successful exit and must match the pinned 1,077 byte VCD hash. This prevents
+successful exit and must match the caller's expected converted-VCD hash;
+the focused fixture supplies the pinned 1,077 byte hash above. This prevents
 a complete-looking prefix of a truncated conversion from supplying a stale
 value. Size, timeout, and converter failures return an explicit
 reason with no candidate.
@@ -42,19 +43,28 @@ git diff --check
 python -m py_compile src/fst_observation_reader.py tests/test_fst_observation_reader.py
 ```
 
-Focused result: **17 passed**. The converter stdout hash and both file hashes
-matched the table; syntax and diff checks passed. No simulator was run.
+The worker's focused run passed **17 tests**. Supervisor review removed
+hardcoded fixture source/FST/VCD hashes from the reader path: the caller now
+supplies canonical SHA-256 pins, and the adapter verifies the actual bytes.
+Two further checks read the real `u_core.data_in` vector from the same FST,
+showing that the bounded decoder is not restricted to three hardcoded signal
+names; three more reject noncanonical caller pins. The combined focused
+reader and fallback-contract run passed **52 tests** (22 reader, 30 contract).
+The converter stdout hash and input
+file hashes matched the table; diff checks passed. No simulator was run.
 
 ## What the adapter establishes
 
 The parser requires one physical `$timescale 1ps`, closed scopes and
 `$enddefinitions`, one exact declaration for the requested observed path,
-one unique identifier, `logic 8` and `[7:0]`. The caller gives the logical
+one unique identifier, `logic` or `wire` width 8 and `[7:0]`. The caller gives the logical
 binding and the expected VCD identifier. The reader checks those facts in
 the converted trace; it does not infer an alias from similar names or equal
-values. The source hash pins `logic [7:0] words [0:1]`, so indices 0 and 1
-are accepted with exact paths
-`processorci_top.u_core.words.words[0]` and `[1]`. The explicit binding may
+values. For the pinned source, its hash proves `logic [7:0] words [0:1]`,
+so indices 0 and 1 are accepted with exact paths
+`processorci_top.u_core.words.words[0]` and `[1]`. Other source-verified
+eight-bit vectors with exact VCD paths and IDs can use this bounded reader.
+The explicit binding may
 map these to the Cocotb live paths `processorci_top.u_core.words[0]` and
 `[1]`. **The source-to-logical binding itself remains caller verified.**
 
@@ -71,7 +81,7 @@ settled interpretation. It never claims a `ReadOnly` or delta phase.
 | 5,000 | `00000000` | `00000000` | `01010101` |
 | 15,000 | `10100011` | `10100011` | `01011100` |
 
-All six candidates selected through `select_observation` as waveform values
+All six required internal candidates selected through `select_observation` as waveform values
 with known mask `11111111`. The same waveform candidates supplied alone to
 `ReadOnly` requests remained unresolved with `phase_mismatch`.
 
@@ -81,13 +91,17 @@ Small in-memory VCD strings exercised missing and conflicting timescales,
 missing and duplicate paths, duplicate and mismatched identifiers, wrong
 width/range, missing value, invalid bits, truncated definitions, and two
 events for one selected identifier at a timestamp. File tests exercised
-wrong source and FST hashes, a different expected fixture hash, unsupported
+wrong source and FST hashes, a different expected VCD hash, unsupported
 converter hash, and input/output limits. Converter failure and timeout were
 simulated; a successful converter returning different or truncated bytes
 yielded `unsupported_conversion`. Parser errors remain distinct from `missing_path` and
 `missing_value`; every rejection has no candidate. These synthetic cases
 are not observed backend defects.
 
+The reader still trusts the caller to verify the logical-to-source binding
+and to supply trustworthy expected hashes; it verifies file bytes and VCD
+declarations, not the HDL meaning of an arbitrary binding. Its 4,096-byte
+source/FST and 16,384-byte VCD limits permit only small traces.
 This two-state fixture does not establish FST `X/Z/U` behavior, general alias
 identity, phase equivalence, GHW/NVC support, or behavior for larger VCD
 syntax. GPR, interface, Datapath, Forwarding, and ISA consumers remain

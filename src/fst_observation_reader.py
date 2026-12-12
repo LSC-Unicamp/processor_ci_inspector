@@ -16,9 +16,6 @@ import tempfile
 from src.observation_contract import Binding, Candidate, Request
 
 
-SOURCE_SHA256 = "c5ae5537ca8eebc339b1058ccc6719a87efe3c02a5c64b3d386e3b2fbd510baf"
-FST_SHA256 = "150f3c945a6b3bcaeecdba1bd842ec31956128e2f683cd07f9ce30981977e308"
-VCD_SHA256 = "0e8a436ffba406b279978ebd20380c2cc3cd6a825d91f117cc99c33bb8b28680"
 CONVERTER_SHA256 = "727e1d46c9e0163a2e9fe393dfaab5b73f13915d98d433ffbfc3456ba678c622"
 CONVERTER = Path("/usr/bin/fst2vcd")
 MAX_SOURCE = 4096
@@ -51,7 +48,7 @@ def _bounded_hash(path: Path, limit: int) -> str:
 
 
 def _validate_binding(request: Request, binding: Binding) -> str | None:
-    if (not binding.source_verified or request.source_digest != SOURCE_SHA256
+    if (not binding.source_verified
             or binding.source_digest != request.source_digest
             or binding.logical_path != request.logical_path
             or not binding.live_path or not binding.waveform_path):
@@ -60,17 +57,12 @@ def _validate_binding(request: Request, binding: Binding) -> str | None:
         return "width_mismatch"
     if request.time_ps < 0:
         return "time_mismatch"
-    path = binding.waveform_path
     if request.index != binding.index:
         return "index_mismatch"
     if request.index is None:
-        if path != "processorci_top.u_core.internal_word":
-            return "unsupported_path"
-    elif request.index in (0, 1):
-        # SOURCE_SHA256 pins the source's `logic [7:0] words [0:1]`.
-        if path != f"processorci_top.u_core.words.words[{request.index}]":
+        if re.search(r"\[-?\d+\]$", binding.waveform_path):
             return "index_mismatch"
-    else:
+    elif not binding.waveform_path.endswith(f"[{request.index}]"):
         return "index_mismatch"
     if len(binding.waveform_element_ids) != 1 or not binding.waveform_element_ids[0]:
         return "identifier_mismatch"
@@ -142,7 +134,7 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
         if declaration is None:
             raise VcdError("missing_path")
         identifier, width, bounds, kind = declaration
-        if width != 8 or bounds != "[7:0]" or kind != "logic":
+        if width != 8 or bounds != "[7:0]" or kind not in ("logic", "wire"):
             raise VcdError("width_mismatch")
         if identifier != binding.waveform_element_ids[0]:
             raise VcdError("identifier_mismatch")
@@ -206,13 +198,15 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
 
 def read_observation(request: Request, binding: Binding, source_file: Path,
                      fst_file: Path, expected_source_hash: str,
-                     expected_fst_hash: str) -> ReaderResult:
+                     expected_fst_hash: str, expected_vcd_hash: str) -> ReaderResult:
     """Rehash files, verify the pinned converter, and return one settled candidate."""
     reason = _validate_binding(request, binding)
     if reason:
         return _fail(reason)
-    if expected_source_hash != SOURCE_SHA256 or expected_fst_hash != FST_SHA256:
-        return _fail("unsupported_fixture")
+    if (not all(re.fullmatch(r"[0-9a-f]{64}", digest) for digest in
+                (expected_source_hash, expected_fst_hash, expected_vcd_hash))
+            or expected_source_hash != request.source_digest):
+        return _fail("invalid_pin")
     try:
         if _bounded_hash(Path(source_file), MAX_SOURCE) != expected_source_hash:
             return _fail("source_hash_mismatch")
@@ -234,7 +228,7 @@ def read_observation(request: Request, binding: Binding, source_file: Path,
                 return _fail("output_size_limit")
             output.seek(0)
             converted = output.read(MAX_VCD + 1)
-            if hashlib.sha256(converted).hexdigest() != VCD_SHA256:
+            if hashlib.sha256(converted).hexdigest() != expected_vcd_hash:
                 return _fail("unsupported_conversion")
             return parse_vcd(converted, request, binding)
     except FileNotFoundError:
