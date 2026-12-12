@@ -54,3 +54,16 @@ row had an evaluation error. Ten row results changed: nine newly matched HDL
 labels and `championnan_RISCV`, which became a source-scope disagreement.
 The new top evidence also changed some License methods and paths, but no
 License reference outcome changed.
+
+The subsequent [dialect-aware 202-row result](static_audit_dialect_result.json)
+pins Inspector `59c18e356163add53db3373fa0ae8c6655e338b0` and the same
+RV-Bench revision. The file is 435,001 bytes with SHA-256
+`a8d04494f8abb6a777908f9cdb7aa9a2c999c5ff694ec4a30ab7df5ca0f643c3`.
+Direct RTL rows compare their static source-set dialect, while generated
+framework rows retain authored `main_hdl` comparison. All eight former HDL
+disagreements now match their unchanged survey values: **199/202** matches,
+three unresolved top/preparation gaps, zero evaluation errors, and 22
+independently source-reviewed matches. No other HDL comparison outcome
+changed. License agreement remains **184/202**. The
+[dialect resolution](../hdl/hdl_202_dialect_resolution.md) defines the fields,
+source evidence and preprocessor limit.
