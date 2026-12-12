@@ -62,6 +62,16 @@ def selected_paths(items: list) -> list[str]:
     return [item["file"] if isinstance(item, dict) else item for item in items]
 
 
+def authored_top(config: dict) -> str:
+    """Use an explicit original top without changing the elaboration top."""
+    top = config.get("source_top_module")
+    if top is None:
+        return config["top_module"]
+    if not isinstance(top, str) or not top or not config.get("source_files"):
+        raise ValueError("source_top_module requires a name and authored source_files")
+    return top
+
+
 def classify_license(actual: str | None, reference: dict[str, str]) -> str:
     status = reference["reference_status"]
     if status == "provisional":
@@ -127,17 +137,28 @@ def collect_one(key: str, base: Path, license_ref: dict[str, str],
         selected_field = "sim_files" if config.get("sim_files") else "files"
         selected = selected_paths(config[selected_field])
         originals = config.get("source_files") or []
+        source_top = authored_top(config)
         row.update(selected_field=selected_field, selected_count=len(selected),
+                   simulation_top_module=config["top_module"],
+                   source_top_module=source_top,
                    selected_missing=[name for name in selected if not (source / name).is_file()],
                    original_missing=[name for name in originals if not (source / name).is_file()],
                    pre_script_present=bool(config.get("pre_script")))
         hdl = discover_source_hdl(
-            source, top=config["top_module"], sources=selected,
+            source, top=source_top, sources=selected,
             overrides=config.get("language_overrides", {}),
             original_sources=originals, generated=bool(config.get("pre_script")),
         )
+        # Existing License selections are scoped to the simulation target.
+        # An authored source top names a different provenance question.
+        license_hdl = (hdl if source_top == config["top_module"] else
+                       discover_source_hdl(
+                           source, top=config["top_module"], sources=selected,
+                           overrides=config.get("language_overrides", {}),
+                           original_sources=originals,
+                           generated=bool(config.get("pre_script"))))
         license_result = discover_licenses(
-            source, None, hdl, fallback_sources={
+            source, None, license_hdl, fallback_sources={
                 "source_files": originals, "rtl_files": selected,
                 "source_revision": source_head,
             },

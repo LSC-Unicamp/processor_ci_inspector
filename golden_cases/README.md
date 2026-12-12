@@ -20,12 +20,14 @@ them. The 28 `no_license_identified` rows mean no main was identified by the
 survey, not that the repository has no license. One provisional row is kept
 outside reviewed accuracy claims.
 
-`hdl_audit_reviewed.csv` retains all 202 survey values. Twenty-two independent
+`hdl_audit_reviewed.csv` retains all 202 survey values. Twenty-five independent
 source confirmations are marked `confirmed`: the original five, nine
 recovered by the [20-row language review](../docs/evidence/hdl/hdl_202_language_adjudication.md),
-and eight distinguished by the
-[source-set dialect review](../docs/evidence/hdl/hdl_202_dialect_resolution.md).
-Three configuration/preparation gaps remain `uncertain`; 177 rows remain
+eight distinguished by the
+[source-set dialect review](../docs/evidence/hdl/hdl_202_dialect_resolution.md),
+and three resolved through
+[authored top inputs](../docs/evidence/hdl/hdl_202_top_source_resolution.md).
+No HDL row remains `uncertain`; 177 rows remain
 `unreviewed`. The earlier
 [HDL-4B review](../docs/evidence/hdl/hdl4b_pinned_evaluation.md) remains the
 baseline. No HDL survey value was changed to fit a detector output.

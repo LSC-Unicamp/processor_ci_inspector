@@ -7,6 +7,9 @@ the [native NVC checkpoint](nvc_native_checkpoint.md), and the
 the initial audit comparison and records all 20 nonmatching rows. The
 [source-set dialect resolution](hdl_202_dialect_resolution.md) distinguishes
 the eight formerly disputed direct RTL rows from their top-file languages.
+The [authored top resolution](hdl_202_top_source_resolution.md) records the
+three remaining flat-config Language inputs and the final static 202-row
+comparison.
 The F03x, GHW, FST and wrapper files retain their fixture-specific outcomes
 and limits. The [frozen ledger](../../active-m1-m2-freeze-ledger.md) is the
 current gate status.

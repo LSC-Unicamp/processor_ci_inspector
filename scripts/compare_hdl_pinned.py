@@ -69,6 +69,8 @@ def one(key: str, base: Path, audit: dict, reference: dict) -> dict:
                    tracked_dirty=bool(git(source, "status", "--porcelain", "--untracked-files=no")),
                    projection={"rtl_field": selected_field, "rtl_files": selected,
                                "original_files": originals, "top": config.get("top_module"),
+                               "source_top": config.get("source_top_module",
+                                                        config.get("top_module")),
                                "pre_script_present": bool(config.get("pre_script")),
                                "library_mapped_count": sum(isinstance(x, dict)
                                                            for x in config[selected_field])})
@@ -83,7 +85,8 @@ def one(key: str, base: Path, audit: dict, reference: dict) -> dict:
                                "selected_missing" if row["selected_missing"] else "available")
         detect_start = time.monotonic()
         try:
-            result = discover_source_hdl(source, top=config.get("top_module"),
+            result = discover_source_hdl(source, top=config.get("source_top_module",
+                                                                config.get("top_module")),
                                          sources=selected, overrides=config.get("language_overrides", {}),
                                          original_sources=originals,
                                          generated=bool(config.get("pre_script")))

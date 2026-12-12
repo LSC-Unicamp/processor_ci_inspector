@@ -1,0 +1,86 @@
+{
+  "current_full_report_sha256": "8f91bff7b90220df07681ad502cdbb257f7693f74f7822492b20c5434147b4ba",
+  "format": "inspector-top-source-audit-delta-v1",
+  "hdl_audit_sha256": "22f8bb1d77dea630b4d13d2e7c436be151cd8be35d2f807d353c757b964a1549",
+  "hdl_comparison_changed_count": 3,
+  "inspector_base_head": "bfe6f3c2148dc3f89fbddb3d2ec297cb3d215eed",
+  "license_audit_sha256": "d3f2f744d2e6898c8381a1a3487b5ef42ca9716e2289f20cad239b257c21c765",
+  "license_comparison_changed_count": 0,
+  "license_main_changed_count": 0,
+  "previous_full_report_sha256": "a8d04494f8abb6a777908f9cdb7aa9a2c999c5ff694ec4a30ab7df5ca0f643c3",
+  "resolved_rows": [
+    {
+      "config": "Iguana",
+      "config_sha256": "2207c81e48340646084b885f8f297bbf0f31c2f69d4651a300ce0bcc68e9d583",
+      "hdl_compared_value": "SystemVerilog",
+      "hdl_comparison": "match",
+      "hdl_reference_status": "confirmed",
+      "hdl_source_role": "authored_original",
+      "license_comparison": "match",
+      "main_hdl": "SystemVerilog",
+      "main_license": "SHL-0.51",
+      "original_missing_count": 0,
+      "selected_missing_count": 262,
+      "simulation_top_module": "cva6",
+      "source_head": "560f00f1c14a7f2f22861df6bb4816eacf7f2e7e",
+      "source_top_module": "iguana_chip"
+    },
+    {
+      "config": "cva6",
+      "config_sha256": "321d9f4a9ac3d957eca398f2b17ecaa85b60846e0f917e9492f56603a230e3e3",
+      "hdl_compared_value": "SystemVerilog",
+      "hdl_comparison": "match",
+      "hdl_reference_status": "confirmed",
+      "hdl_source_role": "authored_original",
+      "license_comparison": "match",
+      "main_hdl": "SystemVerilog",
+      "main_license": "SHL-0.51",
+      "original_missing_count": 0,
+      "selected_missing_count": 161,
+      "simulation_top_module": "cva6_processorci",
+      "source_head": "c62515de1a624d0c10a8bf4592028464dfe76b83",
+      "source_top_module": "cva6"
+    },
+    {
+      "config": "simodense",
+      "config_sha256": "0aa5adc2e6a0def9d5c1235836ad11be00aeb51423b44e15a6ea583bf6ef2a74",
+      "hdl_compared_value": "Verilog",
+      "hdl_comparison": "match",
+      "hdl_reference_status": "confirmed",
+      "hdl_source_role": "authored_original",
+      "license_comparison": "match",
+      "main_hdl": "Verilog",
+      "main_license": "LicenseRef-Simodense-1.0",
+      "original_missing_count": 0,
+      "selected_missing_count": 0,
+      "simulation_top_module": "Core",
+      "source_head": "a4b7ebb910853f077c61ffc2bb17c1fccae439f0",
+      "source_top_module": "Core"
+    }
+  ],
+  "rvbench_head": "a5c85223b0da19e3c7f512666d0b5698c53183ad",
+  "scope": "flat-config static projection; no preparation, HDL build, or simulation",
+  "summary": {
+    "hdl": {
+      "counts": {
+        "match": 202
+      },
+      "independently_confirmed_matches": 25,
+      "reference_agreement_majority": true,
+      "reference_matches": 202,
+      "selected_configs": 202
+    },
+    "license": {
+      "counts": {
+        "match": 184,
+        "provisional": 1,
+        "unresolved": 17
+      },
+      "original_audit_matches": 158,
+      "reference_agreement_majority": true,
+      "reference_matches": 184,
+      "selected_configs": 202,
+      "source_reviewed_correction_matches": 26
+    }
+  }
+}

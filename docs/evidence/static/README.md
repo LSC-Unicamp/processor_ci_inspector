@@ -80,3 +80,12 @@ License mains and comparison outcomes stayed the same: **199/202 HDL** and
 **184/202 License** reference matches, with zero evaluation errors. The
 compact delta links to the prior full report hash and avoids copying another
 full 202-row report.
+
+The final [authored top resolution](../hdl/hdl_202_top_source_resolution.md)
+uses corrected RV-Bench config inputs for Iguana, cva6 and simodense. The
+[compact delta](static_audit_top_source_delta.json) pins the full 202-row run
+and records exactly three HDL changes from unresolved to match. The result is
+**202/202 HDL audit matches**, with 25 independently confirmed source rows,
+and **184/202 License reference matches**. All License mains and comparison
+outcomes stayed the same. The static run did not prepare dependencies,
+compile HDL or simulate the designs.
