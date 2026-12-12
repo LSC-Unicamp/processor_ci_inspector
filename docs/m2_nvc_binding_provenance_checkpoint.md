@@ -1,6 +1,6 @@
 # M2-OBS pinned NVC fixture binding provenance checkpoint
 
-The source-only check justifies eight fixture-specific bindings: `internal_word`, `words[0]`, `words[1]`, and `sentinel` at each of 5,000 and 15,000 ps. It constructs `Binding(..., source_verified=True)` only after the pinned source, attributed live excerpt, and decoded trace declarations pass. No association is derived from equal values. The frozen M2-OBS row, its 21 gate IDs, and the accepted GNU body-only null policy are unchanged.
+The source-only check justifies four fixture-specific bindings—`internal_word`, `words[0]`, `words[1]`, and `sentinel`—and checks each at 5,000 and 15,000 ps, for eight positive field/time cases. It constructs `Binding(..., source_verified=True)` only after the pinned source, attributed live excerpt, and decoded trace declarations pass. No association is derived from equal values. The frozen M2-OBS row, its 21 gate IDs, and the accepted GNU body-only null policy are unchanged.
 
 ## Pinned evidence and attribution
 
