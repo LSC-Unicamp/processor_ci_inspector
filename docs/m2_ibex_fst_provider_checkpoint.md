@@ -18,7 +18,7 @@ The old 8-bit/NVC and PicoRV32 limits and behavior remain separate. This checkpo
 
 ## Commands and conversion budget
 
-One actual `fst2vcd` subprocess was invoked, through `python -m pytest -q tests/test_m2_ibex_fst_provider.py`; the focused suite passed 12 tests at the time of the replay. Subsequent parser and error controls use saved VCD bytes or a mocked subprocess. No other test command below invoked the real converter.
+One actual `fst2vcd` subprocess was invoked, through `python -m pytest -q tests/test_m2_ibex_fst_provider.py`; the focused suite passed 12 tests at the time of the replay. Subsequent parser and error controls use saved VCD bytes or a mocked subprocess. No other test command below invoked the real converter. **Supervisor review:** the worker then added the bounded saved-VCD read in `read_observation`, after that one real conversion. The final code passed the pure controls (91 pass, 7 converter cases deselected), but its full real-conversion path was not rerun within this task's one-conversion budget. The real conversion result therefore proves the preceding revision; final-code end-to-end provider execution remains pending a fresh bounded replay.
 
 | Command | Outcome |
 | --- | --- |
