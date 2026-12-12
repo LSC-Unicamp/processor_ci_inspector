@@ -16,7 +16,7 @@ tests/            Unit tests for classifiers and register-file discovery
 golden_cases/     Expected label outputs for known processors
 scripts/          Maintenance and validation scripts
 references/       Reviewed configuration expectations for report comparison
-docs/             Layout and maintenance notes
+docs/             Current guides, frozen status and pinned evidence index
 requirements.txt  Python dependencies
 ```
 
@@ -155,6 +155,10 @@ missing results and disagreements separately. See
 [the reference evaluation guide](docs/reference_csv_evaluation.md) before
 adding an expected value for a new module. Simulator-based inspection uses
 Cocotb 2.1.0 from `requirements.txt`.
+
+The [documentation index](docs/README.md) maps current commands and source
+modules. The accepted M2 observation backend now lives in `src/observation/`;
+existing flat `src.*` observation imports remain compatible.
 
 The first neutral static detector can save direct-RTL HDL and scoped License
 results for that comparison without starting a simulator. See the

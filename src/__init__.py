@@ -8,4 +8,5 @@ __all__ = [
     "cocotb_makefile_creator",
     "config",
     "simulate",
+    "observation",
 ]

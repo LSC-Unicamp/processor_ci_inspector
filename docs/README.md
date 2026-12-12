@@ -1,46 +1,41 @@
-# ProcessorCI Inspector Documentation
+# Inspector documentation
 
-## Purpose
+| Guide | Use it for |
+| --- | --- |
+| [How Inspector works](how-it-works.md) | Input, analysis, simulation and result boundaries |
+| [Commands](commands.md) | Current CLI routes and maintained commands |
+| [Configuration and reports](configuration-and-reports.md) | Neutral/legacy input, partial reports and reference comparison |
+| [Observation backend](observation.md) | M2 source map, phase rules, formats and limits |
+| [Forwarding workflow](forwarding_detection_workflow.md) | Existing forwarding probes and audit process |
 
-Inspector turns processor repositories into structured metadata for the rest of
-ProcessorCI. It should be treated as an analysis tool: it reads processor source,
-configuration, wrappers, and optional simulation assets, then writes JSON output.
+The [frozen ledger](active-m1-m2-freeze-ledger.md), [checklist](project-progress-checklist.md)
+and [M2 acceptance decision](m2_obs_bounded_backend_acceptance.md) record
+reviewed status. The [evidence index](evidence/README.md) points to saved
+checkpoints. Evidence describes its tested revision and may retain older
+source paths; the guides above describe the current layout.
 
-## Feature Guides
+## Repository layout
 
-- [Forwarding detection workflow](forwarding_detection_workflow.md) explains
-  the current probe programs, dynamic pipeline-interface discovery, distance
-  sweep, classification rules, and auditing process.
+- `src/main.py` and `src/cocotb_labeler.py` remain the CLI and Cocotb entry
+  points. `src/observation/` contains the bounded live/waveform backend.
+- Other `src/` modules handle inputs, static discovery, simulation and later
+  discovery consumers. Their algorithms are unaffected by this layout change.
+- `scripts/` holds maintenance and reproduction commands. `tests/` holds
+  focused checks and pinned fixtures. `golden_cases/` and `references/` hold
+  different kinds of expected results.
+- Generated build output, traces and reports are run artifacts unless
+  deliberately committed as pinned fixtures.
 
-## Maintenance Boundaries
+## Source map
 
-- `src/` is the implementation area. Keep public behavior reachable through
-  `src/main.py` unless a compatibility wrapper is added.
-- `tests/` should cover classifiers, register-file discovery, and parser-like
-  behavior that can run without full RTL toolchains.
-- `golden_cases/` stores expected results for known cores. Update these only
-  when an intentional classifier or label-format change occurs.
-- `scripts/` is for repository maintenance tasks such as golden-case validation.
-- Generated artifacts such as `__pycache__/`, virtual environments, simulator
-  work directories, and inspection output should not be treated as source.
+| Task | Current module |
+| --- | --- |
+| Exact-phase result selection | `src.observation.contract` |
+| Reviewed binding admission and pinned SV associations | `src.observation.binding_admission`, `sv_source_binding` |
+| Live Cocotb, FST and GHW readers | `src.observation.live_reader`, `fst_reader`, `ghw_reader` |
+| Capture composition and routing | `src.observation.provider`, `backend_policy` |
+| Attributed value comparison | `src.observation.parity` |
 
-## Documentation Standard
-
-When adding a feature, update the README with:
-
-- What input the feature needs.
-- What output field or file it produces.
-- Whether it works in single-processor and batch modes.
-- Any external toolchain dependency.
-
-## Validation Checklist
-
-Before submitting documentation or classifier changes:
-
-```bash
-pytest
-python scripts/validate_golden_cases.py
-```
-
-If a check depends on external HDL tooling, document the skipped dependency in
-the pull request or issue.
+Former flat paths such as `src.observation_contract` and
+`src.fst_observation_reader` resolve to the same module objects for existing
+callers and tests. New code should import from `src.observation`.

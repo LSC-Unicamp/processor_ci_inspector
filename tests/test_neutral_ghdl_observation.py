@@ -334,8 +334,12 @@ def test_ghdl_fixture_observes_clock_reset_and_fetch_requests(tmp_path):
     # The Cocotb observation itself passed against the wrapper ports.
     suite = ElementTree.parse(results).getroot().find('testsuite')
     assert suite is not None
-    assert (suite.get('tests'), suite.get('failures'), suite.get('errors'), suite.get('skipped')) == ('1', '0', '0', '0')
-    assert suite.find('testcase').get('name') == 'observe_clock_reset_and_fetch'
+    # Cocotb 2.1 may omit suite counters; the case and failure nodes carry
+    # the actual pass/fail evidence.
+    cases = suite.findall('testcase')
+    assert len(cases) == 1
+    assert cases[0].get('name') == 'observe_clock_reset_and_fetch'
+    assert not cases[0].findall('failure') + cases[0].findall('error') + cases[0].findall('skipped')
 
 
 def test_missing_native_wrapper_fails_before_any_makefile(tmp_path):

@@ -151,18 +151,24 @@ def test_exact_nvc_inventory(converted):
     assert {tick for tick, _, _ in events} == {0, 5_000_000, 10_000_000, 15_000_000}
 
 
-def test_existing_reader_boundary(converted, tmp_path):
+def test_pinned_reader_after_nvc_extension(converted, tmp_path):
     request, binding = pair()
     core = tmp_path / "parity_core.vhd"
     core.write_bytes(source("VHDL_CORE"))
     result = read_observation(request, binding, core, FST, CORE_HASH, FST_HASH, VCD_HASH)
-    assert result.candidate is None and result.reason == "malformed_vcd"
-    assert parse_vcd(converted, request, binding).reason == "malformed_vcd"
+    assert result.reason is None and result.candidate is not None
+    assert result.candidate.bits == "00000000"
+    assert result.candidate.time_ticks == 5_000_000
+    assert result.candidate.time_unit_fs_proofs == (1,)
+    assert parse_vcd(converted, request, binding).candidate == result.candidate
     assert parse_vcd(converted.replace(b"vhdl_architecture", b"module"),
-                     request, binding).reason == "duplicate_identifier"
-    # The indexed NVC reference ends in [7:0], not the reader's [index] suffix.
+                     request, binding).reason == "width_mismatch"
+    # The later NVC extension accepts the measured embedded range and index.
     indexed_request, indexed_binding = pair(0)
-    assert parse_vcd(converted, indexed_request, indexed_binding).reason == "index_mismatch"
+    indexed = parse_vcd(converted, indexed_request, indexed_binding)
+    assert indexed.reason is None and indexed.candidate is not None
+    assert indexed.candidate.bits == "00000000"
+    assert indexed.candidate.element_ids == ("'",)
 
 
 @pytest.mark.parametrize("old,new", (
