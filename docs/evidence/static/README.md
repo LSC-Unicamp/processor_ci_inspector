@@ -42,4 +42,15 @@ and the soft_riscv HDL disagreement.
 The later [20-row HDL investigation](../hdl/hdl_202_language_adjudication.md)
 resolved nine previously unavailable language rows by handling configured
 headers and comment-only encoding damage. This saved result remains the
-original baseline; the follow-up comparison has a separate checkpoint.
+original baseline. The [follow-up 202-row result](static_audit_language_review_result.json)
+pins Inspector `c3fb28c96b2d5d6b5beebc80d37cb735996fafe9`, the same
+RV-Bench checkout and all 202 config/source identities. Its SHA-256 is
+`af8c1a8d8cd15dfb6ce2b92e4925bff248995dda581041d279900f5ecc3efa60`.
+The follow-up found **191/202 HDL audit matches**, eight source-set dialect
+disagreements, and three unresolved configuration/preparation gaps; 14 of the
+matches have independent source review. License reference agreement stayed
+**184/202** with 17 unresolved mains and one provisional row. No comparison
+row had an evaluation error. Ten row results changed: nine newly matched HDL
+labels and `championnan_RISCV`, which became a source-scope disagreement.
+The new top evidence also changed some License methods and paths, but no
+License reference outcome changed.
