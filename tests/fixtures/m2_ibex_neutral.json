@@ -1,0 +1,44 @@
+{
+  "kind": "core-config",
+  "schema_version": "1.1.0",
+  "config_key": "ibex",
+  "name": "ibex",
+  "folder": "ibex",
+  "repository": "https://github.com/lowRISC/ibex",
+  "source_revision": "19592a1fc7ba7e85427906cd4d86b8356b91a45d",
+  "source_sets": {
+    "files": [
+      "vendor/lowrisc_ip/ip/prim_generic/rtl/prim_ram_1p_pkg.sv",
+      "vendor/lowrisc_ip/ip/prim/rtl/prim_count_pkg.sv",
+      "vendor/lowrisc_ip/ip/prim/rtl/prim_cipher_pkg.sv",
+      "vendor/lowrisc_ip/ip/prim/rtl/prim_util_pkg.sv",
+      "vendor/lowrisc_ip/ip/prim/rtl/prim_mubi_pkg.sv",
+      "rtl/ibex_pkg.sv",
+      "vendor/lowrisc_ip/ip/prim/rtl/prim_secded_pkg.sv",
+      "rtl/ibex_top.sv"
+    ],
+    "include_dirs": [
+      "rtl",
+      "vendor/lowrisc_ip/ip/prim_generic/rtl",
+      "vendor/lowrisc_ip/ip/prim/rtl",
+      "vendor/lowrisc_ip/ip/prim_xilinx/rtl",
+      "vendor/lowrisc_ip/dv/sv/dv_utils"
+    ]
+  },
+  "elaboration": {
+    "top": "ibex_top"
+  },
+  "tool_options": {
+    "simulation": {
+      "defines": [
+        "PIPELINED_WISHBONE"
+      ],
+      "flags": {
+        "verilator": [
+          "--language",
+          "1800-2023"
+        ]
+      }
+    }
+  }
+}
