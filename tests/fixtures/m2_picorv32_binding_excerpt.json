@@ -1,0 +1,190 @@
+{
+  "outcome": "unresolved_no_address_progression",
+  "source_verified": false,
+  "progression_observed": false,
+  "scratch_root": "/tmp/m2-picorv32-live-fst-2VOpxYIg",
+  "source_head": "87c89acc18994c8cf9a2311e871818e87d304568",
+  "source_hashes": {
+    "published_config": "5d1ebde8a445dccafb619c42a8c10780b9bbcf96d79c13728da13091216d50d1",
+    "core_top": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+    "wrapper": "a65ce8b18ab0bfc84589ae9e6f52f7678566c2d45f6c423ca89ef5dc3f8d8bae",
+    "scratch_projection": "6fc1d91283b2cb3c60adfb3c14581810b745de70ff786493c441ec8358faea33",
+    "test": "1ddf4f0e75954db91dd46a220db33cfcebaac84a2d2241042b97c6978b3d5ba3",
+    "run_test": "39580156575287d1fcb4cbfec321eca82ccece8a08eabb78d43915376ec8b9b9",
+    "makefile": "8ff7af30374ad5570e364513bc1c5c22357f6319a9b4a4450682a859dc1787bb",
+    "verilator": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+    "fst2vcd": "727e1d46c9e0163a2e9fe393dfaab5b73f13915d98d433ffbfc3456ba678c622"
+  },
+  "artifact_hashes": {
+    "stdout.log": {
+      "sha256": "0ca7d1e68678ad120226a82e4f1ea68d2e3aad67d356ff2312fa67cf9cde9a94",
+      "size": 9759
+    },
+    "stderr.log": {
+      "sha256": "7a1f781d85df9603355a58e7d5c5de8c6dfeb284c99693a8804fcbb603fff239",
+      "size": 927
+    },
+    "cocotb.xml": {
+      "sha256": "89349f60315367ca824131732f01940b7bcf0246a023a22bbe00d472303e3cbc",
+      "size": 941
+    },
+    "live.jsonl": {
+      "sha256": "96a85757978b3f69793699a4034bd4c83d527e7a5a3c73ee1a4d8f47509f6fa6",
+      "size": 850
+    },
+    "dump.fst": {
+      "sha256": "95d39ceb45a4705d5c6414c4daa4e17ea04e49e34d360952a9fa829e6ba6213d",
+      "size": 3918
+    },
+    "dump.vcd": {
+      "sha256": "99ff0ad37fae393e7571bec6d0ef444851ff7b4accbe4cc4f89285edd199b926",
+      "size": 18727
+    },
+    "frontend_argv.jsonl": {
+      "sha256": "3a5d770f8bcbd4521ab42ecf164278395e66f8aea69b604384b670a5a04bbc58",
+      "size": 1015
+    },
+    "run_test_source.py": {
+      "sha256": "39580156575287d1fcb4cbfec321eca82ccece8a08eabb78d43915376ec8b9b9",
+      "size": 11352
+    },
+    "fst2vcd_stderr.log": {
+      "sha256": "182a1a18e18dfddf8acc8a99917af2f15e83fdc48c9d9d1400ad41329921227a",
+      "size": 754
+    },
+    "fst2vcd_stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  },
+  "make_argv": [
+    "make",
+    "-j1",
+    "-f",
+    "/tmp/m2-picorv32-live-fst-2VOpxYIg/Makefile",
+    "regression",
+    "SIM_ARGS=--trace",
+    "COCOTB_HDL_TIMEUNIT=1ns",
+    "COCOTB_HDL_TIMEPRECISION=1ps",
+    "COCOTB_RESULTS_FILE=/tmp/m2-picorv32-live-fst-2VOpxYIg/cocotb.xml"
+  ],
+  "compile_argv": [
+    "/usr/bin/verilator",
+    "-cc",
+    "--exe",
+    "-Mdir",
+    "sim_build",
+    "--top-module",
+    "processorci_top",
+    "+1364-2005ext+.v",
+    "+1800-2017ext+.sv",
+    "-Wno-fatal",
+    "-Wno-lint",
+    "--trace",
+    "--trace-structs",
+    "--trace-underscore",
+    "-DSIMULATION",
+    "--language",
+    "1800-2017",
+    "--trace-fst",
+    "--timescale",
+    "1ns/1ps",
+    "--vpi",
+    "--public-flat-rw",
+    "--prefix",
+    "Vtop",
+    "-o",
+    "Vtop",
+    "-LDFLAGS",
+    "-Wl,-rpath,/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs -L/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs -lcocotbvpi_verilator",
+    "/home/gabcro/Code/Processor_CI/RV-Bench/cores/picorv32/picorv32.v",
+    "/home/gabcro/Code/Processor_CI/wrappers/internal/ahblite_to_wishbone.sv",
+    "/home/gabcro/Code/Processor_CI/wrappers/internal/axi4lite_to_wishbone.sv",
+    "/home/gabcro/Code/Processor_CI/wrappers/internal/axi4_to_wishbone.sv",
+    "/home/gabcro/Code/Processor_CI/wrappers/picorv32.sv",
+    "/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/share/lib/verilator/verilator.cpp"
+  ],
+  "frontend_call_count": 7,
+  "versions": {
+    "verilator": "5.054",
+    "cocotb_config": "2.1.0",
+    "cocotb_python": "2.1.0"
+  },
+  "result": {
+    "exit_code": 0,
+    "xml_cases": 1,
+    "xml_failures": 0,
+    "xml_errors": 0,
+    "elapsed_seconds": 10.86,
+    "max_rss_kb": 402076
+  },
+  "vcd_timescale": "1ps",
+  "vcd_declaration_count": 325,
+  "selected_declaration": {
+    "path": "processorci_top.Processor.mem_addr",
+    "width": 32,
+    "id": "D",
+    "range": "[31:0]"
+  },
+  "selected_events": [
+    {
+      "time_ps": 0,
+      "id": "D",
+      "bits": "00000000000000000000000000000000",
+      "known_mask": "ffffffff"
+    }
+  ],
+  "waveform_checkpoints": [
+    {
+      "time_ps": 5000,
+      "phase": "settled-at-timestamp",
+      "last_event_time_ps": 0,
+      "bits": "00000000000000000000000000000000",
+      "known_mask": "ffffffff"
+    },
+    {
+      "time_ps": 100000,
+      "phase": "settled-at-timestamp",
+      "last_event_time_ps": 0,
+      "bits": "00000000000000000000000000000000",
+      "known_mask": "ffffffff"
+    }
+  ],
+  "binding": {
+    "live": [
+      {
+        "bits": "00000000000000000000000000000000",
+        "core_addr_bits": "00000000000000000000000000000000",
+        "core_addr_known_mask": "ffffffff",
+        "core_addr_path": "processorci_top.core_addr",
+        "core_addr_width": 32,
+        "instance_path": "processorci_top.Processor",
+        "known_mask": "ffffffff",
+        "path": "processorci_top.Processor.mem_addr",
+        "phase": "ReadOnly",
+        "range": "[31:0]",
+        "time_ps": 5000,
+        "top_path": "processorci_top",
+        "width": 32
+      },
+      {
+        "bits": "00000000000000000000000000000000",
+        "core_addr_bits": "00000000000000000000000000000000",
+        "core_addr_known_mask": "ffffffff",
+        "core_addr_path": "processorci_top.core_addr",
+        "core_addr_width": 32,
+        "instance_path": "processorci_top.Processor",
+        "known_mask": "ffffffff",
+        "path": "processorci_top.Processor.mem_addr",
+        "phase": "ReadOnly",
+        "range": "[31:0]",
+        "time_ps": 100000,
+        "top_path": "processorci_top",
+        "width": 32
+      }
+    ],
+    "trace_sha256": "95d39ceb45a4705d5c6414c4daa4e17ea04e49e34d360952a9fa829e6ba6213d"
+  },
+  "identity_checks_passed": true,
+  "limitation": "Both live checkpoints and the selected waveform event remained zero; nine driven core cycles did not provide a distinct address value."
+}
