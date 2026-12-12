@@ -5,15 +5,15 @@ The flat-config comparison uses the same 202 config hashes and 176 tracked-clean
 RV-Bench checkout HEADs. It runs no generator, preprocessor, HDL compiler or
 simulator.
 
-The public `main_hdl` field keeps its existing meaning and values: the
-authored framework for generated designs, or the language assigned to the
-unique configured top file by suffix or explicit override for direct RTL.
-This preserves License attribution and existing command consumers. The new
-fields answer different questions:
+The public `main_hdl` field is now the canonical **whole compile-set language**
+for direct RTL with a unique configured top. SystemVerilog absorbs Verilog
+when any configured authored unit needs SystemVerilog syntax. Generated
+designs still report their authored framework or authored RTL as before.
+The new fields keep the top-file information separate:
 
 | Field | Meaning |
 | --- | --- |
-| `top_file_language` | Top file's configured suffix/override language; equals direct-RTL `main_hdl` |
+| `top_file_language` | Top file's configured suffix/override language, even when the compile set needs a wider dialect |
 | `top_file_compile_dialect` | Static syntax dialect of that top file, including SystemVerilog constructs inside `.v` |
 | `source_set_compile_dialect` | Static dialect required by the configured direct authored source set; SystemVerilog absorbs Verilog, while a VHDL/Verilog mixture is unresolved |
 | `source_set_dialect_evidence` | One decisive path, feature and line when applicable, source count, role, and `preprocessor_evaluated=false` |
@@ -29,16 +29,17 @@ branch; the static field reports its presence, not whether a chosen compile
 enables that branch.
 
 For the reviewed audit comparison, direct RTL with a detected top uses
-`source_set_compile_dialect`. Generated designs continue to compare their
-authored `main_hdl`, and unresolved tops stay unresolved. The saved report
-records `hdl_compared_value` and `hdl_comparison_basis` on every evaluated row.
+`source_set_compile_dialect`, which now equals its canonical `main_hdl`.
+Generated designs continue to compare their authored `main_hdl`, and
+unresolved tops stay unresolved. The saved report records
+`hdl_compared_value` and `hdl_comparison_basis` on every evaluated row.
 
 ## The eight former disagreements
 
-All eight pinned source sets contain SystemVerilog evidence and now match
-their unchanged audit labels. Their top files still carry a Verilog `.v`
-language assignment. `Minimax` and `soft_riscv` also need SystemVerilog in the
-top file itself.
+All eight pinned source sets contain SystemVerilog evidence. Their canonical
+`main_hdl` is now SystemVerilog and matches the unchanged audit labels. Their
+top files still carry a Verilog `.v` language assignment. `Minimax` and
+`soft_riscv` also need SystemVerilog in the top file itself.
 
 | Config | Top file language | Top file dialect | Source-set decisive evidence |
 | --- | --- | --- | --- |

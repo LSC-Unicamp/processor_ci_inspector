@@ -359,6 +359,13 @@ def discover_source_hdl(
             result["source_set_compile_dialect"] = dialect
             result["source_set_dialect_evidence"] = dialect_evidence
             result["top_file_compile_dialect"] = path_dialects.get(path)
+            if dialect is None:
+                result.update(main_hdl=None, hdl_status="unresolved")
+                evidence["reason"] = "source_set_dialect_unresolved"
+            else:
+                # A direct RTL design compiles the configured set, even when
+                # the top file itself has a narrower Verilog suffix.
+                result["main_hdl"] = dialect
     elif (generated and not declarations) or (originals and not conventional):
         if original_sources is None:
             evidence["reason"] = "original_sources_absent"

@@ -15,9 +15,10 @@ def identify_language(directory: str, config_file: dict) -> str:
     The legacy route accepts configurations without ``top_module``. For those,
     retain its single-language label only when every configured source exists
     and all sources have the same known HDL language. Mixed or unavailable
-    evidence returns ``Unknown``. A configured top uses exact declaration
-    evidence, as in the neutral route. Generated flat configs use the selected
-    simulation RTL language for legacy simulator routing only.
+    evidence returns ``Unknown``. A configured direct RTL top must resolve
+    exactly, then its label uses the whole authored source-set compile dialect.
+    Generated flat configs use the selected simulation RTL language for legacy
+    simulator routing only.
     """
     root = Path(directory)
     if not root.is_dir():

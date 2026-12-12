@@ -8,6 +8,7 @@ import pytest
 from scripts.compare_reference_csv import evaluate
 from scripts.inspect_static import main as inspect_static
 from src.hdl_discovery import discover_direct_hdl
+from src.static.hdl.language import identify_language
 from src.neutral_input import load_inspector_inputs
 
 
@@ -129,17 +130,21 @@ def test_top_file_language_and_source_set_compile_dialect_are_separate(tmp_path)
         "dependency.v": "module helper; always_comb begin end endmodule\n",
     })
     result = discover_direct_hdl(inputs, root)
-    assert result["main_hdl"] == result["top_file_language"] == "Verilog"
+    assert result["main_hdl"] == "SystemVerilog"
+    assert result["top_file_language"] == "Verilog"
     assert result["top_file_compile_dialect"] == "Verilog"
     assert result["source_set_compile_dialect"] == "SystemVerilog"
     assert result["source_set_dialect_evidence"]["path"] == "dependency.v"
     assert result["source_set_dialect_evidence"]["feature"] == "always"
     assert result["source_set_dialect_evidence"]["preprocessor_evaluated"] is False
+    assert identify_language(str(root), {
+        "top_module": "cpu", "files": ["top.v", "dependency.v"]}) == "SystemVerilog"
 
     (root / "dependency.v").write_text("module helper; endmodule\n")
     (root / "top.v").write_text("module cpu(input logic clk); endmodule\n")
     changed = discover_direct_hdl(inputs, root)
-    assert changed["main_hdl"] == changed["top_file_language"] == "Verilog"
+    assert changed["main_hdl"] == "SystemVerilog"
+    assert changed["top_file_language"] == "Verilog"
     assert changed["top_file_compile_dialect"] == "SystemVerilog"
     assert changed["source_set_compile_dialect"] == "SystemVerilog"
     assert changed["source_set_dialect_evidence"]["path"] == "top.v"
@@ -155,6 +160,20 @@ def test_dialect_scan_ignores_comment_and_string_decoys(tmp_path):
     result = discover_direct_hdl(inputs, root)
     assert result["main_hdl"] == result["source_set_compile_dialect"] == "Verilog"
     assert result["source_set_dialect_evidence"]["source_count"] == 2
+
+
+def test_incompatible_direct_source_dialects_do_not_promote_top(tmp_path):
+    inputs, root = _inputs(tmp_path, {
+        "top.v": "module cpu; endmodule\n",
+        "helper.vhd": "entity helper is end entity;\n",
+    })
+    result = discover_direct_hdl(inputs, root)
+    assert result["top_file_language"] == "Verilog"
+    assert result["source_set_compile_dialect"] is None
+    assert result["main_hdl"] is None
+    assert result["hdl_status"] == "unresolved"
+    assert result["hdl_evidence"]["reason"] == "source_set_dialect_unresolved"
+    assert result["source_set_dialect_evidence"]["reason"] == "incompatible_source_dialects"
 
 
 def test_vhdl_entity_case_and_language_override(tmp_path):
