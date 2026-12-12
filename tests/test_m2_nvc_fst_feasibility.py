@@ -266,7 +266,7 @@ def test_m2_nvc_fst_feasibility(tmp_path):
     trace = scratch / 'trace.fst'
     assert trace.is_file() and 0 < trace.stat().st_size <= 8_000_000
     report['trace'] = {'path': str(trace), 'bytes': trace.stat().st_size,
-                       'sha256': file_hash(trace), 'peak_bytes': trace.stat().st_size}
+                       'sha256': file_hash(trace), 'peak_bytes': None}
     vcd = scratch / 'trace.vcd'
     start = time.monotonic()
     with vcd.open('wb') as out:
