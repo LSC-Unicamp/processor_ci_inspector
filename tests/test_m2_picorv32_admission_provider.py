@@ -14,6 +14,7 @@ from src.observation_binding_admission import (
 )
 from src.observation_contract import Candidate, Request, select_observation
 from src.observation_provider import FstCapture, observe
+from src.fst_observation_reader import ReaderResult
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -113,7 +114,7 @@ def admit(pins, sources, lives, traces, review):
     return admit_binding(LOGICAL, None, 32, pins, sources, lives, traces, review)
 
 
-def test_exact_admission_and_bounded_provider():
+def test_exact_admission_and_bounded_provider(monkeypatch):
     _, samples, pins, sources, lives, traces, review = evidence()
     admitted = admit(pins, sources, lives, traces, review)
     assert admitted.reason is None
@@ -124,20 +125,22 @@ def test_exact_admission_and_bounded_provider():
     capture = FstCapture(CORE, FIXTURES / "m2_picorv32_clocked_reset.fst",
                          SOURCE_HASH, FST_HASH, VCD_HASH)
     request = Request(LOGICAL, SOURCE_HASH, 34002, "settled-at-timestamp", None, 32)
-    result = observe(request, binding, capture_format="fst", capture=capture)
-    assert result.reader_reason == "width_mismatch"
-    assert result.selection.selected_source == "unresolved"
-    assert [(r.source, r.reason) for r in result.selection.rejected] == [
-        ("unresolved", "no_candidate")]
-
-    readonly = replace(request, phase="ReadOnly")
-    wave_only = observe(readonly, binding, capture_format="fst", capture=capture)
-    assert wave_only.reader_reason == "width_mismatch"
-    assert (wave_only.selection.selected_source, wave_only.selection.bits) == ("unresolved", None)
-    # Even an otherwise attributed settled waveform has no ReadOnly phase proof.
+    # The real conversion is covered by test_m2_picorv32_fst_reader. This
+    # composition control uses the pinned saved value without a third conversion.
     wave = Candidate("waveform", SOURCE_HASH, PATH, 34002, "settled-at-timestamp",
                      None, 32, BITS[34002], phase_verified=True, element_ids=("D",),
                      time_ticks=34002, time_unit_ps_proofs=(1,))
+    monkeypatch.setattr("src.observation_provider.fst_observation_reader.read_observation",
+                        lambda *args: ReaderResult(wave, None))
+    result = observe(request, binding, capture_format="fst", capture=capture)
+    assert result.reader_reason is None
+    assert (result.selection.selected_source, result.selection.bits) == ("waveform", BITS[34002])
+
+    readonly = replace(request, phase="ReadOnly")
+    wave_only = observe(readonly, binding, capture_format="fst", capture=capture)
+    assert wave_only.reader_reason is None
+    assert (wave_only.selection.selected_source, wave_only.selection.bits) == ("unresolved", None)
+    # Even an otherwise attributed settled waveform has no ReadOnly phase proof.
     assert [(r.source, r.reason) for r in select_observation(
         readonly, binding, (wave,)).rejected] == [("waveform", "phase_mismatch")]
     row = samples[0]
@@ -145,7 +148,7 @@ def test_exact_admission_and_bounded_provider():
                      None, row["width"], row["bits"], phase_verified=True)
     selected = observe(readonly, binding, capture_format="fst", capture=capture,
                        live_candidate=live)
-    assert selected.reader_reason == "width_mismatch"
+    assert selected.reader_reason is None
     assert (selected.selection.selected_source, selected.selection.bits,
             selected.selection.known_mask) == ("live", BITS[34002], "1" * 32)
     for mutation, reason in (({"source_digest": "0" * 64}, "source_mismatch"),
@@ -157,7 +160,8 @@ def test_exact_admission_and_bounded_provider():
         bad = observe(readonly, binding, capture_format="fst", capture=capture,
                       live_candidate=replace(live, **mutation))
         assert bad.selection.selected_source == "unresolved"
-        assert [(r.source, r.reason) for r in bad.selection.rejected] == [("live", reason)]
+        assert [(r.source, r.reason) for r in bad.selection.rejected] == [
+            ("waveform", "phase_mismatch"), ("live", reason)]
 
 
 @pytest.mark.parametrize("slot,field,value,reason", [
