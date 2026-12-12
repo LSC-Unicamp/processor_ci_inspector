@@ -99,3 +99,10 @@ PYTHONDONTWRITEBYTECODE=1 python -m pytest -q \
 - Remaining dependencies for full HDL-4A closure: HDL-3C native
   characterization, and the neutral-output legacy `language` projection gap
   recorded above.
+
+## Later gate disposition
+
+The consumer audit and focused projection tests in `d1b5bc1` establish the
+neutral `main_hdl` / legacy `language` migration under the original HDL-4A
+criterion. This earlier checkpoint remains the serialization evidence; the
+frozen ledger now records HDL-4A Accepted. HDL-4B and M2-OBS remain separate.
