@@ -1,4 +1,4 @@
-"""Bounded, two-state FST-to-VCD adapter for the pinned M2 parity fixture.
+"""Bounded FST-to-VCD adapter for the measured M2 parity subsets.
 
 The caller remains responsible for verifying the source-to-logical Binding.
 Only the trace declaration and events are established here.
@@ -60,9 +60,10 @@ def _validate_binding(request: Request, binding: Binding) -> str | None:
     if request.index != binding.index:
         return "index_mismatch"
     if request.index is None:
-        if re.search(r"\[-?\d+\]$", binding.waveform_path):
+        if re.search(r"\[-?\d+\](?:\[7:0\])?$", binding.waveform_path):
             return "index_mismatch"
-    elif not binding.waveform_path.endswith(f"[{request.index}]"):
+    elif not binding.waveform_path.endswith((f"[{request.index}]",
+                                             f"[{request.index}][7:0]")):
         return "index_mismatch"
     if len(binding.waveform_element_ids) != 1 or not binding.waveform_element_ids[0]:
         return "identifier_mismatch"
@@ -86,7 +87,9 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
         return _fail("malformed_vcd")
     paths: dict[str, tuple[str, int, str, str]] = {}
     identifiers: set[str] = set()
+    identifier_widths: dict[str, int] = {}
     timescales: list[str] = []
+    mode: str | None = None
     pos = 0
     try:
         while pos < len(tokens):
@@ -105,8 +108,12 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
             if directive == "$timescale":
                 timescales.append("".join(args))
             elif directive == "$scope":
-                if len(args) != 2 or args[0] not in ("module", "sv_array"):
+                if len(args) != 2 or args[0] not in ("module", "sv_array", "vhdl_architecture"):
                     raise VcdError("malformed_vcd")
+                scope_mode = "nvc" if args[0] == "vhdl_architecture" else "verilator"
+                if mode is not None and mode != scope_mode:
+                    raise VcdError("malformed_vcd")
+                mode = scope_mode
                 scopes.append(args[1])
             elif directive == "$upscope":
                 if args or not scopes:
@@ -117,27 +124,43 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
                     raise VcdError("malformed_vcd")
                 kind, width_text, identifier, name = args[:4]
                 bounds = args[4] if len(args) == 5 else ""
-                if not width_text.isdecimal() or identifier in identifiers:
-                    raise VcdError("duplicate_identifier" if identifier in identifiers else "malformed_vcd")
+                if not width_text.isdecimal():
+                    raise VcdError("malformed_vcd")
+                if mode == "verilator" and identifier in identifiers:
+                    raise VcdError("duplicate_identifier")
                 identifiers.add(identifier)
+                if mode == "nvc" and identifier in identifier_widths and identifier_widths[identifier] != int(width_text):
+                    raise VcdError("width_mismatch")
+                identifier_widths[identifier] = int(width_text)
                 path = ".".join((*scopes, name))
                 if path in paths:
                     raise VcdError("duplicate_path")
+                if mode == "nvc":
+                    if bounds or (int(width_text) > 1 and not re.search(r"\[7:0\]$", name)):
+                        raise VcdError("width_mismatch")
+                elif int(width_text) > 1 and bounds != "[7:0]":
+                    raise VcdError("width_mismatch")
                 paths[path] = (identifier, int(width_text), bounds, kind)
         else:
             raise VcdError("malformed_vcd")
         if not timescales:
             raise VcdError("missing_timescale")
-        if len(timescales) != 1 or timescales[0] != "1ps":
+        if len(timescales) != 1 or timescales[0] != ("1fs" if mode == "nvc" else "1ps"):
             raise VcdError("conflicting_timescale")
         declaration = paths.get(binding.waveform_path)
         if declaration is None:
             raise VcdError("missing_path")
         identifier, width, bounds, kind = declaration
-        if width != 8 or bounds != "[7:0]" or kind not in ("logic", "wire"):
+        if width != 8 or bounds != ("" if mode == "nvc" else "[7:0]") or kind not in ("logic", "wire"):
             raise VcdError("width_mismatch")
         if identifier != binding.waveform_element_ids[0]:
             raise VcdError("identifier_mismatch")
+        if mode == "nvc" and sum(row[0] == identifier for row in paths.values()) != 1:
+            raise VcdError("duplicate_identifier")
+        if request.index is not None and not binding.waveform_path.endswith(
+                f"[{request.index}][7:0]" if mode == "nvc" else f"[{request.index}]"):
+            raise VcdError("index_mismatch")
+        target_tick = request.time_ps * (1000 if mode == "nvc" else 1)
         current_tick: int | None = None
         latest: str | None = None
         selected_events: set[int] = set()
@@ -166,19 +189,26 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
                 bits = token[1:]
                 event_id = tokens[pos]
                 pos += 1
-                if event_id not in identifiers or not re.fullmatch(r"[01]+", bits):
+                alphabet = "01U" if mode == "nvc" else "01"
+                if event_id not in identifiers or not bits or any(bit not in alphabet for bit in bits):
                     raise VcdError("invalid_bits" if event_id in identifiers else "malformed_vcd")
+                if mode == "nvc" and len(bits) != identifier_widths[event_id]:
+                    raise VcdError("width_mismatch")
                 if event_id == identifier:
                     if len(bits) != 8:
                         raise VcdError("width_mismatch")
                     if current_tick in selected_events:
                         raise VcdError("ambiguous_events")
                     selected_events.add(current_tick)
-                    if current_tick <= request.time_ps:
+                    if current_tick <= target_tick:
                         latest = bits
-            elif token and token[0] in "01":
+            elif token and token[0] in ("01UXZWLH-" if mode == "nvc" else "01"):
                 if current_tick is None or token[1:] not in identifiers or len(token) < 2:
                     raise VcdError("malformed_vcd")
+                if mode == "nvc" and token[0] not in "01U":
+                    raise VcdError("invalid_bits")
+                if mode == "nvc" and identifier_widths[token[1:]] != 1:
+                    raise VcdError("width_mismatch")
                 if token[1:] == identifier:
                     raise VcdError("width_mismatch")
             else:
@@ -191,7 +221,9 @@ def parse_vcd(data: bytes, request: Request, binding: Binding) -> ReaderResult:
             "waveform", request.source_digest, binding.waveform_path,
             request.time_ps, "settled-at-timestamp", request.index, 8, latest,
             phase_verified=True, element_ids=(identifier,),
-            time_unit_ps_proofs=(1,), time_ticks=request.time_ps), None)
+            time_unit_ps_proofs=(1,) if mode == "verilator" else (),
+            time_ticks=target_tick,
+            time_unit_fs_proofs=(1,) if mode == "nvc" else ()), None)
     except (VcdError, ValueError, IndexError) as exc:
         return _fail(str(exc) if isinstance(exc, VcdError) else "malformed_vcd")
 
