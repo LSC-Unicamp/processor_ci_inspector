@@ -1,0 +1,139 @@
+{
+  "scratch_root": "/tmp/m2-picorv32-public-batch-1k00ik3n",
+  "pins": {
+    "published_config": {
+      "path": "/home/gabcro/Code/Processor_CI/RV-Bench/config/cores/picorv32.json",
+      "sha256": "5d1ebde8a445dccafb619c42a8c10780b9bbcf96d79c13728da13091216d50d1"
+    },
+    "core_top": {
+      "path": "/home/gabcro/Code/Processor_CI/RV-Bench/cores/picorv32/picorv32.v",
+      "sha256": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622"
+    },
+    "wrapper": {
+      "path": "/home/gabcro/Code/Processor_CI/wrappers/picorv32.sv",
+      "sha256": "a65ce8b18ab0bfc84589ae9e6f52f7678566c2d45f6c423ca89ef5dc3f8d8bae"
+    },
+    "verilator": {
+      "path": "/usr/bin/verilator",
+      "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9"
+    }
+  },
+  "source_head": "87c89acc18994c8cf9a2311e871818e87d304568",
+  "tool_versions": {
+    "verilator": "5.054",
+    "cocotb": "2.1.0"
+  },
+  "case_sha256": "56030e4a7a6380db3cd2f3985cdb97a6f5a069bfa07cd21c38bdfd28467d58ef",
+  "make_argv": [
+    "make",
+    "-j1",
+    "-f",
+    "/tmp/m2-picorv32-public-batch-1k00ik3n/Makefile",
+    "regression",
+    "SIM_ARGS=--trace",
+    "COCOTB_HDL_TIMEUNIT=1ns",
+    "COCOTB_HDL_TIMEPRECISION=1ps",
+    "COCOTB_RESULTS_FILE=/tmp/m2-picorv32-public-batch-1k00ik3n/cocotb.xml"
+  ],
+  "frontend_argv": [
+    [
+      "--version"
+    ],
+    [
+      "-cc",
+      "--exe",
+      "-Mdir",
+      "sim_build",
+      "--top-module",
+      "processorci_top",
+      "+1364-2005ext+.v",
+      "+1800-2017ext+.sv",
+      "-Wno-fatal",
+      "-Wno-lint",
+      "--trace",
+      "--trace-structs",
+      "--trace-underscore",
+      "-DSIMULATION",
+      "--language",
+      "1800-2017",
+      "--trace-fst",
+      "--timescale",
+      "1ns/1ps",
+      "--vpi",
+      "--public-flat-rw",
+      "--prefix",
+      "Vtop",
+      "-o",
+      "Vtop",
+      "-LDFLAGS",
+      "-Wl,-rpath,/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs -L/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs -lcocotbvpi_verilator",
+      "/home/gabcro/Code/Processor_CI/RV-Bench/cores/picorv32/picorv32.v",
+      "/home/gabcro/Code/Processor_CI/wrappers/internal/ahblite_to_wishbone.sv",
+      "/home/gabcro/Code/Processor_CI/wrappers/internal/axi4lite_to_wishbone.sv",
+      "/home/gabcro/Code/Processor_CI/wrappers/internal/axi4_to_wishbone.sv",
+      "/home/gabcro/Code/Processor_CI/wrappers/picorv32.sv",
+      "/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/share/lib/verilator/verilator.cpp"
+    ],
+    [
+      "-V"
+    ],
+    [
+      "-V"
+    ]
+  ],
+  "artifacts": {
+    "dump.fst": {
+      "size": 2962,
+      "sha256": "07ef77083c318a7267b280009c6b01367179526ec39045c77f125d62f5118a7e"
+    },
+    "frontend_argv.jsonl": {
+      "size": 987,
+      "sha256": "2b855889f0fddc702501981ef829f7523d8ff189a4893e77f35f7e3b0d411157"
+    },
+    "time.log": {
+      "size": 974,
+      "sha256": "540cf64b70beef47c55a3cbf86e3b821e0dc64e4b1d1ac2abb11ef6ee1a9ce7c"
+    },
+    "stderr.log": {
+      "size": 1401,
+      "sha256": "d93b14b5920afe0d8a18de3f35c339fc62171016756124b6ea032482f5ad12d3"
+    },
+    "stdout.log": {
+      "size": 8244,
+      "sha256": "b2ccce33d42e2e5d7fd28e66166c2feee1390a27e1df8ee840faee1e36da1923"
+    },
+    "run_test_source.py": {
+      "size": 16430,
+      "sha256": "56030e4a7a6380db3cd2f3985cdb97a6f5a069bfa07cd21c38bdfd28467d58ef"
+    },
+    "picorv32.json": {
+      "size": 405,
+      "sha256": "5d1ebde8a445dccafb619c42a8c10780b9bbcf96d79c13728da13091216d50d1"
+    },
+    "verilator-capture": {
+      "size": 274,
+      "sha256": "8b9e3897f1bb658d4754b875faae7eb55f20c357dbc77a0b31e5e672bf709211"
+    },
+    "Makefile": {
+      "size": 1488,
+      "sha256": "7d5412aa7daaf4f076ff506e31000c33e7d1aea003fba94e16da4a39e2ed3bdb"
+    }
+  },
+  "preflight": {
+    "mem_available_bytes": 25838071808,
+    "tmp_available_bytes": 16161587200
+  },
+  "resource": {
+    "wall_time": "0:11.56",
+    "peak_process_rss_kib": 400064,
+    "scratch_bytes": 2446234
+  },
+  "reset_edges": [],
+  "reset_release": [],
+  "accepted_fetches": [],
+  "live": [],
+  "result": {
+    "exit_code": 2,
+    "xml": null
+  }
+}
