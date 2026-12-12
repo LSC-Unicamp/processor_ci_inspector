@@ -1,0 +1,88 @@
+{
+  "checkpoint_revision": "44f28fe",
+  "config_sha256": "8f5ac0230bcca793d2b7994a1f2220bc762e1006178cb930ded0c6864d2e154a",
+  "live": [
+    {
+      "core_path": "processorci_top.u_core",
+      "fields": {
+        "internal_word": {
+          "array_indices": null,
+          "path": "processorci_top.u_core.internal_word",
+          "status": "visible with exact bits",
+          "width": 8
+        },
+        "sentinel": {
+          "array_indices": null,
+          "path": "processorci_top.u_core.sentinel",
+          "status": "visible with exact bits",
+          "width": 8
+        },
+        "words[0]": {
+          "array_indices": [
+            0,
+            1
+          ],
+          "path": "processorci_top.u_core.words[0]",
+          "status": "visible with exact bits",
+          "width": 8
+        },
+        "words[1]": {
+          "array_indices": [
+            0,
+            1
+          ],
+          "path": "processorci_top.u_core.words[1]",
+          "status": "visible with exact bits",
+          "width": 8
+        }
+      },
+      "phase": "ReadOnly",
+      "time_ps": 5000
+    },
+    {
+      "core_path": "processorci_top.u_core",
+      "fields": {
+        "internal_word": {
+          "array_indices": null,
+          "path": "processorci_top.u_core.internal_word",
+          "status": "visible with exact bits",
+          "width": 8
+        },
+        "sentinel": {
+          "array_indices": null,
+          "path": "processorci_top.u_core.sentinel",
+          "status": "visible with exact bits",
+          "width": 8
+        },
+        "words[0]": {
+          "array_indices": [
+            0,
+            1
+          ],
+          "path": "processorci_top.u_core.words[0]",
+          "status": "visible with exact bits",
+          "width": 8
+        },
+        "words[1]": {
+          "array_indices": [
+            0,
+            1
+          ],
+          "path": "processorci_top.u_core.words[1]",
+          "status": "visible with exact bits",
+          "width": 8
+        }
+      },
+      "phase": "ReadOnly",
+      "time_ps": 15000
+    }
+  ],
+  "report_sha256": "b79dc2956c1240110b2357f82bd2a1456348a6550aefb66ff11df922a7f3dbb2",
+  "schema": "m2-nvc-binding-live-excerpt-v1",
+  "source_sha256": "34d8add309e08dfc0f3010bd507ffd3d2a0426f8bc4d9390d676efb83522d6e0",
+  "trace": {
+    "bytes": 498,
+    "sha256": "7f224614b67459ef52e18b42320362bb01c387c0a29e13cfaeb0010ceaa9f1ca"
+  },
+  "wrapper_sha256": "f6e9da8e0522937d504606e5273360d8b85b9ba11d5c7e6fee5608533fb15284"
+}
