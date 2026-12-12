@@ -11,14 +11,23 @@ rest of the flow understand what kind of processor is being handled.
 ## Repository Layout
 
 ```text
-src/              Inspector implementation and CLI entrypoint
+src/              Stable CLI entry points and feature packages
+  input/          Neutral and legacy input resolution
+  static/         HDL and License source analysis
+  observation/    Bounded live and waveform backend
+  discovery/      Branch, Datapath, Forwarding and pipeline discovery
 tests/            Unit tests for classifiers and register-file discovery
 golden_cases/     Expected label outputs for known processors
-scripts/          Maintenance and validation scripts
+scripts/          Maintained commands and reproduction wrappers
 references/       Reviewed configuration expectations for report comparison
-docs/             Current guides, frozen status and pinned evidence index
+docs/             Current guides and frozen status
+  evidence/       Pinned milestone records grouped by area
 requirements.txt  Python dependencies
 ```
+
+The original flat module imports and script command paths remain available for
+existing callers. See the [documentation map](docs/README.md) and
+[script map](scripts/README.md) for the current locations.
 
 ## Installation
 
@@ -90,7 +99,7 @@ and select a frontend compatible with the batch.
 Neutral reports include `main_hdl`, `main_license`, and their evidence even
 when a later build or simulation fails. The report records the selected
 frontend and its observed argument vectors. Use `ghdl` for supported native
-VHDL work-library jobs. See the [neutral input checkpoint](docs/neutral_input_checkpoint.md)
+VHDL work-library jobs. See the [neutral input checkpoint](docs/evidence/input/neutral_input_checkpoint.md)
 for the supported wrapper and build inputs.
 
 For existing flat configurations, run the compatibility path.
@@ -162,8 +171,8 @@ existing flat `src.*` observation imports remain compatible.
 
 The first neutral static detector can save direct-RTL HDL and scoped License
 results for that comparison without starting a simulator. See the
-[HDL checkpoint](docs/hdl_discovery_checkpoint.md) and
-[License checkpoint](docs/license_discovery_checkpoint.md) for its command,
+[HDL checkpoint](docs/evidence/hdl/hdl_discovery_checkpoint.md) and
+[License checkpoint](docs/evidence/license/license_discovery_checkpoint.md) for its command,
 evidence and current limits.
 
 Keep generated files out of commits when possible, especially `__pycache__/`,

@@ -9,4 +9,7 @@ __all__ = [
     "config",
     "simulate",
     "observation",
+    "input",
+    "static",
+    "discovery",
 ]

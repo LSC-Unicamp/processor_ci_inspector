@@ -18,9 +18,12 @@ source paths; the guides above describe the current layout.
 
 - `src/main.py` and `src/cocotb_labeler.py` remain the CLI and Cocotb entry
   points. `src/observation/` contains the bounded live/waveform backend.
-- Other `src/` modules handle inputs, static discovery, simulation and later
-  discovery consumers. Their algorithms are unaffected by this layout change.
-- `scripts/` holds maintenance and reproduction commands. `tests/` holds
+- `src/input/` handles neutral/legacy inputs and static workflow projection.
+  `src/static/hdl/` and `src/static/license/` hold source-only analysis.
+  `src/discovery/` holds the existing Branch, Datapath, Forwarding and
+  pipeline observation modules. Their algorithms are unaffected by this move.
+- `scripts/` keeps maintained command paths and forwards milestone-specific
+  commands to `scripts/reproduce/`. `tests/` holds
   focused checks and pinned fixtures. `golden_cases/` and `references/` hold
   different kinds of expected results.
 - Generated build output, traces and reports are run artifacts unless
@@ -35,7 +38,13 @@ source paths; the guides above describe the current layout.
 | Live Cocotb, FST and GHW readers | `src.observation.live_reader`, `fst_reader`, `ghw_reader` |
 | Capture composition and routing | `src.observation.provider`, `backend_policy` |
 | Attributed value comparison | `src.observation.parity` |
+| Resolve the input and preserve static findings | `src.input.neutral_input`, `src.input.neutral_workflow` |
+| Identify original HDL and License evidence | `src.static.hdl.discovery`, `src.static.license.discovery` |
+| Run existing dynamic discovery consumers | `src.discovery.datapath`, `src.discovery.forwarding`, `src.discovery.branch` |
 
-Former flat paths such as `src.observation_contract` and
-`src.fst_observation_reader` resolve to the same module objects for existing
-callers and tests. New code should import from `src.observation`.
+Former flat paths such as `src.observation_contract`,
+`src.neutral_workflow`, `src.license_discovery` and `src.Datapath` resolve
+to the same module objects for existing callers and tests. New code should
+import from the feature packages. The CLI, Cocotb labeler, Makefile creator,
+simulator helper and register-file testbench retain their existing command
+paths.
