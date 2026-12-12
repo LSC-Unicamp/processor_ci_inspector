@@ -1,10 +1,5 @@
-"""Compatibility import for :mod:`src.static.license.discovery`."""
+"""Compatibility import for the former flat module path."""
 
-import sys as _sys
+from importlib import import_module as _import_module
 
-if __package__ == "src":
-    from .static.license import discovery as _implementation
-else:
-    from static.license import discovery as _implementation
-
-_sys.modules[__name__] = _implementation
+_import_module("src._legacy_aliases" if __package__ else "_legacy_aliases").install(__name__, __file__)

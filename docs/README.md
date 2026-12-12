@@ -45,6 +45,8 @@ source paths; the guides above describe the current layout.
 Former flat paths such as `src.observation_contract`,
 `src.neutral_workflow`, `src.license_discovery` and `src.Datapath` resolve
 to the same module objects for existing callers and tests. New code should
-import from the feature packages. The CLI, Cocotb labeler, Makefile creator,
+import from the feature packages. The flat files are small import stubs using
+one resolver in `src/_legacy_aliases.py`; they contain no analysis code. The
+CLI, Cocotb labeler, Makefile creator,
 simulator helper and register-file testbench retain their existing command
 paths.
