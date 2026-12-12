@@ -111,9 +111,53 @@ def _signature_entry_for(reg, value, fetched_pcs=None, seen_commit_pcs=None):
             return entry
     return None
 
-def _record_signature_fetch(dut, cycle, fetch_events, seen_fetch_pcs):
-    pc_handle = dut.imem_fetch_addr if hasattr(dut, "imem_fetch_addr") else dut.core_addr
-    raw_pc = _safe_signal_int(pc_handle)
+def _normalized_fetch_address(result, binding):
+    """Return one verified live address, or refuse the supplied pair."""
+    try:
+        from .observation_contract import Binding, Result
+    except ImportError:
+        try:
+            from observation_contract import Binding, Result
+        except ImportError:
+            return None
+
+    if type(result) is not Result or type(binding) is not Binding:
+        return None
+    if (binding.source_verified is not True
+            or not isinstance(binding.logical_path, str) or not binding.logical_path
+            or not isinstance(binding.live_path, str) or not binding.live_path
+            or not isinstance(binding.source_digest, str)
+            or len(binding.source_digest) != 64
+            or any(char not in "0123456789abcdef" for char in binding.source_digest)
+            or result.logical_path != binding.logical_path
+            or result.source_digest != binding.source_digest
+            or result.index is not None or binding.index is not None
+            or result.width != 32 or binding.width != 32
+            or result.observed_path != binding.live_path
+            or result.selected_source != "live" or result.visibility != "visible"
+            or result.phase != "ReadOnly"
+            or type(result.time_ps) is not int or result.time_ps < 0
+            or type(result.bits) is not str or len(result.bits) != 32
+            or any(bit not in "01" for bit in result.bits)
+            or result.known_mask != "1" * 32):
+        return None
+    return int(result.bits, 2)
+
+
+_UNSET_NORMALIZED_FETCH = object()
+
+
+def _record_signature_fetch(dut, cycle, fetch_events, seen_fetch_pcs,
+                            normalized_result=_UNSET_NORMALIZED_FETCH,
+                            verified_binding=_UNSET_NORMALIZED_FETCH):
+    if (normalized_result is _UNSET_NORMALIZED_FETCH
+            and verified_binding is _UNSET_NORMALIZED_FETCH):
+        pc_handle = dut.imem_fetch_addr if hasattr(dut, "imem_fetch_addr") else dut.core_addr
+        raw_pc = _safe_signal_int(pc_handle)
+    else:
+        raw_pc = _normalized_fetch_address(normalized_result, verified_binding)
+        if raw_pc is None:
+            return
     pc = _canonical_signature_pc(raw_pc)
     if pc is None and cycle < 40 and (_env_flag("CYCLE_DEBUG") or _env_flag("DEBUG_CYCLE")):
         dut._log.info("[measure] Unmatched raw fetch PC at cycle %d: %s", cycle, raw_pc)
