@@ -174,7 +174,10 @@ def test_m2_ghdl_live_visibility(tmp_path):
             wave = ghw[field]
             actual = wave.get('values', {}).get(tick)
             expected_live_path = ('processorci_top.u_core.' + field)
+            expected_wave_path = '/processorci_top/u_core/' + (
+                'words' if field.startswith('words[') else field)
             identity = (wave['status'] == 'resolved' and wave['width'] == 8
+                        and wave['path'] == expected_wave_path
                         and sample.get('path') == expected_live_path)
             if field.startswith('words['):
                 identity = identity and sample.get('indices') == [0, 1]
@@ -203,5 +206,6 @@ def test_m2_ghdl_live_visibility(tmp_path):
         for tick in (5000, 15000):
             assert ghw[field]['values'][tick] == (EXPECTED[tick].get(field) or 'UUUUUUUU'), report_path
             item = comparisons[tick][field]
-            assert item['identity_verified'], report_path
-            assert item['agreement'] is not False, report_path
+            if live[0 if tick == 5000 else 1]['fields'][field]['status'] == 'visible with exact bits':
+                assert item['identity_verified'], report_path
+                assert item['agreement'] is True, report_path

@@ -84,6 +84,11 @@ records and comparison details are in the disposable
 the Cocotb log and XML are in its `ghdl/scratch` directory. After the run, a
 host-side path identity guard was tightened in the test; it does not alter
 the captured fixture or Cocotb module, and no second simulator run occurred.
+Supervisor review re-extracted the saved 803-byte GHW and verified all eight
+live path, index, width, bit-value and GHW-path comparisons. The host-side
+test now requires exact value agreement for every visible handle. The focused
+end-to-end pytest result belongs to the preceding guard revision; the revised
+guard was validated from saved artifacts without another simulator run.
 
 This establishes usable live reads for these four internal handles under
 GHDL 6.0.0/Cocotb 2.1.0 for this fixture and these `ReadOnly` checkpoints.
