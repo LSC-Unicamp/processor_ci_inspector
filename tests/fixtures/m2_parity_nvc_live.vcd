@@ -1,0 +1,57 @@
+$date
+	Sat Dec 12 07:28:18 2026
+
+$end
+$version
+	nvc 1.23.1
+$end
+$timescale
+	1fs
+$end
+$scope vhdl_architecture processorci_top $end
+$var logic 1 ! sys_clk $end
+$var logic 1 " sys_rst $end
+$var logic 8 # data_in[7:0] $end
+$var logic 8 $ data_out[7:0] $end
+$scope vhdl_architecture u_core $end
+$var logic 1 ! clk $end
+$var logic 1 " rst $end
+$var logic 8 # data_in[7:0] $end
+$var logic 8 % data_out[7:0] $end
+$var logic 8 & internal_word[7:0] $end
+$var logic 8 ' words[0][7:0] $end
+$var logic 8 ( words[1][7:0] $end
+$var logic 8 ) sentinel[7:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+bUUUUUUUU )
+bUUUUUUUU (
+bUUUUUUUU '
+bUUUUUUUU &
+bUUUUUUUU %
+bUUUUUUUU $
+b00000000 #
+1"
+0!
+$end
+#5000000
+1!
+b00000000 $
+b00000000 %
+b00000000 &
+b00000000 '
+b01010101 (
+#10000000
+0!
+0"
+b10100011 #
+#15000000
+1!
+b01011100 (
+b10100011 '
+b10100011 &
+b10100011 %
+b10100011 $
