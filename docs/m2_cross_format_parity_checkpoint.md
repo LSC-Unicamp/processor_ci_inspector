@@ -21,6 +21,42 @@ values. After fixing those extraction patterns, a read-only recheck of the
 `UUUUUUUU` for the GHW sentinel at both checkpoints. No third simulator build
 or second Cocotb run was made. The test file contains the corrected
 extraction; its end-to-end pytest result after that edit has not been rerun.
+The saved `checkpoint.json` is the **pre-fix failed extraction** and still
+contains unresolved rows; it is not a corrected result artifact. The
+supervisor independently imported the committed parser functions, read the
+saved `dump.vcd`, ran `ghwdump -H -t` and `ghwdump -H -T -s` on the saved GHW,
+and compared both parser outputs to the source-defined `EXPECTED` values:
+**14/14 equal**, no failed fields, sentinel `UUUUUUUU` at both timestamps,
+and FST `$timescale 1ps`. This was a reader-only check with no simulator
+invocation. It does not turn the failed full pytest into a pass.
+
+The read-only recheck is reproducible while the saved scratch traces remain:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 /tmp/hdl4b-cocotb-2.1/bin/python - <<'PY'
+import importlib.util
+import subprocess
+from pathlib import Path
+
+path = Path('tests/test_m2_cross_format_parity.py')
+spec = importlib.util.spec_from_file_location('m2_parity', path)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+root = Path('/tmp/m2-cross-parity-run/test_m2_same_fixture_fst_ghw_p0')
+vcd = (root / 'verilator/scratch/dump.vcd').read_text()
+ghw = root / 'ghdl/scratch/trace.ghw'
+hierarchy = subprocess.check_output(['ghwdump', '-H', '-t', str(ghw)], text=True)
+timed = subprocess.check_output(['ghwdump', '-H', '-T', '-s', str(ghw)], text=True)
+fst_values, _ = module._vcd(vcd)
+ghw_values = module._ghw(hierarchy, timed)
+for tick, fields in module.EXPECTED.items():
+    for field, expected in fields.items():
+        assert fst_values[field]['values'][tick] == expected
+        assert ghw_values[field]['values'][tick] == expected
+assert list(ghw_values['sentinel']['values'].values()) == ['UUUUUUUU'] * 2
+print('14/14 known settled values; GHW sentinel U at both checkpoints')
+PY
+```
 
 ## Pins, inputs, and build evidence
 
