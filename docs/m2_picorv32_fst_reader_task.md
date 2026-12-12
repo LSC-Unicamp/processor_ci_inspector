@@ -1,0 +1,18 @@
+# Frozen M2-OBS real PicoRV32 FST reader extension
+
+**Question:** can the existing bounded `src/fst_observation_reader.py` safely select the one admitted 32-bit `processorci_top.Processor.mem_addr` declaration from the accepted PicoRV32 4,185-byte FST and 20,520-byte converted VCD? The public admission/provider check `d7400f7` already proves this fixture-specific source/live/trace identity, but `observe` first returns `width_mismatch` under the reader's eight-bit restriction. Extend only the measured Verilator subset and retain every earlier eight-bit/NVC refusal and proof boundary. `M2-OBS` remains Open.
+
+## Inputs, ownership and budget
+
+Start from clean Inspector tip after the `d7400f7` ledger review. Use committed `tests/fixtures/m2_picorv32_clocked_reset.fst`, `.vcd`, `_live.jsonl` and `_excerpt.json`, plus exact selected core SHA-256 `0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622`, wrapper SHA-256 `a65ce8b18ab0bfc84589ae9e6f52f7678566c2d45f6c423ca89ef5dc3f8d8bae`, FST SHA-256 `3f2457504fd6777782cdfa0efe02828e5b8ae061ecc576c6a0d246f31d20fbe6`, and VCD SHA-256 `f5393f2708564d1a800b3a2454b95f57e71f8be3adf4d387b506f190dd03a6a0`.
+
+Worker owns only `src/fst_observation_reader.py`, new `tests/test_m2_picorv32_fst_reader.py`, and new `docs/m2_picorv32_fst_reader_checkpoint.md`. Supervisor owns ledger/checklist. No simulator build, run or production format-default change. At most two bounded `fst2vcd` conversions across all focused work; deselect existing converter-invoking regression cases and run their pure parser/admission/provider controls separately. Record any failed attempt before correction.
+
+## Required behavior
+
+1. Preserve strict byte hashing of selected source/FST and installed converter, bounded input/output size and timeout. Adjust limits only as needed for the measured 94,657-byte core, 4,185-byte FST and 20,520-byte VCD, with finite ceilings and tests that reject an over-limit file. Keep the existing small-fixture protections.
+2. Accept a 32-bit selected Verilator vector with exact `[31:0]`, path `processorci_top.Processor.mem_addr`, and **unique selected ID `D`**. The VCD contains 325 declarations of kinds `logic`, `wire`, `parameter` and `integer`; other widths and repeated unselected IDs occur. Permit only the representation needed to parse this pinned file. Do not infer aliases from repeated IDs or equal bits. Missing/duplicate selected path or ID, width/range change, malformed events, multiple selected events at one tick, changed timescale and wrong conversion digest fail closed.
+3. Produce one 32-bit `settled-at-timestamp` candidate for each of 34,002 and 52,005 ps with respectively `0x00000000` and `0x00000004`, all-known masks and exact 1 ps raw-tick proof. Use the binding admitted by the preceding public check. Public `observe` should select the waveform for the settled request; a waveform-only `ReadOnly` request must remain unresolved, while independently attributed live `ReadOnly` evidence may select with its original phase.
+4. Preserve existing eight-bit Verilator and NVC reader behavior, including unknown-bit handling, selected-ID ambiguity rejection and the established negatives. Do not admit general generated-wrapper bindings, physical aliases or waveform delta parity. No GPR/datapath consumer or default format switch is authorized.
+
+Run the new focused test, directly implicated reader/admission/contract/provider tests and syntax/diff checks. If the file needs broader parser changes than this measured subset supports, stop at the first exact barrier and report it; do not weaken ID, time or phase validation to obtain a pass.
