@@ -1,0 +1,441 @@
+{
+  "scratch_root": "/tmp/m2-picorv32-normalized-fetch-2clbg8xl",
+  "pins": {
+    "published_config": {
+      "path": "/home/gabcro/Code/Processor_CI/RV-Bench/config/cores/picorv32.json",
+      "sha256": "5d1ebde8a445dccafb619c42a8c10780b9bbcf96d79c13728da13091216d50d1"
+    },
+    "core_top": {
+      "path": "/home/gabcro/Code/Processor_CI/RV-Bench/cores/picorv32/picorv32.v",
+      "sha256": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622"
+    },
+    "wrapper": {
+      "path": "/home/gabcro/Code/Processor_CI/wrappers/picorv32.sv",
+      "sha256": "a65ce8b18ab0bfc84589ae9e6f52f7678566c2d45f6c423ca89ef5dc3f8d8bae"
+    },
+    "verilator": {
+      "path": "/usr/bin/verilator",
+      "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9"
+    }
+  },
+  "source_head": "87c89acc18994c8cf9a2311e871818e87d304568",
+  "tool_versions": {
+    "verilator": "5.054",
+    "cocotb": "2.1.0"
+  },
+  "case_sha256": "bbb2cad2bb80729f50e5cc7d1a755c0e6b5c299cc85b045c5132eb25e18fea76",
+  "datapath_sha256": "e385e896442474bbb12a367f21183c193838f9670f1f3f151e551acd624594fb",
+  "reader_sha256": "aaa83ea4d8d29cad88c067637c87d66076a660982bf1f51f46f3048c401d4ab0",
+  "contract_sha256": "4a3c60a1689284c0e9304729c3be8b3eae19a3b76f4bf603018ab3c42048def9",
+  "makefile_sha256": "4667a1d71f4f8286e086a7a230ec89a63fed379bf6b0443329292148f7986cef",
+  "launcher_sha256": "155886d5c5c081021aeac12672d4c9919291cdf46ed51de26b834308e8294220",
+  "make_argv": [
+    "make",
+    "-j1",
+    "-f",
+    "/tmp/m2-picorv32-normalized-fetch-2clbg8xl/Makefile",
+    "regression",
+    "SIM_ARGS=--trace",
+    "COCOTB_HDL_TIMEUNIT=1ns",
+    "COCOTB_HDL_TIMEPRECISION=1ps",
+    "COCOTB_RESULTS_FILE=/tmp/m2-picorv32-normalized-fetch-2clbg8xl/cocotb.xml"
+  ],
+  "frontend_argv": [
+    [
+      "--version"
+    ],
+    [
+      "-cc",
+      "--exe",
+      "-Mdir",
+      "sim_build",
+      "--top-module",
+      "processorci_top",
+      "+1364-2005ext+.v",
+      "+1800-2017ext+.sv",
+      "-Wno-fatal",
+      "-Wno-lint",
+      "--trace",
+      "--trace-structs",
+      "--trace-underscore",
+      "-DSIMULATION",
+      "--language",
+      "1800-2017",
+      "--trace-fst",
+      "--timescale",
+      "1ns/1ps",
+      "--vpi",
+      "--public-flat-rw",
+      "--prefix",
+      "Vtop",
+      "-o",
+      "Vtop",
+      "-LDFLAGS",
+      "-Wl,-rpath,/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs -L/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs -lcocotbvpi_verilator",
+      "/home/gabcro/Code/Processor_CI/RV-Bench/cores/picorv32/picorv32.v",
+      "/home/gabcro/Code/Processor_CI/wrappers/internal/ahblite_to_wishbone.sv",
+      "/home/gabcro/Code/Processor_CI/wrappers/internal/axi4lite_to_wishbone.sv",
+      "/home/gabcro/Code/Processor_CI/wrappers/internal/axi4_to_wishbone.sv",
+      "/home/gabcro/Code/Processor_CI/wrappers/picorv32.sv",
+      "/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/share/lib/verilator/verilator.cpp"
+    ],
+    [
+      "-V"
+    ],
+    [
+      "-V"
+    ]
+  ],
+  "import_preflight": {
+    "exit_code": 0,
+    "module_path": "/tmp/m2-picorv32-normalized-fetch-2clbg8xl/test_m2_picorv32_normalized_fetch_live.py"
+  },
+  "artifacts": {
+    "cocotb.xml": {
+      "size": 908,
+      "sha256": "160541988fdc6cf97565a81374b9287eb5f015abc7e728f933685d3dcffa9fce"
+    },
+    "live.jsonl": {
+      "size": 6875,
+      "sha256": "51ae90d99054027273ec9d9ade0962e14af8eca87cfdbf380526e193d82148d5"
+    },
+    "dump.fst": {
+      "size": 4185,
+      "sha256": "a43434115bd31aee539bc140a3bef047edeef0e6e8c7ce8287edf49d9371f82f"
+    },
+    "frontend_argv.jsonl": {
+      "size": 987,
+      "sha256": "2b855889f0fddc702501981ef829f7523d8ff189a4893e77f35f7e3b0d411157"
+    },
+    "time.log": {
+      "size": 945,
+      "sha256": "cc922773dfe2156e7a29d048f2c706e714b3175b1238ec740db943313b7a6078"
+    },
+    "stderr.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "size": 9841,
+      "sha256": "71e3bd9b2a240f40894e3caa891090d6a9a1ce8bd8ad449acdda78895fa50da8"
+    },
+    "import_preflight.log": {
+      "size": 85,
+      "sha256": "8d80cafe1095e4ad8361fe5e5317d757106a19e883b9ad683feba290f81888aa"
+    },
+    "test_m2_picorv32_normalized_fetch_live.py": {
+      "size": 21795,
+      "sha256": "bbb2cad2bb80729f50e5cc7d1a755c0e6b5c299cc85b045c5132eb25e18fea76"
+    },
+    "run_test_source.py": {
+      "size": 21795,
+      "sha256": "bbb2cad2bb80729f50e5cc7d1a755c0e6b5c299cc85b045c5132eb25e18fea76"
+    },
+    "picorv32.json": {
+      "size": 405,
+      "sha256": "5d1ebde8a445dccafb619c42a8c10780b9bbcf96d79c13728da13091216d50d1"
+    },
+    "verilator-capture": {
+      "size": 278,
+      "sha256": "155886d5c5c081021aeac12672d4c9919291cdf46ed51de26b834308e8294220"
+    },
+    "Makefile": {
+      "size": 1500,
+      "sha256": "4667a1d71f4f8286e086a7a230ec89a63fed379bf6b0443329292148f7986cef"
+    }
+  },
+  "preflight": {
+    "mem_available_bytes": 27017584640,
+    "tmp_available_bytes": 16155774976
+  },
+  "resource": {
+    "wall_time": "0:11.67",
+    "peak_process_rss_kib": 403216,
+    "peak_scratch_bytes": null,
+    "final_scratch_bytes": 2597586
+  },
+  "reset_edges": [
+    {
+      "kind": "reset_edge",
+      "number": 0,
+      "rst_n": 0,
+      "sys_clk": 1,
+      "time_ps": 5000
+    },
+    {
+      "kind": "reset_edge",
+      "number": 1,
+      "rst_n": 0,
+      "sys_clk": 1,
+      "time_ps": 15000
+    }
+  ],
+  "reset_release": [
+    {
+      "kind": "reset_release",
+      "rst_n": 1,
+      "time_ps": 20000
+    }
+  ],
+  "accepted_fetches": [
+    {
+      "ack": 1,
+      "address": 0,
+      "cycle": 2,
+      "edge_time_ps": 34003,
+      "kind": "accepted_fetch",
+      "mem_instr": 1,
+      "pre_edge": {
+        "address": 0,
+        "mem_instr": 1,
+        "select": 0,
+        "valid": 1,
+        "write": 0
+      },
+      "request_time_ps": 33002,
+      "response_data": 19,
+      "response_time_ps": 33003,
+      "sample_time_ps": 34002,
+      "select": 0,
+      "valid": 1,
+      "write": 0
+    },
+    {
+      "ack": 1,
+      "address": 4,
+      "cycle": 5,
+      "edge_time_ps": 52006,
+      "kind": "accepted_fetch",
+      "mem_instr": 1,
+      "pre_edge": {
+        "address": 4,
+        "mem_instr": 1,
+        "select": 0,
+        "valid": 1,
+        "write": 0
+      },
+      "request_time_ps": 51005,
+      "response_data": 19,
+      "response_time_ps": 51006,
+      "sample_time_ps": 52005,
+      "select": 0,
+      "valid": 1,
+      "write": 0
+    }
+  ],
+  "live": [
+    {
+      "ack": 1,
+      "address": 0,
+      "candidate": {
+        "bits": "00000000000000000000000000000000",
+        "element_ids": [],
+        "index": null,
+        "observed_path": "processorci_top.Processor.mem_addr",
+        "phase": "ReadOnly",
+        "phase_verified": true,
+        "source": "live",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 34002,
+        "time_ticks": null,
+        "time_unit_fs_proofs": [],
+        "time_unit_ps_proofs": [],
+        "visible": true,
+        "width": 32
+      },
+      "core_addr_bits": "00000000000000000000000000000000",
+      "core_addr_known_mask": "11111111111111111111111111111111",
+      "core_addr_path": "processorci_top.core_addr",
+      "core_addr_range": "[31:0]",
+      "core_addr_width": 32,
+      "cycle": 2,
+      "instance_count": 1,
+      "instance_path": "processorci_top.Processor",
+      "kind": "live",
+      "mem_instr": 1,
+      "mem_instr_path": "processorci_top.Processor.mem_instr",
+      "range": "[31:0]",
+      "reason": null,
+      "request": {
+        "index": null,
+        "logical_path": "Processor.mem_addr",
+        "phase": "ReadOnly",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 34002,
+        "width": 32
+      },
+      "select": 0,
+      "selection": {
+        "bits": "00000000000000000000000000000000",
+        "index": null,
+        "known_mask": "11111111111111111111111111111111",
+        "logical_path": "Processor.mem_addr",
+        "observed_path": "processorci_top.Processor.mem_addr",
+        "phase": "ReadOnly",
+        "rejected": [],
+        "selected_source": "live",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 34002,
+        "visibility": "visible",
+        "width": 32
+      },
+      "time_ps": 34002,
+      "valid": 1,
+      "write": 0
+    },
+    {
+      "ack": 1,
+      "address": 4,
+      "candidate": {
+        "bits": "00000000000000000000000000000100",
+        "element_ids": [],
+        "index": null,
+        "observed_path": "processorci_top.Processor.mem_addr",
+        "phase": "ReadOnly",
+        "phase_verified": true,
+        "source": "live",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 52005,
+        "time_ticks": null,
+        "time_unit_fs_proofs": [],
+        "time_unit_ps_proofs": [],
+        "visible": true,
+        "width": 32
+      },
+      "core_addr_bits": "00000000000000000000000000000100",
+      "core_addr_known_mask": "11111111111111111111111111111111",
+      "core_addr_path": "processorci_top.core_addr",
+      "core_addr_range": "[31:0]",
+      "core_addr_width": 32,
+      "cycle": 5,
+      "instance_count": 1,
+      "instance_path": "processorci_top.Processor",
+      "kind": "live",
+      "mem_instr": 1,
+      "mem_instr_path": "processorci_top.Processor.mem_instr",
+      "range": "[31:0]",
+      "reason": null,
+      "request": {
+        "index": null,
+        "logical_path": "Processor.mem_addr",
+        "phase": "ReadOnly",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 52005,
+        "width": 32
+      },
+      "select": 0,
+      "selection": {
+        "bits": "00000000000000000000000000000100",
+        "index": null,
+        "known_mask": "11111111111111111111111111111111",
+        "logical_path": "Processor.mem_addr",
+        "observed_path": "processorci_top.Processor.mem_addr",
+        "phase": "ReadOnly",
+        "rejected": [],
+        "selected_source": "live",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 52005,
+        "visibility": "visible",
+        "width": 32
+      },
+      "time_ps": 52005,
+      "valid": 1,
+      "write": 0
+    }
+  ],
+  "consumer": [
+    {
+      "binding": {
+        "index": null,
+        "live_path": "processorci_top.Processor.mem_addr",
+        "logical_path": "Processor.mem_addr",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "source_verified": true,
+        "waveform_element_ids": [
+          "D"
+        ],
+        "waveform_path": "processorci_top.Processor.mem_addr",
+        "width": 32
+      },
+      "cycle": 2,
+      "kind": "consumer",
+      "normalized_address": 0,
+      "raw_address_accessed": false,
+      "result": {
+        "bits": "00000000000000000000000000000000",
+        "index": null,
+        "known_mask": "11111111111111111111111111111111",
+        "logical_path": "Processor.mem_addr",
+        "observed_path": "processorci_top.Processor.mem_addr",
+        "phase": "ReadOnly",
+        "rejected": [],
+        "selected_source": "live",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 34002,
+        "visibility": "visible",
+        "width": 32
+      },
+      "signature_events": [],
+      "signature_seen_pcs": [],
+      "time_ps": 34002
+    },
+    {
+      "binding": {
+        "index": null,
+        "live_path": "processorci_top.Processor.mem_addr",
+        "logical_path": "Processor.mem_addr",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "source_verified": true,
+        "waveform_element_ids": [
+          "D"
+        ],
+        "waveform_path": "processorci_top.Processor.mem_addr",
+        "width": 32
+      },
+      "cycle": 5,
+      "kind": "consumer",
+      "normalized_address": 4,
+      "raw_address_accessed": false,
+      "result": {
+        "bits": "00000000000000000000000000000100",
+        "index": null,
+        "known_mask": "11111111111111111111111111111111",
+        "logical_path": "Processor.mem_addr",
+        "observed_path": "processorci_top.Processor.mem_addr",
+        "phase": "ReadOnly",
+        "rejected": [],
+        "selected_source": "live",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 52005,
+        "visibility": "visible",
+        "width": 32
+      },
+      "signature_events": [],
+      "signature_seen_pcs": [],
+      "time_ps": 52005
+    }
+  ],
+  "result": {
+    "exit_code": 0,
+    "xml": {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  },
+  "tool_files": {
+    "cocotb_config": {
+      "path": "/tmp/hdl4b-cocotb-2.1/bin/cocotb-config",
+      "sha256": "674fe7e404e20d6cdee03fcefdc5f4b8437c1710d35c4e9b78928bfcabced0e1"
+    },
+    "cocotb_package": {
+      "path": "/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/__init__.py",
+      "sha256": "9233c62d1ffc74fdc1e183eb0a74826482df5d8220927fb13e45ad6fb1569566"
+    }
+  },
+  "bounded_pure_controls": {
+    "new_case": "10 passed",
+    "existing_no_raw_fallback": "23 passed"
+  }
+}
