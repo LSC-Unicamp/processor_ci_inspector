@@ -65,11 +65,38 @@ main HDL results. Availability was 158 complete selected/original tuples,
 39 keys missing prepared generated RTL, and five keys missing selected direct
 RTL. Every source checkout was tracked-clean. Missing selected files do not
 erase an independently resolved authored top: `riscv-simple` is an example.
-The fixed five-key repeat took 0.325939 seconds, and all five semantic rows
-were identical after excluding elapsed-time fields.
+The worker's first saved five-key repeat took 0.325939 seconds, but it omitted
+the later-added `reference_assessment` annotation. After integration, the
+committed helper was run once more on only those five keys with the command
+above, writing `/tmp/hdl4b_verified_repeat.json` in 0.313394 seconds. All
+five complete semantic rows, including that annotation, matched the saved
+collection after excluding elapsed-time fields. The 202-key collection was
+not repeated.
 
 For the saved collection, a read-only projection of each `main_hdl` into a
 temporary label report was evaluated by `scripts/compare_reference_csv.py`.
+The exact projection and comparator commands are:
+
+```sh
+python - <<'PY'
+import json
+from pathlib import Path
+rows = json.loads(Path('docs/hdl4b_pinned_collection.json').read_text())['rows']
+root = Path('/tmp/hdl4b-csv-verified')
+for row in rows:
+    key = row['config']
+    target = root / key / f'{key}_labels.json'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps({key: {'main_hdl': row.get('main_hdl')}},
+                                 sort_keys=True) + '\n', encoding='utf-8')
+PY
+python scripts/compare_reference_csv.py \
+  --reports-dir /tmp/hdl4b-csv-verified \
+  --json-report /tmp/hdl4b-csv-verified-comparison.json
+```
+
+The supervisor ran these commands against the saved collection and reproduced
+the same 182 HDL matches, seven discrepancies, and 13 unavailable HDL fields.
 There were 202 valid projected reports, zero missing or invalid reports, and
 202 nonempty published HDL cells: 182 raw matches, seven raw discrepancies,
 13 unavailable and zero invalid HDL values. Across the other CSV columns,
@@ -215,7 +242,7 @@ Verilog/SystemVerilog regression.
 ## Gate disposition
 
 The one pinned collection, five-row independently reviewed accuracy
-ominator (5/5), all disagreement classes, exact-pin native VHDL checkpoint,
+denominator (5/5), all disagreement classes, exact-pin native VHDL checkpoint,
 and one bounded current Ibex Verilator/Cocotb success satisfy the original
 HDL-4B gate. **Recommend HDL-4B acceptance**, subject to coordinator review.
 The 20 uncertain and 177 unreviewed reference rows are not counted as
