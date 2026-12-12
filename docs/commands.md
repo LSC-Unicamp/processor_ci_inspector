@@ -33,3 +33,18 @@ python scripts/validate_golden_cases.py --help
 
 The comparison reads saved reports without rerunning simulation. The
 [evidence index](evidence/README.md) points to milestone-specific commands.
+
+To collect current static License and authored HDL results for the 202 pinned
+RV-Bench configs and compare them with the reviewed audit CSVs in
+[`golden_cases`](../golden_cases/README.md):
+
+```bash
+python scripts/compare_static_audit.py \
+  --base /path/to/RV-Bench \
+  --output /path/to/static-audit-comparison.json
+```
+
+The command checks config and checkout pins, reports agreement and unresolved
+rows separately, and returns a nonzero status if either area lacks a majority
+of reference matches or any row has an input/evaluation error. It runs no
+generator, compiler or simulator.

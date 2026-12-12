@@ -10,6 +10,7 @@ by purpose here rather than copied into another tree.
 | `compare_reference_csv.py` | Compare saved results with reviewed references |
 | `validate_golden_cases.py` | Check selected known-core output cases |
 | `run_cores_from_file.py` | Drive a selected batch from an input list |
+| `compare_static_audit.py` | Compare static License and HDL results with the reviewed 202-key audit CSVs |
 
 | Evidence area | Commands |
 | --- | --- |
