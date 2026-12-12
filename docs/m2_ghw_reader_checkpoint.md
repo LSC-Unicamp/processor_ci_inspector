@@ -35,11 +35,15 @@ The exact captured effective run argv supplying physical time is:
 /usr/bin/ghdl -r --std=08 --time-resolution=ps --workdir=sim_build -Psim_build --work=work processorci_top --vpi=/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs/libcocotbvpi_ghdl.so --wave=trace.ghw
 ```
 
-The adapter requires exactly one `--time-resolution=ps` in that `ghdl -r`
-argv. Its physical tick is one picosecond. The `fs` text printed by
+The adapter requires exactly one `--time-resolution=ps` and one GHW
+`--wave=` capture option in that `ghdl -r` argv. Its physical tick is one
+picosecond. The `fs` text printed by
 `ghwdump` is ignored as a unit. The caller must provide a source-verified
 `Binding`; the adapter verifies the selected hierarchy path, GHDL type,
 array range, eight-bit span, MSB-first numbering and exact binding IDs.
+Supervisor review removed hardcoded internal signal names from the measured
+eight-bit reader path; an additional real `u_core.data_in` port check reads
+`00000000` and `10100011` from shared IDs `#3–#10` at the two timestamps.
 The shared port IDs (`#1–#18`) are retained as an alias clue only. No source
 alias is derived from them or from equal values.
 
@@ -81,7 +85,9 @@ The focused command was:
 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q tests/test_ghw_observation_reader.py tests/test_observation_contract.py
 ```
 
-It passed **58 tests**. The saved trace supplies evidence only for these
+The worker run passed **58 tests**. After supervisor path/capture guards,
+the focused reader and contract rerun passed **62 tests**. The saved trace
+supplies evidence only for these
 types, paths, indices and settled timestamps. The installed `ghwdump`
 previously omitted a demonstrated same-timestamp delta transient, so this
 adapter does not prove delta or `ReadOnly` equivalence. General alias mapping,

@@ -57,6 +57,9 @@ def _bounded_hash(path: Path, limit: int) -> str:
 def _unit(argv: tuple[str, ...]) -> str | None:
     if not argv or Path(argv[0]).name != "ghdl" or argv.count("-r") != 1:
         return "invalid_run_argv"
+    captures = [arg for arg in argv if arg.startswith("--wave=")]
+    if len(captures) != 1 or not captures[0].endswith(".ghw"):
+        return "invalid_run_argv"
     flags = [arg for arg in argv if arg.startswith("--time-resolution")]
     if not flags:
         return "time_unit_absent"
@@ -76,16 +79,16 @@ def _binding(request: Request, binding: Binding) -> str | None:
         return "index_mismatch"
     if request.time_ps < 0:
         return "time_mismatch"
+    path = binding.waveform_path
+    if not path.startswith("/") or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", path.rsplit("/", 1)[-1]):
+        return "unsupported_path"
+    name = path.rsplit("/", 1)[-1]
     if request.index is None:
-        match = re.fullmatch(r"/[^\s]+/(internal_word|sentinel)", binding.waveform_path)
-        if match is None:
-            return "unsupported_path"
-        name = match.group(1)
         if not binding.logical_path.endswith(f".{name}") or not binding.live_path.endswith(f".{name}"):
             return "unverified_binding"
-    elif (request.index not in (0, 1) or not binding.waveform_path.endswith("/words")
-          or not binding.logical_path.endswith(f".words[{request.index}]")
-          or not binding.live_path.endswith(f".words[{request.index}]")):
+    elif (request.index not in (0, 1)
+          or not binding.logical_path.endswith(f".{name}[{request.index}]")
+          or not binding.live_path.endswith(f".{name}[{request.index}]")):
         return "index_mismatch"
     if len(binding.waveform_element_ids) != 8 or len(set(binding.waveform_element_ids)) != 8:
         return "ambiguous_element_ids"
@@ -153,7 +156,7 @@ def parse_listings(hierarchy: bytes, timed: bytes, request: Request,
         if hpaths[path] != tpaths[path]:
             raise ParseError("hierarchy_conflict")
         kind, type_name, full_ids = hpaths[path]
-        if kind != "signal":
+        if kind != "signal" and (request.index is not None or kind not in ("port-in", "port-out")):
             raise ParseError("signal_type_mismatch")
         expected_type = "word_array" if request.index is not None else "std_ulogic_vector (7 downto 0)"
         if type_name != expected_type:

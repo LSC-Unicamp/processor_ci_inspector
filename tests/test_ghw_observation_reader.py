@@ -97,6 +97,23 @@ def test_zero_tick_sections_are_ambiguous(listings):
     assert parse_listings(*listings, request, binding, ARGV).reason == "duplicate_requested_time"
 
 
+@pytest.mark.parametrize("time_ps,bits", ((5000, "00000000"), (15000, "10100011")))
+def test_existing_source_bound_input_port_uses_shared_ghw_ids(tmp_path, time_ps, bits):
+    source_file = tmp_path / "parity_core.vhd"
+    source_file.write_bytes(source_bytes())
+    request = Request("u_core.data_in", SOURCE_HASH, time_ps,
+                      "settled-at-timestamp", None, 8)
+    binding = Binding(request.logical_path, SOURCE_HASH, None, 8,
+                      "processorci_top.u_core.data_in",
+                      "/processorci_top/u_core/data_in",
+                      tuple(f"#{i}" for i in range(3, 11)), True)
+    read = read_observation(request, binding, source_file, GHW_FILE,
+                            SOURCE_HASH, GHW_HASH, HIERARCHY_HASH, TIMED_HASH, ARGV)
+    assert read.reason is None and read.candidate is not None
+    assert read.candidate.bits == bits
+    assert select_observation(request, binding, (read.candidate,)).bits == bits
+
+
 def test_array_index_must_match_source_binding(listings):
     request, binding = row_case(ROWS[1])
     assert parse_listings(*listings, request,
@@ -108,10 +125,12 @@ def test_array_index_must_match_source_binding(listings):
 
 
 @pytest.mark.parametrize("argv,reason", (
-    (("/usr/bin/ghdl", "-r", "processorci_top"), "time_unit_absent"),
+    (("/usr/bin/ghdl", "-r", "processorci_top", "--wave=trace.ghw"), "time_unit_absent"),
     (ARGV + ("--time-resolution=fs",), "time_unit_conflict"),
-    (("/usr/bin/ghdl", "-r", "--time-resolution=fs"), "time_unit_conflict"),
+    (("/usr/bin/ghdl", "-r", "--time-resolution=fs", "--wave=trace.ghw"), "time_unit_conflict"),
     (("/usr/bin/ghdl", "-a", "--time-resolution=ps"), "invalid_run_argv"),
+    (("/usr/bin/ghdl", "-r", "--time-resolution=ps"), "invalid_run_argv"),
+    (ARGV + ("--wave=other.ghw",), "invalid_run_argv"),
 ))
 def test_time_provenance(listings, argv, reason):
     request, binding = row_case()
