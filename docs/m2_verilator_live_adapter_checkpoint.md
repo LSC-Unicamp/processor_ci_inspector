@@ -56,3 +56,24 @@ The test obtained its three bindings through the reviewed fixture provenance hel
 All candidates reported source `live`, phase `ReadOnly`, `phase_verified=True`, exact source digest, exact full live path, requested time, width eight and selected bits. Cocotb checked the array range `[0, 1]`, top ports and expected stimuli at both times. `select_observation` chose `live` for all six and returned known mask `11111111`. The saved report contains each complete candidate.
 
 This one fixture exercises Verilator 5.054 visibility and the post-review ReadOnly guard. The FST digest discrepancy prevents a same-run waveform parity conclusion. The run does not establish general generated-wrapper binding, alias identity, waveform delta/ReadOnly equivalence, NVC, unknown-state FST support, transition queries, module consumer wiring, or a default format.
+
+## Supervisor saved-trace review
+
+The actual FST and accepted FST are both 679 bytes, with distinct raw
+SHA-256 values recorded above. The pinned `/usr/bin/fst2vcd` converted
+both to 1,077-byte VCD streams. Their SHA-256 values are respectively
+`32456b93a0920e6f27cd0f6f8f5c9a3dc54d5f3fc2cc8697f2ac740624a022b2`
+and `0e8a436ffba406b279978ebd20380c2cc3cd6a825d91f117cc99c33bb8b28680`.
+A complete-stream diff found only the `$date` line. After removing the
+complete `$date` block for diagnosis, each VCD hashes to
+`63deda200c5e81a79e1676d475b33b95430184c38dd3a3ace0d4eaddd4dbce12`.
+This explains the byte difference; it does not relax the worker's exact
+pin or turn its failed outer pytest into a pass.
+
+Using the **actual** FST and converted-VCD hashes as caller pins, a
+read-only invocation of the existing bounded FST reader selected six
+settled values at 5,000 and 15,000 ps with all-known masks. They matched
+the table above. This is a saved-artifact diagnostic only; no simulator
+was rerun, the test's pin assertion still fails, and waveform `ReadOnly`
+phase parity remains unproved. A later finite check may formalize a
+date-insensitive semantic comparison while retaining both raw hashes.
