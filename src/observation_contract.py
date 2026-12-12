@@ -54,6 +54,7 @@ class Candidate:
     # Waveforms: one verified physical unit and the raw trace timestamp.
     time_unit_ps_proofs: tuple[int, ...] = ()
     time_ticks: int | None = None
+    time_unit_fs_proofs: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -99,12 +100,22 @@ def _reason(request: Request, binding: Binding, candidate: Candidate) -> str | N
     if candidate.time_ps != request.time_ps or request.time_ps < 0:
         return "time_mismatch"
     if candidate.source == "waveform":
-        if not candidate.time_unit_ps_proofs:
-            return "time_unit_absent"
-        if (len(candidate.time_unit_ps_proofs) != 1
-                or candidate.time_unit_ps_proofs[0] <= 0):
+        ps_units = candidate.time_unit_ps_proofs
+        fs_units = candidate.time_unit_fs_proofs
+        if type(ps_units) is not tuple or type(fs_units) is not tuple:
             return "time_unit_conflict"
-        if candidate.time_ticks is None or candidate.time_ticks * candidate.time_unit_ps_proofs[0] != request.time_ps:
+        if not ps_units and not fs_units:
+            return "time_unit_absent"
+        units = ps_units or fs_units
+        if ((bool(ps_units) == bool(fs_units))
+                or len(units) != 1
+                or type(units[0]) is not int
+                or units[0] <= 0):
+            return "time_unit_conflict"
+        if type(candidate.time_ticks) is not int or candidate.time_ticks < 0:
+            return "time_mismatch"
+        if (candidate.time_ticks * units[0]
+                != request.time_ps * (1 if ps_units else 1000)):
             return "time_mismatch"
         if (not binding.waveform_element_ids
                 or len(binding.waveform_element_ids) not in (1, request.width)
