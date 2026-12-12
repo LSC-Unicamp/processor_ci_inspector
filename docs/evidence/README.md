@@ -7,6 +7,7 @@
 | [HDL and native simulation](hdl/README.md) | Static HDL, GHDL/NVC, wrapper and F03x evidence |
 | [Neutral input](input/README.md) | Resolved-input checkpoint |
 | [ISA readiness](isa/README.md) | Test corpus and metadata audits |
+| [202-key static comparison](static/README.md) | Current License and authored HDL results against reviewed audit CSVs |
 
 The [frozen ledger](../active-m1-m2-freeze-ledger.md) names reviewed commits
 and limits. The [M2 acceptance matrix](../m2_obs_bounded_backend_acceptance.md)
