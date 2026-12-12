@@ -1,0 +1,2110 @@
+{
+  "outcome": "unresolved_no_accepted_instruction_fetch",
+  "source_verified": false,
+  "progression_observed": false,
+  "scratch_root": "/tmp/m2-picorv32-progression-xitrzu28",
+  "source_head": "87c89acc18994c8cf9a2311e871818e87d304568",
+  "source_hashes": {
+    "published_config": "5d1ebde8a445dccafb619c42a8c10780b9bbcf96d79c13728da13091216d50d1",
+    "core_top": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+    "wrapper": "a65ce8b18ab0bfc84589ae9e6f52f7678566c2d45f6c423ca89ef5dc3f8d8bae",
+    "run_test": "c68fd22fff70a72ea32da1fdeaac29f9e02613565f3f87f9783198848fd2a481",
+    "makefile": "eba8702f707da9969e74a087bd6e31c317e0cc690c328967d73263dd11f97ce9",
+    "verilator": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+    "fst2vcd": "727e1d46c9e0163a2e9fe393dfaab5b73f13915d98d433ffbfc3456ba678c622",
+    "scratch_projection": "6fc1d91283b2cb3c60adfb3c14581810b745de70ff786493c441ec8358faea33"
+  },
+  "artifact_hashes": {
+    "stdout.log": {
+      "sha256": "4afd8ccbafe3c9ff71038251c20f502d9476c89d53b259399b7cf3bf7d0d3fb3",
+      "size": 10392
+    },
+    "stderr.log": {
+      "sha256": "14d877f01d109b00e356d3701ec0076c0d3d1d3d8e5252073362ee8f5833362a",
+      "size": 177
+    },
+    "cocotb.xml": {
+      "sha256": "a4ef53ab9a16ae8742e4f9b8f092c55aecf81f36e1ade615383d4d52b28e5135",
+      "size": 1522
+    },
+    "frontend_argv.jsonl": {
+      "sha256": "2b855889f0fddc702501981ef829f7523d8ff189a4893e77f35f7e3b0d411157",
+      "size": 987
+    },
+    "dump.fst": {
+      "sha256": "d427ff137ca6a8edb3d305afb2713a4ec79e2823edb054032b1e6a02867dacd7",
+      "size": 4278
+    },
+    "dump.vcd": {
+      "sha256": "a1cfd2cb89e63934eb8fc378cc5be483cdf3dad53b7c523da7c0a07422a5d218",
+      "size": 28552
+    },
+    "Makefile": {
+      "sha256": "eba8702f707da9969e74a087bd6e31c317e0cc690c328967d73263dd11f97ce9",
+      "size": 1480
+    },
+    "picorv32.json": {
+      "sha256": "6fc1d91283b2cb3c60adfb3c14581810b745de70ff786493c441ec8358faea33",
+      "size": 565
+    },
+    "run_test_source.py": {
+      "sha256": "c68fd22fff70a72ea32da1fdeaac29f9e02613565f3f87f9783198848fd2a481",
+      "size": 15379
+    },
+    "fst2vcd_stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "fst2vcd_stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "time.log": {
+      "sha256": "a355b62b740f77c06f52d5e65a32382865da8e356356ef812cb8c6620139dacf",
+      "size": 983
+    }
+  },
+  "trace_sha256": "d427ff137ca6a8edb3d305afb2713a4ec79e2823edb054032b1e6a02867dacd7",
+  "pins": {
+    "verilator_version": "5.054",
+    "cocotb_version": "2.1.0",
+    "config_sim_files": null,
+    "simulation_define": "SIMULATION"
+  },
+  "make_argv": [
+    "make",
+    "-j1",
+    "-f",
+    "/tmp/m2-picorv32-progression-xitrzu28/Makefile",
+    "regression",
+    "SIM_ARGS=--trace",
+    "COCOTB_HDL_TIMEUNIT=1ns",
+    "COCOTB_HDL_TIMEPRECISION=1ps",
+    "COCOTB_RESULTS_FILE=/tmp/m2-picorv32-progression-xitrzu28/cocotb.xml"
+  ],
+  "compile_argv": [
+    "-cc",
+    "--exe",
+    "-Mdir",
+    "sim_build",
+    "--top-module",
+    "processorci_top",
+    "+1364-2005ext+.v",
+    "+1800-2017ext+.sv",
+    "-Wno-fatal",
+    "-Wno-lint",
+    "--trace",
+    "--trace-structs",
+    "--trace-underscore",
+    "-DSIMULATION",
+    "--language",
+    "1800-2017",
+    "--trace-fst",
+    "--timescale",
+    "1ns/1ps",
+    "--vpi",
+    "--public-flat-rw",
+    "--prefix",
+    "Vtop",
+    "-o",
+    "Vtop",
+    "-LDFLAGS",
+    "-Wl,-rpath,/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs -L/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs -lcocotbvpi_verilator",
+    "/home/gabcro/Code/Processor_CI/RV-Bench/cores/picorv32/picorv32.v",
+    "/home/gabcro/Code/Processor_CI/wrappers/internal/ahblite_to_wishbone.sv",
+    "/home/gabcro/Code/Processor_CI/wrappers/internal/axi4lite_to_wishbone.sv",
+    "/home/gabcro/Code/Processor_CI/wrappers/internal/axi4_to_wishbone.sv",
+    "/home/gabcro/Code/Processor_CI/wrappers/picorv32.sv",
+    "/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/share/lib/verilator/verilator.cpp"
+  ],
+  "frontend_call_count": 4,
+  "vcd_timescale_ps": 1,
+  "vcd_final_time_ps": 907100,
+  "vcd_declaration_count": 325,
+  "selected_declaration": {
+    "path": "processorci_top.Processor.mem_addr",
+    "width": 32,
+    "id": "D",
+    "range": "[31:0]"
+  },
+  "selected_declarations": [
+    {
+      "path": "$rootio.sys_clk",
+      "width": 1,
+      "id": "!",
+      "range": ""
+    },
+    {
+      "path": "$rootio.rst_n",
+      "width": 1,
+      "id": "\"",
+      "range": ""
+    },
+    {
+      "path": "$rootio.core_cyc",
+      "width": 1,
+      "id": "#",
+      "range": ""
+    },
+    {
+      "path": "$rootio.core_stb",
+      "width": 1,
+      "id": "$",
+      "range": ""
+    },
+    {
+      "path": "$rootio.core_we",
+      "width": 1,
+      "id": "%",
+      "range": ""
+    },
+    {
+      "path": "$rootio.core_sel",
+      "width": 4,
+      "id": "&",
+      "range": "[3:0]"
+    },
+    {
+      "path": "$rootio.core_addr",
+      "width": 32,
+      "id": "'",
+      "range": "[31:0]"
+    },
+    {
+      "path": "$rootio.core_data_out",
+      "width": 32,
+      "id": "(",
+      "range": "[31:0]"
+    },
+    {
+      "path": "$rootio.core_data_in",
+      "width": 32,
+      "id": ")",
+      "range": "[31:0]"
+    },
+    {
+      "path": "$rootio.core_ack",
+      "width": 1,
+      "id": "*",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.sys_clk",
+      "width": 1,
+      "id": "+",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.rst_n",
+      "width": 1,
+      "id": ",",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.core_cyc",
+      "width": 1,
+      "id": "#",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.core_stb",
+      "width": 1,
+      "id": "-",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.core_we",
+      "width": 1,
+      "id": ".",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.core_sel",
+      "width": 4,
+      "id": "/",
+      "range": "[3:0]"
+    },
+    {
+      "path": "processorci_top.core_addr",
+      "width": 32,
+      "id": "0",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.core_data_out",
+      "width": 32,
+      "id": "1",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.core_data_in",
+      "width": 32,
+      "id": "2",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.core_ack",
+      "width": 1,
+      "id": "3",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.clk_core",
+      "width": 1,
+      "id": "4",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.rst_core",
+      "width": 1,
+      "id": "5",
+      "range": ""
+    },
+    {
+      "path": "processorci_top._core_data_in",
+      "width": 32,
+      "id": "6",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top._core_ack",
+      "width": 1,
+      "id": "7",
+      "range": ""
+    },
+    {
+      "path": "processorci_top._core_sel",
+      "width": 4,
+      "id": "8",
+      "range": "[3:0]"
+    },
+    {
+      "path": "processorci_top.Processor.ENABLE_COUNTERS",
+      "width": 1,
+      "id": "9",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.ENABLE_COUNTERS64",
+      "width": 1,
+      "id": "9",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.ENABLE_REGS_16_31",
+      "width": 1,
+      "id": "9",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.ENABLE_REGS_DUALPORT",
+      "width": 1,
+      "id": "9",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.LATCHED_MEM_RDATA",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.TWO_STAGE_SHIFT",
+      "width": 1,
+      "id": "9",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.BARREL_SHIFTER",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.TWO_CYCLE_COMPARE",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.TWO_CYCLE_ALU",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.COMPRESSED_ISA",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.CATCH_MISALIGN",
+      "width": 1,
+      "id": "9",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.CATCH_ILLINSN",
+      "width": 1,
+      "id": "9",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.ENABLE_PCPI",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.ENABLE_MUL",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.ENABLE_FAST_MUL",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.ENABLE_DIV",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.ENABLE_IRQ",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.ENABLE_IRQ_QREGS",
+      "width": 1,
+      "id": "9",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.ENABLE_IRQ_TIMER",
+      "width": 1,
+      "id": "9",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.ENABLE_TRACE",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.REGS_INIT_ZERO",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.MASKED_IRQ",
+      "width": 32,
+      "id": ";",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.LATCHED_IRQ",
+      "width": 32,
+      "id": "<",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.PROGADDR_RESET",
+      "width": 32,
+      "id": ";",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.PROGADDR_IRQ",
+      "width": 32,
+      "id": "=",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.STACKADDR",
+      "width": 32,
+      "id": "<",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.clk",
+      "width": 1,
+      "id": ">",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.resetn",
+      "width": 1,
+      "id": "?",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.trap",
+      "width": 1,
+      "id": "@",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_valid",
+      "width": 1,
+      "id": "A",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_instr",
+      "width": 1,
+      "id": "B",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_ready",
+      "width": 1,
+      "id": "C",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_addr",
+      "width": 32,
+      "id": "D",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_wdata",
+      "width": 32,
+      "id": "E",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_wstrb",
+      "width": 4,
+      "id": "F",
+      "range": "[3:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_rdata",
+      "width": 32,
+      "id": "G",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_la_read",
+      "width": 1,
+      "id": "H",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_la_write",
+      "width": 1,
+      "id": "I",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_la_addr",
+      "width": 32,
+      "id": "J",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_la_wdata",
+      "width": 32,
+      "id": "K",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_la_wstrb",
+      "width": 4,
+      "id": "L",
+      "range": "[3:0]"
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_valid",
+      "width": 1,
+      "id": "M",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_insn",
+      "width": 32,
+      "id": "N",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_rs1",
+      "width": 32,
+      "id": "O",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_rs2",
+      "width": 32,
+      "id": "P",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_wr",
+      "width": 1,
+      "id": "Q",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_rd",
+      "width": 32,
+      "id": "R",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_wait",
+      "width": 1,
+      "id": "S",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_ready",
+      "width": 1,
+      "id": "T",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.irq",
+      "width": 32,
+      "id": "U",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.eoi",
+      "width": 32,
+      "id": "V",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.trace_valid",
+      "width": 1,
+      "id": "W",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.trace_data",
+      "width": 36,
+      "id": "X",
+      "range": "[35:0]"
+    },
+    {
+      "path": "processorci_top.Processor.irq_timer",
+      "width": 32,
+      "id": "Y",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.irq_ebreak",
+      "width": 32,
+      "id": "Z",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.irq_buserror",
+      "width": 32,
+      "id": "[",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.irqregs_offset",
+      "width": 32,
+      "id": "\\",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.regfile_size",
+      "width": 32,
+      "id": "\\",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.regindex_bits",
+      "width": 32,
+      "id": "]",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.WITH_PCPI",
+      "width": 1,
+      "id": ":",
+      "range": "[0:0]"
+    },
+    {
+      "path": "processorci_top.Processor.TRACE_BRANCH",
+      "width": 36,
+      "id": "^",
+      "range": "[35:0]"
+    },
+    {
+      "path": "processorci_top.Processor.TRACE_ADDR",
+      "width": 36,
+      "id": "_",
+      "range": "[35:0]"
+    },
+    {
+      "path": "processorci_top.Processor.TRACE_IRQ",
+      "width": 36,
+      "id": "`",
+      "range": "[35:0]"
+    },
+    {
+      "path": "processorci_top.Processor.count_cycle",
+      "width": 64,
+      "id": "a",
+      "range": "[63:0]"
+    },
+    {
+      "path": "processorci_top.Processor.count_instr",
+      "width": 64,
+      "id": "b",
+      "range": "[63:0]"
+    },
+    {
+      "path": "processorci_top.Processor.reg_pc",
+      "width": 32,
+      "id": "c",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.reg_next_pc",
+      "width": 32,
+      "id": "d",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.reg_op1",
+      "width": 32,
+      "id": "e",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.reg_op2",
+      "width": 32,
+      "id": "f",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.reg_out",
+      "width": 32,
+      "id": "g",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.reg_sh",
+      "width": 5,
+      "id": "h",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.next_insn_opcode",
+      "width": 32,
+      "id": "i",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_insn_opcode",
+      "width": 32,
+      "id": "j",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_insn_addr",
+      "width": 32,
+      "id": "k",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_mem_valid",
+      "width": 1,
+      "id": "l",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.dbg_mem_instr",
+      "width": 1,
+      "id": "m",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.dbg_mem_ready",
+      "width": 1,
+      "id": "n",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.dbg_mem_addr",
+      "width": 32,
+      "id": "o",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_mem_wdata",
+      "width": 32,
+      "id": "p",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_mem_wstrb",
+      "width": 4,
+      "id": "q",
+      "range": "[3:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_mem_rdata",
+      "width": 32,
+      "id": "r",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.next_pc",
+      "width": 32,
+      "id": "s",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.irq_delay",
+      "width": 1,
+      "id": "t",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.irq_active",
+      "width": 1,
+      "id": "u",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.irq_mask",
+      "width": 32,
+      "id": "v",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.irq_pending",
+      "width": 32,
+      "id": "w",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.timer",
+      "width": 32,
+      "id": "x",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[0]",
+      "width": 32,
+      "id": "y",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[1]",
+      "width": 32,
+      "id": "z",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[2]",
+      "width": 32,
+      "id": "{",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[3]",
+      "width": 32,
+      "id": "|",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[4]",
+      "width": 32,
+      "id": "}",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[5]",
+      "width": 32,
+      "id": "~",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[6]",
+      "width": 32,
+      "id": "!!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[7]",
+      "width": 32,
+      "id": "\"!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[8]",
+      "width": 32,
+      "id": "#!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[9]",
+      "width": 32,
+      "id": "$!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[10]",
+      "width": 32,
+      "id": "%!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[11]",
+      "width": 32,
+      "id": "&!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[12]",
+      "width": 32,
+      "id": "'!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[13]",
+      "width": 32,
+      "id": "(!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[14]",
+      "width": 32,
+      "id": ")!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[15]",
+      "width": 32,
+      "id": "*!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[16]",
+      "width": 32,
+      "id": "+!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[17]",
+      "width": 32,
+      "id": ",!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[18]",
+      "width": 32,
+      "id": "-!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[19]",
+      "width": 32,
+      "id": ".!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[20]",
+      "width": 32,
+      "id": "/!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[21]",
+      "width": 32,
+      "id": "0!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[22]",
+      "width": 32,
+      "id": "1!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[23]",
+      "width": 32,
+      "id": "2!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[24]",
+      "width": 32,
+      "id": "3!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[25]",
+      "width": 32,
+      "id": "4!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[26]",
+      "width": 32,
+      "id": "5!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[27]",
+      "width": 32,
+      "id": "6!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[28]",
+      "width": 32,
+      "id": "7!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[29]",
+      "width": 32,
+      "id": "8!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[30]",
+      "width": 32,
+      "id": "9!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs.cpuregs[31]",
+      "width": 32,
+      "id": ":!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.i",
+      "width": 32,
+      "id": ";!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_mul_wr",
+      "width": 1,
+      "id": "<!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_mul_rd",
+      "width": 32,
+      "id": ";",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_mul_wait",
+      "width": 1,
+      "id": "<!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_mul_ready",
+      "width": 1,
+      "id": "<!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_div_wr",
+      "width": 1,
+      "id": "<!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_div_rd",
+      "width": 32,
+      "id": ";",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_div_wait",
+      "width": 1,
+      "id": "<!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_div_ready",
+      "width": 1,
+      "id": "<!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_int_wr",
+      "width": 1,
+      "id": "=!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_int_rd",
+      "width": 32,
+      "id": ">!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_int_wait",
+      "width": 1,
+      "id": "?!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_int_ready",
+      "width": 1,
+      "id": "@!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_state",
+      "width": 2,
+      "id": "A!",
+      "range": "[1:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_wordsize",
+      "width": 2,
+      "id": "B!",
+      "range": "[1:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_rdata_word",
+      "width": 32,
+      "id": "C!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_rdata_q",
+      "width": 32,
+      "id": "D!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_do_prefetch",
+      "width": 1,
+      "id": "E!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_do_rinst",
+      "width": 1,
+      "id": "F!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_do_rdata",
+      "width": 1,
+      "id": "G!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_do_wdata",
+      "width": 1,
+      "id": "H!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_xfer",
+      "width": 1,
+      "id": "I!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_la_secondword",
+      "width": 1,
+      "id": "J!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_la_firstword_reg",
+      "width": 1,
+      "id": "K!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.last_mem_valid",
+      "width": 1,
+      "id": "L!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_la_firstword",
+      "width": 1,
+      "id": "<!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_la_firstword_xfer",
+      "width": 1,
+      "id": "<!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.prefetched_high_word",
+      "width": 1,
+      "id": "M!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.clear_prefetched_high_word",
+      "width": 1,
+      "id": "N!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_16bit_buffer",
+      "width": 16,
+      "id": "O!",
+      "range": "[15:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_rdata_latched_noshuffle",
+      "width": 32,
+      "id": "P!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_rdata_latched",
+      "width": 32,
+      "id": "Q!",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.mem_la_use_prefetched_high_word",
+      "width": 1,
+      "id": "<!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_busy",
+      "width": 1,
+      "id": "R!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.mem_done",
+      "width": 1,
+      "id": "S!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_lui",
+      "width": 1,
+      "id": "T!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_auipc",
+      "width": 1,
+      "id": "U!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_jal",
+      "width": 1,
+      "id": "V!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_jalr",
+      "width": 1,
+      "id": "W!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_beq",
+      "width": 1,
+      "id": "X!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_bne",
+      "width": 1,
+      "id": "Y!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_blt",
+      "width": 1,
+      "id": "Z!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_bge",
+      "width": 1,
+      "id": "[!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_bltu",
+      "width": 1,
+      "id": "\\!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_bgeu",
+      "width": 1,
+      "id": "]!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_lb",
+      "width": 1,
+      "id": "^!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_lh",
+      "width": 1,
+      "id": "_!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_lw",
+      "width": 1,
+      "id": "`!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_lbu",
+      "width": 1,
+      "id": "a!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_lhu",
+      "width": 1,
+      "id": "b!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_sb",
+      "width": 1,
+      "id": "c!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_sh",
+      "width": 1,
+      "id": "d!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_sw",
+      "width": 1,
+      "id": "e!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_addi",
+      "width": 1,
+      "id": "f!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_slti",
+      "width": 1,
+      "id": "g!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_sltiu",
+      "width": 1,
+      "id": "h!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_xori",
+      "width": 1,
+      "id": "i!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_ori",
+      "width": 1,
+      "id": "j!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_andi",
+      "width": 1,
+      "id": "k!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_slli",
+      "width": 1,
+      "id": "l!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_srli",
+      "width": 1,
+      "id": "m!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_srai",
+      "width": 1,
+      "id": "n!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_add",
+      "width": 1,
+      "id": "o!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_sub",
+      "width": 1,
+      "id": "p!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_sll",
+      "width": 1,
+      "id": "q!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_slt",
+      "width": 1,
+      "id": "r!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_sltu",
+      "width": 1,
+      "id": "s!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_xor",
+      "width": 1,
+      "id": "t!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_srl",
+      "width": 1,
+      "id": "u!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_sra",
+      "width": 1,
+      "id": "v!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_or",
+      "width": 1,
+      "id": "w!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_and",
+      "width": 1,
+      "id": "x!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_rdcycle",
+      "width": 1,
+      "id": "y!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_rdcycleh",
+      "width": 1,
+      "id": "z!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_rdinstr",
+      "width": 1,
+      "id": "{!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_rdinstrh",
+      "width": 1,
+      "id": "|!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_ecall_ebreak",
+      "width": 1,
+      "id": "}!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_fence",
+      "width": 1,
+      "id": "~!",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_getq",
+      "width": 1,
+      "id": "!\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_setq",
+      "width": 1,
+      "id": "\"\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_retirq",
+      "width": 1,
+      "id": "#\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_maskirq",
+      "width": 1,
+      "id": "$\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_waitirq",
+      "width": 1,
+      "id": "%\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_timer",
+      "width": 1,
+      "id": "&\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.instr_trap",
+      "width": 1,
+      "id": "'\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.decoded_rd",
+      "width": 5,
+      "id": "(\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.decoded_rs1",
+      "width": 5,
+      "id": ")\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.decoded_rs2",
+      "width": 5,
+      "id": "*\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.decoded_imm",
+      "width": 32,
+      "id": "+\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.decoded_imm_j",
+      "width": 32,
+      "id": ",\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.decoder_trigger",
+      "width": 1,
+      "id": "-\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.decoder_trigger_q",
+      "width": 1,
+      "id": ".\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.decoder_pseudo_trigger",
+      "width": 1,
+      "id": "/\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.decoder_pseudo_trigger_q",
+      "width": 1,
+      "id": "0\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.compressed_instr",
+      "width": 1,
+      "id": "1\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_lui_auipc_jal",
+      "width": 1,
+      "id": "2\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_lb_lh_lw_lbu_lhu",
+      "width": 1,
+      "id": "3\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_slli_srli_srai",
+      "width": 1,
+      "id": "4\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_jalr_addi_slti_sltiu_xori_ori_andi",
+      "width": 1,
+      "id": "5\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_sb_sh_sw",
+      "width": 1,
+      "id": "6\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_sll_srl_sra",
+      "width": 1,
+      "id": "7\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_lui_auipc_jal_jalr_addi_add_sub",
+      "width": 1,
+      "id": "8\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_slti_blt_slt",
+      "width": 1,
+      "id": "9\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_sltiu_bltu_sltu",
+      "width": 1,
+      "id": ":\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_beq_bne_blt_bge_bltu_bgeu",
+      "width": 1,
+      "id": ";\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_lbu_lhu_lw",
+      "width": 1,
+      "id": "<\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_alu_reg_imm",
+      "width": 1,
+      "id": "=\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_alu_reg_reg",
+      "width": 1,
+      "id": ">\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_compare",
+      "width": 1,
+      "id": "?\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.is_rdcycle_rdcycleh_rdinstr_rdinstrh",
+      "width": 1,
+      "id": "@\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.new_ascii_instr",
+      "width": 64,
+      "id": "A\"",
+      "range": "[63:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_ascii_instr",
+      "width": 64,
+      "id": "B\"",
+      "range": "[63:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_insn_imm",
+      "width": 32,
+      "id": "C\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_insn_rs1",
+      "width": 5,
+      "id": "D\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_insn_rs2",
+      "width": 5,
+      "id": "E\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_insn_rd",
+      "width": 5,
+      "id": "F\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_rs1val",
+      "width": 32,
+      "id": "G\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_rs2val",
+      "width": 32,
+      "id": "H\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_rs1val_valid",
+      "width": 1,
+      "id": "I\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.dbg_rs2val_valid",
+      "width": 1,
+      "id": "J\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.q_ascii_instr",
+      "width": 64,
+      "id": "K\"",
+      "range": "[63:0]"
+    },
+    {
+      "path": "processorci_top.Processor.q_insn_imm",
+      "width": 32,
+      "id": "L\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.q_insn_opcode",
+      "width": 32,
+      "id": "M\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.q_insn_rs1",
+      "width": 5,
+      "id": "N\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.q_insn_rs2",
+      "width": 5,
+      "id": "O\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.q_insn_rd",
+      "width": 5,
+      "id": "P\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_next",
+      "width": 1,
+      "id": "Q\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.launch_next_insn",
+      "width": 1,
+      "id": "R\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.dbg_valid_insn",
+      "width": 1,
+      "id": "S\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.cached_ascii_instr",
+      "width": 64,
+      "id": "T\"",
+      "range": "[63:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cached_insn_imm",
+      "width": 32,
+      "id": "U\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cached_insn_opcode",
+      "width": 32,
+      "id": "V\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cached_insn_rs1",
+      "width": 5,
+      "id": "W\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cached_insn_rs2",
+      "width": 5,
+      "id": "X\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cached_insn_rd",
+      "width": 5,
+      "id": "Y\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpu_state_trap",
+      "width": 8,
+      "id": "Z\"",
+      "range": "[7:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpu_state_fetch",
+      "width": 8,
+      "id": "[\"",
+      "range": "[7:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpu_state_ld_rs1",
+      "width": 8,
+      "id": "\\\"",
+      "range": "[7:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpu_state_ld_rs2",
+      "width": 8,
+      "id": "]\"",
+      "range": "[7:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpu_state_exec",
+      "width": 8,
+      "id": "^\"",
+      "range": "[7:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpu_state_shift",
+      "width": 8,
+      "id": "_\"",
+      "range": "[7:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpu_state_stmem",
+      "width": 8,
+      "id": "`\"",
+      "range": "[7:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpu_state_ldmem",
+      "width": 8,
+      "id": "a\"",
+      "range": "[7:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpu_state",
+      "width": 8,
+      "id": "b\"",
+      "range": "[7:0]"
+    },
+    {
+      "path": "processorci_top.Processor.irq_state",
+      "width": 2,
+      "id": "c\"",
+      "range": "[1:0]"
+    },
+    {
+      "path": "processorci_top.Processor.dbg_ascii_state",
+      "width": 128,
+      "id": "d\"",
+      "range": "[127:0]"
+    },
+    {
+      "path": "processorci_top.Processor.set_mem_do_rinst",
+      "width": 1,
+      "id": "e\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.set_mem_do_rdata",
+      "width": 1,
+      "id": "f\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.set_mem_do_wdata",
+      "width": 1,
+      "id": "g\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.latched_store",
+      "width": 1,
+      "id": "h\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.latched_stalu",
+      "width": 1,
+      "id": "i\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.latched_branch",
+      "width": 1,
+      "id": "j\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.latched_compr",
+      "width": 1,
+      "id": "k\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.latched_trace",
+      "width": 1,
+      "id": "l\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.latched_is_lu",
+      "width": 1,
+      "id": "m\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.latched_is_lh",
+      "width": 1,
+      "id": "n\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.latched_is_lb",
+      "width": 1,
+      "id": "o\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.latched_rd",
+      "width": 5,
+      "id": "p\"",
+      "range": "[4:0]"
+    },
+    {
+      "path": "processorci_top.Processor.current_pc",
+      "width": 32,
+      "id": "q\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_timeout_counter",
+      "width": 4,
+      "id": "r\"",
+      "range": "[3:0]"
+    },
+    {
+      "path": "processorci_top.Processor.pcpi_timeout",
+      "width": 1,
+      "id": "s\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.next_irq_pending",
+      "width": 32,
+      "id": "t\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.do_waitirq",
+      "width": 1,
+      "id": "u\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.alu_out",
+      "width": 32,
+      "id": "v\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.alu_out_q",
+      "width": 32,
+      "id": "w\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.alu_out_0",
+      "width": 1,
+      "id": "x\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.alu_out_0_q",
+      "width": 1,
+      "id": "y\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.alu_wait",
+      "width": 1,
+      "id": "z\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.alu_wait_2",
+      "width": 1,
+      "id": "{\"",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.alu_add_sub",
+      "width": 32,
+      "id": "|\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.alu_shl",
+      "width": 32,
+      "id": "}\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.alu_shr",
+      "width": 32,
+      "id": "~\"",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.alu_eq",
+      "width": 1,
+      "id": "!#",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.alu_ltu",
+      "width": 1,
+      "id": "\"#",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.alu_lts",
+      "width": 1,
+      "id": "##",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.clear_prefetched_high_word_q",
+      "width": 1,
+      "id": "$#",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs_write",
+      "width": 1,
+      "id": "%#",
+      "range": ""
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs_wrdata",
+      "width": 32,
+      "id": "&#",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs_rs1",
+      "width": 32,
+      "id": "'#",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.cpuregs_rs2",
+      "width": 32,
+      "id": "(#",
+      "range": "[31:0]"
+    },
+    {
+      "path": "processorci_top.Processor.decoded_rs",
+      "width": 5,
+      "id": ")#",
+      "range": "[4:0]"
+    }
+  ],
+  "selected_events": [
+    {
+      "time_ps": 0,
+      "id": "D",
+      "bits": "00000000000000000000000000000000",
+      "known_mask": "11111111111111111111111111111111"
+    }
+  ],
+  "handshakes": [],
+  "live": [],
+  "waveform_checkpoints": [],
+  "result": {
+    "exit_code": 2,
+    "xml_cases": 1,
+    "xml_failures": 1,
+    "xml_errors": 0,
+    "sim_time_ps": 910100,
+    "core_cycles": 100,
+    "elapsed_seconds": 10.99,
+    "max_rss_kb": 401216,
+    "fst2vcd_exit_code": 0
+  },
+  "preflight": {
+    "mem_available_bytes": 26787909632,
+    "tmp_available_bytes": 16165437440
+  },
+  "scratch_root_bytes": 2477698,
+  "limitation": "Reset was released without clocking the core in reset. No valid request or accepted instruction handshake occurred; no live progression checkpoints were captured."
+}
