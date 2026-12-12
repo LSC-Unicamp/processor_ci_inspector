@@ -1,0 +1,341 @@
+{
+  "scratch_root": "/tmp/m2-picorv32-public-batch-f3r4mif1",
+  "pins": {
+    "published_config": {
+      "path": "/home/gabcro/Code/Processor_CI/RV-Bench/config/cores/picorv32.json",
+      "sha256": "5d1ebde8a445dccafb619c42a8c10780b9bbcf96d79c13728da13091216d50d1"
+    },
+    "core_top": {
+      "path": "/home/gabcro/Code/Processor_CI/RV-Bench/cores/picorv32/picorv32.v",
+      "sha256": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622"
+    },
+    "wrapper": {
+      "path": "/home/gabcro/Code/Processor_CI/wrappers/picorv32.sv",
+      "sha256": "a65ce8b18ab0bfc84589ae9e6f52f7678566c2d45f6c423ca89ef5dc3f8d8bae"
+    },
+    "verilator": {
+      "path": "/usr/bin/verilator",
+      "sha256": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9"
+    }
+  },
+  "source_head": "87c89acc18994c8cf9a2311e871818e87d304568",
+  "tool_versions": {
+    "verilator": "5.054",
+    "cocotb": "2.1.0"
+  },
+  "case_sha256": "567d0e6ff0d4cf41d26dc0e05fefe5aaa2e6798aa20a895ae1be61561ea0602f",
+  "make_argv": [
+    "make",
+    "-j1",
+    "-f",
+    "/tmp/m2-picorv32-public-batch-f3r4mif1/Makefile",
+    "regression",
+    "SIM_ARGS=--trace",
+    "COCOTB_HDL_TIMEUNIT=1ns",
+    "COCOTB_HDL_TIMEPRECISION=1ps",
+    "COCOTB_RESULTS_FILE=/tmp/m2-picorv32-public-batch-f3r4mif1/cocotb.xml"
+  ],
+  "frontend_argv": [
+    [
+      "--version"
+    ],
+    [
+      "-cc",
+      "--exe",
+      "-Mdir",
+      "sim_build",
+      "--top-module",
+      "processorci_top",
+      "+1364-2005ext+.v",
+      "+1800-2017ext+.sv",
+      "-Wno-fatal",
+      "-Wno-lint",
+      "--trace",
+      "--trace-structs",
+      "--trace-underscore",
+      "-DSIMULATION",
+      "--language",
+      "1800-2017",
+      "--trace-fst",
+      "--timescale",
+      "1ns/1ps",
+      "--vpi",
+      "--public-flat-rw",
+      "--prefix",
+      "Vtop",
+      "-o",
+      "Vtop",
+      "-LDFLAGS",
+      "-Wl,-rpath,/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs -L/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/libs -lcocotbvpi_verilator",
+      "/home/gabcro/Code/Processor_CI/RV-Bench/cores/picorv32/picorv32.v",
+      "/home/gabcro/Code/Processor_CI/wrappers/internal/ahblite_to_wishbone.sv",
+      "/home/gabcro/Code/Processor_CI/wrappers/internal/axi4lite_to_wishbone.sv",
+      "/home/gabcro/Code/Processor_CI/wrappers/internal/axi4_to_wishbone.sv",
+      "/home/gabcro/Code/Processor_CI/wrappers/picorv32.sv",
+      "/tmp/hdl4b-cocotb-2.1/lib/python3.13/site-packages/cocotb/share/lib/verilator/verilator.cpp"
+    ],
+    [
+      "-V"
+    ],
+    [
+      "-V"
+    ]
+  ],
+  "artifacts": {
+    "cocotb.xml": {
+      "size": 888,
+      "sha256": "3cf44aed202322a660e62650333d662433d939cb8335d63c9bb89cdd44398e51"
+    },
+    "live.jsonl": {
+      "size": 5071,
+      "sha256": "b94918de6d5849f9e8c053b52236e5deb0c6c03a5773fc2fd0d5084b9e117698"
+    },
+    "dump.fst": {
+      "size": 4185,
+      "sha256": "df1267e11d629c9606a574caf90eafb4fc93a0e2e0f3b6663eb5cdcb835f4f2a"
+    },
+    "frontend_argv.jsonl": {
+      "size": 987,
+      "sha256": "2b855889f0fddc702501981ef829f7523d8ff189a4893e77f35f7e3b0d411157"
+    },
+    "time.log": {
+      "size": 937,
+      "sha256": "471606061ab985ac11930d589571e0fc2985ef76ce286878e1a0844bf8a253ee"
+    },
+    "stderr.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "size": 9749,
+      "sha256": "b437f964d9459db64d93152c43ca1b6f771721f72e8c0666dcbd61045eddf899"
+    },
+    "test_m2_picorv32_public_read_batch.py": {
+      "size": 18143,
+      "sha256": "567d0e6ff0d4cf41d26dc0e05fefe5aaa2e6798aa20a895ae1be61561ea0602f"
+    },
+    "run_test_source.py": {
+      "size": 18143,
+      "sha256": "567d0e6ff0d4cf41d26dc0e05fefe5aaa2e6798aa20a895ae1be61561ea0602f"
+    },
+    "picorv32.json": {
+      "size": 405,
+      "sha256": "5d1ebde8a445dccafb619c42a8c10780b9bbcf96d79c13728da13091216d50d1"
+    },
+    "verilator-capture": {
+      "size": 274,
+      "sha256": "9296de2991ea0bd72905801d027ccb87238559b9db450808d5b11d4dbc42ad72"
+    },
+    "Makefile": {
+      "size": 1488,
+      "sha256": "3739b4012744583d898218e7220e74fc9369dedd6d80173bf15a99bce76d6a2b"
+    }
+  },
+  "preflight": {
+    "mem_available_bytes": 26921013248,
+    "tmp_available_bytes": 16158982144
+  },
+  "resource": {
+    "wall_time": "0:11.48",
+    "peak_process_rss_kib": 402008,
+    "scratch_bytes": 2537303
+  },
+  "reset_edges": [
+    {
+      "kind": "reset_edge",
+      "number": 0,
+      "rst_n": 0,
+      "sys_clk": 1,
+      "time_ps": 5000
+    },
+    {
+      "kind": "reset_edge",
+      "number": 1,
+      "rst_n": 0,
+      "sys_clk": 1,
+      "time_ps": 15000
+    }
+  ],
+  "reset_release": [
+    {
+      "kind": "reset_release",
+      "rst_n": 1,
+      "time_ps": 20000
+    }
+  ],
+  "accepted_fetches": [
+    {
+      "ack": 1,
+      "address": 0,
+      "cycle": 2,
+      "edge_time_ps": 34003,
+      "kind": "accepted_fetch",
+      "mem_instr": 1,
+      "pre_edge": {
+        "address": 0,
+        "mem_instr": 1,
+        "select": 0,
+        "valid": 1,
+        "write": 0
+      },
+      "request_time_ps": 33002,
+      "response_data": 19,
+      "response_time_ps": 33003,
+      "sample_time_ps": 34002,
+      "select": 0,
+      "valid": 1,
+      "write": 0
+    },
+    {
+      "ack": 1,
+      "address": 4,
+      "cycle": 5,
+      "edge_time_ps": 52006,
+      "kind": "accepted_fetch",
+      "mem_instr": 1,
+      "pre_edge": {
+        "address": 4,
+        "mem_instr": 1,
+        "select": 0,
+        "valid": 1,
+        "write": 0
+      },
+      "request_time_ps": 51005,
+      "response_data": 19,
+      "response_time_ps": 51006,
+      "sample_time_ps": 52005,
+      "select": 0,
+      "valid": 1,
+      "write": 0
+    }
+  ],
+  "live": [
+    {
+      "ack": 1,
+      "address": 0,
+      "candidate": {
+        "bits": "00000000000000000000000000000000",
+        "element_ids": [],
+        "index": null,
+        "observed_path": "processorci_top.Processor.mem_addr",
+        "phase": "ReadOnly",
+        "phase_verified": true,
+        "source": "live",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 34002,
+        "time_ticks": null,
+        "time_unit_fs_proofs": [],
+        "time_unit_ps_proofs": [],
+        "visible": true,
+        "width": 32
+      },
+      "core_addr_bits": "00000000000000000000000000000000",
+      "core_addr_known_mask": "11111111111111111111111111111111",
+      "core_addr_path": "processorci_top.core_addr",
+      "core_addr_range": "[31:0]",
+      "core_addr_width": 32,
+      "cycle": 2,
+      "instance_count": 1,
+      "instance_path": "processorci_top.Processor",
+      "kind": "live",
+      "mem_instr": 1,
+      "mem_instr_path": "processorci_top.Processor.mem_instr",
+      "range": "[31:0]",
+      "reason": null,
+      "request": {
+        "index": null,
+        "logical_path": "Processor.mem_addr",
+        "phase": "ReadOnly",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 34002,
+        "width": 32
+      },
+      "select": 0,
+      "selection": {
+        "bits": "00000000000000000000000000000000",
+        "index": null,
+        "known_mask": "11111111111111111111111111111111",
+        "logical_path": "Processor.mem_addr",
+        "observed_path": "processorci_top.Processor.mem_addr",
+        "phase": "ReadOnly",
+        "rejected": [],
+        "selected_source": "live",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 34002,
+        "visibility": "visible",
+        "width": 32
+      },
+      "time_ps": 34002,
+      "valid": 1,
+      "write": 0
+    },
+    {
+      "ack": 1,
+      "address": 4,
+      "candidate": {
+        "bits": "00000000000000000000000000000100",
+        "element_ids": [],
+        "index": null,
+        "observed_path": "processorci_top.Processor.mem_addr",
+        "phase": "ReadOnly",
+        "phase_verified": true,
+        "source": "live",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 52005,
+        "time_ticks": null,
+        "time_unit_fs_proofs": [],
+        "time_unit_ps_proofs": [],
+        "visible": true,
+        "width": 32
+      },
+      "core_addr_bits": "00000000000000000000000000000100",
+      "core_addr_known_mask": "11111111111111111111111111111111",
+      "core_addr_path": "processorci_top.core_addr",
+      "core_addr_range": "[31:0]",
+      "core_addr_width": 32,
+      "cycle": 5,
+      "instance_count": 1,
+      "instance_path": "processorci_top.Processor",
+      "kind": "live",
+      "mem_instr": 1,
+      "mem_instr_path": "processorci_top.Processor.mem_instr",
+      "range": "[31:0]",
+      "reason": null,
+      "request": {
+        "index": null,
+        "logical_path": "Processor.mem_addr",
+        "phase": "ReadOnly",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 52005,
+        "width": 32
+      },
+      "select": 0,
+      "selection": {
+        "bits": "00000000000000000000000000000100",
+        "index": null,
+        "known_mask": "11111111111111111111111111111111",
+        "logical_path": "Processor.mem_addr",
+        "observed_path": "processorci_top.Processor.mem_addr",
+        "phase": "ReadOnly",
+        "rejected": [],
+        "selected_source": "live",
+        "source_digest": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+        "time_ps": 52005,
+        "visibility": "visible",
+        "width": 32
+      },
+      "time_ps": 52005,
+      "valid": 1,
+      "write": 0
+    }
+  ],
+  "result": {
+    "exit_code": 0,
+    "xml": {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  }
+}
