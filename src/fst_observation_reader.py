@@ -24,6 +24,12 @@ MAX_VCD = 16384
 PICO_SOURCE_SHA256 = "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622"
 PICO_FST_SHA256 = "3f2457504fd6777782cdfa0efe02828e5b8ae061ecc576c6a0d246f31d20fbe6"
 PICO_VCD_SHA256 = "f5393f2708564d1a800b3a2454b95f57e71f8be3adf4d387b506f190dd03a6a0"
+PICO_PUBLIC_FST_SHA256 = "df1267e11d629c9606a574caf90eafb4fc93a0e2e0f3b6663eb5cdcb835f4f2a"
+PICO_PUBLIC_VCD_SHA256 = "ee122492516fe96a156b0cb1333d6b35b7dc038b5fa0de88428af8a57c497f6d"
+PICO_CONVERSIONS = {
+    PICO_FST_SHA256: PICO_VCD_SHA256,
+    PICO_PUBLIC_FST_SHA256: PICO_PUBLIC_VCD_SHA256,
+}
 PICO_PATH = "processorci_top.Processor.mem_addr"
 PICO_ID = "D"
 PICO_MAX_SOURCE = 98304
@@ -260,9 +266,9 @@ def read_observation(request: Request, binding: Binding, source_file: Path,
             or expected_source_hash != request.source_digest):
         return _fail("invalid_pin")
     if request.width == 32:
-        if expected_fst_hash != PICO_FST_SHA256:
+        if expected_fst_hash not in PICO_CONVERSIONS:
             return _fail("fst_hash_mismatch")
-        if expected_vcd_hash != PICO_VCD_SHA256:
+        if expected_vcd_hash != PICO_CONVERSIONS[expected_fst_hash]:
             return _fail("unsupported_conversion")
     source_limit, fst_limit, vcd_limit = ((PICO_MAX_SOURCE, PICO_MAX_FST, PICO_MAX_VCD)
                                            if request.width == 32 else
