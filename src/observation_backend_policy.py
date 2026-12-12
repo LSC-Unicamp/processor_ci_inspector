@@ -60,7 +60,7 @@ def route_observation(request: Request, binding: Binding, *, simulator: str,
                             selection.selected_source, reason, selection)
 
     # No reader or live selection is allowed for an unknown simulator or phase.
-    if simulator not in _FORMATS:
+    if type(simulator) is not str or simulator not in _FORMATS:
         return PolicyResult(None, "unresolved", "unknown_simulator",
                             select_observation(request, binding, ()))
     if request.phase not in ("ReadOnly", "settled-at-timestamp"):

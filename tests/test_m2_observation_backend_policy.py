@@ -156,6 +156,14 @@ def test_policy_gates_and_conflicting_reader_evidence(monkeypatch):
         assert (result.selected_source, result.reason) == ("unresolved", expected)
 
 
+def test_non_string_simulator_fails_closed():
+    request, binding, _, capture = case(ROWS[0])
+    for simulator in (None, [], {}):
+        result = route_observation(request, binding, simulator=simulator, capture=capture)
+        assert (result.selected_source, result.reason) == ("unresolved", "unknown_simulator")
+        assert result.selection.bits is None
+
+
 def test_saved_pico_live_candidate_is_address_input_only():
     path = Path(__file__).parent / "fixtures/m2_picorv32_normalized_fetch_live_excerpt.json"
     evidence = json.loads(path.read_text())

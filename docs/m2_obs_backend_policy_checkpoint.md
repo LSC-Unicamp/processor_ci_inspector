@@ -14,4 +14,4 @@ python -m py_compile src/observation_backend_policy.py tests/test_m2_observation
 git diff --check
 ```
 
-The first command passed 57 tests on this checkpoint. The format cost evidence remains limited to the tiny Verilator fixture already described in `docs/m2_obs_bounded_backend_acceptance.md`; GHDL and NVC cost comparisons are unmeasured. M2-OBS remains Open with 21 fixed IDs and 17 unresolved License mains pending the coordinator's remaining review and gate updates.
+The worker's first command passed 57 tests. Supervisor review added a non-string simulator guard, then reran the same focused command: 58 passed. The format cost evidence remains limited to the tiny Verilator fixture already described in `docs/m2_obs_bounded_backend_acceptance.md`; GHDL and NVC cost comparisons are unmeasured. M2-OBS remains Open with 21 fixed IDs and 17 unresolved License mains pending the remaining review and gate updates.
